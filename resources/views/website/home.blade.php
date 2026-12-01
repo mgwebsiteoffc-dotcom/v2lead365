@@ -5,18 +5,14 @@
     :schemas="$schemas"
 >
 @php
-    $testimonialsDouble = count($testimonials) > 1
-        ? array_merge($testimonials, $testimonials)
-        : $testimonials;
-    $half = (int) ceil(count($testimonialsDouble) / 2);
-    $tRowA = array_slice($testimonialsDouble, 0, $half);
-    $tRowB = array_slice($testimonialsDouble, $half);
+    $logoClients = $clientStories->filter(fn ($client) => filled($client->logo_url))->values();
 @endphp
-<div x-data="{ demoOpen: false }" class="ld-site">
+<div x-data="{ demoOpen: false }" class="ld-site ld-home">
 
     {{-- ====== HERO ====== --}}
     <section class="hero">
-        <div class="hero-glow"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
         <div class="trusted-pill reveal in"><span class="dot"></span> WhatsApp · Ads · CRM · Attribution</div>
         <h1>
             Turn every ad click into a <span class="serif">real conversation.</span>
@@ -35,6 +31,7 @@
 
         <div class="hero-chips" id="ldHeroChips">
             <span class="chip active">WhatsApp Click-to-Chat</span><span class="chip">UTM + campaign tracking</span><span class="chip">Meta Lead Ads</span><span class="chip">Tagged enquiries</span><span class="chip">Sales pipeline</span><span class="chip">Auto follow-ups</span><span class="chip">CAPI</span><span class="chip">Team analytics</span>
+        </div>
         </div>
 
         <div class="mock-wrap">
@@ -84,27 +81,55 @@
     </section>
 
     {{-- ====== CLIENT LOGOS ====== --}}
-    @if($clientStories->isNotEmpty())
-    <section class="trustbar" aria-label="Lead365 clients">
-        <p class="reveal">Client teams using Lead365</p>
-        <div class="marquee reveal">
+    @if($logoClients->isNotEmpty())
+    <section class="trustbar" aria-label="Client logos">
+        <p class="reveal">Growing with teams that care about every lead</p>
+        <div class="marquee reveal" style="--marquee-duration: {{ max(15, $logoClients->count() * 4) }}s">
             <div class="marquee-track">
                 @for($i = 0; $i < 2; $i++)
-                    @foreach($clientStories as $client)
-                        <span class="mlogo {{ $client->logo_url ? 'mlogo-image' : '' }}">
-                            @if($client->logo_url)
+                    <div class="marquee-set" @if($i === 1) aria-hidden="true" @endif>
+                        @foreach($logoClients as $client)
+                            <span class="mlogo mlogo-image">
                                 <img src="{{ $client->logo_url }}" alt="{{ $client->company }} logo" loading="lazy" decoding="async">
-                                <span class="sr-only">{{ $client->company }}</span>
-                            @else
-                                <i><x-icon name="briefcase" size="15" /></i>{{ $client->company }}
-                            @endif
-                        </span>
-                    @endforeach
+                            </span>
+                        @endforeach
+                    </div>
                 @endfor
             </div>
         </div>
     </section>
     @endif
+
+    {{-- ====== EXPLORE THE LEAD JOURNEY ====== --}}
+    <section class="journey" aria-labelledby="journey-title">
+        <div class="shell">
+            <div class="journey-heading reveal">
+                <span class="eyebrow">One connected lead journey</span>
+                <h2 id="journey-title">From first signal to <span class="serif">next step.</span></h2>
+                <p class="sub">See how Lead365 brings your channels, workflows, and customer outcomes into one clear picture.</p>
+            </div>
+            <div class="journey-grid">
+                <a class="journey-card reveal d1" href="{{ route('website.features') }}">
+                    <span class="journey-top"><span>01 — PLATFORM</span><i aria-hidden="true">↗</i></span>
+                    <h3>See the product in action.</h3>
+                    <p>Explore lead capture, pipeline management, automation, and campaign attribution.</p>
+                    <span class="journey-link">Explore the platform <b aria-hidden="true">→</b></span>
+                </a>
+                <a class="journey-card reveal d2" href="{{ route('website.use-cases') }}">
+                    <span class="journey-top"><span>02 — SOLUTIONS</span><i aria-hidden="true">↗</i></span>
+                    <h3>Find your workflow.</h3>
+                    <p>Browse practical paths for Meta leads, WhatsApp enquiries, websites, and sales teams.</p>
+                    <span class="journey-link">Browse use cases <b aria-hidden="true">→</b></span>
+                </a>
+                <a class="journey-card reveal d3" href="{{ route('website.reviews') }}">
+                    <span class="journey-top"><span>03 — CUSTOMER STORIES</span><i aria-hidden="true">↗</i></span>
+                    <h3>Explore customer stories.</h3>
+                    <p>Read published customer quotes and watch available videos to see what works in practice.</p>
+                    <span class="journey-link">Meet our customers <b aria-hidden="true">→</b></span>
+                </a>
+            </div>
+        </div>
+    </section>
 
     {{-- ====== WHY ====== --}}
     <section class="why">
@@ -558,32 +583,16 @@
             <h2 class="reveal d1" style="margin-top:18px">{{ __('website.testimonials_title') }}</h2>
             <p class="sub reveal d2" style="margin:16px auto 0">Real teams. Real lead workflows. Shared by the people who use Lead365.</p>
         </div>
-        <div class="t-marquee reveal">
-            <div class="t-track">
-                @foreach($tRowA as $t)
-                    <div class="tcard">
-                        @if(!empty($t['rating']))<div class="stars">{{ str_repeat('★', $t['rating']) }}</div>@endif
-                        <p>“{{ $t['text'] }}”</p>
-                        @if(!empty($t['metric']))<div class="t-metric">{{ $t['metric'] }}</div>@endif
-                        <div class="who"><span class="avatar" style="background:#E3EDFF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
-                    </div>
-                @endforeach
-            </div>
+        <div class="testimonial-grid shell">
+            @foreach($testimonials as $t)
+                <article class="tcard reveal {{ $loop->even ? 'd2' : 'd1' }}">
+                    @if(!empty($t['rating']))<div class="stars" role="img" aria-label="{{ $t['rating'] }} out of 5 stars">{{ str_repeat('★', $t['rating']) }}</div>@endif
+                    <p>“{{ $t['text'] }}”</p>
+                    @if(!empty($t['metric']))<div class="t-metric">{{ $t['metric'] }}</div>@endif
+                    <div class="who"><span class="avatar" style="background:#E3EDFF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
+                </article>
+            @endforeach
         </div>
-        @if(count($tRowB))
-        <div class="t-marquee reveal d2">
-            <div class="t-track rev">
-                @foreach($tRowB as $t)
-                    <div class="tcard">
-                        @if(!empty($t['rating']))<div class="stars">{{ str_repeat('★', $t['rating']) }}</div>@endif
-                        <p>“{{ $t['text'] }}”</p>
-                        @if(!empty($t['metric']))<div class="t-metric">{{ $t['metric'] }}</div>@endif
-                        <div class="who"><span class="avatar" style="background:#EDE4FF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-        @endif
     </section>
     @endif
 
