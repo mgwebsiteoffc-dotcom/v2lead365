@@ -1411,3 +1411,134 @@ body.ld-auth-body{background:#f8fafc;}
   .ld-site .marquee-track{animation:none!important;}
 }
 .ld-site .ld-mobile-panel a:focus-visible{outline:3px solid rgba(14,92,72,.45);outline-offset:2px;}
+
+/* Lead365 visual system inspired by CheerioAI/Privyr: ink-dark hero, soft lavender canvases and vivid violet actions. */
+body.ld-marketing-body{--green-950:#171420;--green-900:#211d31;--green-800:#3b315b;--green-700:#664cc8;--lime:#ae94ff;--lime-soft:#d7caff;--cream:#faf9fd;--cream-2:#f1eef7;--ink:#211d2b;--muted:#6f6a7b;--white:#fff;--radius:20px;background:#f8f7fb;color:#211d2b;}
+body.ld-marketing-body .ld-site{--green-950:#171420;--green-900:#211d31;--green-800:#3b315b;--green-700:#664cc8;--lime:#ae94ff;--lime-soft:#d7caff;--cream:#faf9fd;--cream-2:#f1eef7;--ink:#211d2b;--muted:#6f6a7b;--white:#fff;--radius:20px;}
+body.ld-home-body{background:#f8f7fb;}
+body.ld-marketing-body .ld-site .eyebrow{color:#7258c1;}
+body.ld-marketing-body .ld-site .eyebrow::before{background:#a88cff;}
+body.ld-marketing-body .ld-site h2 .serif{color:#7355d3;}
+body.ld-marketing-body .ld-site .btn-primary{border:1px solid #8062e5;background:linear-gradient(135deg,#7556dc,#9c72ef);color:#fff;box-shadow:0 12px 27px -19px rgba(102,76,200,.78);}
+body.ld-marketing-body .ld-site .btn-primary:hover{background:linear-gradient(135deg,#6748d1,#8c60e5);box-shadow:0 15px 32px -17px rgba(102,76,200,.75);}
+body.ld-marketing-body .ld-site .btn-lime{background:#c7b5ff;color:#21172f;}
+body.ld-marketing-body .ld-site .btn-lime:hover{background:#b69dff;box-shadow:0 12px 32px rgba(146,111,230,.3);}
+body.ld-marketing-body .ld-site .btn-ghost{border-color:rgba(76,58,121,.24);color:#33284c;}
+body.ld-marketing-body .ld-site .btn-ghost:hover{border-color:#8062e5;background:rgba(174,148,255,.1);}
+
+/* Shared chrome keeps the new palette across marketing and auth pages, while blog article styling stays scoped as before. */
+.ld-site.ld-nav-shell{--green-950:#171420;--green-900:#211d31;--green-800:#3b315b;--green-700:#664cc8;--lime:#ae94ff;--cream:#faf9fd;--cream-2:#f1eef7;--ink:#211d2b;--muted:#6f6a7b;}
+.ld-site .ld-header{background:rgba(251,250,253,.88);border-bottom-color:rgba(42,34,59,.08);}
+.ld-site .ld-header.scrolled{background:rgba(251,250,253,.96);border-bottom-color:rgba(42,34,59,.1);box-shadow:0 14px 38px -30px rgba(26,20,42,.38);}
+.ld-site .ld-nav-link{color:#433955;}
+.ld-site .ld-nav-link:hover,.ld-site .ld-nav-link.is-active{color:#251a42;}
+.ld-site .ld-login-link{color:#564b68;}
+.ld-site .ld-nav-cta{border-color:transparent;background:linear-gradient(135deg,#7556dc,#9c72ef);color:#fff;box-shadow:0 10px 24px -16px rgba(103,76,200,.75);}
+.ld-site .ld-nav-cta:hover{background:linear-gradient(135deg,#6646d1,#895ee4);}
+.ld-site .ld-nav-popover{border-color:rgba(60,44,94,.12);box-shadow:0 26px 70px -30px rgba(32,24,49,.28);}
+.ld-site .ld-nav-popover a{color:#433755;}
+.ld-site .ld-nav-popover a:hover,.ld-site .ld-mobile-panel>a:not(.ld-nav-cta):hover{background:#f1edfb;color:#392660;}
+.ld-site .ld-mobile-panel{border-color:rgba(67,49,100,.12);}
+.ld-site .ld-mobile-divider{background:rgba(67,49,100,.12);}
+.ld-site .ld-mobile-panel .ld-mobile-secondary{color:#71677f!important;}
+.ld-site .ld-mobile-nav>summary{border-color:rgba(67,49,100,.14);background:rgba(255,255,255,.82);}
+.ld-site .ld-mobile-nav>summary:hover,.ld-site .ld-mobile-nav[open]>summary{border-color:rgba(103,76,200,.35);background:#fff;}
+body.ld-home-body .ld-site.ld-nav-shell .ld-header,body.ld-home-body .ld-site.ld-nav-shell .ld-header.scrolled{background:rgba(17,16,23,.88);border-bottom-color:rgba(255,255,255,.09);box-shadow:0 14px 38px -30px rgba(0,0,0,.72);}
+body.ld-home-body .ld-site.ld-nav-shell .ld-nav-link{color:rgba(247,244,253,.82);}
+body.ld-home-body .ld-site.ld-nav-shell .ld-nav-link:hover,body.ld-home-body .ld-site.ld-nav-shell .ld-nav-link.is-active{color:#fff;}
+body.ld-home-body .ld-site.ld-nav-shell .ld-login-link{color:rgba(247,244,253,.72);}
+body.ld-home-body .ld-site.ld-nav-shell .ld-login-link:hover{color:#fff;}
+body.ld-home-body .ld-site.ld-nav-shell .ld-mobile-nav>summary{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);}
+body.ld-home-body .ld-site.ld-nav-shell .ld-mobile-nav>summary:hover,body.ld-home-body .ld-site.ld-nav-shell .ld-mobile-nav[open]>summary{background:rgba(255,255,255,.15);}
+body.ld-home-body .ld-site.ld-nav-shell .ld-menu-icon i{background:#fff;}
+body.ld-home-body .ld-site.ld-nav-shell .ld-nav-link::after{background:#b49aff;}
+
+/* Hero: generous editorial copy, floating product UI, and a calm violet glow. */
+body.ld-home-body .ld-site.ld-home{background:#f8f7fb;color:#211d2b;}
+body.ld-home-body .ld-site.ld-home .hero{background:#111016;color:#f8f6fc;border-radius:0 0 34px 34px;box-shadow:0 34px 90px -72px rgba(39,24,77,.8);}
+body.ld-home-body .ld-site.ld-home .hero::before{background-image:linear-gradient(rgba(237,231,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,231,255,.045) 1px,transparent 1px);mask-image:linear-gradient(180deg,rgba(0,0,0,.8),transparent 88%);}
+body.ld-home-body .ld-site.ld-home .hero-glow{background:radial-gradient(ellipse at 56% 42%,rgba(141,104,240,.38),rgba(111,81,192,.16) 37%,rgba(174,148,255,0) 70%);}
+body.ld-home-body .ld-site.ld-home .hero-copy .trusted-pill{border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.065);color:#e4def0;box-shadow:0 10px 34px -25px rgba(159,125,255,.68);}
+body.ld-home-body .ld-site.ld-home .trusted-pill .dot{background:#b79cff;box-shadow:0 0 0 4px rgba(183,156,255,.13);}
+body.ld-home-body .ld-site.ld-home .hero-copy h1{color:#fbfaff;}
+body.ld-home-body .ld-site.ld-home .hero-copy h1 .serif{color:#bea7ff;}
+body.ld-home-body .ld-site.ld-home .hero-copy h1 .hl{color:#d0bdff;}
+body.ld-home-body .ld-site.ld-home .hero-copy h1 .hl::after{height:18%;bottom:4%;border-radius:99px;background:linear-gradient(90deg,rgba(135,97,226,.24),rgba(182,155,255,.15));}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-sub{color:rgba(237,233,245,.73);}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-meta{color:rgba(237,233,245,.66);}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-meta .stars{color:#c1aaff;}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-ctas .btn-primary{border-color:transparent;background:linear-gradient(135deg,#7655df,#a071f0);color:#fff;}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-ctas .btn-ghost{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.035);color:#f4f0fa;}
+body.ld-home-body .ld-site.ld-home .hero-copy .hero-ctas .btn-ghost:hover{border-color:rgba(192,169,255,.72);background:rgba(172,144,255,.1);}
+body.ld-home-body .ld-site.ld-home .hero-copy .chip{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.045);color:#ddd7e8;}
+body.ld-home-body .ld-site.ld-home .hero-copy .chip.active,body.ld-home-body .ld-site.ld-home .hero-copy .chip:hover{border-color:rgba(179,151,255,.72);background:rgba(142,105,225,.25);color:#f7f3ff;}
+body.ld-home-body .ld-site.ld-home .mockup{border-color:rgba(227,220,243,.58);box-shadow:0 54px 110px -46px rgba(0,0,0,.65),0 8px 26px rgba(130,102,190,.1);}
+body.ld-home-body .ld-site.ld-home .mock-url{background:#f0ecf7;color:#6d6380;}
+body.ld-home-body .ld-site.ld-home .hero .toast{background:#2c2440;border:1px solid rgba(193,169,255,.19);box-shadow:0 24px 54px rgba(0,0,0,.34);}
+body.ld-home-body .ld-site.ld-home .hero .toast .ic{background:#b79aff;color:#21172f;}
+body.ld-home-body .ld-site.ld-home .hero .toast2{border:1px solid rgba(67,48,100,.1);box-shadow:0 20px 50px rgba(12,10,18,.22);}
+
+/* Lavender canvases, crisp cards and violet accents carry the reference language through the rest of the marketing pages. */
+body.ld-marketing-body .ld-site .trustbar{background:linear-gradient(180deg,#f1eef8 0%,#faf9fd 100%);border-color:rgba(87,67,135,.08);}
+body.ld-marketing-body .ld-site .marquee-track{animation-timing-function:linear;}
+body.ld-marketing-body .ld-site .mlogo-image img{filter:grayscale(1);opacity:.56;}
+body.ld-marketing-body .ld-site .mlogo-image:hover img{filter:none;opacity:1;}
+body.ld-marketing-body .ld-site .journey{background:linear-gradient(180deg,#f2eff8 0%,#fbfafd 100%);}
+body.ld-marketing-body .ld-site .journey-card{border-color:rgba(70,54,107,.1);background:rgba(255,255,255,.88);box-shadow:0 20px 58px -46px rgba(56,37,99,.42);}
+body.ld-marketing-body .ld-site .journey-card:hover{border-color:rgba(126,94,218,.33);box-shadow:0 28px 62px -42px rgba(73,48,127,.38);}
+body.ld-marketing-body .ld-site .journey-card::before{background:radial-gradient(circle,rgba(174,148,255,.28),rgba(174,148,255,0) 70%);}
+body.ld-marketing-body .ld-site .journey-card:nth-child(2)::before{background:radial-gradient(circle,rgba(135,190,222,.2),rgba(135,190,222,0) 70%);}
+body.ld-marketing-body .ld-site .journey-card:nth-child(3)::before{background:radial-gradient(circle,rgba(227,167,211,.22),rgba(227,167,211,0) 70%);}
+body.ld-marketing-body .ld-site .why-text{color:rgba(41,34,58,.17);}
+body.ld-marketing-body .ld-site .why-text .w.lit{color:#28223a;}
+body.ld-marketing-body .ld-site .why-text .w.accent.lit{color:#7658d1;}
+body.ld-marketing-body .ld-site .problem::before{color:rgba(174,148,255,.06);}
+body.ld-marketing-body .ld-site .problem .pcard:hover{border-color:rgba(174,148,255,.38);}
+body.ld-marketing-body .ld-site .wa-attribution{background:radial-gradient(ellipse at 90% 8%,rgba(161,126,242,.29),transparent 34%),linear-gradient(135deg,#171420 0%,#241c36 57%,#181522 100%);}
+body.ld-marketing-body .ld-site .wa-attribution .wa-node-icon.ads{background:#e9e1ff;color:#6650bc;}
+body.ld-marketing-body .ld-site .wa-attribution .wa-lead-stage{background:#eee8ff;color:#5b43b1;}
+body.ld-marketing-body .ld-site .wa-attribution .wa-lead-tags span{background:#f2edfb;color:#685d7d;}
+body.ld-marketing-body .ld-site .features{background:#fbfafd;}
+body.ld-marketing-body .ld-site .tabs .tab{border-color:rgba(71,54,108,.15);color:#55466f;}
+body.ld-marketing-body .ld-site .tabs .tab:hover{border-color:#8063db;}
+body.ld-marketing-body .ld-site .tabs .tab.active{border-color:#7354d4;background:#7354d4;color:#fff;}
+body.ld-marketing-body .ld-site .f-visual{border-color:rgba(76,57,116,.1);box-shadow:0 32px 76px -34px rgba(69,46,117,.25);}
+body.ld-marketing-body .ld-site .f-visual::before{background:radial-gradient(circle,rgba(174,148,255,.27),transparent 70%);}
+body.ld-marketing-body .ld-site .frow{background:#f6f3fa;}
+body.ld-marketing-body .ld-site .frow .end{background:#eee8ff;color:#684ec2;}
+body.ld-marketing-body .ld-site .bento-sec{background:#f7f5fb;}
+body.ld-marketing-body .ld-site .launch{background:linear-gradient(135deg,#181520,#251e37);}
+body.ld-marketing-body .ld-site .industries{background:linear-gradient(135deg,#171420,#241c35);}
+body.ld-marketing-body .ld-site .ind-tab.active{background:#b49aff;color:#20172d;border-color:#b49aff;}
+body.ld-marketing-body .ld-site .integrations .orb-stage .glow{background:radial-gradient(circle,rgba(150,117,233,.4),transparent 70%);}
+body.ld-marketing-body .ld-site .testimonials{background:linear-gradient(180deg,#f5f2fa 0%,#fbfafd 100%);}
+body.ld-marketing-body .ld-site .testimonial-grid .tcard{border-color:rgba(79,60,120,.1);box-shadow:0 20px 54px -43px rgba(57,39,95,.4);}
+body.ld-marketing-body .ld-site .testimonial-grid .tcard .stars{color:#9b7ae7;}
+body.ld-marketing-body .ld-site .video-stories{background:linear-gradient(180deg,#f0edf7 0%,#f8f6fb 100%);}
+body.ld-marketing-body .ld-site .video-story-card{border-color:rgba(79,60,120,.1);}
+body.ld-marketing-body .ld-site .video-story-frame{background:linear-gradient(135deg,#191522,#59458e);}
+body.ld-marketing-body .ld-site .final{background:radial-gradient(ellipse at 50% 0%,rgba(142,105,225,.22),transparent 48%),#171420;}
+body.ld-marketing-body .ld-site .final .watermark{color:rgba(205,190,255,.055);}
+body.ld-marketing-body .ld-site .final h2 .serif{color:#bba4ff;}
+body.ld-marketing-body .ld-site .page-hero{background:radial-gradient(ellipse at 50% -20%,rgba(184,159,255,.19),transparent 58%),linear-gradient(180deg,#f7f5fb,#fbfafd);}
+body.ld-marketing-body .ld-site .page-hero .eyebrow{color:#7357c2;}
+body.ld-marketing-body .ld-site .info-card,body.ld-marketing-body .ld-site .ft-card,body.ld-marketing-body .ld-site .ft-review-card,body.ld-marketing-body .ld-site .ft-help-card{border-color:rgba(77,58,119,.1);box-shadow:0 18px 48px -40px rgba(52,35,91,.38);}
+body.ld-marketing-body .ld-site .info-card:hover,body.ld-marketing-body .ld-site .ft-card:hover,body.ld-marketing-body .ld-site .ft-help-card:hover{border-color:rgba(126,94,218,.35);}
+body.ld-marketing-body .ld-site .ft-card-icon,body.ld-marketing-body .ld-site .ft-note-icon{background:#efeaff;}
+body.ld-marketing-body .ld-site .ft-note-card{border-color:rgba(94,70,145,.1);background:#f1edfa;}
+body.ld-marketing-body .ld-site .ft-workspace,body.ld-marketing-body .ld-site .ft-feature-panel{border-color:rgba(77,58,119,.11);box-shadow:0 24px 58px -42px rgba(52,35,91,.36);}
+body.ld-marketing-body .ld-site .ft-panel-step{background:#7556d5;color:#fff;}
+body.ld-marketing-body .ld-site .ft-live-label{background:#eee8fb;color:#6145a8;}
+body.ld-marketing-body .ld-site .ft-tool-expectation{border-left-color:#a78bf4;background:#f3effa;}
+body.ld-marketing-body .ld-site .ft-btn-primary{background:#7656d8;color:#fff;}
+body.ld-marketing-body .ld-site .ft-btn-primary:hover{background:#6545cc;}
+body.ld-marketing-body .ld-site .ft-btn-secondary{border-color:rgba(76,57,116,.17);background:#f7f5fb;color:#382d52;}
+
+/* Dark bookends and tidy columns echo the supplied SaaS references. */
+.ld-site .ld-footer{background:linear-gradient(135deg,#171420 0%,#201a2e 100%);color:rgba(246,243,251,.62);border-top-color:rgba(255,255,255,.08);}
+.ld-site .ld-footer .fcol h4{color:#b49aff;}
+.ld-site .ld-footer .fcol .footer-cta-link{color:#c3aeff;}
+.ld-site .ld-footer .fcol a:hover,.ld-site .ld-footer .foot-contact a:hover,.ld-site .ld-footer .fb-right a:hover{color:#d4c4ff;}
+.ld-site .ld-footer .city-chips a:hover{background:#b69dff;color:#231b34;border-color:#b69dff;}
+@media(max-width:760px){body.ld-home-body .ld-site.ld-home .hero{border-radius:0 0 25px 25px;}}
+@media(prefers-reduced-motion:reduce){body.ld-home-body .ld-site.ld-home .hero-glow{animation:none!important;}}
