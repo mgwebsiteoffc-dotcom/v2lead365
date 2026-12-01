@@ -1,13 +1,3 @@
-@php
-    $industryLinks = [
-        'real_estate' => 'Real Estate',
-        'coaching' => 'Education / Coaching',
-        'healthcare' => 'Healthcare',
-        'ecommerce' => 'D2C / E-commerce',
-        'b2b_services' => 'B2B Services',
-    ];
-@endphp
-
 <div class="ld-site">
 <footer>
     <div class="foot">
@@ -25,29 +15,59 @@
 
         <div class="fcols">
             <div class="fcol">
-                <h4>{{ __('website.footer.product') }}</h4>
+                <h4>Product</h4>
                 <a href="{{ route('website.features') }}">Features</a>
                 <a href="{{ route('website.pricing') }}">Pricing</a>
-                <a href="{{ route('blog.index') }}">Blog</a>
                 <a href="{{ $trialUrl }}">{{ $trialCta }}</a>
-                <a href="{{ route('login') }}">{{ __('website.nav.login') }}</a>
+                <a href="{{ route('website.industries') }}">Industries</a>
             </div>
 
             <div class="fcol">
-                <h4>{{ __('website.footer.industries') }}</h4>
-                @foreach($industryLinks as $key => $label)
-                    <a href="{{ route('website.industry', $key) }}">{{ $label }}</a>
-                @endforeach
-                <a href="{{ route('website.industries') }}">See all industries</a>
+                <h4>Use Cases</h4>
+                <a href="{{ route('website.use-cases') }}">All use cases</a>
+                <a href="{{ route('website.use-cases') }}#facebook-lead-ads">Facebook & Instagram Leads</a>
+                <a href="{{ route('website.use-cases') }}#wordpress-website">Website & WordPress</a>
+                <a href="{{ route('website.use-cases') }}#linkedin-lead-generation">LinkedIn Lead Gen</a>
+                <a href="{{ route('website.use-cases') }}#whatsapp-crm">WhatsApp CRM</a>
+                <a href="{{ route('website.use-cases') }}#automatic-lead-distribution">Lead Distribution</a>
             </div>
 
             <div class="fcol">
-                <h4>{{ __('website.footer.legal') }}</h4>
-                <a href="{{ route('website.terms') }}">{{ __('website.footer.terms') }}</a>
-                <a href="{{ route('website.privacy') }}">{{ __('website.footer.privacy') }}</a>
-                <a href="{{ route('website.refund') }}">{{ __('website.footer.refund') }}</a>
-                <a href="{{ route('website.contact') }}">Contact Us</a>
+                <h4>Free Tools</h4>
+                <a href="{{ route('website.free-tools.index') }}">All Free Tools</a>
+                <a href="{{ route('website.free-tools.show', 'facebook-leads-viewer') }}">Facebook Leads Viewer</a>
+                <a href="{{ route('website.free-tools.show', 'privacy-policy-generator') }}">Privacy Policy Generator</a>
+                <a href="{{ route('website.free-tools.show', 'whatsapp-bulk-sender') }}">WhatsApp Bulk Sender</a>
+                <a href="{{ route('website.free-tools.show', 'whatsapp-without-saving-number') }}">WhatsApp Without Saving Number</a>
+                <a href="{{ route('website.free-tools.show', 'lead-capture-form') }}">Lead Capture Form Builder</a>
+                <a href="{{ route('website.free-tools.show', 'linkedin-leads-viewer') }}">LinkedIn Leads Viewer</a>
+                <a href="{{ route('website.free-tools.show', 'lead-distribution') }}">Lead Distribution Tool</a>
+                <a href="{{ route('website.free-tools.show', 'whatsapp-auto-responder') }}">WhatsApp Auto-Responder</a>
+            </div>
+
+            <div class="fcol">
+                <h4>WhatsApp Automations</h4>
+                <a href="{{ route('website.whatsapp-automations.index') }}">All Automations</a>
+                <a href="{{ route('website.whatsapp-automations.show', 'auto-responder') }}">Auto-Responder</a>
+                <a href="{{ route('website.whatsapp-automations.show', 'campaigns') }}">WhatsApp Campaigns</a>
+                <a href="{{ route('website.whatsapp-automations.show', 'chat-monitoring') }}">WhatsApp Chat Monitoring</a>
+                <a href="{{ route('website.free-tools.show', 'whatsapp-auto-responder') }}">Auto-Responder Rule Builder</a>
+            </div>
+
+            <div class="fcol">
+                <h4>Resources & Company</h4>
+                <a href="{{ route('blog.index') }}">Sales Tips & Tricks</a>
+                <a href="{{ route('blog.index') }}#popular">Popular Articles</a>
+                <a href="{{ route('website.help') }}#product-updates">Product Updates</a>
+                <a href="{{ route('website.reviews') }}">Customer Reviews & Stories</a>
+                <a href="{{ route('website.help') }}">Help Guide</a>
                 <a href="{{ route('website.about') }}">About Us</a>
+                <a href="{{ route('website.careers') }}">Careers</a>
+                <a href="{{ route('website.contact') }}">Contact Us</a>
+                <a href="{{ route('website.cities') }}">Cities</a>
+                <a href="{{ route('website.terms') }}">Terms of Service</a>
+                <a href="{{ route('website.privacy') }}">Privacy Policy</a>
+                <a href="{{ route('website.refund') }}">Refund Policy</a>
             </div>
         </div>
     </div>
