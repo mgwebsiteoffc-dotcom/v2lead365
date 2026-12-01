@@ -79,6 +79,7 @@ class LeadService
     {
         return match ($source) {
             'meta_ad', 'facebook_ad', 'instagram_ad', 'google_ad' => 'website',
+            'whatsapp' => 'chat',
             'lead_form', 'entry_popup', 'exit_popup', 'floating_widget' => 'website',
             'manual' => 'system_generated',
             default => 'system_generated',
@@ -653,6 +654,7 @@ class LeadService
         return match ($source) {
             'meta_ad', 'facebook_ad', 'instagram_ad' => 'meta_lead_captured',
             'google_ad' => 'google_lead_captured',
+            'whatsapp' => 'whatsapp',
             'lead_form' => 'form_captured',
             'entry_popup', 'exit_popup', 'floating_widget' => 'widget_captured',
             default => 'note',

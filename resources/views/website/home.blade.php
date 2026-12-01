@@ -1,12 +1,13 @@
-<x-website-layout
-    title="Lead365 CRM | Never Lose a Lead Again in India"
-    :meta-description="\App\Support\TrialOffer::text('India\'s simplest CRM that auto-syncs Meta leads, captures visitors with popups & forms, and manages pipeline. ₹99 trial for 30 days.')"
+    <x-website-layout
+    title="Lead365 CRM | WhatsApp Ads, Lead Capture & Campaign Attribution"
+    :meta-description="\App\Support\TrialOffer::text('Turn Meta and WhatsApp ad clicks into trackable leads. Capture WhatsApp enquiries, campaign names and UTMs in one CRM pipeline. ₹99 trial for 30 days.')"
     meta-keywords="CRM India, Meta Ads CRM, Facebook Lead Ads CRM, lead management India, WhatsApp CRM, pipeline CRM, Lead365"
     :schemas="$schemas"
 >
 @php
-    $marqueeCompanies = collect($testimonials)->map(fn ($t) => $t['company'])->unique()->values();
-    $testimonialsDouble = array_merge($testimonials, $testimonials);
+    $testimonialsDouble = count($testimonials) > 1
+        ? array_merge($testimonials, $testimonials)
+        : $testimonials;
     $half = (int) ceil(count($testimonialsDouble) / 2);
     $tRowA = array_slice($testimonialsDouble, 0, $half);
     $tRowB = array_slice($testimonialsDouble, $half);
@@ -16,12 +17,12 @@
     {{-- ====== HERO ====== --}}
     <section class="hero">
         <div class="hero-glow"></div>
-        <div class="trusted-pill reveal in"><span class="dot"></span> {{ __('website.hero.badge', ['count' => number_format($stats['businesses'])]) }}</div>
+        <div class="trusted-pill reveal in"><span class="dot"></span> WhatsApp · Ads · CRM · Attribution</div>
         <h1>
-            {{ __('website.hero.title_1') }} <span class="serif">{{ __('website.hero.title_strike') }}</span> {{ __('website.hero.title_2') }}
-            <br><span class="hl">{{ __('website.hero.title_3') }}</span>
+            Turn every ad click into a <span class="serif">real conversation.</span>
+            <br><span class="hl">Every lead, tracked.</span>
         </h1>
-        <p class="hero-sub">{{ __('website.hero.subtitle') }}</p>
+        <p class="hero-sub">Click-to-WhatsApp ads, website forms and Meta leads flow into one CRM — with the source, campaign, UTM tags and next step already attached.</p>
         <div class="hero-ctas">
             <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $siteTrial ? __('website.hero.cta_primary') : $trialCta }} <span class="arrow">→</span></a>
             <button type="button" class="btn btn-ghost" @click="demoOpen = true">▶ {{ __('website.hero.cta_secondary') }}</button>
@@ -33,7 +34,7 @@
         </div>
 
         <div class="hero-chips" id="ldHeroChips">
-            <span class="chip active">Pipeline</span><span class="chip">Meta Sync</span><span class="chip">Popups</span><span class="chip">Lead Forms</span><span class="chip">Automation</span><span class="chip">CAPI</span><span class="chip">Call Tracking</span><span class="chip">Reports</span><span class="chip">Zapier &amp; API</span>
+            <span class="chip active">WhatsApp Click-to-Chat</span><span class="chip">UTM + campaign tracking</span><span class="chip">Meta Lead Ads</span><span class="chip">Tagged enquiries</span><span class="chip">Sales pipeline</span><span class="chip">Auto follow-ups</span><span class="chip">CAPI</span><span class="chip">Team analytics</span>
         </div>
 
         <div class="mock-wrap">
@@ -47,22 +48,22 @@
                 <div class="board">
                     @foreach([
                         ['label' => 'New Lead', 'count' => 3, 'cards' => [
-                            ['n' => 'Amit S', 'a' => 'AS', 'bg' => '#FFE1C2', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                            ['n' => 'Kavita R', 'a' => 'KR', 'bg' => '#D6E8FF', 'tag' => 'form', 'tag_label' => 'Form'],
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#E3FFD6', 'tag' => 'popup', 'tag_label' => 'Popup'],
+                            ['n' => 'WhatsApp lead', 'a' => 'WA', 'bg' => '#D6F6E4', 'tag' => 'whatsapp', 'tag_label' => 'WhatsApp'],
+                            ['n' => 'Meta ad lead', 'a' => 'MA', 'bg' => '#D6E8FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
+                            ['n' => 'Website form lead', 'a' => 'WF', 'bg' => '#FFE1C2', 'tag' => 'form', 'tag_label' => 'Website form'],
                         ]],
                         ['label' => 'Contacted', 'count' => 2, 'cards' => [
-                            ['n' => 'Sunita V', 'a' => 'SV', 'bg' => '#FFD6EE', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Priya M', 'a' => 'PM', 'bg' => '#FFF3C2', 'tag' => 'form', 'tag_label' => 'Form'],
+                            ['n' => 'Follow-up due', 'a' => 'FU', 'bg' => '#FFD6EE', 'tag' => 'popup', 'tag_label' => 'Popup'],
+                            ['n' => 'Assigned lead', 'a' => 'AL', 'bg' => '#FFF3C2', 'tag' => 'form', 'tag_label' => 'Form'],
                         ]],
                         ['label' => 'Interested', 'count' => 4, 'cards' => [
-                            ['n' => 'Amit S', 'a' => 'AS', 'bg' => '#E0D6FF', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#C2F0FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
+                            ['n' => 'WhatsApp lead', 'a' => 'WA', 'bg' => '#E0D6FF', 'tag' => 'popup', 'tag_label' => 'Popup'],
+                            ['n' => 'Website form lead', 'a' => 'WF', 'bg' => '#C2F0FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
                         ]],
                         ['label' => 'Won', 'count' => 4, 'cards' => [
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#D9FFC2', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Sunita V', 'a' => 'SV', 'bg' => '#FFE1C2', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                            ['n' => 'Priya M', 'a' => 'PM', 'bg' => '#D6E8FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
+                            ['n' => 'Website form lead', 'a' => 'WF', 'bg' => '#D9FFC2', 'tag' => 'popup', 'tag_label' => 'Popup'],
+                            ['n' => 'Follow-up due', 'a' => 'FU', 'bg' => '#FFE1C2', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
+                            ['n' => 'Assigned lead', 'a' => 'AL', 'bg' => '#D6E8FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
                         ]],
                     ] as $col)
                         <div class="col">
@@ -77,31 +78,40 @@
                     @endforeach
                 </div>
             </div>
-            <div class="toast"><span class="ic"><x-icon name="bell" size="18" /></span><span><b>New lead from Meta Ad!</b><small>Rajesh Kumar • just now</small></span></div>
+            <div class="toast"><span class="ic"><x-icon name="whatsapp" size="18" /></span><span><b>WhatsApp enquiry captured</b><small>UTM + campaign saved · just now</small></span></div>
             <div class="toast2"><span class="ring"><i>76%</i></span><span><b>Response rate</b><br><small style="color:var(--muted)">↑ 32% this month</small></span></div>
         </div>
     </section>
 
-    {{-- ====== TRUST BAR ====== --}}
-    <section class="trustbar">
-        <p class="reveal">Loved by growing Indian businesses</p>
+    {{-- ====== CLIENT LOGOS ====== --}}
+    @if($clientStories->isNotEmpty())
+    <section class="trustbar" aria-label="Lead365 clients">
+        <p class="reveal">Client teams using Lead365</p>
         <div class="marquee reveal">
             <div class="marquee-track">
                 @for($i = 0; $i < 2; $i++)
-                    @foreach($marqueeCompanies as $index => $company)
-                        <span class="mlogo"><i><x-icon name="briefcase" size="15" /></i>{{ $company }}</span>
+                    @foreach($clientStories as $client)
+                        <span class="mlogo {{ $client->logo_url ? 'mlogo-image' : '' }}">
+                            @if($client->logo_url)
+                                <img src="{{ $client->logo_url }}" alt="{{ $client->company }} logo" loading="lazy" decoding="async">
+                                <span class="sr-only">{{ $client->company }}</span>
+                            @else
+                                <i><x-icon name="briefcase" size="15" /></i>{{ $client->company }}
+                            @endif
+                        </span>
                     @endforeach
                 @endfor
             </div>
         </div>
     </section>
+    @endif
 
     {{-- ====== WHY ====== --}}
     <section class="why">
         <div class="shell">
             <span class="eyebrow reveal">Why Lead365?</span>
             <p class="why-text" id="ldWhyText" data-accents="second,first,closes,more." style="margin-top:26px">
-                Your Meta ad leads are rotting in CSV files and WhatsApp groups. Lead365 syncs every lead the second it arrives, so your team calls first — and closes more.
+                Your leads start in ads, WhatsApp chats, forms and landing pages. Lead365 brings them together — with the campaign context, UTMs and follow-up your team needs to move faster.
             </p>
         </div>
     </section>
@@ -134,7 +144,7 @@
             <div class="stack" style="text-align:left">
                 <div class="layer l1 reveal d1">
                     <div class="l-head"><b>Lead365 Capture</b><em>Every lead, from every channel</em><span class="l-tag">Capture Layer</span></div>
-                    <div class="pills"><span class="pill">Meta Lead Ads Sync</span><span class="pill">Entry &amp; Exit Popups</span><span class="pill">Lead Forms</span><span class="pill">QR Codes</span><span class="pill">Website Embed</span></div>
+                    <div class="pills"><span class="pill">Meta Lead Ads</span><span class="pill">WhatsApp Click-to-Chat</span><span class="pill">Website Forms</span><span class="pill">UTM Capture</span><span class="pill">Campaign Attribution</span></div>
                 </div>
                 <div class="stack-connector reveal d2"></div>
                 <div class="layer l2 reveal d2">
@@ -144,13 +154,61 @@
                 <div class="stack-connector reveal d3"></div>
                 <div class="layer l3 reveal d3">
                     <div class="l-head"><b>Lead365 Automate</b><em>Follow-ups on autopilot</em><span class="l-tag">Automation Layer</span></div>
-                    <div class="pills"><span class="pill">WhatsApp Auto-reply</span><span class="pill">Round-robin Assignment</span><span class="pill">Auto Follow-ups</span><span class="pill">Zapier</span><span class="pill">REST API</span></div>
+                    <div class="pills"><span class="pill">WhatsApp Auto-reply</span><span class="pill">Auto-tag Enquiries</span><span class="pill">Round-robin Assignment</span><span class="pill">Auto Follow-ups</span><span class="pill">REST API</span></div>
                 </div>
                 <div class="stack-connector reveal d4"></div>
                 <div class="layer l4 reveal d4">
                     <div class="l-head"><b>Lead365 Optimize</b><em>Better ads, lower CPL</em><span class="l-tag">Intelligence Layer</span></div>
                     <div class="pills"><span class="pill">Conversions API</span><span class="pill">Campaign Reports</span><span class="pill">Team Leaderboards</span><span class="pill">Conversion Analytics</span></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- ====== WHATSAPP CLICK-TO-ADS ATTRIBUTION ====== --}}
+    <section class="wa-attribution" id="whatsapp-attribution">
+        <div class="shell wa-attribution-grid">
+            <div class="wa-attribution-copy">
+                <span class="eyebrow reveal">WhatsApp click-to-ads</span>
+                <h2 class="reveal d1" style="margin-top:18px">Click-to-chat is easy. <span class="serif">Knowing what worked is harder.</span></h2>
+                <p class="sub reveal d2" style="margin-top:20px">Lead365 links the ad click to the WhatsApp enquiry, then saves it in your pipeline with its campaign, UTM values and tags intact.</p>
+                <div class="wa-check-list reveal d3">
+                    <div class="wa-check"><span>01</span><div><b>Give every campaign a trackable link</b><small>Build a click-to-chat link and pass standard UTM parameters.</small></div></div>
+                    <div class="wa-check"><span>02</span><div><b>Capture the first WhatsApp enquiry</b><small>Inbound messages become leads or enrich an existing lead.</small></div></div>
+                    <div class="wa-check"><span>03</span><div><b>See source, campaign and follow-up together</b><small>Auto-tags help your team filter and respond to the right leads.</small></div></div>
+                </div>
+                <div class="wa-attribution-ctas reveal d4">
+                    <a class="btn btn-primary" href="{{ $trialUrl }}">Track your first campaign <span class="arrow">→</span></a>
+                    <span class="wa-mini-note">Native Meta click-to-WhatsApp ad referrals are captured too.</span>
+                </div>
+            </div>
+
+            <div class="wa-attribution-demo reveal d2" aria-label="Example of a WhatsApp ad enquiry saved in Lead365">
+                <div class="wa-demo-top">
+                    <span class="wa-demo-mark"><x-icon name="whatsapp" size="19" /></span>
+                    <span><b>Campaign activity</b><small>Updated just now</small></span>
+                    <span class="wa-live-pill"><i></i> Live</span>
+                </div>
+                <div class="wa-flow">
+                    <div class="wa-flow-node"><span class="wa-node-icon ads"><x-icon name="megaphone" size="18" /></span><span><small>AD CLICK</small><b>Summer enquiry campaign</b></span><span class="wa-flow-time">10:42</span></div>
+                    <div class="wa-flow-line"><i></i><i></i><i></i></div>
+                    <div class="wa-flow-node"><span class="wa-node-icon chat"><x-icon name="whatsapp" size="18" /></span><span><small>WHATSAPP</small><b>New message received</b></span><span class="wa-flow-time">10:42</span></div>
+                </div>
+                <div class="wa-lead-preview">
+                    <div class="wa-lead-preview-head">
+                        <span class="wa-lead-avatar">AK</span>
+                        <span><b>New enquiry</b><small>Lead saved to your pipeline</small></span>
+                        <span class="wa-lead-stage">New lead</span>
+                    </div>
+                    <div class="wa-lead-tags"><span>whatsapp</span><span>click-to-whatsapp</span><span>summer-offer</span></div>
+                    <div class="wa-utm-grid">
+                        <div><small>Source</small><b>facebook</b></div>
+                        <div><small>Campaign</small><b>summer_enquiry</b></div>
+                        <div><small>Medium</small><b>paid_social</b></div>
+                    </div>
+                    <div class="wa-attribution-foot"><span><b>✓</b> Attribution saved</span><span>Open lead <b>↗</b></span></div>
+                </div>
+                <div class="wa-demo-footer"><span>Campaign → WhatsApp → CRM</span><span class="wa-footer-dots"><i></i><i></i><i></i></span><span>One connected flow</span></div>
             </div>
         </div>
     </section>
@@ -170,8 +228,8 @@
                 <button class="tab active" data-tab="0">Meta Sync</button>
                 <button class="tab" data-tab="1">Popups &amp; Forms</button>
                 <button class="tab" data-tab="2">Pipeline</button>
-                <button class="tab" data-tab="3">Automation</button>
-                <button class="tab" data-tab="4">CAPI &amp; Reports</button>
+                <button class="tab" data-tab="3">WhatsApp &amp; Automation</button>
+                <button class="tab" data-tab="4">Attribution &amp; Reports</button>
             </div>
 
             <div class="f-panel active" data-panel="0">
@@ -181,15 +239,15 @@
                     <ul class="f-list">
                         <li><span class="tick">✓</span> One-click Facebook page connection</li>
                         <li><span class="tick">✓</span> Instant WhatsApp &amp; app notifications</li>
-                        <li><span class="tick">✓</span> Campaign &amp; ad-set attribution on every lead</li>
-                        <li><span class="tick">✓</span> Zero manual exports, ever again</li>
+                        <li><span class="tick">✓</span> Campaign, ad-set and ad ID attribution</li>
+                        <li><span class="tick">✓</span> UTM and click-to-WhatsApp tracking</li>
                     </ul>
                     <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                 </div>
                 <div class="f-visual">
                     <div class="frow"><span class="fi"><x-icon name="facebook" size="18" /></span><span><b>Facebook Lead Ad</b><small>Diwali Offer Campaign</small></span><span class="end">Synced • 2s</span></div>
                     <div class="frow"><span class="fi"><x-icon name="instagram" size="18" /></span><span><b>Instagram Lead Ad</b><small>Reel Boost — Interiors</small></span><span class="end">Synced • 4s</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="bell" size="18" /></span><span><b>Notification sent</b><small>Assigned to Priya (Sales)</small></span><span class="end">Instant</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="bell" size="18" /></span><span><b>Notification sent</b><small>Assigned to sales queue</small></span><span class="end">Instant</span></div>
                     <div class="frow"><span class="fi"><x-icon name="phone-call" size="18" /></span><span><b>Lead called</b><small>Response time: 4 min 32 sec</small></span><span class="end">↓ from 6 hrs</span></div>
                 </div>
             </div>
@@ -202,7 +260,7 @@
                         <li><span class="tick">✓</span> Entry, exit-intent &amp; floating popups</li>
                         <li><span class="tick">✓</span> Shareable forms with QR codes</li>
                         <li><span class="tick">✓</span> Embed on any website — copy-paste one line</li>
-                        <li><span class="tick">✓</span> Share via WhatsApp in one tap</li>
+                        <li><span class="tick">✓</span> Keep the source and UTM on every submission</li>
                     </ul>
                     <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                 </div>
@@ -227,29 +285,29 @@
                     <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                 </div>
                 <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="user-plus" size="18" /></span><span><b>New Lead</b><small>Kavita R — Meta Ad</small></span><span class="end">Just now</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="phone-call" size="18" /></span><span><b>Contacted</b><small>Sunita V — call logged 3:40</small></span><span class="end">Today</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="star" size="18" /></span><span><b>Interested</b><small>Rajesh K — site visit booked</small></span><span class="end">Follow-up set</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="trophy" size="18" /></span><span><b>Won</b><small>Priya M — deal closed ₹85,000</small></span><span class="end">This week</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="user-plus" size="18" /></span><span><b>New Lead</b><small>Meta lead — campaign attribution saved</small></span><span class="end">Just now</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="phone-call" size="18" /></span><span><b>Contacted</b><small>Call logged — 3:40</small></span><span class="end">Today</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="star" size="18" /></span><span><b>Interested</b><small>Site visit booked — follow-up set</small></span><span class="end">Follow-up set</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="trophy" size="18" /></span><span><b>Won</b><small>Deal closed — ₹85,000</small></span><span class="end">This week</span></div>
                 </div>
             </div>
 
             <div class="f-panel" data-panel="3">
                 <div>
-                    <h3>Your follow-ups, <em>on autopilot.</em></h3>
-                    <p class="desc">Auto-reply on WhatsApp the moment a lead arrives, auto-assign agents round-robin, and auto-create follow-up tasks. Even at 2 AM.</p>
+                    <h3>WhatsApp enquiries become <em>ready-to-work leads.</em></h3>
+                    <p class="desc">Capture inbound chats in your CRM, keep their campaign context, apply useful tags and automate the first response and follow-up.</p>
                     <ul class="f-list">
-                        <li><span class="tick">✓</span> Instant WhatsApp auto-replies</li>
-                        <li><span class="tick">✓</span> Round-robin agent assignment</li>
-                        <li><span class="tick">✓</span> Auto-created follow-up tasks</li>
-                        <li><span class="tick">✓</span> Zapier + REST API — connect 5,000+ apps</li>
+                        <li><span class="tick">✓</span> Click-to-WhatsApp campaign links</li>
+                        <li><span class="tick">✓</span> New enquiries saved as tagged leads</li>
+                        <li><span class="tick">✓</span> UTM, campaign and Meta ad referral capture</li>
+                        <li><span class="tick">✓</span> Auto-replies, assignment and follow-up tasks</li>
                     </ul>
                     <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                 </div>
                 <div class="f-visual">
                     <div class="frow"><span class="fi"><x-icon name="bolt" size="18" /></span><span><b>New lead at 2:04 AM</b><small>From Meta Ad — "Gym Membership"</small></span><span class="end">Trigger</span></div>
                     <div class="frow"><span class="fi"><x-icon name="whatsapp" size="18" /></span><span><b>WhatsApp auto-reply</b><small>"Hi! Thanks for your interest…"</small></span><span class="end">2:04 AM</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="shuffle" size="18" /></span><span><b>Auto-assigned</b><small>Round-robin → Agent: Vikram</small></span><span class="end">2:04 AM</span></div>
+                    <div class="frow"><span class="fi"><x-icon name="shuffle" size="18" /></span><span><b>Auto-assigned</b><small>Round-robin → Sales teammate</small></span><span class="end">2:04 AM</span></div>
                     <div class="frow"><span class="fi"><x-icon name="calendar" size="18" /></span><span><b>Follow-up created</b><small>Call at 9:30 AM tomorrow</small></span><span class="end">Scheduled</span></div>
                 </div>
             </div>
@@ -289,9 +347,9 @@
                     <h3>Leads land here the second someone taps your ad.</h3>
                     <p>Facebook &amp; Instagram, synced in real-time. No CSV. No waiting.</p>
                     <div class="feed">
-                        <div class="feeditem"><span class="fa"></span><span><b>Rajesh Kumar</b> · Diwali Offer</span><span class="live"></span><small>just now</small></div>
-                        <div class="feeditem"><span class="fa"></span><span><b>Kavita Reddy</b> · Reel Boost</span><span class="live"></span><small>2s ago</small></div>
-                        <div class="feeditem"><span class="fa"></span><span><b>Amit Shah</b> · Festive Leads</span><span class="live"></span><small>5s ago</small></div>
+                        <div class="feeditem"><span class="fa"></span><span><b>New WhatsApp lead</b> · Paid social campaign</span><span class="live"></span><small>just now</small></div>
+                        <div class="feeditem"><span class="fa"></span><span><b>New Meta lead</b> · Campaign video</span><span class="live"></span><small>2s ago</small></div>
+                        <div class="feeditem"><span class="fa"></span><span><b>New form lead</b> · Landing page</span><span class="live"></span><small>5s ago</small></div>
                     </div>
                 </div>
                 <div class="b b-tall reveal d2">
@@ -492,35 +550,79 @@
         </div>
     </section>
 
-    {{-- ====== TESTIMONIALS ====== --}}
+    {{-- ====== CUSTOMER TESTIMONIALS ====== --}}
+    @if(count($testimonials))
     <section class="testimonials" id="testimonials">
         <div class="t-head shell">
-            <span class="eyebrow reveal" style="justify-content:center">Testimonials</span>
+            <span class="eyebrow reveal" style="justify-content:center">Customer stories</span>
             <h2 class="reveal d1" style="margin-top:18px">{{ __('website.testimonials_title') }}</h2>
+            <p class="sub reveal d2" style="margin:16px auto 0">Real teams. Real lead workflows. Shared by the people who use Lead365.</p>
         </div>
         <div class="t-marquee reveal">
             <div class="t-track">
                 @foreach($tRowA as $t)
                     <div class="tcard">
-                        <div class="stars">{{ str_repeat('★', $t['rating']) }}</div>
-                        <p>"{{ $t['text'] }}"</p>
+                        @if(!empty($t['rating']))<div class="stars">{{ str_repeat('★', $t['rating']) }}</div>@endif
+                        <p>“{{ $t['text'] }}”</p>
+                        @if(!empty($t['metric']))<div class="t-metric">{{ $t['metric'] }}</div>@endif
                         <div class="who"><span class="avatar" style="background:#E3EDFF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
                     </div>
                 @endforeach
             </div>
         </div>
+        @if(count($tRowB))
         <div class="t-marquee reveal d2">
             <div class="t-track rev">
                 @foreach($tRowB as $t)
                     <div class="tcard">
-                        <div class="stars">{{ str_repeat('★', $t['rating']) }}</div>
-                        <p>"{{ $t['text'] }}"</p>
+                        @if(!empty($t['rating']))<div class="stars">{{ str_repeat('★', $t['rating']) }}</div>@endif
+                        <p>“{{ $t['text'] }}”</p>
+                        @if(!empty($t['metric']))<div class="t-metric">{{ $t['metric'] }}</div>@endif
                         <div class="who"><span class="avatar" style="background:#EDE4FF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
                     </div>
                 @endforeach
             </div>
         </div>
+        @endif
     </section>
+    @endif
+
+    {{-- ====== VIDEO TESTIMONIALS ====== --}}
+    @if($videoTestimonials->isNotEmpty())
+    <section class="video-stories" id="video-stories">
+        <div class="shell">
+            <div class="video-stories-head">
+                <div>
+                    <span class="eyebrow reveal">Hear it from customers</span>
+                    <h2 class="reveal d1" style="margin-top:18px">Good workflows. <span class="serif">Better stories.</span></h2>
+                </div>
+                <p class="sub reveal d2">See how teams use Lead365 to keep every campaign and conversation moving.</p>
+            </div>
+            <div class="video-story-grid">
+                @foreach($videoTestimonials as $story)
+                    <article class="video-story-card reveal {{ $loop->even ? 'd2' : 'd1' }}">
+                        <div class="video-story-frame">
+                            <iframe src="{{ $story->video_embed_url }}" title="{{ $story->video_caption ?: 'Video testimonial from ' . $story->client_name . ' at ' . $story->company }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-story-body">
+                            <div class="video-story-brand">
+                                @if($story->logo_url)
+                                    <img src="{{ $story->logo_url }}" alt="{{ $story->company }} logo" loading="lazy" decoding="async">
+                                @else
+                                    <span class="video-story-initials">{{ $story->initials }}</span>
+                                @endif
+                                <span><b>{{ $story->client_name }}</b><small>{{ $story->role ?: 'Customer' }}{{ $story->city ? ' · ' . $story->city : '' }}</small></span>
+                            </div>
+                            <h3>{{ $story->video_caption ?: $story->company }}</h3>
+                            @if($story->quote)<p>“{{ $story->quote }}”</p>@endif
+                            @if($story->metric)<span class="video-story-metric">{{ $story->metric }}</span>@endif
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
 
     {{-- ====== COMPARISON ====== --}}
     <section class="compare">

@@ -52,6 +52,7 @@ class LeadController extends Controller
         $sources = [
             'meta_ad' => 'Meta Ad',
             'google_ad' => 'Google Ad',
+            'whatsapp' => 'WhatsApp Enquiry',
             'magicbricks' => 'MagicBricks',
             'justdial' => 'JustDial',
             'facebook_ad' => 'Facebook Ad',

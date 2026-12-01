@@ -14,6 +14,8 @@ use App\Http\Controllers\GoogleAdsWebhookController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\WidgetController;
+use App\Http\Controllers\WhatsappClickLinkController;
+use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
 use App\Http\Controllers\Website\TrialController;
@@ -25,6 +27,9 @@ use Illuminate\Support\Facades\Route;
 | Public Marketing Website
 |--------------------------------------------------------------------------
 */
+
+// Tracked WhatsApp click-to-chat links (public redirect, attribution is matched from the first inbound message)
+Route::get('/wa/{slug}', WhatsappClickRedirectController::class)->name('whatsapp-click.redirect');
 
 // Language switcher
 Route::get('/lang/{locale}', function (string $locale) {
@@ -209,6 +214,14 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::middleware('role:admin,manager')->group(function () {
         Route::resource('widgets', WidgetController::class);
         Route::patch('/widgets/{widget}/toggle', [WidgetController::class, 'toggleStatus'])->name('widgets.toggle');
+    });
+
+    // WhatsApp click-to-ads link builder (links and clicks are scoped to the current organization)
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/whatsapp-click-links', [WhatsappClickLinkController::class, 'index'])->name('whatsapp-click-links.index');
+        Route::post('/whatsapp-click-links', [WhatsappClickLinkController::class, 'store'])->name('whatsapp-click-links.store');
+        Route::patch('/whatsapp-click-links/{link}/toggle', [WhatsappClickLinkController::class, 'toggle'])->name('whatsapp-click-links.toggle');
+        Route::delete('/whatsapp-click-links/{link}', [WhatsappClickLinkController::class, 'destroy'])->name('whatsapp-click-links.destroy');
     });
 
     // Follow-ups

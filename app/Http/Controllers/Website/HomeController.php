@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Lead;
 use App\Models\Organization;
 use App\Models\SubscriptionPlan;
+use App\Models\WebsiteCustomerStory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -24,7 +25,27 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->get();
 
-        $testimonials = $this->getTestimonials();
+        $clientStories = WebsiteCustomerStory::published()->get();
+        $videoTestimonials = $clientStories->filter(fn (WebsiteCustomerStory $story) => filled($story->video_embed_url))->values();
+
+        $testimonials = $clientStories
+            ->filter(fn (WebsiteCustomerStory $story) => filled($story->quote))
+            ->map(fn (WebsiteCustomerStory $story) => [
+                'name' => $story->client_name,
+                'company' => $story->company,
+                'role' => $story->role ?: $story->industry ?: 'Customer',
+                'city' => $story->city,
+                'industry' => $story->industry,
+                'avatar' => $story->initials,
+                'rating' => $story->rating,
+                'metric' => $story->metric,
+                'text' => $story->quote,
+                'video_embed_url' => $story->video_embed_url,
+                'video_url' => $story->video_url,
+            ])
+            ->values()
+            ->all();
+
         $industries = \App\Http\Controllers\Website\IndustryController::industryMap();
 
           $schemas = [
@@ -33,7 +54,9 @@ class HomeController extends Controller
             \App\Services\SeoService::howToSchema(),
         ];
 
-        return view('website.home', compact('stats', 'plans', 'testimonials', 'industries', 'schemas'));
+        return view('website.home', compact(
+            'stats', 'plans', 'testimonials', 'clientStories', 'videoTestimonials', 'industries', 'schemas'
+        ));
 
     }
 
@@ -80,65 +103,4 @@ class HomeController extends Controller
         return redirect()->route('website.thank-you');
     }
 
-    protected function getTestimonials(): array
-    {
-        return [
-            [
-                'name' => 'Rajesh Malhotra',
-                'company' => 'Sharma Properties',
-                'role' => 'Founder',
-                'city' => 'Mumbai',
-                'industry' => 'Real Estate',
-                'avatar' => 'RM',
-                'rating' => 5,
-                'metric' => '4h → 5 mins response, 3X conversion',
-                'text' => 'Lead365 reduced our response time from 6 hours to 5 minutes. Our Meta leads no longer go waste. We closed 40% more deals in the first month!',
-                'case_url' => '/blog/real-estate-delhi-case-study',
-            ],
-            [
-                'name' => 'Priya Nair',
-                'company' => 'EduPro Academy',
-                'role' => 'Director',
-                'city' => 'Bangalore',
-                'industry' => 'Education',
-                'avatar' => 'PN',
-                'rating' => 5,
-                'metric' => '35% higher enrollment rate',
-                'text' => 'Before Lead365, our Meta ad leads were scattered across CSV files and WhatsApp groups. Now everything is in one place. Our enrollment rate improved by 35%.',
-            ],
-            [
-                'name' => 'Dr. Amit Patel',
-                'company' => 'CareFirst Dental',
-                'role' => 'Owner',
-                'city' => 'Ahmedabad',
-                'industry' => 'Healthcare',
-                'avatar' => 'AP',
-                'rating' => 5,
-                'metric' => '15-20 extra leads per week',
-                'text' => 'The exit popup on our website captures 15-20 extra leads per week. Setup was dead simple — just copy-paste one line of code!',
-            ],
-            [
-                'name' => 'Sunita Sharma',
-                'company' => 'FitZone Gym',
-                'role' => 'Manager',
-                'city' => 'Delhi',
-                'industry' => 'Fitness',
-                'avatar' => 'SS',
-                'rating' => 5,
-                'metric' => 'Conversion up 14 points in one month',
-                'text' => 'The WhatsApp auto-reply feature is a game-changer. Leads get an instant response even at 2 AM. Our trial-to-membership conversion went from 18% to 32%.',
-            ],
-            [
-                'name' => 'Vikram Desai',
-                'company' => 'Desai Interiors',
-                'role' => 'Founder',
-                'city' => 'Pune',
-                'industry' => 'Home Services',
-                'avatar' => 'VD',
-                'rating' => 5,
-                'metric' => 'CPL cut from ₹280 to ₹165',
-                'text' => 'I run Meta ads for my interior design business. Lead365 + Conversions API helped reduce my cost per lead from ₹280 to ₹165. Best ₹799/month I\'ve ever spent.',
-            ],
-        ];
-    }
 }

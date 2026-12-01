@@ -11,6 +11,7 @@ use App\Http\Controllers\SuperAdmin\ProfileController;
 use App\Http\Controllers\SuperAdmin\SignupAutomationController;
 use App\Http\Controllers\SuperAdmin\SupportController;
 use App\Http\Controllers\SuperAdmin\SystemLogController;
+use App\Http\Controllers\SuperAdmin\WebsiteCustomerStoryController;
 use App\Http\Controllers\SuperAdmin\WhatsappAutomationController;
 use Illuminate\Support\Facades\Route;
 
@@ -66,6 +67,15 @@ Route::middleware('super.admin')->group(function () {
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('super.invoices.index');
     Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('super.invoices.show');
     Route::get('/invoices/{invoice}/download', [InvoiceController::class, 'download'])->name('super.invoices.download');
+
+    // Public website client logos, quotes and video testimonials
+    Route::get('/website-stories', [WebsiteCustomerStoryController::class, 'index'])->name('super.website-stories.index');
+    Route::get('/website-stories/create', [WebsiteCustomerStoryController::class, 'create'])->name('super.website-stories.create');
+    Route::post('/website-stories', [WebsiteCustomerStoryController::class, 'store'])->name('super.website-stories.store');
+    Route::get('/website-stories/{story}/edit', [WebsiteCustomerStoryController::class, 'edit'])->name('super.website-stories.edit');
+    Route::put('/website-stories/{story}', [WebsiteCustomerStoryController::class, 'update'])->name('super.website-stories.update');
+    Route::patch('/website-stories/{story}/toggle', [WebsiteCustomerStoryController::class, 'toggle'])->name('super.website-stories.toggle');
+    Route::delete('/website-stories/{story}', [WebsiteCustomerStoryController::class, 'destroy'])->name('super.website-stories.destroy');
 
     // Blog
     Route::get('/blog', [BlogController::class, 'index'])->name('super.blog.index');

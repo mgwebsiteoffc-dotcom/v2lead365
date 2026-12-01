@@ -23,7 +23,7 @@ class LeadRequest extends FormRequest
             'source' => ['nullable', 'string', Rule::in([
                 'meta_ad', 'facebook_ad', 'instagram_ad',
                 'entry_popup', 'exit_popup', 'floating_widget',
-                'lead_form', 'manual', 'import', 'api', 'other', 'magicbricks', 'justdial',
+                'lead_form', 'manual', 'import', 'api', 'other', 'google_ad', 'magicbricks', 'justdial', 'whatsapp',
             ])],
             'pipeline_stage_id' => ['nullable', 'exists:pipeline_stages,id'],
             'assigned_to' => ['nullable', 'exists:users,id'],

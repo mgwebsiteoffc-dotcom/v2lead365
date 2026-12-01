@@ -340,7 +340,37 @@
                     @if($lead->source_campaign)
                         <div class="flex justify-between">
                             <span class="text-gray-500">Campaign</span>
-                            <span class="text-gray-800 text-right max-w-[150px] truncate">{{ $lead->source_campaign }}</span>
+                            <span class="text-gray-800 text-right max-w-[150px] truncate" title="{{ $lead->source_campaign }}">{{ $lead->source_campaign }}</span>
+                        </div>
+                    @endif
+                    @php
+                        $attributionFields = [
+                            'UTM source' => $lead->utm_source,
+                            'UTM medium' => $lead->utm_medium,
+                            'UTM campaign' => $lead->utm_campaign,
+                            'UTM content' => $lead->utm_content,
+                            'UTM term' => $lead->utm_term,
+                            'Ad set ID' => $lead->source_adset,
+                            'Ad ID' => $lead->source_ad,
+                            'Meta click ID' => $lead->fbclid,
+                            'Google click ID' => $lead->gclid,
+                            'Landing page' => $lead->landing_page_url,
+                        ];
+                        $hasAttribution = collect($attributionFields)->filter(fn ($value) => filled($value))->isNotEmpty();
+                    @endphp
+                    @if($hasAttribution)
+                        <div class="border-t border-gray-100 pt-3 mt-3">
+                            <p class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">Campaign attribution</p>
+                            <div class="space-y-2">
+                                @foreach($attributionFields as $label => $value)
+                                    @if(filled($value))
+                                        <div class="flex justify-between gap-3 text-xs">
+                                            <span class="text-gray-500">{{ $label }}</span>
+                                            <span class="max-w-[150px] truncate text-right font-medium text-gray-800" title="{{ $value }}">{{ $value }}</span>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                     <div class="flex justify-between">
