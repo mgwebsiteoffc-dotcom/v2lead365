@@ -1,6 +1,6 @@
 /.phpunit.cache
 /node_modules
-/public/build
+# Production Vite assets are tracked so source-based deployments serve the CSS/JS bundles.
 /public/hot
 /public/storage
 /storage/*.key
