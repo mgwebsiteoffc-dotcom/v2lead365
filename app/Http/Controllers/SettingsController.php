@@ -1,0 +1,294 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Organization;
+use App\Models\PipelineStage;
+use App\Models\User;
+use App\Services\OrganizationSetupService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
+
+class SettingsController extends Controller
+{
+    /**
+     * Settings overview/business profile
+     */
+    public function index(): View
+    {
+        $organization = $this->organization();
+        $user = auth()->user();
+        $industries = config('leadflow.industries');
+        $plans = config('leadflow.plans');
+        $currentPlan = $plans[$organization->plan] ?? $plans['free'];
+
+        return view('settings.index', compact('organization', 'user', 'industries', 'plans', 'currentPlan'));
+    }
+
+    /**
+     * Update business profile
+     */
+    public function updateBusiness(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'name' => 'required|string|max:255|min:2',
+            'industry' => 'required|string|in:' . implode(',', array_keys(config('leadflow.industries'))),
+            'phone' => 'nullable|string|max:15',
+            'email' => 'nullable|email|max:255',
+            'website' => 'nullable|url|max:255',
+            'city' => 'nullable|string|max:100',
+            'state' => 'nullable|string|max:100',
+            'gstin' => 'nullable|string|max:20',
+        ]);
+
+        $this->organization()->update($request->only([
+            'name', 'industry', 'phone', 'email', 'website', 'city', 'state', 'gstin'
+        ]));
+
+        return back()->with('success', 'Business profile updated.');
+    }
+
+    /**
+     * Update personal profile
+     */
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $user = auth()->user();
+
+        $request->validate([
+            'name' => 'required|string|max:255|min:2',
+            'email' => 'nullable|email|max:255|unique:users,email,' . $user->id,
+            'avatar' => 'nullable|image|max:2048',
+        ]);
+
+        $data = $request->only(['name', 'email']);
+
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $data['avatar'] = $path;
+        }
+
+        $user->update($data);
+
+        return back()->with('success', 'Profile updated.');
+    }
+
+    /**
+     * Update password
+     */
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $user = auth()->user();
+
+        $request->validate([
+            'current_password' => $user->password ? 'required' : 'sometimes',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        if ($user->password && !Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors(['current_password' => 'Current password is incorrect.']);
+        }
+
+        $user->update(['password' => Hash::make($request->password)]);
+
+        return back()->with('success', 'Password updated.');
+    }
+
+    /**
+     * Update notification preferences
+     */
+    public function updateNotifications(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'notify_new_lead' => 'boolean',
+            'notify_follow_up' => 'boolean',
+            'notify_lead_assigned' => 'boolean',
+            'notify_email' => 'boolean',
+        ]);
+
+        auth()->user()->update([
+            'notification_preferences' => [
+                'new_lead' => $request->boolean('notify_new_lead'),
+                'follow_up' => $request->boolean('notify_follow_up'),
+                'lead_assigned' => $request->boolean('notify_lead_assigned'),
+                'email_notifications' => $request->boolean('notify_email'),
+            ],
+        ]);
+
+        return back()->with('success', 'Notification preferences updated.');
+    }
+
+    /**
+     * Show team management page
+     */
+    public function team(): View
+    {
+        $organization = $this->organization();
+        $members = User::where('organization_id', $organization->id)
+            ->withCount('leads')
+            ->orderByRaw("FIELD(role, 'admin', 'manager', 'agent')")
+            ->get();
+
+        $planLimits = $organization->getPlanLimits();
+        $canAddMore = $organization->canAddUser();
+
+        return view('settings.team', compact('organization', 'members', 'planLimits', 'canAddMore'));
+    }
+
+    /**
+     * Invite team member
+     */
+    public function inviteMember(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'name' => 'required|string|max:255|min:2',
+            'phone' => 'required|string|max:15|unique:users,phone',
+            'email' => 'nullable|email|max:255|unique:users,email',
+            'role' => 'required|in:admin,manager,agent',
+            'password' => 'nullable|string|min:6|confirmed',
+        ]);
+
+        $organization = $this->organization();
+
+        if (!$organization->canAddUser()) {
+            return back()->withErrors(['error' => 'Team member limit reached for your plan. Please upgrade.']);
+        }
+
+        $member = User::create([
+            'organization_id' => $organization->id,
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            'role' => $request->role,
+            'is_active' => true,
+            'password' => $request->filled('password') ? $request->password : null,
+        ]);
+
+        return back()->with('success', "{$member->name} has been added to your team.");
+    }
+
+    /**
+     * Update a team member's profile: name, phone, email, role, and — only
+     * if they don't already have one — a password.
+     */
+    public function updateMember(Request $request, User $user): RedirectResponse
+    {
+        if ($user->organization_id !== $this->organizationId()) {
+            abort(403);
+        }
+
+        // Cannot edit your own membership row from here (self-editing lives
+        // in the account/profile settings, not the team list).
+        if ($user->id === auth()->id()) {
+            return back()->withErrors(['error' => 'You cannot edit your own membership here.']);
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|max:255|min:2',
+            'phone' => 'required|string|max:15|unique:users,phone,' . $user->id,
+            'email' => 'nullable|email|max:255|unique:users,email,' . $user->id,
+            'role' => 'required|in:admin,manager,agent',
+            'password' => 'nullable|string|min:6|confirmed',
+        ]);
+
+        $user->name = $data['name'];
+        $user->phone = $data['phone'];
+        $user->email = $data['email'] ?? null;
+        $user->role = $data['role'];
+
+        // A password can only be set once from here — an existing one isn't
+        // overwritten by this form (it doesn't even render the fields for it).
+        if (!empty($data['password']) && !$user->password) {
+            $user->password = $data['password'];
+        }
+
+        $user->save();
+
+        return back()->with('success', "{$user->name}'s profile updated.");
+    }
+
+    /**
+     * Toggle team member active status
+     */
+    public function toggleMember(User $user): RedirectResponse
+    {
+        if ($user->organization_id !== $this->organizationId()) {
+            abort(403);
+        }
+
+        if ($user->id === auth()->id()) {
+            return back()->withErrors(['error' => 'You cannot deactivate yourself.']);
+        }
+
+        $user->update(['is_active' => !$user->is_active]);
+
+        $status = $user->is_active ? 'activated' : 'deactivated';
+        return back()->with('success', "{$user->name} has been {$status}.");
+    }
+
+    /**
+     * Remove team member
+     */
+    public function removeMember(User $user): RedirectResponse
+    {
+        if ($user->organization_id !== $this->organizationId()) {
+            abort(403);
+        }
+
+        if ($user->id === auth()->id()) {
+            return back()->withErrors(['error' => 'You cannot remove yourself.']);
+        }
+
+        // Unassign leads
+        $user->leads()->update(['assigned_to' => null]);
+
+        $name = $user->name;
+        $user->delete();
+
+        return back()->with('success', "{$name} has been removed from the team.");
+    }
+
+    /**
+     * Show plan/billing page
+     */
+    // public function billing(): View
+    // {
+    //     $organization = $this->organization();
+    //     $plans = config('leadflow.plans');
+    //     $currentPlan = $plans[$organization->plan] ?? $plans['free'];
+
+    //     return view('settings.billing', compact('organization', 'plans', 'currentPlan'));
+    // }
+    
+     public function billing(): RedirectResponse
+    {
+        return redirect()->route('billing.index');
+    }
+
+    /**
+     * Account danger zone
+     */
+    public function deleteAccount(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'confirm' => 'required|in:DELETE',
+        ]);
+
+        $organization = $this->organization();
+
+        // Soft delete everything
+        $organization->leads()->delete();
+        $organization->users()->where('id', '!=', auth()->id())->delete();
+        $organization->forms()->delete();
+        $organization->widgets()->delete();
+        $organization->delete();
+
+        auth()->logout();
+        $request->session()->invalidate();
+
+        return redirect()->route('login')
+            ->with('success', 'Your account has been deleted.');
+    }
+}

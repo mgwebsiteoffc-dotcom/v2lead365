@@ -1,0 +1,391 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\CaptchaController;
+use App\Http\Controllers\Auth\OnboardingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FollowUpController;
+use App\Http\Controllers\FormController;
+use App\Http\Controllers\LeadController;
+use App\Http\Controllers\LeadImportController;
+use App\Http\Controllers\MetaController;
+use App\Http\Controllers\MetaWebhookController;
+use App\Http\Controllers\GoogleAdsWebhookController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PipelineController;
+use App\Http\Controllers\WidgetController;
+use App\Http\Controllers\Website\HomeController;
+use App\Http\Controllers\Website\IndustryController;
+use App\Http\Controllers\Website\TrialController;
+use Illuminate\Support\Facades\Route;
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Marketing Website
+|--------------------------------------------------------------------------
+*/
+
+// Language switcher
+Route::get('/lang/{locale}', function (string $locale) {
+    $supported = array_keys(config('languages.supported', []));
+    if (in_array($locale, $supported)) {
+        session(['locale' => $locale]);
+    }
+    return back();
+})->name('website.set-language');
+
+// City landing pages
+Route::get('/crm/{slug}', [App\Http\Controllers\Website\CityController::class, 'show'])->name('website.city');
+Route::get('/cities', [App\Http\Controllers\Website\CityController::class, 'index'])->name('website.cities');
+
+// Sitemap & Robots
+Route::get('/sitemap.xml', [App\Http\Controllers\Website\SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [App\Http\Controllers\Website\SitemapController::class, 'robots']);
+Route::get('/llms.txt', [App\Http\Controllers\Website\SitemapController::class, 'llmsTxt']);
+
+Route::get('/captcha/image', [CaptchaController::class, 'image'])->name('captcha.image');
+
+// Blog
+Route::get('/blog', [App\Http\Controllers\Website\BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/category/{slug}', [App\Http\Controllers\Website\BlogController::class, 'category'])->name('blog.category');
+Route::get('/blog/{slug}', [App\Http\Controllers\Website\BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/', [App\Http\Controllers\Website\HomeController::class, 'index'])->name('website.home');
+Route::get('/features', [App\Http\Controllers\Website\HomeController::class, 'features'])->name('website.features');
+Route::get('/pricing', [App\Http\Controllers\Website\HomeController::class, 'pricing'])->name('website.pricing');
+Route::get('/industries', [App\Http\Controllers\Website\IndustryController::class, 'index'])->name('website.industries');
+Route::get('/industries/{industry}', [App\Http\Controllers\Website\IndustryController::class, 'show'])->name('website.industry');
+Route::get('/about', [App\Http\Controllers\Website\HomeController::class, 'about'])->name('website.about');
+Route::get('/contact', [App\Http\Controllers\Website\HomeController::class, 'contact'])->name('website.contact');
+Route::post('/contact', [App\Http\Controllers\Website\HomeController::class, 'submitContact'])->name('website.contact.submit');
+
+Route::view('/thank-you', 'website.thank-you')->name('website.thank-you');
+
+// Trial Signup
+Route::get('/start-trial', [App\Http\Controllers\Website\TrialController::class, 'showForm'])->name('website.trial');
+Route::post('/start-trial', [App\Http\Controllers\Website\TrialController::class, 'processStep1'])->name('website.trial.step1');
+Route::get('/start-trial/payment', [App\Http\Controllers\Website\TrialController::class, 'showPayment'])->name('website.trial.payment');
+Route::post('/start-trial/verify', [App\Http\Controllers\Website\TrialController::class, 'verifyPayment'])->name('website.trial.verify');
+Route::get('/start-trial/success', [App\Http\Controllers\Website\TrialController::class, 'success'])->name('website.trial.success');
+
+// Legal
+Route::get('/terms', fn() => view('website.legal.terms'))->name('website.terms');
+Route::get('/privacy', fn() => view('website.legal.privacy'))->name('website.privacy');
+Route::get('/refund', fn() => view('website.legal.refund'))->name('website.refund');
+
+
+// Home
+// Route::get('/', fn() => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'))->name('home');
+
+// Meta Webhook (Public - No Auth, No CSRF)
+Route::match(['get', 'post'], '/webhook/meta', [MetaWebhookController::class, 'handle'])
+    ->name('meta.webhook')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+// Google Ads lead form webhook (Public - key verified in controller, No CSRF)
+Route::post('/webhook/google-ads/{token}', [GoogleAdsWebhookController::class, 'handle'])
+    ->name('google-ads.webhook')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+// Property portal lead webhooks, e.g. MagicBricks, JustDial (Public - token + secret verified in controller, No CSRF)
+Route::match(['get', 'post'], '/webhook/portal/{portal}/{token}', [App\Http\Controllers\PortalWebhookController::class, 'handle'])
+    ->name('portal.webhook')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+// Public Forms
+Route::prefix('f')->group(function () {
+    Route::get('/{slug}', [App\Http\Controllers\Public\PublicFormController::class, 'show'])->name('public.forms.show');
+    Route::post('/{slug}/submit', [App\Http\Controllers\Public\PublicFormController::class, 'submit'])->name('public.forms.submit');
+});
+
+// Public Widgets
+Route::prefix('w')->group(function () {
+    Route::get('/s/{embedKey}.js', [App\Http\Controllers\Public\PublicWidgetController::class, 'script'])->name('public.widget.script');
+    Route::post('/{embedKey}/submit', [App\Http\Controllers\Public\PublicWidgetController::class, 'submit'])->name('public.widget.submit');
+    Route::post('/{embedKey}/impression', [App\Http\Controllers\Public\PublicWidgetController::class, 'impression'])->name('public.widget.impression');
+});
+
+// *
+// |--------------------------------------------------------------------------
+// | CORS Preflight Routes (OPTIONS)
+// |--------------------------------------------------------------------------
+// | Browsers send OPTIONS before POST from different origins
+// |--------------------------------------------------------------------------
+// */
+Route::options('/w/{embedKey}/submit', function () {
+    return response('', 204);
+});
+Route::options('/w/{embedKey}/impression', function () {
+    return response('', 204);
+});
+Route::options('/f/{slug}/submit', function () {
+    return response('', 204);
+});
+
+// Call Webhooks
+Route::prefix('webhook/calls')->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])->group(function () {
+    Route::post('/exotel', [App\Http\Controllers\CallWebhookController::class, 'exotel'])->name('calls.webhook.exotel');
+    Route::post('/knowlarity', [App\Http\Controllers\CallWebhookController::class, 'knowlarity'])->name('calls.webhook.knowlarity');
+    Route::post('/mcube', [App\Http\Controllers\CallWebhookController::class, 'mcube'])->name('calls.webhook.mcube');
+    Route::post('/generic', [App\Http\Controllers\CallWebhookController::class, 'generic'])->name('calls.webhook.generic');
+});
+
+Route::post('/webhook/razorpay', [App\Http\Controllers\BillingController::class, 'webhook'])
+    ->name('billing.webhook')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+// Whatify delivery status (WhatsApp automation wallet billing)
+Route::post('/webhook/whatify-delivery', [App\Http\Controllers\WhatifyDeliveryWebhookController::class, 'handle'])
+    ->name('whatify.delivery-webhook')
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class]);
+
+
+// Auth (Guest)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login/send-otp', [AuthController::class, 'sendOtp'])->name('auth.send-otp');
+    Route::post('/login/password', [AuthController::class, 'loginWithPassword'])->name('auth.login-password');
+    Route::view('/forgot-password', 'auth.forgot-password')->name('website.forgot-password');
+    Route::get('/verify-otp', [AuthController::class, 'showVerifyOtp'])->name('auth.verify-otp.form');
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->name('auth.verify-otp');
+    Route::post('/resend-otp', [AuthController::class, 'resendOtp'])->name('auth.resend-otp');
+});
+
+// Onboarding
+Route::middleware('auth')->group(function () {
+    Route::get('/onboarding', [OnboardingController::class, 'index'])->name('onboarding.index');
+    Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+    // Meta is connected later from Integrations; keep old step URLs from breaking.
+    Route::redirect('/onboarding/connect-meta', '/onboarding/complete');
+    Route::redirect('/onboarding/skip-meta', '/onboarding/complete');
+    Route::get('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
+    Route::post('/onboarding/finish', [OnboardingController::class, 'finish'])->name('onboarding.finish');
+});
+
+// Authenticated & Onboarded
+Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::view('/plan-expired', 'errors.plan-expired')->name('plan.expired');
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Leads
+    Route::resource('leads', LeadController::class);
+    Route::post('/leads/bulk-action', [LeadController::class, 'bulkAction'])->name('leads.bulk-action');
+    Route::post('/leads/{lead}/note', [LeadController::class, 'addNote'])->name('leads.add-note');
+    Route::patch('/leads/{lead}/stage', [LeadController::class, 'updateStage'])->name('leads.update-stage');
+    Route::patch('/leads/{lead}/assign', [LeadController::class, 'assign'])->name('leads.assign');
+    Route::get('/leads-export', [LeadController::class, 'export'])->middleware('role:admin,manager')->name('leads.export');
+
+    // Import
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/import', [LeadImportController::class, 'show'])->name('leads.import');
+        Route::post('/import', [LeadImportController::class, 'process'])->name('leads.import.process');
+        Route::get('/import/template', [LeadImportController::class, 'downloadTemplate'])->name('leads.import.template');
+    });
+
+    // Pipeline
+    Route::get('/pipeline', [PipelineController::class, 'index'])->name('pipeline.index');
+    Route::post('/pipeline/move-lead', [PipelineController::class, 'moveLead'])->name('pipeline.move-lead');
+    Route::get('/pipeline/stage-cards/{stage}', [PipelineController::class, 'stageCards'])->name('pipeline.stage-cards');
+    Route::get('/pipeline/lead-card/{lead}', [PipelineController::class, 'getLeadCard'])->name('pipeline.lead-card');
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/pipeline/stages', [PipelineController::class, 'stages'])->name('pipeline.stages');
+        Route::post('/pipeline/stages', [PipelineController::class, 'addStage'])->name('pipeline.stages.add');
+        Route::put('/pipeline/stages/{stage}', [PipelineController::class, 'updateStage'])->name('pipeline.stages.update');
+        Route::delete('/pipeline/stages/{stage}', [PipelineController::class, 'deleteStage'])->name('pipeline.stages.delete');
+        Route::post('/pipeline/stages/reorder', [PipelineController::class, 'reorderStages'])->name('pipeline.stages.reorder');
+    });
+
+    // Forms
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::resource('forms', FormController::class);
+        Route::patch('/forms/{form}/toggle', [FormController::class, 'toggleStatus'])->name('forms.toggle');
+    });
+
+    // Widgets
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::resource('widgets', WidgetController::class);
+        Route::patch('/widgets/{widget}/toggle', [WidgetController::class, 'toggleStatus'])->name('widgets.toggle');
+    });
+
+    // Follow-ups
+    Route::get('/follow-ups', [FollowUpController::class, 'index'])->name('follow-ups.index');
+    Route::post('/follow-ups', [FollowUpController::class, 'store'])->name('follow-ups.store');
+    Route::patch('/follow-ups/{followUp}/done', [FollowUpController::class, 'markDone'])->name('follow-ups.mark-done');
+    Route::patch('/follow-ups/{followUp}/reschedule', [FollowUpController::class, 'reschedule'])->name('follow-ups.reschedule');
+
+    // Support / Help desk (available to every user in the organization)
+    Route::prefix('support')->group(function () {
+        Route::get('/', [App\Http\Controllers\SupportController::class, 'index'])->name('support.index');
+        Route::get('/new', [App\Http\Controllers\SupportController::class, 'create'])->name('support.create');
+        Route::post('/', [App\Http\Controllers\SupportController::class, 'store'])->name('support.store');
+        Route::get('/{ticket}', [App\Http\Controllers\SupportController::class, 'show'])->name('support.show');
+        Route::post('/{ticket}/reply', [App\Http\Controllers\SupportController::class, 'reply'])->name('support.reply');
+        Route::patch('/{ticket}/close', [App\Http\Controllers\SupportController::class, 'close'])->name('support.close');
+        Route::patch('/{ticket}/reopen', [App\Http\Controllers\SupportController::class, 'reopen'])->name('support.reopen');
+    });
+
+    // Meta Integration
+    Route::middleware(['role:admin,manager', 'plan.integration:meta'])->group(function () {
+        Route::get('/meta', [App\Http\Controllers\MetaController::class, 'index'])->name('meta.index');
+        Route::get('/meta/connect', [App\Http\Controllers\MetaController::class, 'connect'])->name('meta.connect');
+        Route::get('/meta/callback', [App\Http\Controllers\MetaController::class, 'callback'])->name('meta.callback');
+        Route::get('/meta/select-page', [App\Http\Controllers\MetaController::class, 'selectPage'])->name('meta.select-page');
+        Route::post('/meta/save-page', [App\Http\Controllers\MetaController::class, 'savePage'])->name('meta.save-page');
+        Route::post('/meta/update-forms', [App\Http\Controllers\MetaController::class, 'updateForms'])->name('meta.update-forms');
+        Route::post('/meta/sync', [App\Http\Controllers\MetaController::class, 'syncLeads'])->name('meta.sync');
+        Route::post('/meta/quick-sync', [App\Http\Controllers\MetaController::class, 'quickSync'])->name('meta.quick-sync');
+        Route::post('/meta/disconnect', [App\Http\Controllers\MetaController::class, 'disconnect'])->name('meta.disconnect');
+        Route::post('/meta/refresh-forms', [App\Http\Controllers\MetaController::class, 'refreshForms'])->name('meta.refresh-forms');
+        Route::post('/meta/resubscribe', [App\Http\Controllers\MetaController::class, 'resubscribe'])->name('meta.resubscribe');
+        Route::get('/meta/form-lead-count', [App\Http\Controllers\MetaController::class, 'getFormLeadCount'])->name('meta.form-lead-count');
+    });
+
+    // Notifications
+    Route::post('/notifications/mark-read', [NotificationController::class, 'markAllRead'])->name('notifications.mark-read');
+
+    // Settings
+    Route::prefix('settings')->group(function () {
+        Route::get('/', [App\Http\Controllers\SettingsController::class, 'index'])->name('settings.index');
+        Route::put('/profile', [App\Http\Controllers\SettingsController::class, 'updateProfile'])->name('settings.update-profile');
+        Route::put('/password', [App\Http\Controllers\SettingsController::class, 'updatePassword'])->name('settings.update-password');
+        Route::put('/notifications', [App\Http\Controllers\SettingsController::class, 'updateNotifications'])->name('settings.update-notifications');
+
+        Route::middleware('role:admin,manager')->group(function () {
+            Route::put('/business', [App\Http\Controllers\SettingsController::class, 'updateBusiness'])->name('settings.update-business');
+        });
+
+        Route::middleware('role:admin')->group(function () {
+            // Team
+            Route::get('/team', [App\Http\Controllers\SettingsController::class, 'team'])->name('settings.team');
+            Route::post('/team', [App\Http\Controllers\SettingsController::class, 'inviteMember'])->name('settings.invite-member');
+            Route::put('/team/{user}', [App\Http\Controllers\SettingsController::class, 'updateMember'])->name('settings.update-member');
+            Route::patch('/team/{user}/toggle', [App\Http\Controllers\SettingsController::class, 'toggleMember'])->name('settings.toggle-member');
+            Route::delete('/team/{user}', [App\Http\Controllers\SettingsController::class, 'removeMember'])->name('settings.remove-member');
+
+            // Billing redirect
+            Route::get('/billing', [App\Http\Controllers\SettingsController::class, 'billing'])->name('settings.billing');
+
+            // Danger Zone
+            Route::delete('/account', [App\Http\Controllers\SettingsController::class, 'deleteAccount'])->name('settings.delete-account');
+        });
+    });
+
+    // Automations
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::resource('automations', App\Http\Controllers\AutomationController::class);
+        Route::patch('/automations/{automation}/toggle', [App\Http\Controllers\AutomationController::class, 'toggle'])->name('automations.toggle');
+        Route::get('/automations/{automation}/logs', [App\Http\Controllers\AutomationController::class, 'logs'])->name('automations.logs');
+        Route::post('/automations/{automation}/test', [App\Http\Controllers\AutomationController::class, 'test'])->name('automations.test');
+    });
+
+    // API Tokens & Webhooks (Integrations)
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/integrations', [App\Http\Controllers\ApiTokenController::class, 'index'])->name('api-tokens.index');
+        Route::post('/integrations/tokens', [App\Http\Controllers\ApiTokenController::class, 'store'])->name('api-tokens.store')->middleware('plan.integration:api');
+        Route::delete('/integrations/tokens/{apiToken}', [App\Http\Controllers\ApiTokenController::class, 'destroy'])->name('api-tokens.destroy')->middleware('plan.integration:api');
+        Route::post('/integrations/webhooks', [App\Http\Controllers\ApiTokenController::class, 'storeWebhook'])->name('api-tokens.store-webhook')->middleware('plan.integration:api');
+        Route::delete('/integrations/webhooks/{webhook}', [App\Http\Controllers\ApiTokenController::class, 'destroyWebhook'])->name('api-tokens.destroy-webhook')->middleware('plan.integration:api');
+        Route::patch('/integrations/webhooks/{webhook}/toggle', [App\Http\Controllers\ApiTokenController::class, 'toggleWebhook'])->name('api-tokens.toggle-webhook')->middleware('plan.integration:api');
+        Route::post('/integrations/webhooks/{webhook}/test', [App\Http\Controllers\ApiTokenController::class, 'testWebhook'])->name('api-tokens.test-webhook')->middleware('plan.integration:api');
+    });
+    
+     // Call Tracking
+    Route::get('/calls', [App\Http\Controllers\CallController::class, 'index'])->name('calls.index');
+    Route::post('/calls/log', [App\Http\Controllers\CallController::class, 'logCall'])->name('calls.log');
+    Route::patch('/calls/{callLog}/notes', [App\Http\Controllers\CallController::class, 'updateNotes'])->name('calls.update-notes');
+    Route::post('/calls/initiate', [App\Http\Controllers\CallController::class, 'initiateCall'])->name('calls.initiate');
+    Route::get('/calls/tracking-numbers', [App\Http\Controllers\CallController::class, 'trackingNumbers'])->name('calls.tracking-numbers');
+    Route::post('/calls/tracking-numbers', [App\Http\Controllers\CallController::class, 'addTrackingNumber'])->name('calls.add-tracking-number');
+    Route::delete('/calls/tracking-numbers/{number}', [App\Http\Controllers\CallController::class, 'deleteTrackingNumber'])->name('calls.delete-tracking-number');
+    
+    
+    // Billing & Payments
+    Route::middleware('role:admin')->prefix('billing')->group(function () {
+        Route::get('/', [App\Http\Controllers\BillingController::class, 'index'])->name('billing.index');
+        Route::get('/checkout/{slug}', [App\Http\Controllers\BillingController::class, 'checkout'])->name('billing.checkout');
+        Route::post('/verify-payment', [App\Http\Controllers\BillingController::class, 'verifyPayment'])->name('billing.verify-payment');
+        Route::post('/verify-subscription', [App\Http\Controllers\BillingController::class, 'verifySubscription'])->name('billing.verify-subscription');
+        Route::post('/cancel', [App\Http\Controllers\BillingController::class, 'cancelSubscription'])->name('billing.cancel');
+        Route::get('/invoices/{invoice}', [App\Http\Controllers\BillingController::class, 'showInvoice'])->name('billing.invoice');
+        Route::get('/invoices/{invoice}/download', [App\Http\Controllers\BillingController::class, 'downloadInvoice'])->name('billing.download-invoice');
+    });
+    
+    // Meta Conversions API
+    Route::middleware(['role:admin,manager', 'plan.integration:meta'])->prefix('meta-conversions')->group(function () {
+        Route::get('/', [App\Http\Controllers\MetaConversionsController::class, 'index'])->name('capi.index');
+        Route::post('/settings', [App\Http\Controllers\MetaConversionsController::class, 'saveSettings'])->name('capi.save-settings');
+        Route::post('/page-pixel/{integration}', [App\Http\Controllers\MetaConversionsController::class, 'savePagePixel'])->name('capi.page-pixel.save');
+        Route::delete('/page-pixel/{integration}', [App\Http\Controllers\MetaConversionsController::class, 'deletePagePixel'])->name('capi.page-pixel.delete');
+        Route::post('/test', [App\Http\Controllers\MetaConversionsController::class, 'test'])->name('capi.test');
+        Route::post('/send-event', [App\Http\Controllers\MetaConversionsController::class, 'sendEvent'])->name('capi.send-event');
+        Route::post('/bulk-send', [App\Http\Controllers\MetaConversionsController::class, 'bulkSend'])->name('capi.bulk-send');
+        Route::post('/retry-failed', [App\Http\Controllers\MetaConversionsController::class, 'retryFailed'])->name('capi.retry-failed');
+        Route::get('/events', [App\Http\Controllers\MetaConversionsController::class, 'getEvents'])->name('capi.events');
+    });
+
+    // Property/business portals (MagicBricks, JustDial, ...)
+    Route::middleware(['role:admin,manager', 'plan.integration:portal'])->group(function () {
+        Route::get('/portals/{portal}', [App\Http\Controllers\PortalIntegrationController::class, 'show'])->name('portal.show');
+        Route::post('/portals/{portal}/toggle', [App\Http\Controllers\PortalIntegrationController::class, 'toggle'])->name('portal.toggle');
+        Route::post('/portals/{portal}/regenerate', [App\Http\Controllers\PortalIntegrationController::class, 'regenerate'])->name('portal.regenerate');
+    });
+
+    // Google Ads Integration (OAuth, assets sync, lead capture)
+    Route::middleware(['role:admin,manager', 'plan.integration:google_ads'])->group(function () {
+        Route::get('/google-ads', [App\Http\Controllers\GoogleAdsController::class, 'index'])->name('google-ads.index');
+        Route::get('/google-ads/connect', [App\Http\Controllers\GoogleAdsController::class, 'connect'])->name('google-ads.connect');
+        Route::get('/google-ads/callback', [App\Http\Controllers\GoogleAdsController::class, 'callback'])->name('google-ads.callback');
+        Route::post('/google-ads/select-account', [App\Http\Controllers\GoogleAdsController::class, 'selectAccount'])->name('google-ads.select-account');
+        Route::post('/google-ads/refresh', [App\Http\Controllers\GoogleAdsController::class, 'refreshAssets'])->name('google-ads.refresh');
+        Route::post('/google-ads/update-forms', [App\Http\Controllers\GoogleAdsController::class, 'updateForms'])->name('google-ads.update-forms');
+        Route::post('/google-ads/sync', [App\Http\Controllers\GoogleAdsController::class, 'sync'])->name('google-ads.sync');
+        Route::post('/google-ads/quick-sync', [App\Http\Controllers\GoogleAdsController::class, 'quickSync'])->name('google-ads.quick-sync');
+        Route::post('/google-ads/regenerate-webhook', [App\Http\Controllers\GoogleAdsController::class, 'regenerateWebhook'])->name('google-ads.regenerate-webhook');
+        Route::post('/google-ads/disconnect', [App\Http\Controllers\GoogleAdsController::class, 'disconnect'])->name('google-ads.disconnect');
+
+        // Offline Conversion Import (server-side optimization)
+        Route::get('/google-conversions', [App\Http\Controllers\GoogleConversionsController::class, 'index'])->name('google-conversions.index');
+        Route::post('/google-conversions/save', [App\Http\Controllers\GoogleConversionsController::class, 'save'])->name('google-conversions.save');
+        Route::post('/google-conversions/refresh', [App\Http\Controllers\GoogleConversionsController::class, 'refreshActions'])->name('google-conversions.refresh');
+        Route::post('/google-conversions/create-action', [App\Http\Controllers\GoogleConversionsController::class, 'createAction'])->name('google-conversions.create-action');
+        Route::post('/google-conversions/retry-failed', [App\Http\Controllers\GoogleConversionsController::class, 'retryFailed'])->name('google-conversions.retry-failed');
+    });
+
+    // Stage-Event Mapping (CAPI)
+    Route::middleware(['role:admin,manager', 'plan.integration:meta'])->group(function () {
+        Route::get('/stage-events', [App\Http\Controllers\StageEventMappingController::class, 'index'])->name('stage-events.index');
+        Route::post('/stage-events/save', [App\Http\Controllers\StageEventMappingController::class, 'save'])->name('stage-events.save');
+        Route::post('/stage-events/{stage}/backfill', [App\Http\Controllers\StageEventMappingController::class, 'backfill'])->name('stage-events.backfill');
+        Route::post('/stage-events/{stage}/test', [App\Http\Controllers\StageEventMappingController::class, 'testStageEvent'])->name('stage-events.test');
+    });
+
+    // Whatify (WhatsApp template messaging)
+    Route::middleware(['role:admin,manager', 'plan.integration:whatify'])->prefix('whatify')->group(function () {
+        Route::get('/', [App\Http\Controllers\WhatifyController::class, 'index'])->name('whatify.index');
+        Route::post('/settings', [App\Http\Controllers\WhatifyController::class, 'saveSettings'])->name('whatify.save-settings');
+        Route::post('/test', [App\Http\Controllers\WhatifyController::class, 'test'])->name('whatify.test');
+        Route::get('/templates', [App\Http\Controllers\WhatifyController::class, 'templates'])->name('whatify.templates');
+        Route::post('/send', [App\Http\Controllers\WhatifyController::class, 'sendTemplate'])->name('whatify.send');
+    });
+
+    // AiSensy (WhatsApp campaign / template messaging)
+    Route::middleware(['role:admin,manager', 'plan.integration:aisensy'])->prefix('aisensy')->group(function () {
+        Route::get('/', [App\Http\Controllers\AisensyController::class, 'index'])->name('aisensy.index');
+        Route::post('/settings', [App\Http\Controllers\AisensyController::class, 'saveSettings'])->name('aisensy.save-settings');
+        Route::get('/campaigns', [App\Http\Controllers\AisensyController::class, 'campaigns'])->name('aisensy.campaigns');
+        Route::post('/test', [App\Http\Controllers\AisensyController::class, 'test'])->name('aisensy.test');
+        Route::post('/send', [App\Http\Controllers\AisensyController::class, 'send'])->name('aisensy.send');
+    });
+
+    // Wallet (WhatsApp automation billing)
+    Route::middleware('role:admin,manager')->prefix('wallet')->group(function () {
+        Route::get('/', [App\Http\Controllers\WalletController::class, 'index'])->name('wallet.index');
+        Route::post('/recharge/order', [App\Http\Controllers\WalletController::class, 'rechargeOrder'])->name('wallet.recharge-order');
+        Route::post('/recharge/verify', [App\Http\Controllers\WalletController::class, 'rechargeVerify'])->name('wallet.recharge-verify');
+        Route::post('/recharge/failed', [App\Http\Controllers\WalletController::class, 'rechargeFailed'])->name('wallet.recharge-failed');
+    });
+});

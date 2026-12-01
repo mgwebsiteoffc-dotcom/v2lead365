@@ -1,0 +1,208 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Lead extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'organization_id',
+        'pipeline_stage_id',
+        'assigned_to',
+        'created_by',
+        'name',
+        'phone',
+        'email',
+        'city',
+        'state',
+        'source',
+        'source_campaign',
+        'source_adset',
+        'source_ad',
+        'source_form_name',
+        'source_page_id',
+        'priority',
+        'deal_value',
+        'currency',
+        'meta_lead_id',
+        'form_id',
+        'widget_id',
+        'custom_fields',
+        'meta_data',
+        'notes',
+        'lost_reason',
+        'tags',
+        'last_contacted_at',
+        'next_follow_up_at',
+        'is_archived',
+           'meta_events_sent',
+        'fbclid',
+        'fbc',
+        'fbp',
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_content',
+        'utm_term',
+        'landing_page_url',
+        'user_agent',
+        'ip_address',
+    ];
+
+    protected $casts = [
+        'custom_fields' => 'array',
+        'meta_data' => 'array',
+        'tags' => 'array',
+        'last_contacted_at' => 'datetime',
+        'next_follow_up_at' => 'datetime',
+        'is_archived' => 'boolean',
+        'deal_value' => 'decimal:2',
+        'meta_events_sent' => 'array',
+    ];
+
+    public function organization(): BelongsTo
+    {
+        return $this->belongsTo(Organization::class);
+    }
+
+    public function stage(): BelongsTo
+    {
+        return $this->belongsTo(PipelineStage::class, 'pipeline_stage_id');
+    }
+
+    public function assignedUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(Activity::class)->latest();
+    }
+
+    public function followUps(): HasMany
+    {
+        return $this->hasMany(FollowUp::class)->latest('scheduled_at');
+    }
+
+    public function form(): BelongsTo
+    {
+        return $this->belongsTo(LeadForm::class, 'form_id');
+    }
+
+    public function widget(): BelongsTo
+    {
+        return $this->belongsTo(Widget::class, 'widget_id');
+    }
+
+    public function getSourceLabelAttribute(): string
+    {
+        return match($this->source) {
+            'meta_ad' => 'Meta Ad',
+            'facebook_ad' => 'Facebook Ad',
+            'instagram_ad' => 'Instagram Ad',
+            'entry_popup' => 'Entry Popup',
+            'exit_popup' => 'Exit Popup',
+            'floating_widget' => 'Floating Widget',
+            'lead_form' => 'Lead Form',
+            'manual' => 'Manual Entry',
+            'import' => 'Imported',
+            'api' => 'API',
+            default => 'Other',
+        };
+    }
+
+    public function getSourceIconAttribute(): string
+    {
+        return match($this->source) {
+            'meta_ad', 'facebook_ad', 'instagram_ad' => '📘',
+            'entry_popup', 'exit_popup', 'floating_widget' => '🖼️',
+            'lead_form' => '📋',
+            'manual' => '✏️',
+            'import' => '📥',
+            default => '🔵',
+        };
+    }
+
+    public function getPriorityColorAttribute(): string
+    {
+        return match($this->priority) {
+            'hot' => 'red',
+            'warm' => 'orange',
+            'cold' => 'blue',
+            default => 'gray',
+        };
+    }
+
+    public function getFormattedDealValueAttribute(): string
+    {
+        if (!$this->deal_value) return '—';
+        return '₹' . number_format($this->deal_value, 0);
+    }
+
+    public function pendingFollowUp(): ?FollowUp
+    {
+        return $this->followUps()->where('status', 'pending')->first();
+    }
+    
+    /**
+     * Check if a Meta event has already been sent for this lead
+     */
+    public function hasMetaEventSent(string $eventName): bool
+    {
+        $sentEvents = $this->meta_events_sent ?? [];
+        return in_array($eventName, $sentEvents);
+    }
+
+    /**
+     * Record that a Meta event has been sent
+     */
+    public function recordMetaEventSent(string $eventName): void
+    {
+        $sentEvents = $this->meta_events_sent ?? [];
+        if (!in_array($eventName, $sentEvents)) {
+            $sentEvents[] = $eventName;
+            $this->update(['meta_events_sent' => $sentEvents]);
+        }
+    }
+
+    /**
+     * Get all click IDs and browser data for CAPI
+     */
+    public function getMetaTrackingData(): array
+    {
+        $data = [];
+
+        if ($this->fbclid) $data['fbc'] = $this->fbc ?? 'fb.1.' . now()->timestamp . '.' . $this->fbclid;
+        if ($this->fbp) $data['fbp'] = $this->fbp;
+        if ($this->ip_address) $data['client_ip_address'] = $this->ip_address;
+        if ($this->user_agent) $data['client_user_agent'] = $this->user_agent;
+
+        return $data;
+    }
+
+    /**
+     * Get UTM parameters
+     */
+    public function getUtmData(): array
+    {
+        return array_filter([
+            'utm_source' => $this->utm_source,
+            'utm_medium' => $this->utm_medium,
+            'utm_campaign' => $this->utm_campaign,
+            'utm_content' => $this->utm_content,
+            'utm_term' => $this->utm_term,
+        ]);
+}
+}

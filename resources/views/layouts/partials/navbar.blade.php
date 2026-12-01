@@ -1,0 +1,126 @@
+@if(session('impersonating_from'))
+    <div class="bg-yellow-500 text-yellow-900 text-sm py-2 px-4 flex items-center justify-between">
+        <span>🎭 You are impersonating this organization. <strong>Be careful with changes.</strong></span>
+        <a href="{{ route('super.stop-impersonate') }}" class="font-bold underline hover:text-yellow-800">
+            ← Return to Admin Panel
+        </a>
+    </div>
+@endif
+<header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="flex items-center justify-between px-4 lg:px-6 py-3">
+        <!-- Left: Hamburger + Title -->
+        <div class="flex items-center gap-3">
+            <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-gray-500 hover:text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <h1 class="text-lg font-semibold text-gray-800">
+                {{ $title ?? 'Dashboard' }}
+            </h1>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="flex items-center gap-3">
+            <!-- Notifications -->
+            <div x-data="{ open: false }" class="relative">
+                <button @click="open = !open" class="relative text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                    @php $unreadCount = auth()->user()->unreadNotifications()->count(); @endphp
+                    @if($unreadCount > 0)
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-[10px] flex items-center justify-center">
+                            {{ $unreadCount > 9 ? '9+' : $unreadCount }}
+                        </span>
+                    @endif
+                </button>
+
+                <div x-show="open" @click.away="open = false"
+                     x-transition
+                     class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-gray-100 z-50 max-h-96 overflow-y-auto">
+                    <div class="p-3 border-b border-gray-100 flex items-center justify-between">
+                        <h4 class="font-semibold text-gray-800 text-sm">Notifications</h4>
+                        @if($unreadCount > 0)
+                            <form method="POST" action="{{ route('notifications.mark-read') }}">
+                                @csrf
+                                <button class="text-xs text-blue-600 hover:underline">Mark all read</button>
+                            </form>
+                        @endif
+                    </div>
+
+                    @php $notifications = auth()->user()->notifications()->take(20)->get(); @endphp
+
+                    @forelse($notifications as $notification)
+                        @php
+                            $notifUrl = '#';
+                            if (isset($notification->data['lead_id'])) {
+                                $notifUrl = route('leads.show', $notification->data['lead_id']);
+                            } elseif (isset($notification->data['ticket_id'])) {
+                                $notifUrl = route('support.show', $notification->data['ticket_id']);
+                            }
+                        @endphp
+                        <a href="{{ $notifUrl }}"
+                           class="block px-3 py-2.5 hover:bg-gray-50 border-b border-gray-50 {{ $notification->read_at ? '' : 'bg-blue-50' }}">
+                            <div class="flex items-start gap-2">
+                                <span class="text-lg">{{ $notification->data['source_icon'] ?? '🔔' }}</span>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm text-gray-800 truncate">{{ $notification->data['message'] ?? 'New notification' }}</p>
+                                    <p class="text-xs text-gray-400 mt-0.5">{{ $notification->created_at->diffForHumans() }}</p>
+                                </div>
+                                @if(!$notification->read_at)
+                                    <span class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0 mt-1.5"></span>
+                                @endif
+                            </div>
+                        </a>
+                    @empty
+                        <div class="p-6 text-center text-gray-400 text-sm">
+                            <p>No notifications yet</p>
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- User Dropdown -->
+            <div x-data="{ open: false }" class="relative">
+                <button @click="open = !open" class="flex items-center gap-2 text-sm">
+                    <img src="{{ auth()->user()->avatar_url ?? '' }}"
+                         alt="{{ auth()->user()->name ?? '' }}"
+                         class="w-8 h-8 rounded-full object-cover border-2 border-gray-200">
+                    <span class="hidden md:inline text-gray-700 font-medium">
+                        {{ auth()->user()->name ?? 'User' }}
+                    </span>
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+
+                <div x-show="open" @click.away="open = false"
+                     x-transition:enter="transition ease-out duration-100"
+                     x-transition:enter-start="transform opacity-0 scale-95"
+                     x-transition:enter-end="transform opacity-100 scale-100"
+                     x-transition:leave="transition ease-in duration-75"
+                     x-transition:leave-start="transform opacity-100 scale-100"
+                     x-transition:leave-end="transform opacity-0 scale-95"
+                     class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
+                    <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Settings</a>
+                    @if($pwaEligible ?? false)
+                        <button type="button" x-cloak x-show="$store.pwa.canInstall"
+                                @click="open = false; $store.pwa.install()"
+                                class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                            Install app
+                        </button>
+                    @endif
+                    <hr class="my-1">
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

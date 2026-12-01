@@ -1,0 +1,215 @@
+<?php
+
+return [
+    'meta' => [
+        'app_id' => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
+        'verify_token' => env('META_VERIFY_TOKEN'),
+        'api_version' => env('META_API_VERSION') ?: 'v21.0',
+        'base_url' => 'https://graph.facebook.com',
+        // Required when the Meta app uses "Facebook Login for Business".
+        // Without it the OAuth dialog lets the user pick a Page but the
+        // resulting token carries no Page access, so /me/accounts is empty.
+        'login_config_id' => env('META_LOGIN_CONFIG_ID'),
+    ],
+
+    'google_ads' => [
+        // OAuth 2.0 client (Google Cloud Console > APIs & Services > Credentials)
+        'client_id' => env('GOOGLE_ADS_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_ADS_CLIENT_SECRET'),
+        // Google Ads API developer token (Google Ads manager account > API Center)
+        'developer_token' => env('GOOGLE_ADS_DEVELOPER_TOKEN'),
+        // Google Ads API versions sunset roughly 12 months after release; bump when needed.
+        'api_version' => env('GOOGLE_ADS_API_VERSION') ?: 'v22',
+        'base_url' => 'https://googleads.googleapis.com',
+    ],
+
+    'whatsapp' => [
+        'wati_api_key' => env('WATI_API_KEY'),
+        'wati_base_url' => env('WATI_BASE_URL'),
+        'whatify_api_key' => env('WHATIFY_API_KEY'),
+        'whatify_base_url' => env('WHATIFY_BASE_URL', 'https://whatify.in/api/v1/external'),
+        'whatify_otp_template' => env('WHATIFY_OTP_TEMPLATE', 'lead_365_login'),
+        'aisensy_api_key' => env('AISENSY_API_KEY'),
+        'aisensy_project_id' => env('AISENSY_PROJECT_ID'),
+        'aisensy_base_url' => env('AISENSY_BASE_URL', 'https://apis.aisensy.com/project-apis/v1'),
+    ],
+
+    'razorpay' => [
+        'key' => env('RAZORPAY_KEY'),
+        'secret' => env('RAZORPAY_SECRET'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Signup-journey WhatsApp automations (SuperAdmin)
+    |--------------------------------------------------------------------------
+    | Platform-level onboarding drip rules. Messages go out via the platform
+    | Whatify account (whatsapp.whatify_api_key) — see App\Services\SignupAutomationService.
+    */
+    'signup_automation' => [
+        'from_name' => env('APP_NAME', 'Lead365'),
+        'trial_price' => 99,
+
+        'events' => [
+            'signup_completed' => [
+                'label' => 'Signup completed',
+                'description' => 'Payment verified and the organization + admin account were created.',
+                'icon' => '🎉',
+            ],
+            'signup_abandoned' => [
+                'label' => 'Signup abandoned',
+                'description' => 'Step 1 was submitted but the trial was never paid for.',
+                'icon' => '🕗',
+            ],
+            'trial_ending' => [
+                'label' => 'Trial ending soon',
+                'description' => 'The trial expires within the configured number of days.',
+                'icon' => '⏳',
+            ],
+            'trial_expired' => [
+                'label' => 'Trial expired',
+                'description' => 'The trial ended without an upgrade.',
+                'icon' => '⛔',
+            ],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Integrations that can be switched on/off per plan (SuperAdmin > Plans)
+    |--------------------------------------------------------------------------
+    | A plan with no explicit selection (NULL) keeps access to every integration.
+    */
+    'plan_integrations' => [
+        'meta' => ['label' => 'Meta (Facebook & Instagram) + Conversions API', 'icon' => '📘'],
+        'google_ads' => ['label' => 'Google Ads + Offline Conversions', 'icon' => '🔍'],
+        'magicbricks' => ['label' => 'MagicBricks', 'icon' => '🏢'],
+        'justdial' => ['label' => 'JustDial', 'icon' => '📒'],
+        'whatify' => ['label' => 'Whatify (WhatsApp)', 'icon' => '📲'],
+        'aisensy' => ['label' => 'AiSensy (WhatsApp)', 'icon' => '🟢'],
+        'api' => ['label' => 'REST API, API tokens & outgoing webhooks (Zapier / Pabbly)', 'icon' => '📡'],
+    ],
+
+    'plans' => [
+        'free' => [
+            'name' => 'Free',
+            'price' => 0,
+            'leads_limit' => 100,
+            'users_limit' => 1,
+            'forms_limit' => 1,
+            'widgets_limit' => 1,
+            'meta_sync' => 'manual',
+            'whatsapp' => false,
+            'reports' => false,
+        ],
+        'starter' => [
+            'name' => 'Starter',
+            'price' => 799,
+            'leads_limit' => 1000,
+            'users_limit' => 3,
+            'forms_limit' => 5,
+            'widgets_limit' => 5,
+            'meta_sync' => 'realtime',
+            'whatsapp' => true,
+            'reports' => true,
+        ],
+        'pro' => [
+            'name' => 'Pro',
+            'price' => 1999,
+            'leads_limit' => 5000,
+            'users_limit' => 10,
+            'forms_limit' => -1,
+            'widgets_limit' => -1,
+            'meta_sync' => 'realtime',
+            'whatsapp' => true,
+            'reports' => true,
+        ],
+        'business' => [
+            'name' => 'Business',
+            'price' => 4999,
+            'leads_limit' => -1,
+            'users_limit' => 25,
+            'forms_limit' => -1,
+            'widgets_limit' => -1,
+            'meta_sync' => 'realtime',
+            'whatsapp' => true,
+            'reports' => true,
+        ],
+    ],
+
+    'industries' => [
+        'real_estate' => 'Real Estate',
+        'coaching' => 'Coaching / Education',
+        'healthcare' => 'Clinic / Healthcare',
+        'ecommerce' => 'E-Commerce / D2C',
+        'b2b_services' => 'B2B Services',
+        'gym_fitness' => 'Gym / Fitness',
+        'wedding_events' => 'Wedding / Events',
+        'home_services' => 'Home Services',
+        'digital_agency' => 'Digital Agency',
+        'automobile' => 'Automobile',
+        'insurance' => 'Insurance / Finance',
+        'restaurant' => 'Restaurant / Food',
+        'other' => 'Other',
+    ],
+
+    'pipeline_templates' => [
+        'real_estate' => [
+            ['name' => 'New Lead', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Site Visit Scheduled', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Site Visited', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Negotiation', 'color' => '#EC4899', 'position' => 4],
+            ['name' => 'Booking Done', 'color' => '#10B981', 'position' => 5, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 6, 'is_lost' => true],
+        ],
+        'coaching' => [
+            ['name' => 'New Enquiry', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Demo Scheduled', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Demo Done', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Fee Discussion', 'color' => '#EC4899', 'position' => 4],
+            ['name' => 'Enrolled', 'color' => '#10B981', 'position' => 5, 'is_won' => true],
+            ['name' => 'Dropped', 'color' => '#EF4444', 'position' => 6, 'is_lost' => true],
+        ],
+        'healthcare' => [
+            ['name' => 'New Patient Lead', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Appointment Booked', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Visited', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Treatment Started', 'color' => '#10B981', 'position' => 4],
+            ['name' => 'Follow-up', 'color' => '#EC4899', 'position' => 5],
+            ['name' => 'Completed', 'color' => '#10B981', 'position' => 6, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 7, 'is_lost' => true],
+        ],
+        'ecommerce' => [
+            ['name' => 'New Lead', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Contacted', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Interested', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Order Placed', 'color' => '#10B981', 'position' => 4, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 5, 'is_lost' => true],
+        ],
+        'b2b_services' => [
+            ['name' => 'New Lead', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Discovery Call', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Proposal Sent', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Negotiation', 'color' => '#EC4899', 'position' => 4],
+            ['name' => 'Contract Signed', 'color' => '#10B981', 'position' => 5, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 6, 'is_lost' => true],
+        ],
+        'gym_fitness' => [
+            ['name' => 'New Enquiry', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Trial Scheduled', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Trial Done', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Price Discussed', 'color' => '#EC4899', 'position' => 4],
+            ['name' => 'Membership Bought', 'color' => '#10B981', 'position' => 5, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 6, 'is_lost' => true],
+        ],
+        'other' => [
+            ['name' => 'New Lead', 'color' => '#3B82F6', 'position' => 1],
+            ['name' => 'Contacted', 'color' => '#F59E0B', 'position' => 2],
+            ['name' => 'Interested', 'color' => '#8B5CF6', 'position' => 3],
+            ['name' => 'Proposal Sent', 'color' => '#EC4899', 'position' => 4],
+            ['name' => 'Won', 'color' => '#10B981', 'position' => 5, 'is_won' => true],
+            ['name' => 'Lost', 'color' => '#EF4444', 'position' => 6, 'is_lost' => true],
+        ],
+    ],
+];

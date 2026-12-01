@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to the public folder in the URL
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /public/
+    RewriteRule ^public/(.*) /$1 [R=301,L]
+
+    # Silently route all traffic into the public subdirectory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>

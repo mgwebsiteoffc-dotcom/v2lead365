@@ -1,0 +1,118 @@
+<x-app-layout>
+    <x-slot:title>Automations</x-slot:title>
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+            <h2 class="text-xl font-bold text-gray-800">🤖 Automations</h2>
+            <p class="text-gray-500 text-sm">Set up automatic actions when leads meet conditions</p>
+        </div>
+        <a href="{{ route('automations.create') }}" class="btn-primary btn-sm">➕ Create Automation</a>
+    </div>
+
+    @if($automations->isNotEmpty())
+        <div class="space-y-3">
+            @foreach($automations as $automation)
+                <div class="card p-5 hover:shadow-md transition-shadow">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <!-- Status Indicator -->
+                            <div class="mt-0.5">
+                                <div class="w-3 h-3 rounded-full {{ $automation->is_active ? 'bg-green-500 animate-pulse' : 'bg-gray-300' }}"></div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-semibold text-gray-800">{{ $automation->name }}</h3>
+                                    <span class="badge {{ $automation->is_active ? 'badge-green' : 'badge-gray' }} text-xs">
+                                        {{ $automation->is_active ? 'Active' : 'Paused' }}
+                                    </span>
+                                </div>
+                                @if($automation->description)
+                                    <p class="text-sm text-gray-500 mt-0.5">{{ $automation->description }}</p>
+                                @endif
+                                <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-gray-400">
+                                    <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-lg">
+                                        ⚡ {{ $automation->trigger_label }}
+                                    </span>
+                                    <span>→</span>
+                                    @foreach($automation->actions as $action)
+                                        <span class="bg-gray-50 text-gray-600 px-2 py-0.5 rounded-lg">
+                                            {{ match($action['type']) {
+                                                'send_whatsapp' => '💬 WhatsApp',
+                                                'send_whatify_template' => '📲 Whatify Template',
+                                                'send_email' => '📧 Email',
+                                                'add_note' => '📝 Note',
+                                                'change_stage' => '🔄 Change Stage',
+                                                'change_priority' => '🎯 Priority',
+                                                'assign_lead' => '👤 Assign',
+                                                'add_tag' => '🏷️ Tag',
+                                                'create_follow_up' => '📅 Follow-up',
+                                                'send_notification' => '🔔 Notify',
+                                                'webhook' => '🔌 Webhook',
+                                                default => ucfirst($action['type']),
+                                            } }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                                <div class="flex items-center gap-3 mt-1 text-xs text-gray-400">
+                                    <span>🔢 {{ number_format($automation->executions_count) }} runs</span>
+                                    @if($automation->last_executed_at)
+                                        <span>🕐 Last: {{ $automation->last_executed_at->diffForHumans() }}</span>
+                                    @endif
+                                    <a href="{{ route('automations.logs', $automation) }}" class="text-blue-500 hover:underline">📋 Logs</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <a href="{{ route('automations.edit', $automation) }}" class="btn-secondary btn-sm text-xs">Edit</a>
+
+                            <form method="POST" action="{{ route('automations.toggle', $automation) }}">
+                                @csrf @method('PATCH')
+                                <button class="btn-sm text-xs {{ $automation->is_active ? 'text-orange-600 bg-orange-50 border-orange-200' : 'text-green-600 bg-green-50 border-green-200' }} border rounded-xl px-3 py-1.5 font-medium">
+                                    {{ $automation->is_active ? '⏸️ Pause' : '▶️ Activate' }}
+                                </button>
+                            </form>
+
+                            <form method="POST" action="{{ route('automations.destroy', $automation) }}"
+                                  onsubmit="return confirm('Delete this automation?')">
+                                @csrf @method('DELETE')
+                                <button class="text-red-400 hover:text-red-600 p-1.5">🗑️</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="card p-12 text-center">
+            <div class="text-5xl mb-4">🤖</div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">No Automations Yet</h3>
+            <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
+                Create automations to save time — auto-reply to leads, assign agents, send follow-ups, and more!
+            </p>
+            <a href="{{ route('automations.create') }}" class="btn-primary">➕ Create First Automation</a>
+        </div>
+    @endif
+
+    <!-- How It Works -->
+    <div class="card p-6 mt-6">
+        <h3 class="font-semibold text-gray-800 mb-3">💡 How Automations Work</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-blue-50 rounded-xl p-4">
+                <div class="text-2xl mb-2">⚡</div>
+                <h4 class="font-semibold text-blue-800 mb-1">1. Choose Trigger</h4>
+                <p class="text-blue-600 text-xs">When something happens (new lead, stage change, no contact, etc.)</p>
+            </div>
+            <div class="bg-purple-50 rounded-xl p-4">
+                <div class="text-2xl mb-2">🔍</div>
+                <h4 class="font-semibold text-purple-800 mb-1">2. Set Conditions</h4>
+                <p class="text-purple-600 text-xs">Only run if lead matches certain criteria (optional)</p>
+            </div>
+            <div class="bg-green-50 rounded-xl p-4">
+                <div class="text-2xl mb-2">✅</div>
+                <h4 class="font-semibold text-green-800 mb-1">3. Execute Actions</h4>
+                <p class="text-green-600 text-xs">Automatically send WhatsApp, assign agent, change stage, etc.</p>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

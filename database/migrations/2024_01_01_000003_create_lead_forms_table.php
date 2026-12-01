@@ -1,0 +1,39 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('lead_forms', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('organization_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->string('slug')->unique();
+            $table->string('title')->nullable();
+            $table->text('description')->nullable();
+            $table->json('fields');
+            $table->json('settings')->nullable();
+            $table->string('submit_button_text')->default('Submit');
+            $table->string('thank_you_message')->nullable();
+            $table->string('redirect_url')->nullable();
+            $table->string('background_color')->default('#FFFFFF');
+            $table->string('button_color')->default('#3B82F6');
+            $table->string('text_color')->default('#1F2937');
+            $table->boolean('is_active')->default(true);
+            $table->integer('submissions_count')->default(0);
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->index(['organization_id', 'is_active']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('lead_forms');
+    }
+};
