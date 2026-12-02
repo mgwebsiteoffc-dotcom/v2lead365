@@ -38,6 +38,11 @@
                 <a href="{{ route('leads.index', ['source' => 'whatsapp']) }}" class="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
                     View WhatsApp leads <span class="ml-2" aria-hidden="true">→</span>
                 </a>
+                @if (Route::has('whatsapp-ads.create'))
+                    <a href="{{ route('whatsapp-ads.create') }}" class="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
+                        <x-icon name="megaphone" class="mr-2 h-4 w-4" /> Run a WhatsApp ad
+                    </a>
+                @endif
             </div>
         </div>
 
