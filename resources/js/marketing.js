@@ -2,6 +2,8 @@
 // Every selector is guarded so this file is safe to load on any page, even ones
 // that only render a subset of the marketing sections (e.g. no feature tabs).
 
+document.documentElement.classList.add('ld-js');
+
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 

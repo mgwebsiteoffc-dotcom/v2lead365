@@ -1,12 +1,12 @@
 @php
     $resourceLinks = [
-        ['label' => 'Blog & sales insights', 'url' => route('blog.index')],
-        ['label' => 'Product updates', 'url' => route('website.help') . '#product-updates'],
+        ['label' => 'WhatsApp workflows', 'url' => route('website.whatsapp-automations.index')],
+        ['label' => 'Free tools', 'url' => route('website.free-tools.index')],
         ['label' => 'Help center', 'url' => route('website.help')],
+        ['label' => 'Blog & sales insights', 'url' => route('blog.index')],
     ];
     $companyLinks = [
         ['label' => 'About Lead365', 'url' => route('website.about')],
-        ['label' => 'Client stories', 'url' => route('website.reviews')],
         ['label' => 'Careers', 'url' => route('website.careers')],
         ['label' => 'Contact', 'url' => route('website.contact')],
         ['label' => 'Cities', 'url' => route('website.cities')],
@@ -17,33 +17,20 @@
     <header class="ld-header" id="ldHeader">
         <div class="ld-nav-wrap">
             <a class="ld-brand" href="{{ route('website.home') }}" aria-label="Lead365 home">
-                <img src="{{ asset('images/logo.png') }}" alt="Lead365" width="176" height="48">
+                <img src="{{ asset(request()->routeIs('website.home') ? 'images/logo-white.png' : 'images/logo.png') }}" alt="Lead365" width="176" height="48">
             </a>
 
             <nav class="ld-main-nav" aria-label="Main navigation">
-                <a class="ld-nav-link {{ request()->routeIs('website.features') ? 'is-active' : '' }}" href="{{ route('website.features') }}">Platform</a>
+                <a class="ld-nav-link {{ request()->routeIs('website.features') ? 'is-active' : '' }}" href="{{ route('website.features') }}">Product</a>
                 <a class="ld-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry') ? 'is-active' : '' }}" href="{{ route('website.use-cases') }}">Solutions</a>
-                <a class="ld-nav-link {{ request()->routeIs('website.whatsapp-automations.*') ? 'is-active' : '' }}" href="{{ route('website.whatsapp-automations.index') }}">WhatsApp</a>
-                <a class="ld-nav-link {{ request()->routeIs('website.free-tools.*') ? 'is-active' : '' }}" href="{{ route('website.free-tools.index') }}">Free tools</a>
+                <a class="ld-nav-link {{ request()->routeIs('website.reviews') ? 'is-active' : '' }}" href="{{ route('website.reviews') }}">Customers</a>
                 <a class="ld-nav-link {{ request()->routeIs('website.pricing') ? 'is-active' : '' }}" href="{{ route('website.pricing') }}">Pricing</a>
-
                 <details class="ld-nav-dropdown">
-                    <summary class="ld-nav-link {{ request()->routeIs('blog.*', 'website.help') ? 'is-active' : '' }}">
+                    <summary class="ld-nav-link {{ request()->routeIs('website.free-tools.*', 'website.whatsapp-automations.*', 'website.help', 'blog.*') ? 'is-active' : '' }}">
                         Resources <span class="ld-chevron" aria-hidden="true"></span>
                     </summary>
                     <div class="ld-nav-popover">
                         @foreach($resourceLinks as $item)
-                            <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
-                        @endforeach
-                    </div>
-                </details>
-
-                <details class="ld-nav-dropdown">
-                    <summary class="ld-nav-link {{ request()->routeIs('website.about', 'website.reviews', 'website.careers', 'website.contact') ? 'is-active' : '' }}">
-                        Company <span class="ld-chevron" aria-hidden="true"></span>
-                    </summary>
-                    <div class="ld-nav-popover">
-                        @foreach($companyLinks as $item)
                             <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
                         @endforeach
                     </div>
@@ -61,10 +48,9 @@
                 <details class="ld-mobile-nav">
                     <summary aria-label="Toggle navigation menu"><span class="ld-menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
                     <nav class="ld-mobile-panel" aria-label="Mobile navigation">
-                        <a href="{{ route('website.features') }}">Platform</a>
+                        <a href="{{ route('website.features') }}">Product</a>
                         <a href="{{ route('website.use-cases') }}">Solutions</a>
-                        <a href="{{ route('website.whatsapp-automations.index') }}">WhatsApp</a>
-                        <a href="{{ route('website.free-tools.index') }}">Free tools</a>
+                        <a href="{{ route('website.reviews') }}">Customers</a>
                         <a href="{{ route('website.pricing') }}">Pricing</a>
                         <div class="ld-mobile-divider"></div>
                         <span class="ld-mobile-label">Resources</span>
