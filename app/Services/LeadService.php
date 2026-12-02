@@ -320,6 +320,34 @@ class LeadService
                 if ($newStage && $newStage->is_lost && !empty($data['lost_reason'])) {
                     $lead->update(['lost_reason' => $data['lost_reason']]);
                 }
+
+                // Fire "Lead stage changed" automations (pipeline drag & drop, stage API,
+                // lead edit) — once the change is committed so actions see the new stage.
+                if ($this->automationService) {
+                    $automationService = $this->automationService;
+                    $changedLead = $lead;
+                    $newStageId = (int) $data['pipeline_stage_id'];
+                    $previousStageId = $oldStageId !== null ? (int) $oldStageId : null;
+                    $isWon = (bool) ($newStage->is_won ?? false);
+                    $isLost = (bool) ($newStage->is_lost ?? false);
+
+                    DB::afterCommit(static function () use ($automationService, $changedLead, $previousStageId, $newStageId, $isWon, $isLost): void {
+                        try {
+                            $automationService->runTrigger('lead_stage_changed', $changedLead->fresh(), [
+                                'old_stage_id' => $previousStageId,
+                                'new_stage_id' => $newStageId,
+                                'new_stage_is_won' => $isWon,
+                                'new_stage_is_lost' => $isLost,
+                            ]);
+                        } catch (\Throwable $e) {
+                            Log::error('lead_stage_changed automation failed', [
+                                'lead_id' => $changedLead->id,
+                                'new_stage_id' => $newStageId,
+                                'exception' => get_class($e) . ': ' . $e->getMessage(),
+                            ]);
+                        }
+                    });
+                }
             }
 
             return $lead->fresh();

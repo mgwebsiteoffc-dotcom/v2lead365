@@ -52,6 +52,9 @@
                         <x-icon name="whatsapp" class="mr-2 h-4 w-4" /> Embedded Signup
                     </a>
                 @endif
+                <a href="{{ route('whatsapp-business.manual') }}" class="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50" title="Add with the phone number id + WABA id from Meta Business Suite">
+                    <x-icon name="plus" class="mr-2 h-4 w-4" /> Add manually
+                </a>
             </div>
         </div>
 
@@ -102,7 +105,7 @@
         @if (! $hasPage)
             <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 text-sm text-blue-900">
                 <p class="font-semibold">Connect your Facebook Page first</p>
-                <p class="mt-1">Your WhatsApp Business number is found through the same Facebook login as the Page. After the Page is connected, Lead365 links the number automatically.</p>
+                <p class="mt-1">Your WhatsApp Business number is found through the same Facebook login as the Page. After the Page is connected, Lead365 links the number automatically. No Page yet? <a href="{{ route('whatsapp-business.manual') }}" class="font-semibold underline">Add the number manually</a> with its ids from Meta Business Suite{{ $embedded['enabled'] ? ' or use Embedded Signup' : '' }}.</p>
                 <a href="{{ $connectUrl }}" class="mt-3 inline-block rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Connect Facebook Page</a>
             </div>
         @elseif ($scopes['missing'] !== [] && ! $whatsappScopesRequested)
@@ -228,6 +231,9 @@
                                                         <button type="submit" class="rounded-lg border border-blue-200 px-2 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-50" title="Use for click-to-WhatsApp ads and tracked links">Make primary</button>
                                                     </form>
                                                 @endunless
+                                                @if (!empty($account->access_token) && $account->phone_number_id)
+                                                    <a href="{{ route('whatsapp-business.profile', $account) }}" class="rounded-lg border border-gray-200 px-2 py-1 text-xs font-semibold text-gray-600 hover:bg-gray-50" title="Name, address, websites customers see">Profile</a>
+                                                @endif
                                                 <form method="post" action="{{ route('whatsapp-business.disconnect', $account) }}" onsubmit="return confirm('Disconnect this WhatsApp number from Lead365? Meta keeps the number itself.');">
                                                     @csrf
                                                     <button type="submit" class="rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600" title="Disconnect" aria-label="Disconnect"><x-icon name="x" class="h-4 w-4" /></button>

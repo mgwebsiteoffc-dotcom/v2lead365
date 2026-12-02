@@ -266,6 +266,11 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/whatsapp/business/{account}/retry', [WhatsappBusinessController::class, 'retry'])->name('whatsapp-business.retry');
         Route::post('/whatsapp/business/{account}/primary', [WhatsappBusinessController::class, 'primary'])->name('whatsapp-business.primary');
         Route::post('/whatsapp/business/{account}/disconnect', [WhatsappBusinessController::class, 'disconnect'])->name('whatsapp-business.disconnect');
+        // Manual connect (ids from Meta Business Suite → WhatsApp Manager) + business profile
+        Route::get('/whatsapp/business/manual', [WhatsappBusinessController::class, 'manual'])->name('whatsapp-business.manual');
+        Route::post('/whatsapp/business/manual', [WhatsappBusinessController::class, 'storeManual'])->name('whatsapp-business.store-manual');
+        Route::get('/whatsapp/business/{account}/profile', [WhatsappBusinessController::class, 'profile'])->name('whatsapp-business.profile');
+        Route::post('/whatsapp/business/{account}/profile', [WhatsappBusinessController::class, 'updateProfile'])->name('whatsapp-business.profile.update');
     });
 
     // Follow-ups

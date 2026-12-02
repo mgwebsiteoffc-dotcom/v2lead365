@@ -7,6 +7,7 @@ use App\Services\WhatsappBusinessService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /**
@@ -177,6 +178,130 @@ class WhatsappBusinessController extends Controller
             $account->status === 'connected'
                 ? "WhatsApp number {$label} connected — registered for the Cloud API and subscribed to webhooks."
                 : "WhatsApp number {$label} added, but Meta has not confirmed " . $this->missingSteps($account) . '. Press "Retry setup" in a minute.'
+        );
+    }
+
+    /* ===================================================================
+     |  Manual connect + business profile (replaces the legacy
+     |  whatsapp.accounts.* controller, which does not run on this codebase)
+     |===================================================================*/
+
+    /** Meta's accepted business verticals (whatsapp_business_profile.vertical). */
+    private const VERTICALS = [
+        'Other' => 'Other', 'Automotive' => 'Automotive', 'Beauty, Spa and Salon' => 'Beauty, Spa and Salon',
+        'Clothing and Apparel' => 'Clothing and Apparel', 'Education' => 'Education', 'Entertainment' => 'Entertainment',
+        'Event Planning and Service' => 'Event Planning and Service', 'Finance and Banking' => 'Finance and Banking',
+        'Food and Grocery' => 'Food and Grocery', 'Public Service' => 'Public Service', 'Hotel and Lodging' => 'Hotel and Lodging',
+        'Medical and Health' => 'Medical and Health', 'Non-profit' => 'Non-profit', 'Professional Services' => 'Professional Services',
+        'Shopping and Retail' => 'Shopping and Retail', 'Travel and Transportation' => 'Travel and Transportation', 'Restaurant' => 'Restaurant',
+    ];
+
+    public function manual(): View
+    {
+        return view('whatsapp.business.manual', [
+            'hasPageToken' => (bool) $this->whatsapp->getActiveIntegration($this->organizationId()),
+            'indexUrl' => route('whatsapp-business.index'),
+            'signupUrl' => route('whatsapp-business.embedded-signup'),
+            'embeddedEnabled' => $this->embeddedSignupConfig()['enabled'],
+        ]);
+    }
+
+    /** Connect from ids copied out of Meta Business Suite → WhatsApp Manager. */
+    public function storeManual(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'phone_number' => ['required', 'string', 'max:24'],
+            'phone_number_id' => ['required', 'string', 'max:60', 'regex:/^\d+$/'],
+            'waba_id' => ['required', 'string', 'max:60', 'regex:/^\d+$/'],
+            'display_name' => ['nullable', 'string', 'max:120'],
+            'access_token' => ['nullable', 'string', 'min:20', 'max:2000'],
+        ], [
+            'phone_number_id.regex' => 'The phone number id is a number (Meta Business Suite → WhatsApp Manager → Phone numbers).',
+            'waba_id.regex' => 'The WhatsApp Business account id is a number (WhatsApp Manager → Account info).',
+            'access_token.min' => 'That token looks too short — paste the full access token.',
+        ]);
+
+        $digits = preg_replace('/\D+/', '', $data['phone_number']) ?? '';
+        if (strlen($digits) < 8) {
+            return back()->withErrors(['phone_number' => 'Enter the number with its country code, e.g. +91 98765 43210.'])->withInput();
+        }
+
+        try {
+            $account = $this->whatsapp->manuallyConnect(
+                $request->user(),
+                '+' . $digits,
+                $data['phone_number_id'],
+                $data['waba_id'],
+                (string) ($data['display_name'] ?? ''),
+                $data['access_token'] ?? null,
+            );
+        } catch (\Throwable $e) {
+            return back()->withErrors(['access_token' => $e->getMessage()])->withInput();
+        }
+
+        $primary = $this->whatsapp->primaryAccount($this->organizationId());
+        if (!$primary || empty($primary->settings['is_primary'] ?? null)) {
+            $this->whatsapp->setPrimary($account);
+        }
+
+        $label = $this->label($account);
+
+        return redirect()->route('whatsapp-business.index')->with(
+            $account->status === 'connected' ? 'success' : 'warning',
+            $account->status === 'connected'
+                ? "WhatsApp number {$label} connected — registered for the Cloud API and subscribed to webhooks."
+                : "WhatsApp number {$label} added, but Meta has not confirmed " . $this->missingSteps($account) . '. Check the ids and that the token has whatsapp_business_management, then press "Retry setup".'
+        );
+    }
+
+    public function profile(WhatsappAccount $account): View
+    {
+        $this->authorizeAccount($account);
+
+        $token = (string) $account->access_token;
+        $profile = $token !== '' && $account->phone_number_id
+            ? $this->whatsapp->businessProfile($token, (string) $account->phone_number_id)
+            : null;
+
+        return view('whatsapp.business.profile', [
+            'account' => $account,
+            'label' => $this->label($account),
+            'profile' => $profile,
+            'verticals' => array_keys(self::VERTICALS),
+            'indexUrl' => route('whatsapp-business.index'),
+        ]);
+    }
+
+    public function updateProfile(Request $request, WhatsappAccount $account): RedirectResponse
+    {
+        $this->authorizeAccount($account);
+        abort_unless((string) $account->access_token !== '' && $account->phone_number_id, 404);
+
+        $data = $request->validate([
+            'address' => ['nullable', 'string', 'max:256'],
+            'description' => ['nullable', 'string', 'max:512'],
+            'email' => ['nullable', 'email', 'max:128'],
+            'vertical' => ['nullable', 'string', Rule::in(array_keys(self::VERTICALS))],
+            'websites' => ['nullable', 'array', 'max:2'],
+            'websites.*' => ['nullable', 'url', 'max:256'],
+        ], [
+            'websites.*.url' => 'Website addresses must start with http:// or https://.',
+            'vertical.in' => 'Pick one of Meta\'s business categories.',
+        ]);
+
+        $result = $this->whatsapp->updateBusinessProfile((string) $account->access_token, (string) $account->phone_number_id, [
+            'address' => (string) ($data['address'] ?? ''),
+            'description' => (string) ($data['description'] ?? ''),
+            'email' => (string) ($data['email'] ?? ''),
+            'vertical' => (string) ($data['vertical'] ?? ''),
+            'websites' => array_values(array_map('strval', array_filter($data['websites'] ?? []))),
+        ]);
+
+        return back()->with(
+            $result['success'] ? 'success' : 'error',
+            $result['success']
+                ? 'WhatsApp business profile updated — it shows in customers\' chats within a few minutes.'
+                : 'Meta rejected the profile update: ' . $result['error']
         );
     }
 

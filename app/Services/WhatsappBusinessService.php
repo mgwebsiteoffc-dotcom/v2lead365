@@ -6,6 +6,7 @@ use App\Models\Business;
 use App\Models\User;
 use App\Models\WhatsappAccount;
 use Illuminate\Support\Str;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -459,6 +460,127 @@ class WhatsappBusinessService extends MetaService
         unset($settings['is_primary'], $settings['webhook_subscribed'], $settings['cloud_api_registered']);
 
         $account->update(['status' => 'disconnected', 'settings' => $settings]);
+    }
+
+    /**
+     * Connect a number from credentials the admin already has (Meta Business
+     * Suite → WhatsApp Manager: phone number id + WABA id), using a token
+     * pasted in or the one stored from the Facebook Page login.
+     */
+    public function manuallyConnect(User $user, string $phoneNumber, string $phoneNumberId, string $wabaId, string $displayName, ?string $token): WhatsappAccount
+    {
+        $token = trim((string) $token) ?: $this->storedUserToken($user);
+
+        if (!$token) {
+            throw new RuntimeException('Paste a Facebook access token with whatsapp_business_management (System User token from Business Settings → System Users), or connect a Facebook Page first so the stored login token can be used.');
+        }
+
+        // Best effort: pull the real profile so the row carries name / quality / limit.
+        $details = $this->numberDetails($token, $wabaId, $phoneNumberId) ?? [];
+
+        $number = [
+            'waba_id' => $wabaId,
+            'waba_name' => (string) ($details['waba_name'] ?? ''),
+            'business_id' => (string) ($details['business_id'] ?? ''),
+            'business_name' => (string) ($details['business_name'] ?? ''),
+            'phone_number_id' => $phoneNumberId,
+            'phone_number' => $this->digits($phoneNumber) ?: (string) ($details['phone_number'] ?? ''),
+            'display_phone_number' => (string) ($details['display_phone_number'] ?? ''),
+            'verified_name' => trim($displayName) !== '' ? trim($displayName) : (string) ($details['verified_name'] ?? ''),
+            'quality_rating' => (string) ($details['quality_rating'] ?? ''),
+            'status' => (string) ($details['status'] ?? ''),
+            'code_verification_status' => (string) ($details['code_verification_status'] ?? ''),
+            'messaging_limit' => (string) ($details['messaging_limit'] ?? ''),
+        ];
+
+        return $this->saveNumber($user, $token, $number, [], 2);
+    }
+
+    /** User token stored from the most recently connected Facebook Page (may lack WhatsApp scopes). */
+    protected function storedUserToken(User $user): ?string
+    {
+        $organizationId = $user->organization_id ? (int) $user->organization_id : null;
+        $integration = $organizationId ? $this->getActiveIntegration($organizationId) : null;
+
+        return $integration ? $this->getUserAccessToken($integration) : null;
+    }
+
+    /**
+     * WhatsApp business profile of a number (what customers see above the chat).
+     *
+     * @return array{name: string, phone: string, about: string, address: string, description: string, email: string, vertical: string, websites: string[], picture: ?string, messaging_limit: ?string, quality: ?string}
+     */
+    public function businessProfile(string $token, string $phoneNumberId): array
+    {
+        $profile = [
+            'name' => '', 'phone' => '', 'about' => '', 'address' => '', 'description' => '', 'email' => '',
+            'vertical' => '', 'websites' => [], 'picture' => null, 'messaging_limit' => null, 'quality' => null,
+        ];
+
+        try {
+            $response = $this->graph('get', "{$phoneNumberId}/whatsapp_business_profile", [
+                'access_token' => $token,
+                'fields' => 'about,address,description,email,vertical,websites,profile_picture_url,messaging_limit,quality_rating',
+            ], ['op' => 'waba_business_profile', 'phone_number_id' => $phoneNumberId]);
+
+            $data = $response->successful() && is_array($response->json()) ? $response->json() : [];
+
+            foreach (['about', 'address', 'description', 'email', 'vertical'] as $field) {
+                if (isset($data[$field]) && is_string($data[$field])) {
+                    $profile[$field] = $data[$field];
+                }
+            }
+
+            $profile['websites'] = array_values(array_filter((array) ($data['websites'] ?? []), fn ($site) => is_string($site) && $site !== ''));
+            $profile['picture'] = is_string($data['profile_picture_url'] ?? null) ? $data['profile_picture_url'] : null;
+            $profile['messaging_limit'] = isset($data['messaging_limit']) ? (string) $data['messaging_limit'] : null;
+            $profile['quality'] = isset($data['quality_rating']) ? (string) $data['quality_rating'] : null;
+
+            $number = $this->graph('get', $phoneNumberId, [
+                'access_token' => $token,
+                'fields' => 'display_phone_number,verified_name',
+            ], ['op' => 'waba_phone_details', 'phone_number_id' => $phoneNumberId]);
+
+            if ($number->successful()) {
+                $profile['phone'] = (string) ($number->json('display_phone_number') ?? '');
+                $profile['name'] = (string) ($number->json('verified_name') ?? '');
+            }
+        } catch (Throwable $e) {
+            $this->log('warning', 'Business profile read failed', ['phone_number_id' => $phoneNumberId, 'exception' => $e->getMessage()]);
+        }
+
+        return $profile;
+    }
+
+    /**
+     * Update the WhatsApp business profile. Meta allows up to 2 websites; the
+     * vertical must be one of its fixed values.
+     *
+     * @return array{success: bool, error: ?string}
+     */
+    public function updateBusinessProfile(string $token, string $phoneNumberId, array $fields): array
+    {
+        $params = ['messaging_product' => 'whatsapp'];
+        foreach (['address', 'description', 'email', 'vertical'] as $field) {
+            if (array_key_exists($field, $fields)) {
+                $params[$field] = trim((string) $fields[$field]);
+            }
+        }
+        if (isset($fields['websites'])) {
+            $sites = array_values(array_filter(array_map('trim', (array) $fields['websites']), fn ($site) => $site !== ''));
+            $params['websites'] = array_slice($sites, 0, 2);
+        }
+
+        try {
+            $response = $this->graph('post', "{$phoneNumberId}/whatsapp_business_profile", $params + ['access_token' => $token], ['op' => 'waba_business_profile_update', 'phone_number_id' => $phoneNumberId]);
+        } catch (Throwable $e) {
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+
+        $body = $response->json();
+        $ok = $response->successful() && !isset($body['error']);
+
+        return ['success' => $ok, 'error' => $ok ? null : $this->graphError(is_array($body) ? $body : [])];
     }
 
     /* ===================================================================
