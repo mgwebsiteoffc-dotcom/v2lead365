@@ -3116,3 +3116,39 @@ body.ld-blog-body .ld-site .ld-footer .city-chips a:hover{background:#b69dff;col
 .ld-site .ld-footer .fcol.fcol-cta{display:flex;flex-direction:column;align-items:flex-start;}
 .ld-site .ld-footer .fcol.fcol-cta .footer-cta-link{width:auto;max-width:100%;white-space:nowrap;padding:0 18px;min-height:38px;}
 @media(max-width:760px){.ld-site .ld-footer .foot-startup-badges{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* =====================================================================
+   Shared page grid — header, page content and footer use ONE gutter
+   (--ld-gutter mirrors the navbar) inside ONE 1440px box, so every left
+   and right edge lines up at every breakpoint.
+   ===================================================================== */
+.ld-site{--ld-gutter:clamp(18px,3.2vw,48px);}
+.ld-site .ld-nav-wrap,
+.ld-site .shell,
+.l365-home .l365-hero-layout,
+.ld-marketing-body .ld-site .hero,
+.ld-site .ld-footer .foot-cta,
+.ld-site .ld-footer .foot,
+.ld-site .ld-footer .foot-cities,
+.ld-site .ld-footer .foot-bottom{padding-inline:var(--ld-gutter);}
+/* Footer rows were still capped at 1200px by the legacy base rules */
+.ld-site .ld-footer .foot,
+.ld-site .ld-footer .foot-cities,
+.ld-site .ld-footer .foot-bottom{max-width:none;}
+/* .page-hero carries its own side padding; the .shell inside now owns the gutter */
+.ld-marketing-body .ld-site .page-hero{padding-inline:0;}
+/* Breadcrumb bar sits directly under the in-flow (sticky) header — no dead band */
+.ld-marketing-body .ld-site .ld-crumbs{padding:22px 0 12px;}
+@media(max-width:760px){.ld-marketing-body .ld-site .ld-crumbs{padding:18px 0 10px;}}
+@media(min-width:1101px){.ld-site{--ld-gutter:40px;}}
+@media(max-width:680px){.ld-site{--ld-gutter:17px;}}
+
+/* Industry (Solutions) hero: full shared grid instead of a narrower inline box */
+.ld-marketing-body .ld-site .industry-hero{padding-top:132px;padding-inline:0;text-align:left;}
+.industry-hero-grid{width:min(100%,1440px);margin:0 auto;padding-inline:var(--ld-gutter);display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;text-align:left;}
+.industry-hero-grid .info-grid{grid-template-columns:1fr 1fr;}
+@media(max-width:900px){
+  .ld-marketing-body .ld-site .industry-hero{padding-top:100px;}
+  .industry-hero-grid{grid-template-columns:1fr;gap:34px;}
+}
+@media(max-width:640px){.industry-hero-grid .info-grid{grid-template-columns:1fr;}}

@@ -6,8 +6,8 @@
     :breadcrumbs="$breadcrumbs">
 
     <div class="ld-site">
-        <section class="hero" style="padding-top:150px">
-            <div class="shell" style="max-width:1100px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;text-align:left">
+        <section class="hero industry-hero">
+            <div class="industry-hero-grid">
                 <div>
                     <span class="eyebrow">{{ $industry['label'] }}</span>
                     <h1 style="text-align:left;margin:18px 0 0;max-width:none">{{ $industry['hero'] }}</h1>
@@ -17,7 +17,7 @@
                         <a class="btn btn-ghost" href="{{ route('website.industries') }}">See all industries</a>
                     </div>
                 </div>
-                <div class="info-grid" style="grid-template-columns:1fr 1fr">
+                <div class="info-grid">
                     @foreach($industry['features'] as $feature)
                         <div class="info-card reveal">
                             <h3>{{ $feature['title'] }}</h3>
