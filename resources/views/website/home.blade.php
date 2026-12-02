@@ -63,7 +63,7 @@
                 <div class="l365-hero-copy reveal in">
                     <span class="l365-eyebrow"><i></i> Simple, affordable CRM for Indian SMBs &amp; MSMEs</span>
                     <h1 id="l365-hero-title">Stop losing leads. <span>Start closing them.</span></h1>
-                    <p class="l365-hero-lede">Lead365 brings Meta ads, WhatsApp and website leads into one shared pipeline, so a small team always knows who owns each lead and what to do next. Set up in about 30 minutes. No credit card needed.</p>
+                    <p class="l365-hero-lede">Lead365 is a simple CRM that brings Meta ads, WhatsApp and website leads into one shared pipeline, so a small team always knows who owns each lead and what to do next. Set up in about 30 minutes. No credit card needed.</p>
                     <div class="l365-hero-actions">
                         <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="arrow-up-right" :size="15"/></a>
                         <a class="l365-button l365-button-secondary" href="{{ route('website.contact') }}"><span class="l365-play" aria-hidden="true"><x-icon name="play" :size="9"/></span> Schedule a demo</a>

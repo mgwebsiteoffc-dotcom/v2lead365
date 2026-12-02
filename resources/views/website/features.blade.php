@@ -1,5 +1,5 @@
 <x-website-layout
-    title="Lead365 CRM Features"
+    title="Lead365 CRM Features | Meta Lead Ads, WhatsApp & Pipeline"
     meta-description="Explore Lead365 CRM features for Indian SMBs and MSMEs: Meta Lead Ads sync, website popups and widgets, lead form builder, visual pipeline, automation workflows and Conversions API. Each feature explained step by step."
     meta-keywords="Lead365 features, CRM for SMB India, MSME CRM, Meta lead ads CRM, website popup lead capture, lead form builder, visual pipeline, WhatsApp automation, Conversions API"
     :schemas="$schemas"
@@ -18,7 +18,7 @@
             </div>
         </section>
 
-        <section class="features feature-index" style="padding-top:0">
+        <section class="features feature-index" id="platform-features" style="padding-top:0">
             <div class="shell">
                 <div class="feature-card-grid">
                     @foreach($features as $slug => $feature)

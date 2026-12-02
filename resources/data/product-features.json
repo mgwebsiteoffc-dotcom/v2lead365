@@ -5,7 +5,7 @@
         "icon": "facebook",
         "hero_title": "Every Meta lead reaches your pipeline in seconds.",
         "hero_subtitle": "Connect your Facebook Page once. Leads from Facebook and Instagram instant forms arrive in Lead365 in real time, tagged with the campaign they came from, ready for your team to call back.",
-        "meta_description": "Lead365 syncs Facebook and Instagram lead ads into your CRM in real time with webhooks. Auto-tag leads by campaign, detect duplicates and call back while buyers are still interested.",
+        "meta_description": "Lead365 syncs Facebook and Instagram lead ads into your CRM in real time. Auto-tag by campaign, spot duplicates and call back while buyers are still interested.",
         "meta_keywords": "Meta lead ads CRM, Facebook lead ads integration India, Instagram lead sync, real-time lead webhook, Lead365",
         "summary": "Meta Lead Ads integration connects your Facebook Page to Lead365 so every lead submitted through a Facebook or Instagram instant form is delivered to your pipeline by webhook, within seconds. Each lead keeps its campaign, ad set and form answers, so your team knows what the customer asked about before dialling.",
         "bullets": [
@@ -16,32 +16,76 @@
             "All form answers captured on the lead record"
         ],
         "process": [
-            {"icon": "megaphone", "title": "Your ad runs", "desc": "A customer sees your Facebook or Instagram lead ad and taps the call to action."},
-            {"icon": "form", "title": "Lead submits the form", "desc": "Name, phone and custom answers are captured without leaving the app."},
-            {"icon": "sync", "title": "Lead365 receives it", "desc": "A webhook delivers the lead in real time, tagged with campaign and ad set."},
-            {"icon": "users", "title": "Your team calls back", "desc": "The lead lands in the pipeline with an owner and a follow-up due."}
+            {
+                "icon": "megaphone",
+                "title": "Your ad runs",
+                "desc": "A customer sees your Facebook or Instagram lead ad and taps the call to action."
+            },
+            {
+                "icon": "form",
+                "title": "Lead submits the form",
+                "desc": "Name, phone and custom answers are captured without leaving the app."
+            },
+            {
+                "icon": "sync",
+                "title": "Lead365 receives it",
+                "desc": "A webhook delivers the lead in real time, tagged with campaign and ad set."
+            },
+            {
+                "icon": "users",
+                "title": "Your team calls back",
+                "desc": "The lead lands in the pipeline with an owner and a follow-up due."
+            }
         ],
         "outcomes": [
-            {"big": "Seconds", "text": "between a form submission and the lead appearing in your pipeline, instead of an evening CSV download."},
-            {"big": "1 view", "text": "of every campaign, so your team knows which ads bring real conversations."},
-            {"big": "0 copies", "text": "No more copy-pasting leads from Ads Manager into a spreadsheet."}
+            {
+                "big": "Seconds",
+                "text": "between a form submission and the lead appearing in your pipeline, instead of an evening CSV download."
+            },
+            {
+                "big": "1 view",
+                "text": "of every campaign, so your team knows which ads bring real conversations."
+            },
+            {
+                "big": "0 copies",
+                "text": "No more copy-pasting leads from Ads Manager into a spreadsheet."
+            }
         ],
         "faqs": [
-            {"q": "How does Lead365 get leads from Facebook lead ads?", "a": "Lead365 subscribes to the leadgen events of the Facebook Pages you connect. When someone submits an instant form, Meta sends the lead to Lead365 by webhook and it appears in your pipeline in real time."},
-            {"q": "Does it work with Instagram lead ads?", "a": "Yes. Instagram lead ads that use instant forms are delivered through the same Meta webhook as Facebook leads and show up with the campaign and ad set attached."},
-            {"q": "Do I need a developer to connect my Facebook Page?", "a": "No. Connect your Page from the Meta settings inside Lead365, choose the forms to sync, and leads start flowing. The help center walks you through each step."},
-            {"q": "What happens when the same person submits two forms?", "a": "Lead365 checks incoming leads against existing records by phone and email and flags duplicates, so your team does not call the same customer twice."},
-            {"q": "Can I see which campaign a lead came from?", "a": "Yes. Campaign name, ad set and form answers are stored on the lead record, so the source stays attached through the whole pipeline and in reports."}
+            {
+                "q": "How does Lead365 get leads from Facebook lead ads?",
+                "a": "Lead365 subscribes to the leadgen events of the Facebook Pages you connect. When someone submits an instant form, Meta sends the lead to Lead365 by webhook and it appears in your pipeline in real time."
+            },
+            {
+                "q": "Does it work with Instagram lead ads?",
+                "a": "Yes. Instagram lead ads that use instant forms are delivered through the same Meta webhook as Facebook leads and show up with the campaign and ad set attached."
+            },
+            {
+                "q": "Do I need a developer to connect my Facebook Page?",
+                "a": "No. Connect your Page from the Meta settings inside Lead365, choose the forms to sync, and leads start flowing. The help center walks you through each step."
+            },
+            {
+                "q": "What happens when the same person submits two forms?",
+                "a": "Lead365 checks incoming leads against existing records by phone and email and flags duplicates, so your team does not call the same customer twice."
+            },
+            {
+                "q": "Can I see which campaign a lead came from?",
+                "a": "Yes. Campaign name, ad set and form answers are stored on the lead record, so the source stays attached through the whole pipeline and in reports."
+            }
         ],
-        "related": ["website-popups", "visual-pipeline", "conversions-api"]
+        "related": [
+            "website-popups",
+            "visual-pipeline",
+            "conversions-api"
+        ]
     },
     "website-popups": {
         "name": "Website Popups & Widgets",
         "short": "Turn website visitors into leads with entry popups, exit-intent offers, slide-ins and a floating WhatsApp button.",
         "icon": "popup",
-        "hero_title": "Capture the visitors who would have just left.",
+        "hero_title": "Website popups that catch visitors before they leave.",
         "hero_subtitle": "Add a popup, slide-in or floating button to any website in minutes. Every submission goes straight into Lead365 with the page URL and UTM details attached.",
-        "meta_description": "Capture website visitors with Lead365 popups, exit-intent offers, slide-in bars and floating WhatsApp buttons. Every lead lands in your CRM with page URL and UTM attached.",
+        "meta_description": "Capture visitors with Lead365 popups, exit-intent offers, slide-ins and floating WhatsApp buttons. Every lead lands in your CRM with page URL and UTM attached.",
         "meta_keywords": "website popup lead capture, exit intent popup India, floating WhatsApp button, website widgets CRM, Lead365",
         "summary": "Website popups and widgets let you ask visitors for their name and phone number while they are still on your site. Choose an entry popup with a delay, an exit-intent offer, a slide-in bar or a floating button, and Lead365 writes each submission into your pipeline with the page it came from.",
         "bullets": [
@@ -52,31 +96,72 @@
             "A/B testing ready variants"
         ],
         "process": [
-            {"icon": "monitor", "title": "Visitor lands", "desc": "A visitor arrives on your website from an ad, search or WhatsApp link."},
-            {"icon": "popup", "title": "Widget appears", "desc": "Your popup, slide-in or floating button shows the right offer at the right moment."},
-            {"icon": "send", "title": "Visitor responds", "desc": "They enter a name and phone number in two taps, on any device."},
-            {"icon": "inbox", "title": "Lead reaches Lead365", "desc": "The lead appears in your inbox with page URL and campaign attached."}
+            {
+                "icon": "monitor",
+                "title": "Visitor lands",
+                "desc": "A visitor arrives on your website from an ad, search or WhatsApp link."
+            },
+            {
+                "icon": "popup",
+                "title": "Widget appears",
+                "desc": "Your popup, slide-in or floating button shows the right offer at the right moment."
+            },
+            {
+                "icon": "send",
+                "title": "Visitor responds",
+                "desc": "They enter a name and phone number in two taps, on any device."
+            },
+            {
+                "icon": "inbox",
+                "title": "Lead reaches Lead365",
+                "desc": "The lead appears in your inbox with page URL and campaign attached."
+            }
         ],
         "outcomes": [
-            {"big": "1 line", "text": "of code to add the widget to most websites, including WordPress and Shopify themes."},
-            {"big": "Any page", "text": "Show a different offer on pricing, blog or landing pages and compare what converts."},
-            {"big": "Full context", "text": "Page URL, referrer and UTM stay with the lead, so follow-up conversations start informed."}
+            {
+                "big": "1 line",
+                "text": "of code to add the widget to most websites, including WordPress and Shopify themes."
+            },
+            {
+                "big": "Any page",
+                "text": "Show a different offer on pricing, blog or landing pages and compare what converts."
+            },
+            {
+                "big": "Full context",
+                "text": "Page URL, referrer and UTM stay with the lead, so follow-up conversations start informed."
+            }
         ],
         "faqs": [
-            {"q": "How do I add a Lead365 popup to my website?", "a": "Create the widget in Lead365, copy the snippet and paste it before the closing body tag of your site. WordPress, Shopify, Wix and custom sites are supported."},
-            {"q": "Will the popup slow down my website?", "a": "The snippet is small and loads asynchronously after your page content, so it does not block rendering or affect your page speed score."},
-            {"q": "Can I show different popups on different pages?", "a": "Yes. You can target widgets by page URL, show them only on desktop or mobile, and set a delay or exit-intent trigger for each one."},
-            {"q": "Do popup leads go into the same pipeline as Meta leads?", "a": "Yes. Every popup and widget submission becomes a lead in Lead365 with the source set to your website, so your team works from one shared pipeline."}
+            {
+                "q": "How do I add a Lead365 popup to my website?",
+                "a": "Create the widget in Lead365, copy the snippet and paste it before the closing body tag of your site. WordPress, Shopify, Wix and custom sites are supported."
+            },
+            {
+                "q": "Will the popup slow down my website?",
+                "a": "The snippet is small and loads asynchronously after your page content, so it does not block rendering or affect your page speed score."
+            },
+            {
+                "q": "Can I show different popups on different pages?",
+                "a": "Yes. You can target widgets by page URL, show them only on desktop or mobile, and set a delay or exit-intent trigger for each one."
+            },
+            {
+                "q": "Do popup leads go into the same pipeline as Meta leads?",
+                "a": "Yes. Every popup and widget submission becomes a lead in Lead365 with the source set to your website, so your team works from one shared pipeline."
+            }
         ],
-        "related": ["form-builder", "meta-lead-ads", "automations"]
+        "related": [
+            "form-builder",
+            "meta-lead-ads",
+            "automations"
+        ]
     },
     "form-builder": {
         "name": "Lead Form Builder",
         "short": "Build lead forms with drag and drop, then share them by link, QR code, WhatsApp or embed on any website.",
         "icon": "form",
-        "hero_title": "One link. Every enquiry in one place.",
+        "hero_title": "Lead forms that bring every enquiry into one place.",
         "hero_subtitle": "Create a lead form in minutes with 11 field types, share it anywhere your customers are, and watch submissions arrive in Lead365 with the source attached.",
-        "meta_description": "Build lead capture forms with Lead365's drag-and-drop form builder. Share by link, QR code or WhatsApp, embed on your website, and get every submission in your CRM.",
+        "meta_description": "Build lead forms with Lead365's drag-and-drop form builder. Share by link, QR code or WhatsApp, embed on your site, and get every submission in your CRM.",
         "meta_keywords": "lead form builder India, QR code lead form, WhatsApp lead form, embeddable lead form, Lead365 forms",
         "summary": "The Lead365 form builder lets you create a lead capture form without a developer. Drag fields into place, pick a theme, and publish. Share the form as a link, a QR code for your shop front or event booth, a WhatsApp message, or embed it on your website.",
         "bullets": [
@@ -87,31 +172,72 @@
             "iFrame embed code for any website"
         ],
         "process": [
-            {"icon": "form", "title": "Build the form", "desc": "Drag fields into place, mark the ones you must have and preview on mobile."},
-            {"icon": "qr", "title": "Share it anywhere", "desc": "Send a link on WhatsApp, print a QR code, or embed the form on your site."},
-            {"icon": "send", "title": "Customer submits", "desc": "A customer fills in the form in under a minute from any device."},
-            {"icon": "user-check", "title": "Lead gets an owner", "desc": "The submission becomes a lead in Lead365, assigned for follow-up."}
+            {
+                "icon": "form",
+                "title": "Build the form",
+                "desc": "Drag fields into place, mark the ones you must have and preview on mobile."
+            },
+            {
+                "icon": "qr",
+                "title": "Share it anywhere",
+                "desc": "Send a link on WhatsApp, print a QR code, or embed the form on your site."
+            },
+            {
+                "icon": "send",
+                "title": "Customer submits",
+                "desc": "A customer fills in the form in under a minute from any device."
+            },
+            {
+                "icon": "user-check",
+                "title": "Lead gets an owner",
+                "desc": "The submission becomes a lead in Lead365, assigned for follow-up."
+            }
         ],
         "outcomes": [
-            {"big": "Minutes", "text": "to publish a professional form, with no designer or developer involved."},
-            {"big": "11 types", "text": "of fields, so you can ask exactly what your sales team needs before the first call."},
-            {"big": "Any channel", "text": "Link, QR code, WhatsApp or embed; every submission keeps its source."}
+            {
+                "big": "Minutes",
+                "text": "to publish a professional form, with no designer or developer involved."
+            },
+            {
+                "big": "11 types",
+                "text": "of fields, so you can ask exactly what your sales team needs before the first call."
+            },
+            {
+                "big": "Any channel",
+                "text": "Link, QR code, WhatsApp or embed; every submission keeps its source."
+            }
         ],
         "faqs": [
-            {"q": "Can I create a lead form without a website?", "a": "Yes. Every Lead365 form has its own link and QR code, so you can collect leads at a shop front, an event or in a WhatsApp broadcast without a website."},
-            {"q": "Which field types are supported?", "a": "Text, phone, email, number, dropdown, radio, checkbox, date, textarea, file upload and consent fields, eleven in total."},
-            {"q": "Can I embed the form on WordPress or Shopify?", "a": "Yes. Copy the iFrame embed code from the form settings and paste it into a page, post or custom HTML block."},
-            {"q": "Do form submissions create leads automatically?", "a": "Yes. Each submission becomes a lead in Lead365 with the form name stored as the source, ready for assignment and follow-up."}
+            {
+                "q": "Can I create a lead form without a website?",
+                "a": "Yes. Every Lead365 form has its own link and QR code, so you can collect leads at a shop front, an event or in a WhatsApp broadcast without a website."
+            },
+            {
+                "q": "Which field types are supported?",
+                "a": "Text, phone, email, number, dropdown, radio, checkbox, date, textarea, file upload and consent fields, eleven in total."
+            },
+            {
+                "q": "Can I embed the form on WordPress or Shopify?",
+                "a": "Yes. Copy the iFrame embed code from the form settings and paste it into a page, post or custom HTML block."
+            },
+            {
+                "q": "Do form submissions create leads automatically?",
+                "a": "Yes. Each submission becomes a lead in Lead365 with the form name stored as the source, ready for assignment and follow-up."
+            }
         ],
-        "related": ["website-popups", "automations", "visual-pipeline"]
+        "related": [
+            "website-popups",
+            "automations",
+            "visual-pipeline"
+        ]
     },
     "visual-pipeline": {
         "name": "Visual Pipeline",
         "short": "A drag-and-drop kanban board with industry-specific stages, so every lead shows its status and its next step.",
         "icon": "pipeline",
-        "hero_title": "See every deal. Move every deal.",
+        "hero_title": "A visual pipeline where every deal has a next step.",
         "hero_subtitle": "Lead365's visual pipeline gives your team one board with the stages your business actually uses, from new enquiry to won. Drag a card, and the history, owner and follow-up move with it.",
-        "meta_description": "Manage leads on a visual drag-and-drop pipeline built for Indian SMBs. Industry-specific stages, custom colours, quick lead capture and stage value tracking with Lead365 CRM.",
+        "meta_description": "Manage leads on a visual drag-and-drop pipeline built for Indian SMBs: industry stages, custom colours, quick capture and stage value tracking.",
         "meta_keywords": "visual pipeline CRM, kanban lead board India, sales pipeline for small business, lead stages, Lead365 pipeline",
         "summary": "A visual pipeline shows every lead as a card in the stage it is in. Your team drags cards forward as conversations progress, so everyone can see what is new, what is stuck and what needs a follow-up today. Start from an industry template or create your own stages.",
         "bullets": [
@@ -122,31 +248,72 @@
             "Stage value tracking for forecasting"
         ],
         "process": [
-            {"icon": "inbox", "title": "New enquiry arrives", "desc": "Leads from ads, WhatsApp, forms and calls appear as cards in the first stage."},
-            {"icon": "users", "title": "Owner moves the card", "desc": "Your rep calls, logs the conversation and drags the card to the next stage."},
-            {"icon": "calendar-check", "title": "Follow-up is set", "desc": "A dated follow-up keeps the lead visible until the next conversation."},
-            {"icon": "badge-check", "title": "Deal is won", "desc": "Won leads feed your reports, showing which sources and reps convert."}
+            {
+                "icon": "inbox",
+                "title": "New enquiry arrives",
+                "desc": "Leads from ads, WhatsApp, forms and calls appear as cards in the first stage."
+            },
+            {
+                "icon": "users",
+                "title": "Owner moves the card",
+                "desc": "Your rep calls, logs the conversation and drags the card to the next stage."
+            },
+            {
+                "icon": "calendar-check",
+                "title": "Follow-up is set",
+                "desc": "A dated follow-up keeps the lead visible until the next conversation."
+            },
+            {
+                "icon": "badge-check",
+                "title": "Deal is won",
+                "desc": "Won leads feed your reports, showing which sources and reps convert."
+            }
         ],
         "outcomes": [
-            {"big": "1 board", "text": "for the whole team, so nobody keeps a private spreadsheet of leads anymore."},
-            {"big": "10+", "text": "industry templates that set up the right stages for real estate, coaching, clinics and more."},
-            {"big": "Live", "text": "stage values and counts, so your Monday review takes minutes instead of hours."}
+            {
+                "big": "1 board",
+                "text": "for the whole team, so nobody keeps a private spreadsheet of leads anymore."
+            },
+            {
+                "big": "10+",
+                "text": "industry templates that set up the right stages for real estate, coaching, clinics and more."
+            },
+            {
+                "big": "Live",
+                "text": "stage values and counts, so your Monday review takes minutes instead of hours."
+            }
         ],
         "faqs": [
-            {"q": "What is a visual pipeline in a CRM?", "a": "A visual pipeline shows each lead as a card in a column for its stage, such as new enquiry, contacted, qualified and won. Team members drag cards between columns as the conversation moves forward."},
-            {"q": "Can I change the stages to match my sales process?", "a": "Yes. Rename, reorder, add or remove stages and choose a colour for each one. You can also start from an industry template and adjust it."},
-            {"q": "Does the pipeline work for a team of two?", "a": "Yes. Lead365 is built for small teams. Two people see the same board, each lead has one clear owner, and follow-ups stay visible to both."},
-            {"q": "Can I see how many leads convert from each stage?", "a": "Yes. Reports show how leads move between stages and which sources and team members convert best."}
+            {
+                "q": "What is a visual pipeline in a CRM?",
+                "a": "A visual pipeline shows each lead as a card in a column for its stage, such as new enquiry, contacted, qualified and won. Team members drag cards between columns as the conversation moves forward."
+            },
+            {
+                "q": "Can I change the stages to match my sales process?",
+                "a": "Yes. Rename, reorder, add or remove stages and choose a colour for each one. You can also start from an industry template and adjust it."
+            },
+            {
+                "q": "Does the pipeline work for a team of two?",
+                "a": "Yes. Lead365 is built for small teams. Two people see the same board, each lead has one clear owner, and follow-ups stay visible to both."
+            },
+            {
+                "q": "Can I see how many leads convert from each stage?",
+                "a": "Yes. Reports show how leads move between stages and which sources and team members convert best."
+            }
         ],
-        "related": ["automations", "meta-lead-ads", "form-builder"]
+        "related": [
+            "automations",
+            "meta-lead-ads",
+            "form-builder"
+        ]
     },
     "automations": {
         "name": "Automation Workflows",
         "short": "Auto-reply on WhatsApp, assign leads round-robin and create follow-ups automatically. No coding required.",
         "icon": "workflow",
-        "hero_title": "Let the routine follow-up run itself.",
+        "hero_title": "Lead automation that follows up, so you don't have to.",
         "hero_subtitle": "Set up simple rules: when a new lead arrives, send a WhatsApp reply, assign an owner and schedule a follow-up. Lead365 does the repetitive work so nothing slips through.",
-        "meta_description": "Automate lead follow-up with Lead365 workflows: automatic WhatsApp replies, round-robin lead assignment, follow-up creation and stage-based triggers. No coding required.",
+        "meta_description": "Automate lead follow-up with Lead365 workflows: automatic WhatsApp replies, round-robin assignment, follow-ups and stage-based triggers. No coding required.",
         "meta_keywords": "lead automation CRM India, WhatsApp auto reply CRM, round robin lead assignment, follow-up automation, Lead365 workflows",
         "summary": "Automation workflows are if-then rules for your leads. When a new lead arrives from any source, Lead365 can send a WhatsApp reply, assign the lead to the next available rep, create a follow-up task and notify the team. Rules also run when a lead changes stage, so the follow-up your team promised actually happens.",
         "bullets": [
@@ -157,31 +324,72 @@
             "Webhook actions for your own tools"
         ],
         "process": [
-            {"icon": "bolt", "title": "Trigger", "desc": "A new lead arrives or an existing lead moves to a new stage."},
-            {"icon": "shuffle", "title": "Rule", "desc": "Lead365 checks the conditions you set, such as source, campaign or city."},
-            {"icon": "whatsapp", "title": "Action", "desc": "It sends a WhatsApp reply, assigns an owner and creates a follow-up."},
-            {"icon": "bell", "title": "Notification", "desc": "The owner and manager are notified, so the next step is never missed."}
+            {
+                "icon": "bolt",
+                "title": "Trigger",
+                "desc": "A new lead arrives or an existing lead moves to a new stage."
+            },
+            {
+                "icon": "shuffle",
+                "title": "Rule",
+                "desc": "Lead365 checks the conditions you set, such as source, campaign or city."
+            },
+            {
+                "icon": "whatsapp",
+                "title": "Action",
+                "desc": "It sends a WhatsApp reply, assigns an owner and creates a follow-up."
+            },
+            {
+                "icon": "bell",
+                "title": "Notification",
+                "desc": "The owner and manager are notified, so the next step is never missed."
+            }
         ],
         "outcomes": [
-            {"big": "Instant", "text": "first response to every lead, even when the enquiry arrives at night."},
-            {"big": "Fair", "text": "round-robin distribution, so no rep is overloaded and no lead is left unowned."},
-            {"big": "0 missed", "text": "follow-ups, because reminders are created automatically with an owner and a date."}
+            {
+                "big": "Instant",
+                "text": "first response to every lead, even when the enquiry arrives at night."
+            },
+            {
+                "big": "Fair",
+                "text": "round-robin distribution, so no rep is overloaded and no lead is left unowned."
+            },
+            {
+                "big": "0 missed",
+                "text": "follow-ups, because reminders are created automatically with an owner and a date."
+            }
         ],
         "faqs": [
-            {"q": "Can Lead365 send an automatic WhatsApp reply to new leads?", "a": "Yes. When a lead arrives from any connected source, a workflow can send a WhatsApp message to the customer within seconds using your approved templates."},
-            {"q": "What is round-robin assignment?", "a": "Round-robin assignment gives each new lead to the next available team member in turn, so leads are shared evenly and every lead has one clear owner."},
-            {"q": "Do I need a developer to create a workflow?", "a": "No. Workflows are built from a trigger, a condition and one or more actions. Most teams set up their first workflow in a few minutes."},
-            {"q": "Can a workflow create follow-up reminders?", "a": "Yes. A workflow can create a follow-up with a due date and owner whenever a lead is created or moves to a specific stage."}
+            {
+                "q": "Can Lead365 send an automatic WhatsApp reply to new leads?",
+                "a": "Yes. When a lead arrives from any connected source, a workflow can send a WhatsApp message to the customer within seconds using your approved templates."
+            },
+            {
+                "q": "What is round-robin assignment?",
+                "a": "Round-robin assignment gives each new lead to the next available team member in turn, so leads are shared evenly and every lead has one clear owner."
+            },
+            {
+                "q": "Do I need a developer to create a workflow?",
+                "a": "No. Workflows are built from a trigger, a condition and one or more actions. Most teams set up their first workflow in a few minutes."
+            },
+            {
+                "q": "Can a workflow create follow-up reminders?",
+                "a": "Yes. A workflow can create a follow-up with a due date and owner whenever a lead is created or moves to a specific stage."
+            }
         ],
-        "related": ["visual-pipeline", "website-popups", "meta-lead-ads"]
+        "related": [
+            "visual-pipeline",
+            "website-popups",
+            "meta-lead-ads"
+        ]
     },
     "conversions-api": {
         "name": "Conversions API",
         "short": "Send closed-deal signals back to Meta so your ads optimise for customers, not just form fills.",
         "icon": "cloud",
-        "hero_title": "Teach Meta who your real customers are.",
+        "hero_title": "Conversions API: teach Meta who your real customers are.",
         "hero_subtitle": "When a lead moves to a winning stage in Lead365, the Conversions API sends a hashed, server-side signal to Meta so your ads optimise for deals, not just cheap form fills.",
-        "meta_description": "Send server-side conversion signals to Meta from Lead365. Map pipeline stages to events, hash customer details with SHA-256, deduplicate events and reduce your cost per qualified lead.",
+        "meta_description": "Send server-side conversion signals to Meta from Lead365. Map pipeline stages to events, hash customer details, deduplicate events and lower cost per lead.",
         "meta_keywords": "Meta Conversions API CRM, server-side tracking India, CAPI lead stage events, reduce CPL Meta ads, Lead365 CAPI",
         "summary": "The Conversions API (CAPI) sends conversion events from Lead365's servers to Meta. When a lead reaches a stage you choose, such as site visit booked or deal won, Lead365 sends that event with hashed customer details. Meta then learns which audiences become customers and optimises your ads for them.",
         "bullets": [
@@ -192,22 +400,63 @@
             "Event deduplication to keep reporting clean"
         ],
         "process": [
-            {"icon": "trending-up", "title": "Lead moves forward", "desc": "A lead reaches the stage you chose, for example site visit booked or won."},
-            {"icon": "lock", "title": "Details are hashed", "desc": "Phone and email are hashed with SHA-256 on the server before anything is sent."},
-            {"icon": "cloud", "title": "Event sent to Meta", "desc": "Lead365 posts the conversion event through Meta's server-side API."},
-            {"icon": "target", "title": "Ads optimise better", "desc": "Meta finds more people like your customers, not just more form fills."}
+            {
+                "icon": "trending-up",
+                "title": "Lead moves forward",
+                "desc": "A lead reaches the stage you chose, for example site visit booked or won."
+            },
+            {
+                "icon": "lock",
+                "title": "Details are hashed",
+                "desc": "Phone and email are hashed with SHA-256 on the server before anything is sent."
+            },
+            {
+                "icon": "cloud",
+                "title": "Event sent to Meta",
+                "desc": "Lead365 posts the conversion event through Meta's server-side API."
+            },
+            {
+                "icon": "target",
+                "title": "Ads optimise better",
+                "desc": "Meta finds more people like your customers, not just more form fills."
+            }
         ],
         "outcomes": [
-            {"big": "20-40%", "text": "lower cost per qualified lead is what teams typically report once Meta optimises for won deals instead of form fills."},
-            {"big": "Server-side", "text": "signals that keep working even when browsers block cookies or ads."},
-            {"big": "Every stage", "text": "can become an event, from first call to booking, so Meta learns your real funnel."}
+            {
+                "big": "20-40%",
+                "text": "lower cost per qualified lead is what teams typically report once Meta optimises for won deals instead of form fills."
+            },
+            {
+                "big": "Server-side",
+                "text": "signals that keep working even when browsers block cookies or ads."
+            },
+            {
+                "big": "Every stage",
+                "text": "can become an event, from first call to booking, so Meta learns your real funnel."
+            }
         ],
         "faqs": [
-            {"q": "What is the Meta Conversions API?", "a": "The Conversions API is Meta's server-side way to receive conversion events. Instead of relying on a pixel in the customer's browser, your CRM sends the event directly to Meta, which improves optimisation and attribution."},
-            {"q": "Is customer data shared with Meta?", "a": "Only hashed identifiers such as SHA-256 hashed phone numbers and emails are sent, together with the event name and time. Raw customer details are never shared."},
-            {"q": "Which pipeline stages can send conversions?", "a": "Any stage you choose. Most teams map site visit booked, demo done and deal won, so Meta learns which audiences become customers."},
-            {"q": "Do I need a developer to set up CAPI?", "a": "No. Connect your ad account and pixel in Lead365, map stages to events and switch it on. Lead365 handles hashing, sending and deduplication."}
+            {
+                "q": "What is the Meta Conversions API?",
+                "a": "The Conversions API is Meta's server-side way to receive conversion events. Instead of relying on a pixel in the customer's browser, your CRM sends the event directly to Meta, which improves optimisation and attribution."
+            },
+            {
+                "q": "Is customer data shared with Meta?",
+                "a": "Only hashed identifiers such as SHA-256 hashed phone numbers and emails are sent, together with the event name and time. Raw customer details are never shared."
+            },
+            {
+                "q": "Which pipeline stages can send conversions?",
+                "a": "Any stage you choose. Most teams map site visit booked, demo done and deal won, so Meta learns which audiences become customers."
+            },
+            {
+                "q": "Do I need a developer to set up CAPI?",
+                "a": "No. Connect your ad account and pixel in Lead365, map stages to events and switch it on. Lead365 handles hashing, sending and deduplication."
+            }
         ],
-        "related": ["meta-lead-ads", "visual-pipeline", "automations"]
+        "related": [
+            "meta-lead-ads",
+            "visual-pipeline",
+            "automations"
+        ]
     }
 }
