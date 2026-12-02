@@ -3,7 +3,6 @@
         ['label' => 'WhatsApp workflows', 'url' => route('website.whatsapp-automations.index')],
         ['label' => 'Free tools', 'url' => route('website.free-tools.index')],
         ['label' => 'Help center', 'url' => route('website.help')],
-        ['label' => 'Blog & sales insights', 'url' => route('blog.index')],
     ];
     $companyLinks = [
         ['label' => 'About Lead365', 'url' => route('website.about')],
@@ -17,7 +16,7 @@
     <header class="ld-header" id="ldHeader">
         <div class="ld-nav-wrap">
             <a class="ld-brand" href="{{ route('website.home') }}" aria-label="Lead365 home">
-                <img src="{{ asset(request()->routeIs('website.home') ? 'images/logo-white.png' : 'images/logo.png') }}" alt="Lead365" width="176" height="48">
+                <img src="{{ asset('images/logo.png') }}" alt="Lead365" width="864" height="289">
             </a>
 
             <nav class="ld-main-nav" aria-label="Main navigation">
@@ -25,8 +24,9 @@
                 <a class="ld-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry') ? 'is-active' : '' }}" href="{{ route('website.use-cases') }}">Solutions</a>
                 <a class="ld-nav-link {{ request()->routeIs('website.reviews') ? 'is-active' : '' }}" href="{{ route('website.reviews') }}">Customers</a>
                 <a class="ld-nav-link {{ request()->routeIs('website.pricing') ? 'is-active' : '' }}" href="{{ route('website.pricing') }}">Pricing</a>
+                <a class="ld-nav-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}" href="{{ route('blog.index') }}">Blog</a>
                 <details class="ld-nav-dropdown">
-                    <summary class="ld-nav-link {{ request()->routeIs('website.free-tools.*', 'website.whatsapp-automations.*', 'website.help', 'blog.*') ? 'is-active' : '' }}">
+                    <summary class="ld-nav-link {{ request()->routeIs('website.free-tools.*', 'website.whatsapp-automations.*', 'website.help') ? 'is-active' : '' }}">
                         Resources <span class="ld-chevron" aria-hidden="true"></span>
                     </summary>
                     <div class="ld-nav-popover">
@@ -52,6 +52,7 @@
                         <a href="{{ route('website.use-cases') }}">Solutions</a>
                         <a href="{{ route('website.reviews') }}">Customers</a>
                         <a href="{{ route('website.pricing') }}">Pricing</a>
+                        <a href="{{ route('blog.index') }}">Blog</a>
                         <div class="ld-mobile-divider"></div>
                         <span class="ld-mobile-label">Resources</span>
                         @foreach($resourceLinks as $item)

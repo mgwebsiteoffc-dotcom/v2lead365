@@ -14,9 +14,9 @@
     :breadcrumbs="[['name' => 'Home', 'url' => route('website.home')], ['name' => 'Pricing']]"
 >
 
-    <div class="ld-site" x-data="{ cycle: 'monthly' }">
+    <div class="ld-site ld-public-pricing" x-data="{ cycle: 'monthly' }">
 
-        <section class="page-hero" style="padding-bottom:0">
+        <section class="page-hero">
             <div class="shell">
                 @if($trialPlan)
                     <span class="eyebrow" style="justify-content:center">Special: Try {{ $trialPlan->name }} for {{ $trialPlan->trial_price_label }}</span>
@@ -29,8 +29,8 @@
 
                 <div style="margin-top:32px">
                     <div class="billing-toggle">
-                        <button type="button" @click="cycle = 'monthly'" :class="{ active: cycle === 'monthly' }">Monthly</button>
-                        <button type="button" @click="cycle = 'annual'" :class="{ active: cycle === 'annual' }" style="position:relative">
+                        <button type="button" @click="cycle = 'monthly'" :aria-pressed="cycle === 'monthly'" :class="{ active: cycle === 'monthly' }">Monthly</button>
+                        <button type="button" @click="cycle = 'annual'" :aria-pressed="cycle === 'annual'" :class="{ active: cycle === 'annual' }" style="position:relative">
                             Annual <span class="save">-17%</span>
                         </button>
                     </div>

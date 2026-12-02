@@ -8,15 +8,19 @@
     <x-slot:title>Features</x-slot:title>
 
     <div class="ld-site">
-        <section class="page-hero">
+        <section class="page-hero ld-feature-intro">
             <div class="shell">
                 <span class="eyebrow" style="justify-content:center">The Platform</span>
                 <h1>Everything you need to <span class="serif">convert leads.</span></h1>
                 <p class="sub">One platform to capture, manage, and convert leads from Meta Ads, your website, and more.</p>
+                <div class="ld-feature-actions">
+                    <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-ghost" href="#platform-features">Explore features <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
         </section>
 
-        <section class="features" style="padding-top:0">
+        <section class="features ld-feature-library" id="platform-features">
             <div class="shell">
                 <div class="feat-rows">
                     @foreach([
@@ -104,6 +108,7 @@
                                 <img src="{{ asset('images/features/' . $item['image']) }}" alt="{{ $item['alt'] }}" loading="lazy">
                             </div>
                             <div class="feat-copy">
+                                <span class="eyebrow">Feature {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                 <h2>{{ $item['title'] }}</h2>
                                 <p>{{ $item['desc'] }}</p>
                                 <ul class="f-list">
