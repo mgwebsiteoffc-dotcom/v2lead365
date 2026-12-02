@@ -148,14 +148,15 @@ class UtmTrackerController extends Controller
         }
 
         // ---- Trend: tracked leads per day / week / month ------------------------
+        // One row per lead; won/value are evaluated in PHP while bucketing.
         $trendRows = $applyFilters(clone $base)
             ->selectRaw('created_at as captured_at')
-            ->selectRaw("{$wonCase} as won")
-            ->selectRaw("{$valueCase} as value")
+            ->selectRaw('pipeline_stage_id')
+            ->selectRaw('coalesce(deal_value, 0) as deal_value')
             ->orderBy('created_at')
             ->get();
 
-        $trend = $this->buildTrend($trendRows, $range);
+        $trend = $this->buildTrend($trendRows, $range, $wonStageIds);
 
         // ---- Tracked WhatsApp link clicks by campaign (click-level, before a lead exists) ----
         $clickRows = WhatsappClick::query()
@@ -230,7 +231,7 @@ class UtmTrackerController extends Controller
      * @param  \Illuminate\Support\Collection  $rows
      * @return array{unit: string, points: array<int, array{label: string, leads: int, won: int, value: float}>, max: int}
      */
-    private function buildTrend($rows, array $range): array
+    private function buildTrend($rows, array $range, array $wonStageIds): array
     {
         $days = $range['days'] > 0 ? $range['days'] : 365;
         $unit = $days <= 31 ? 'day' : ($days <= 120 ? 'week' : 'month');
@@ -278,8 +279,10 @@ class UtmTrackerController extends Controller
                 ];
             }
             $points[$key]['leads']++;
-            $points[$key]['won'] += (int) $row->won;
-            $points[$key]['value'] += (float) $row->value;
+            if (in_array((int) $row->pipeline_stage_id, $wonStageIds, true)) {
+                $points[$key]['won']++;
+                $points[$key]['value'] += (float) $row->deal_value;
+            }
         }
 
         ksort($points);

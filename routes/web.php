@@ -16,6 +16,7 @@ use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\WhatsappClickLinkController;
 use App\Http\Controllers\UtmTrackerController;
+use App\Http\Controllers\WhatsappAdCampaignController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
@@ -237,6 +238,21 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     // UTM attribution report: which source / medium / campaign brings leads and revenue
     Route::middleware('role:admin,manager')->group(function () {
         Route::get('/reports/utm', [UtmTrackerController::class, 'index'])->name('utm-tracker.index');
+    });
+
+    // WhatsApp campaign builder: click-to-WhatsApp ads created, published and monitored from the dashboard
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/whatsapp/ads', [WhatsappAdCampaignController::class, 'index'])->name('whatsapp-ads.index');
+        Route::get('/whatsapp/ads/create', [WhatsappAdCampaignController::class, 'create'])->name('whatsapp-ads.create');
+        Route::post('/whatsapp/ads', [WhatsappAdCampaignController::class, 'store'])->name('whatsapp-ads.store');
+        Route::post('/whatsapp/ads/sync', [WhatsappAdCampaignController::class, 'syncAll'])->name('whatsapp-ads.sync-all');
+        Route::post('/whatsapp/ads/ai/copy', [WhatsappAdCampaignController::class, 'aiCopy'])->name('whatsapp-ads.ai.copy');
+        Route::post('/whatsapp/ads/ai/image', [WhatsappAdCampaignController::class, 'aiImage'])->name('whatsapp-ads.ai.image');
+        Route::post('/whatsapp/ads/upload', [WhatsappAdCampaignController::class, 'upload'])->name('whatsapp-ads.upload');
+        Route::post('/whatsapp/ads/{campaign}/publish', [WhatsappAdCampaignController::class, 'publish'])->name('whatsapp-ads.publish');
+        Route::post('/whatsapp/ads/{campaign}/sync', [WhatsappAdCampaignController::class, 'sync'])->name('whatsapp-ads.sync');
+        Route::post('/whatsapp/ads/{campaign}/status', [WhatsappAdCampaignController::class, 'setStatus'])->name('whatsapp-ads.status');
+        Route::delete('/whatsapp/ads/{campaign}', [WhatsappAdCampaignController::class, 'destroy'])->name('whatsapp-ads.destroy');
     });
 
     // Follow-ups

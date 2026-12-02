@@ -46,6 +46,7 @@
                 $navItems[] = ['route' => 'widgets.index', 'icon' => 'puzzle', 'label' => 'Widgets'];
                 $navItems[] = ['route' => 'whatsapp-click-links.index', 'icon' => 'whatsapp', 'label' => 'Click-to-WhatsApp Ads'];
                 $navItems[] = ['route' => 'utm-tracker.index', 'icon' => 'target', 'label' => 'UTM Tracker'];
+                $navItems[] = ['route' => 'whatsapp-ads.index', 'icon' => 'megaphone', 'label' => 'WhatsApp Campaigns'];
                 $navItems[] = ['route' => 'automations.index', 'icon' => 'bolt', 'label' => 'Automations'];
             }
 

@@ -1,0 +1,562 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\MetaAdCampaign;
+use App\Models\MetaIntegration;
+use Carbon\Carbon;
+use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
+
+/**
+ * Click-to-WhatsApp campaigns on the Meta Marketing API.
+ *
+ * Reuses MetaService's logged Graph wrapper. One MetaAdCampaign row maps to the
+ * four Meta objects Meta requires (campaign → ad set → creative → ad); each id
+ * is saved right after it is created so a failed publish can be retried without
+ * duplicating the steps that already succeeded.
+ */
+class MetaAdsService extends MetaService
+{
+    /**
+     * Ad accounts the connected user can advertise in (cached per call).
+     *
+     * @var array<int, array{integrationId: int, accounts: array}>
+     */
+    protected array $adAccountCache = [];
+
+    /* ===================================================================
+     |  Tokens + discovery
+     |===================================================================*/
+
+    public function accessToken(MetaIntegration $integration): ?string
+    {
+        return $this->getPageAccessToken($integration) ?: $this->getUserAccessToken($integration);
+    }
+
+    /**
+     * Active Page integrations of an organization, as options for the builder.
+     */
+    public function pageOptions(int $organizationId): array
+    {
+        return $this->getActiveIntegrations($organizationId)
+            ->map(fn (MetaIntegration $integration) => [
+                'id' => $integration->id,
+                'page_id' => (string) $integration->page_id,
+                'page_name' => (string) ($integration->page_name ?: 'Page ' . $integration->page_id),
+                'ad_account_id' => $integration->selected_ad_account_id ?: $integration->ad_account_id,
+                'has_token' => (bool) $this->accessToken($integration),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Ad accounts visible to the integration's user token. Shape:
+     * ['id' => 'act_123', 'account_id' => '123', 'name', 'currency', 'timezone', 'status'].
+     */
+    public function adAccounts(MetaIntegration $integration): array
+    {
+        $cacheKey = (int) $integration->id;
+        if (isset($this->adAccountCache[$cacheKey])) {
+            return $this->adAccountCache[$cacheKey];
+        }
+
+        $token = $this->getUserAccessToken($integration) ?: $this->getPageAccessToken($integration);
+        $accounts = [];
+
+        if ($token) {
+            try {
+                $response = $this->graph('get', 'me/adaccounts', [
+                    'access_token' => $token,
+                    'fields' => 'id,name,account_id,account_status,currency,timezone_name',
+                    'limit' => 100,
+                ], ['op' => 'ads_list_ad_accounts', 'integration_id' => $integration->id]);
+
+                if ($response->successful()) {
+                    $accounts = collect($response->json('data') ?? [])
+                        ->map(fn ($account) => [
+                            'id' => (string) ($account['id'] ?? ''),
+                            'account_id' => (string) ($account['account_id'] ?? preg_replace('/\D+/', '', (string) ($account['id'] ?? ''))),
+                            'name' => (string) ($account['name'] ?? ''),
+                            'currency' => (string) ($account['currency'] ?? 'INR'),
+                            'timezone' => (string) ($account['timezone_name'] ?? ''),
+                            // 1 = ACTIVE, 2 = DISABLED, 3 = UNSETTLED, 7 = PENDING_RISK_REVIEW, 8 = PENDING_SETTLEMENT, 9 = IN_GRACE_PERIOD, 100 = PENDING_CLOSURE, 101 = CLOSED, 201 = ANY_ACTIVE, 202 = ANY_CLOSED
+                            'status' => (int) ($account['account_status'] ?? 1),
+                            'usable' => in_array((int) ($account['account_status'] ?? 1), [1, 9, 201], true),
+                        ])
+                        ->filter(fn (array $account) => $account['id'] !== '')
+                        ->values()
+                        ->all();
+                }
+            } catch (Throwable $e) {
+                $accounts = [];
+            }
+        }
+
+        // Fall back to the account saved at connect time when the live list is empty.
+        if ($accounts === [] && $integration->ad_account_id) {
+            $accounts = [[
+                'id' => 'act_' . preg_replace('/\D+/', '', (string) $integration->ad_account_id),
+                'account_id' => preg_replace('/\D+/', '', (string) $integration->ad_account_id),
+                'name' => 'Ad account ' . $integration->ad_account_id,
+                'currency' => 'INR',
+                'timezone' => '',
+                'status' => 1,
+                'usable' => true,
+            ]];
+        }
+
+        return $this->adAccountCache[$cacheKey] = $accounts;
+    }
+
+    /**
+     * What the builder needs to know before a campaign can be published.
+     */
+    public function readiness(int $organizationId, ?string $whatsappPhone = null): array
+    {
+        $pages = $this->pageOptions($organizationId);
+        $primary = $this->getActiveIntegration($organizationId);
+        $accounts = $primary ? $this->adAccounts($primary) : [];
+
+        return [
+            'pages' => $pages,
+            'accounts' => $accounts,
+            'whatsapp_phone' => $whatsappPhone,
+            'page' => (bool) $pages,
+            'token' => $pages !== [] && collect($pages)->contains(fn (array $page) => $page['has_token']),
+            'ad_account' => collect($accounts)->contains(fn (array $account) => $account['usable']),
+            'whatsapp' => filled($whatsappPhone),
+            'ready' => $pages !== [] && collect($pages)->contains(fn (array $page) => $page['has_token'])
+                && collect($accounts)->contains(fn (array $account) => $account['usable']) && filled($whatsappPhone),
+        ];
+    }
+
+    /* ===================================================================
+     |  Publish (campaign → ad set → creative → ad)
+     |===================================================================*/
+
+    public function publish(MetaAdCampaign $campaign, ?MetaIntegration $integration = null): MetaAdCampaign
+    {
+        $integration ??= $campaign->integration ?: $this->getActiveIntegration((int) $campaign->organization_id);
+
+        if (!$integration) {
+            return $this->fail($campaign, 'Facebook Page is not connected. Open Integrations → Meta and connect the Page first.');
+        }
+
+        $token = $this->accessToken($integration);
+        if (!$token) {
+            return $this->fail($campaign, 'The Page access token is missing. Reconnect the Facebook Page in Integrations.');
+        }
+
+        if (empty($campaign->page_id)) {
+            return $this->fail($campaign, 'No Facebook Page selected for this campaign.');
+        }
+
+        if (!preg_replace('/\D+/', '', (string) $campaign->ad_account_id)) {
+            return $this->fail($campaign, 'No ad account selected for this campaign.');
+        }
+
+        $wanted = strtoupper((string) $campaign->publish_mode) === 'ACTIVE' ? 'ACTIVE' : 'PAUSED';
+        $adAccount = $campaign->actId();
+
+        $campaign->update([
+            'status' => MetaAdCampaign::STATUS_PUBLISHING,
+            'last_error' => null,
+            'meta_integration_id' => $integration->id,
+        ]);
+
+        $ctx = ['campaign_id' => $campaign->id, 'organization_id' => $campaign->organization_id];
+
+        try {
+            // 1 ── Campaign container ────────────────────────────────────────
+            if (!$campaign->meta_campaign_id) {
+                $body = $this->call('post', "{$adAccount}/campaigns", [
+                    'name' => $campaign->name,
+                    'objective' => $campaign->objective ?: 'OUTCOME_ENGAGEMENT',
+                    'status' => 'ACTIVE',
+                    'special_ad_categories' => [],
+                    'access_token' => $token,
+                ], $ctx + ['op' => 'ads_create_campaign']);
+
+                $campaign->update(['meta_campaign_id' => (string) ($body['id'] ?? '')]);
+            }
+
+            // 2 ── Ad set (targeting, budget, WhatsApp destination) ───────────
+            if (!$campaign->meta_adset_id) {
+                $adset = [
+                    'name' => $campaign->name . ' · Ad set',
+                    'campaign_id' => $campaign->meta_campaign_id,
+                    'billing_event' => 'IMPRESSIONS',
+                    'destination_type' => 'WHATSAPP',
+                    // CONVERSATIONS is the optimization goal every CTWA-capable objective allows.
+                    'optimization_goal' => 'CONVERSATIONS',
+                    'bid_strategy' => 'LOWEST_COST_WITHOUT_CAP',
+                    'status' => $wanted,
+                    'targeting' => $this->targetingSpec($campaign),
+                    'promoted_object' => array_filter([
+                        'page_id' => (string) $campaign->page_id,
+                        'whatsapp_phone_number' => $campaign->phoneDigits() ?: null,
+                    ], fn ($value) => $value !== null && $value !== ''),
+                    'access_token' => $token,
+                ];
+
+                $minor = $this->toMinorUnits((float) $campaign->budget_amount, (string) $campaign->currency);
+                if ($minor <= 0) {
+                    throw new RuntimeException('Budget must be greater than zero.');
+                }
+
+                if ($campaign->budget_type === 'lifetime') {
+                    $adset['lifetime_budget'] = $minor;
+                    $adset['end_time'] = $this->timestamp($campaign->end_date ?: now()->addDays(7), true);
+                } else {
+                    $adset['daily_budget'] = $minor;
+                    if ($campaign->end_date) {
+                        $adset['end_time'] = $this->timestamp($campaign->end_date, true);
+                    }
+                }
+
+                if ($campaign->start_date && $campaign->start_date->isFuture()) {
+                    $adset['start_time'] = $this->timestamp($campaign->start_date, false);
+                }
+
+                $body = $this->call('post', "{$adAccount}/adsets", $adset, $ctx + ['op' => 'ads_create_adset']);
+
+                $campaign->update(['meta_adset_id' => (string) ($body['id'] ?? '')]);
+            }
+
+            // 3 ── Creative (text + image + WhatsApp CTA + welcome message) ───
+            if (!$campaign->meta_creative_id) {
+                $creative = is_array($campaign->creative) ? $campaign->creative : [];
+
+                $linkData = [
+                    'message' => trim((string) ($creative['primary_text'] ?? '')),
+                    'name' => trim((string) ($creative['headline'] ?? '')),
+                    'link' => $campaign->phoneDigits()
+                        ? 'https://wa.me/' . $campaign->phoneDigits()
+                        : 'https://api.whatsapp.com/send',
+                    'call_to_action' => [
+                        'type' => 'WHATSAPP_MESSAGE',
+                        'value' => ['app_destination' => 'WHATSAPP'],
+                    ],
+                ];
+
+                if (filled($creative['description'] ?? null)) {
+                    $linkData['description'] = trim((string) $creative['description']);
+                }
+                if (filled($creative['caption'] ?? null)) {
+                    $linkData['caption'] = trim((string) $creative['caption']);
+                }
+
+                $imageHash = $this->ensureImageHash($campaign, $adAccount, $token, $ctx);
+                if ($imageHash) {
+                    $linkData['image_hash'] = $imageHash;
+                } elseif (filled($creative['image_url'] ?? null) && preg_match('#^https?://#i', (string) $creative['image_url'])) {
+                    $linkData['picture'] = (string) $creative['image_url'];
+                }
+
+                if (filled($creative['welcome_message'] ?? null)) {
+                    $linkData['page_welcome_message'] = [
+                        'type' => 'VISUAL_EDITOR',
+                        'version' => 2,
+                        'landing_screen_type' => 'welcome_message',
+                        'media_type' => 'text',
+                        'text_format' => [
+                            'customer_action_type' => 'autofill_message',
+                            'message' => [
+                                'text' => filled($creative['greeting'] ?? null)
+                                    ? trim((string) $creative['greeting'])
+                                    : 'Hi! Thanks for messaging us. Send us a message and we will get back to you shortly.',
+                                'autofill_message' => ['content' => trim((string) $creative['welcome_message'])],
+                            ],
+                        ],
+                    ];
+                }
+
+                $body = $this->call('post', "{$adAccount}/adcreatives", [
+                    'name' => $campaign->name . ' · Creative',
+                    'object_story_spec' => [
+                        'page_id' => (string) $campaign->page_id,
+                        'link_data' => $linkData,
+                    ],
+                    'access_token' => $token,
+                ], $ctx + ['op' => 'ads_create_creative']);
+
+                $campaign->update(['meta_creative_id' => (string) ($body['id'] ?? '')]);
+            }
+
+            // 4 ── Ad ─────────────────────────────────────────────────────────
+            if (!$campaign->meta_ad_id) {
+                $body = $this->call('post', "{$adAccount}/ads", [
+                    'name' => $campaign->name . ' · Ad',
+                    'adset_id' => $campaign->meta_adset_id,
+                    'creative' => ['creative_id' => $campaign->meta_creative_id],
+                    'status' => $wanted,
+                    'access_token' => $token,
+                ], $ctx + ['op' => 'ads_create_ad']);
+
+                $campaign->update([
+                    'meta_ad_id' => (string) ($body['id'] ?? ''),
+                    'published_at' => now(),
+                    'status' => $wanted === 'ACTIVE' ? MetaAdCampaign::STATUS_ACTIVE : MetaAdCampaign::STATUS_PAUSED,
+                    'effective_status' => $wanted,
+                    'publish_mode' => strtolower($wanted),
+                ]);
+            }
+
+            // Pull Meta's first verdict (in review / active / rejected).
+            return $this->sync($campaign->fresh(), $integration);
+        } catch (Throwable $e) {
+            return $this->fail($campaign, $e->getMessage());
+        }
+    }
+
+    /* ===================================================================
+     |  Status, metrics, pause/resume
+     |===================================================================*/
+
+    /**
+     * Refresh effective status + insights for one campaign.
+     */
+    public function sync(MetaAdCampaign $campaign, ?MetaIntegration $integration = null): MetaAdCampaign
+    {
+        if (!$campaign->meta_ad_id) {
+            return $campaign;
+        }
+
+        $integration ??= $campaign->integration ?: $this->getActiveIntegration((int) $campaign->organization_id);
+        $token = $integration ? $this->accessToken($integration) : null;
+
+        if (!$token) {
+            return $this->fail($campaign, 'Cannot refresh: Page access token missing. Reconnect Facebook in Integrations.', keepStatus: true);
+        }
+
+        $ctx = ['campaign_id' => $campaign->id, 'organization_id' => $campaign->organization_id];
+
+        try {
+            $ad = $this->graph('get', $campaign->meta_ad_id, [
+                'fields' => 'name,status,effective_status,configured_status',
+                'access_token' => $token,
+            ], $ctx + ['op' => 'ads_read_ad']);
+
+            if ($ad->successful()) {
+                $effective = strtoupper((string) ($ad->json('effective_status') ?? ''));
+                $campaign->effective_status = $effective !== '' ? $effective : null;
+
+                if (in_array($effective, ['DISAPPROVED', 'WITH_ISSUES'], true)) {
+                    // Meta does not return the reason on the ad node; point the user to Ads Manager for it.
+                    $campaign->last_error = 'Meta flagged this ad (' . $effective . '). Open it in Ads Manager to see the exact reason and request a review.';
+                } elseif ($effective !== '') {
+                    $campaign->last_error = null;
+                }
+            }
+
+            $insights = $this->graph('get', $campaign->meta_ad_id . '/insights', [
+                'fields' => 'impressions,clicks,spend,ctr,cpc,actions',
+                'access_token' => $token,
+            ], $ctx + ['op' => 'ads_insights']);
+
+            if ($insights->successful()) {
+                $row = $insights->json('data.0') ?? [];
+                $conversations = 0;
+
+                foreach ((array) ($row['actions'] ?? []) as $action) {
+                    if (preg_match('/conversation/i', (string) ($action['action_type'] ?? ''))) {
+                        $conversations += (int) ($action['value'] ?? 0);
+                    }
+                }
+
+                $campaign->impressions = (int) ($row['impressions'] ?? 0);
+                $campaign->clicks = (int) ($row['clicks'] ?? 0);
+                $campaign->spend = (float) ($row['spend'] ?? 0);
+                $campaign->conversations = $conversations;
+                $campaign->last_synced_at = now();
+            }
+
+            $campaign->save();
+
+            return $campaign->fresh();
+        } catch (Throwable $e) {
+            return $this->fail($campaign, 'Refresh failed: ' . $e->getMessage(), keepStatus: true);
+        }
+    }
+
+    /**
+     * Pause (PAUSED) or resume (ACTIVE) the ad set + ad. The campaign container
+     * stays ACTIVE so a resume only has to touch these two.
+     */
+    public function setStatus(MetaAdCampaign $campaign, string $status, ?MetaIntegration $integration = null): MetaAdCampaign
+    {
+        $status = strtoupper($status) === 'ACTIVE' ? 'ACTIVE' : 'PAUSED';
+
+        if (!$campaign->meta_ad_id || !$campaign->meta_adset_id) {
+            return $this->fail($campaign, 'This campaign has not been published to Meta yet.');
+        }
+
+        $integration ??= $campaign->integration ?: $this->getActiveIntegration((int) $campaign->organization_id);
+        $token = $integration ? $this->accessToken($integration) : null;
+
+        if (!$token) {
+            return $this->fail($campaign, 'Page access token missing. Reconnect Facebook in Integrations.', keepStatus: true);
+        }
+
+        $ctx = ['campaign_id' => $campaign->id, 'organization_id' => $campaign->organization_id];
+
+        try {
+            $this->call('post', $campaign->meta_adset_id, ['status' => $status, 'access_token' => $token], $ctx + ['op' => 'ads_adset_status']);
+            $this->call('post', $campaign->meta_ad_id, ['status' => $status, 'access_token' => $token], $ctx + ['op' => 'ads_ad_status']);
+
+            $campaign->update([
+                'status' => $status === 'ACTIVE' ? MetaAdCampaign::STATUS_ACTIVE : MetaAdCampaign::STATUS_PAUSED,
+                'effective_status' => $status,
+                'publish_mode' => strtolower($status),
+                'last_error' => null,
+            ]);
+
+            return $campaign->fresh();
+        } catch (Throwable $e) {
+            return $this->fail($campaign, 'Could not ' . strtolower($status) . ' on Meta: ' . $e->getMessage(), keepStatus: true);
+        }
+    }
+
+    /* ===================================================================
+     |  Helpers
+     |===================================================================*/
+
+    protected function targetingSpec(MetaAdCampaign $campaign): array
+    {
+        $targeting = is_array($campaign->targeting) ? $campaign->targeting : [];
+        $countries = array_values(array_unique(array_filter(array_map(
+            fn ($country) => strtoupper(trim(substr((string) $country, 0, 2))),
+            (array) ($targeting['countries'] ?? [])
+        ))));
+
+        $spec = ['geo_locations' => ['countries' => $countries ?: ['IN']]];
+
+        $ageMin = (int) ($targeting['age_min'] ?? 18);
+        $ageMax = (int) ($targeting['age_max'] ?? 65);
+        $spec['age_min'] = max(13, min(65, $ageMin));
+        if ($ageMax < 65) {
+            $spec['age_max'] = max($spec['age_min'], $ageMax);
+        }
+
+        $genders = array_values(array_unique(array_map('intval', array_filter((array) ($targeting['genders'] ?? [])))));
+        if ($genders !== [] && $genders !== [0]) {
+            $spec['genders'] = array_values(array_intersect($genders, [1, 2]));
+        }
+
+        return $spec;
+    }
+
+    /**
+     * Upload the creative image to the ad account's image library (once) and
+     * return its hash. Only local files are uploaded; remote URLs are passed
+     * through `picture` by the caller instead.
+     */
+    protected function ensureImageHash(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx): ?string
+    {
+        if ($campaign->image_hash) {
+            return (string) $campaign->image_hash;
+        }
+
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $path = trim((string) ($creative['image_path'] ?? ''));
+
+        if ($path === '' || !Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
+        $bytes = Storage::disk('public')->get($path);
+        $filename = basename($path) ?: 'creative.png';
+        $url = "{$this->baseUrl}/{$this->apiVersion}/{$adAccount}/adimages";
+        $started = microtime(true);
+
+        $response = Http::timeout(60)
+            ->attach('bytes', $bytes, $filename)
+            ->post($url, ['access_token' => $token]);
+
+        $body = $response->json();
+        $ok = $response->successful();
+
+        $this->log($ok ? 'info' : 'error', 'Ad image upload', $ctx + [
+            'op' => 'ads_upload_image',
+            'url' => $this->scrubUrl($url),
+            'file' => $filename,
+            'bytes' => strlen($bytes),
+            'status' => $response->status(),
+            'ok' => $ok,
+            'duration_ms' => (int) round((microtime() - $started) * 1000),
+            'body' => is_array($body) ? $body : Str::limit((string) $response->body(), 2000),
+        ]);
+
+        if (!$ok || !is_array($body)) {
+            throw new RuntimeException('Image upload failed: ' . $this->graphError(is_array($body) ? $body : []));
+        }
+
+        $images = is_array($body['images'] ?? null) ? $body['images'] : [];
+        $first = $images ? reset($images) : null;
+        $hash = is_array($first) ? ($first['hash'] ?? null) : null;
+
+        if (!$hash) {
+            throw new RuntimeException('Image upload failed: Meta did not return an image hash.');
+        }
+
+        $campaign->update(['image_hash' => (string) $hash]);
+
+        return (string) $hash;
+    }
+
+    /**
+     * Logged Graph call that returns the decoded body or throws with Meta's
+     * human readable error (so the campaign row can store it).
+     */
+    protected function call(string $method, string $endpoint, array $params, array $context): array
+    {
+        /** @var Response $response */
+        $response = $this->graph($method, $endpoint, $params, $context);
+        $body = $response->json();
+
+        if (!$response->successful() || !is_array($body) || isset($body['error'])) {
+            $message = is_array($body) ? $this->graphError($body) : 'Meta returned an empty response';
+            $code = is_array($body) ? ($body['error']['code'] ?? null) : null;
+
+            throw new RuntimeException($code ? "[{$code}] {$message}" : $message);
+        }
+
+        return $body;
+    }
+
+    protected function fail(MetaAdCampaign $campaign, string $message, bool $keepStatus = false): MetaAdCampaign
+    {
+        $campaign->last_error = Str::limit(trim($message), 1500);
+
+        if (!$keepStatus || !$campaign->isPublished()) {
+            $campaign->status = MetaAdCampaign::STATUS_ERROR;
+        }
+
+        $campaign->save();
+
+        return $campaign->fresh();
+    }
+
+    /**
+     * Meta wants money in minor units of the account currency.
+     */
+    protected function toMinorUnits(float $amount, string $currency): int
+    {
+        $zeroDecimal = ['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'];
+
+        return in_array(strtoupper($currency), $zeroDecimal, true)
+            ? (int) round($amount)
+            : (int) round($amount * 100);
+    }
+
+    protected function timestamp(Carbon $date, bool $endOfDay): int
+    {
+        return $endOfDay ? $date->copy()->endOfDay()->getTimestamp() : $date->copy()->startOfDay()->getTimestamp();
+    }
+}
