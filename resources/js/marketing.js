@@ -176,24 +176,26 @@ document.addEventListener('DOMContentLoaded', () => {
         tlineUpdate();
     }
 
-    // stat counters
+    // stat counters (format with Indian digit grouping and keep the data-suffix, e.g. "+")
     const counters = document.querySelectorAll('.ld-site .counter');
     if (counters.length) {
+        const formatCounter = (value, suffix) => value.toLocaleString('en-IN') + suffix;
         const cio = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
                 cio.unobserve(entry.target);
                 const el = entry.target;
                 const target = +el.dataset.target;
-                if (reduceMotion) {
-                    el.textContent = target;
+                const suffix = el.dataset.suffix || '';
+                if (reduceMotion || !Number.isFinite(target)) {
+                    el.textContent = formatCounter(target, suffix);
                     return;
                 }
                 const duration = 1400;
                 const t0 = performance.now();
                 const tick = (t) => {
                     const p = Math.min(1, (t - t0) / duration);
-                    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                    el.textContent = formatCounter(Math.round(target * (1 - Math.pow(1 - p, 3))), suffix);
                     if (p < 1) requestAnimationFrame(tick);
                 };
                 requestAnimationFrame(tick);
