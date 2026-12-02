@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Business;
 use App\Models\User;
 use App\Models\WhatsappAccount;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
@@ -426,14 +427,28 @@ class WhatsappBusinessService extends MetaService
         return strlen($digits) >= 8 ? '+' . $digits : null;
     }
 
+    /**
+     * The organisation's WhatsApp numbers (newest first). Databases where the
+     * WhatsApp platform tables were never installed simply have none — the
+     * click-to-WhatsApp, ads and Meta pages must still render.
+     */
     public function accountsForOrganization(int $organizationId)
     {
-        return WhatsappAccount::query()
-            ->whereHas('user', fn ($query) => $query->where('organization_id', $organizationId))
-            ->where(fn ($query) => $query->whereIn('status', ['connected', 'active', 'pending'])->orWhereNotNull('connected_at'))
-            ->orderByDesc('connected_at')
-            ->orderByDesc('id')
-            ->get();
+        try {
+            return WhatsappAccount::query()
+                ->whereHas('user', fn ($query) => $query->where('organization_id', $organizationId))
+                ->where(fn ($query) => $query->whereIn('status', ['connected', 'active', 'pending'])->orWhereNotNull('connected_at'))
+                ->orderByDesc('connected_at')
+                ->orderByDesc('id')
+                ->get();
+        } catch (QueryException $e) {
+            $this->log('warning', 'whatsapp_accounts is not available on this database', [
+                'organization_id' => $organizationId,
+                'exception' => $e->getMessage(),
+            ]);
+
+            return collect();
+        }
     }
 
     public function setPrimary(WhatsappAccount $account): void

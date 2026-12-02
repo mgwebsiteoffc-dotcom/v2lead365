@@ -136,8 +136,10 @@ class WhatsappAdCampaignController extends Controller
 
         $campaign = $this->ads->setStatus($campaign, $data['status']);
 
-        return back()->with($campaign->last_error ? 'error' : 'success', $campaign->last_error
-            : ($data['status'] === 'ACTIVE' ? 'Campaign resumed on Meta.' : 'Campaign paused on Meta.'));
+        return back()->with(
+            $campaign->last_error ? 'error' : 'success',
+            $campaign->last_error ?: ($data['status'] === 'ACTIVE' ? 'Campaign resumed on Meta.' : 'Campaign paused on Meta.')
+        );
     }
 
     public function destroy(MetaAdCampaign $campaign): RedirectResponse
