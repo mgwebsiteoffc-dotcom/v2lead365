@@ -55,7 +55,10 @@
 
         <form method="post" action="{{ $storeUrl }}" enctype="multipart/form-data" @submit="onSubmit" id="campaign-form" class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
             @csrf
+            <input type="hidden" name="format" x-model="form.format">
             <input type="hidden" name="image_path" x-model="form.image_path">
+            <input type="hidden" name="video_path" x-model="form.video_path">
+            <input type="hidden" name="video_url" x-model="form.video_url">
             <input type="hidden" name="ai_prompt" x-model="form.ai_prompt">
 
             {{-- ============================================================
@@ -177,6 +180,44 @@
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700"><x-icon name="sparkles" class="h-3.5 w-3.5" /> Generate with AI</span>
                         </div>
 
+                        {{-- Format: Normal · Video · Carousel — the button is always WhatsApp --}}
+                        <div>
+                            <span class="mb-2 block text-sm font-medium text-gray-700">Ad format</span>
+                            <div class="grid gap-2 sm:grid-cols-3">
+                                <button type="button" @click="setFormat('image')"
+                                        class="flex items-start gap-3 rounded-xl border p-3 text-left transition-colors"
+                                        :class="form.format === 'image' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg" :class="form.format === 'image' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500'"><x-icon name="popup" class="h-4 w-4" /></span>
+                                    <span class="min-w-0">
+                                        <span class="block text-sm font-semibold text-gray-900">Normal</span>
+                                        <span class="block text-xs leading-5 text-gray-500">One image with headline and text — the standard feed ad.</span>
+                                    </span>
+                                </button>
+                                <button type="button" @click="setFormat('video')"
+                                        class="flex items-start gap-3 rounded-xl border p-3 text-left transition-colors"
+                                        :class="form.format === 'video' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg" :class="form.format === 'video' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500'"><x-icon name="video" class="h-4 w-4" /></span>
+                                    <span class="min-w-0">
+                                        <span class="block text-sm font-semibold text-gray-900">Video</span>
+                                        <span class="block text-xs leading-5 text-gray-500">MP4 or MOV up to {{ $uploadLimits['video_mb'] }} MB — autoplays silently in feed, optional thumbnail.</span>
+                                    </span>
+                                </button>
+                                <button type="button" @click="setFormat('carousel')"
+                                        class="flex items-start gap-3 rounded-xl border p-3 text-left transition-colors"
+                                        :class="form.format === 'carousel' ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-100' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg" :class="form.format === 'carousel' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500'"><x-icon name="grid" class="h-4 w-4" /></span>
+                                    <span class="min-w-0">
+                                        <span class="block text-sm font-semibold text-gray-900">Carousel</span>
+                                        <span class="block text-xs leading-5 text-gray-500">{{ $carouselLimits['min'] }}–{{ $carouselLimits['max'] }} swipeable cards, each with its own image and headline.</span>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-xs text-emerald-900">
+                                <x-icon name="lock" class="h-3.5 w-3.5 flex-shrink-0" />
+                                <span>Button: <strong class="font-semibold">Send message</strong> → opens WhatsApp<span x-show="whatsappPhone" x-text="' with ' + whatsappPhone"></span>. Every format is a click-to-WhatsApp ad; the call to action is fixed.</span>
+                            </div>
+                        </div>
+
                         {{-- AI brief --}}
                         <div class="rounded-xl border border-violet-200 bg-violet-50/40 p-4">
                             <div class="grid gap-3 sm:grid-cols-2">
@@ -257,8 +298,8 @@
                             </template>
                         </div>
 
-                        {{-- Media --}}
-                        <div>
+                        {{-- Media · Normal: single image --}}
+                        <div x-show="form.format === 'image'">
                             <span class="mb-2 block text-sm font-medium text-gray-700">Image <span class="text-xs font-normal text-gray-400">· square 1:1 works best; 1080×1080 px recommended</span></span>
                             <div class="grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
                                 <div class="relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
@@ -288,7 +329,7 @@
                                             <input type="file" class="hidden" accept="image/png,image/jpeg,image/webp" @change="onUpload">
                                         </label>
                                         <p x-show="uploading" class="mt-1 text-xs text-gray-500">Uploading…</p>
-                                        <p x-show="uploadError" x-text="uploadError" class="mt-1 text-xs text-red-600"></p>
+                                        <p x-show="uploadError && uploadErrorIndex === null" x-text="uploadError" class="mt-1 text-xs text-red-600"></p>
                                     </div>
 
                                     <div x-show="form.imageSource === 'ai'" class="space-y-2">
@@ -311,14 +352,112 @@
                             </div>
                         </div>
 
+                        {{-- Media · Video --}}
+                        <div x-show="form.format === 'video'">
+                            <span class="mb-2 block text-sm font-medium text-gray-700">Video <span class="text-xs font-normal text-gray-400">· MP4 or MOV, up to {{ $uploadLimits['video_mb'] }} MB · 1:1 or 4:5, 1080 px wide, under 60 s performs best</span></span>
+                            <div class="grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
+                                <div class="relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-900">
+                                    <template x-if="form.videoPreview">
+                                        <video :src="form.videoPreview" controls muted playsinline preload="metadata" class="h-full w-full bg-black object-contain"></video>
+                                    </template>
+                                    <template x-if="!form.videoPreview">
+                                        <div class="flex h-full w-full flex-col items-center justify-center gap-1 text-gray-400">
+                                            <x-icon name="video" class="h-7 w-7" />
+                                            <span class="text-xs">No video yet</span>
+                                        </div>
+                                    </template>
+                                    <button type="button" x-show="form.videoPreview" @click="clearVideo()" class="absolute right-1.5 top-1.5 rounded-full bg-white/90 p-1 text-gray-500 shadow hover:text-red-600" aria-label="Remove video">
+                                        <x-icon name="x" class="h-3.5 w-3.5" />
+                                    </button>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5" role="group" aria-label="Video source">
+                                        <template x-for="option in [['upload', 'Upload'], ['url', 'Video URL']]" :key="option[0]">
+                                            <button type="button" @click="setVideoSource(option[0])" class="rounded-md px-3 py-1 text-xs font-semibold" :class="form.videoSource === option[0] ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-800'" x-text="option[1]"></button>
+                                        </template>
+                                    </div>
+
+                                    <div x-show="form.videoSource === 'upload'">
+                                        <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-gray-300 bg-white px-3 py-2 text-sm text-gray-600 hover:border-blue-400">
+                                            <x-icon name="upload" class="h-4 w-4" />
+                                            <span x-text="form.videoName || 'Choose an MP4 or MOV (max {{ $uploadLimits['video_mb'] }} MB)'"></span>
+                                            <input type="file" class="hidden" accept="video/mp4,video/quicktime,video/x-m4v,.mp4,.mov,.m4v" @change="onVideoUpload">
+                                        </label>
+                                        <p x-show="uploading && form.format === 'video'" class="mt-1 text-xs text-gray-500">Uploading… large videos can take a minute.</p>
+                                        <p x-show="uploadError && uploadErrorIndex === null" x-text="uploadError" class="mt-1 text-xs text-red-600"></p>
+                                        <p class="mt-1 text-xs text-gray-400">Pushed to your Meta ad account's video library when the campaign is published.</p>
+                                    </div>
+
+                                    <div x-show="form.videoSource === 'url'">
+                                        <input type="url" name="video_url" x-model="form.video_url" maxlength="500" class="input-field text-sm" placeholder="https://…/promo.mp4 (publicly reachable MP4)">
+                                        <p class="mt-1 text-xs text-gray-500">Meta imports the video from this address when the ad is created.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- Thumbnail (optional) --}}
+                            <div class="mt-4 rounded-xl border border-gray-200 p-3">
+                                <span class="mb-2 block text-xs font-medium text-gray-600">Thumbnail (optional) · Meta picks a frame when left empty</span>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <div class="relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                                        <template x-if="form.imagePreview"><img :src="form.imagePreview" alt="" class="h-full w-full object-cover"></template>
+                                        <template x-if="!form.imagePreview"><div class="flex h-full w-full items-center justify-center text-gray-300"><x-icon name="popup" class="h-5 w-5" /></div></template>
+                                    </div>
+                                    <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-600 hover:border-blue-400">
+                                        <x-icon name="upload" class="h-4 w-4" /> Upload JPG/PNG
+                                        <input type="file" class="hidden" accept="image/png,image/jpeg,image/webp" @change="onUpload">
+                                    </label>
+                                    <input type="url" name="image_url" x-model="form.image_url" maxlength="500" class="input-field w-56 py-1.5 text-xs" placeholder="…or paste an image URL">
+                                    <button type="button" x-show="form.imagePreview || form.image_url" @click="clearImage()" class="text-xs font-semibold text-gray-500 hover:text-red-600">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Media · Carousel: 2–10 cards --}}
+                        <div x-show="form.format === 'carousel'">
+                            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <span class="block text-sm font-medium text-gray-700">Cards <span class="text-xs font-normal text-gray-400">· 1:1 images, 1080×1080 px · each card opens the same WhatsApp chat</span></span>
+                                <button type="button" @click="addCard()" :disabled="form.cards.length >= {{ $carouselLimits['max'] }}" class="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2.5 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"><x-icon name="plus" class="h-3.5 w-3.5" /> Add card (<span x-text="form.cards.length"></span>/{{ $carouselLimits['max'] }})</button>
+                            </div>
+                            <div class="space-y-3">
+                                <template x-for="(card, index) in form.cards" :key="index">
+                                    <div class="rounded-xl border border-gray-200 p-3">
+                                        <div class="mb-2 flex items-center justify-between gap-2">
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Card <span x-text="index + 1"></span></span>
+                                            <button type="button" @click="removeCard(index)" :disabled="form.cards.length <= {{ $carouselLimits['min'] }}" class="text-xs font-semibold text-gray-400 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
+                                        </div>
+                                        <div class="grid gap-3 sm:grid-cols-[120px_minmax(0,1fr)]">
+                                            <div class="relative aspect-square overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                                                <template x-if="card.imagePreview || card.image_url"><img :src="card.imagePreview || card.image_url" alt="" class="h-full w-full object-cover"></template>
+                                                <template x-if="!card.imagePreview && !card.image_url"><div class="flex h-full w-full items-center justify-center text-gray-300"><x-icon name="popup" class="h-5 w-5" /></div></template>
+                                            </div>
+                                            <div class="space-y-2">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-gray-300 bg-white px-2.5 py-1.5 text-xs text-gray-600 hover:border-blue-400">
+                                                        <x-icon name="upload" class="h-3.5 w-3.5" /> <span x-text="card.image_path ? 'Replace image' : 'Upload image'"></span>
+                                                        <input type="file" class="hidden" accept="image/png,image/jpeg,image/webp" @change="onCardUpload($event, index)">
+                                                    </label>
+                                                    <input type="text" :name="'cards[' + index + '][image_url]'" x-model="card.image_url" maxlength="500" class="input-field w-52 py-1.5 text-xs" placeholder="…or image URL (https://…)" @input="card.image_path = ''; card.imagePreview = ''">
+                                                    <input type="hidden" :name="'cards[' + index + '][image_path]'" x-model="card.image_path">
+                                                </div>
+                                                <input type="text" :name="'cards[' + index + '][headline]'" x-model="card.headline" maxlength="70" class="input-field py-1.5 text-sm" :placeholder="'Card ' + (index + 1) + ' headline, e.g. Kaju Katli ₹499'" required>
+                                                <input type="text" :name="'cards[' + index + '][description]'" x-model="card.description" maxlength="80" class="input-field py-1.5 text-xs" placeholder="Description (optional), e.g. 500 g · ships in 24 h">
+                                                <p x-show="uploadError && uploadErrorIndex === index" x-text="uploadError" class="text-xs text-red-600"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
                         {{-- Copy --}}
                         <div class="grid gap-4 sm:grid-cols-2">
-                            <div class="sm:col-span-2">
+                            <div class="sm:col-span-2" x-show="form.format !== 'carousel'">
                                 <div class="mb-1 flex items-center justify-between">
                                     <label for="headline" class="block text-sm font-medium text-gray-700">Headline <span class="text-red-500">*</span></label>
                                     <span class="text-xs" :class="form.headline.length > 40 ? 'text-amber-600' : 'text-gray-400'" x-text="form.headline.length + ' / 40 recommended'"></span>
                                 </div>
-                                <input id="headline" type="text" name="headline" x-model="form.headline" maxlength="70" class="input-field" placeholder="e.g. Diwali gift boxes, delivered" required>
+                                <input id="headline" type="text" name="headline" x-model="form.headline" maxlength="70" class="input-field" placeholder="e.g. Diwali gift boxes, delivered" :required="form.format !== 'carousel'">
                             </div>
                             <div class="sm:col-span-2">
                                 <div class="mb-1 flex items-center justify-between">
@@ -327,7 +466,7 @@
                                 </div>
                                 <textarea id="primary_text" rows="3" name="primary_text" x-model="form.primary_text" maxlength="500" class="input-field" placeholder="One clear benefit, one soft call to action. e.g. Hand-packed Diwali boxes with dry fruits and kaju katli. Message us on WhatsApp to pre-order — free delivery in Jaipur." required></textarea>
                             </div>
-                            <div>
+                            <div x-show="form.format !== 'carousel'">
                                 <label for="description" class="mb-1 block text-sm font-medium text-gray-700">Description <span class="text-xs font-normal text-gray-400">optional</span></label>
                                 <input id="description" type="text" name="description" x-model="form.description" maxlength="80" class="input-field" placeholder="e.g. From ₹499 · Pre-order open">
                             </div>
@@ -469,12 +608,20 @@
                         <div><dt class="text-xs font-medium text-gray-400">Budget</dt><dd class="font-medium text-gray-800" x-text="budgetSummary"></dd></div>
                         <div class="sm:col-span-2"><dt class="text-xs font-medium text-gray-400">Ad</dt>
                             <dd class="mt-1 grid gap-3 rounded-xl border border-gray-200 p-3 sm:grid-cols-[96px_minmax(0,1fr)]">
-                                <div class="aspect-square overflow-hidden rounded-lg bg-gray-100"><template x-if="form.imagePreview"><img :src="form.imagePreview" alt="" class="h-full w-full object-cover"></template></div>
+                                <div class="relative aspect-square overflow-hidden rounded-lg bg-gray-100">
+                                    <template x-if="form.format === 'video' && form.videoPreview"><video :src="form.videoPreview" muted playsinline preload="metadata" class="h-full w-full bg-black object-contain"></video></template>
+                                    <template x-if="form.format === 'video' && !form.videoPreview"><div class="flex h-full w-full items-center justify-center text-gray-400"><x-icon name="video" class="h-6 w-6" /></div></template>
+                                    <template x-if="form.format === 'carousel' && form.cards[0] && (form.cards[0].imagePreview || form.cards[0].image_url)"><img :src="form.cards[0].imagePreview || form.cards[0].image_url" alt="" class="h-full w-full object-cover"><span class="absolute left-1 top-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white" x-text="form.cards.length + ' cards'"></span></template>
+                                    <template x-if="form.format === 'carousel' && (!form.cards[0] || (!form.cards[0].imagePreview && !form.cards[0].image_url))"><div class="flex h-full w-full items-center justify-center text-gray-400"><x-icon name="grid" class="h-6 w-6" /></div></template>
+                                    <template x-if="form.format === 'image' && form.imagePreview"><img :src="form.imagePreview" alt="" class="h-full w-full object-cover"></template>
+                                    <template x-if="form.format === 'image' && !form.imagePreview"><div class="flex h-full w-full items-center justify-center text-gray-400"><x-icon name="popup" class="h-6 w-6" /></div></template>
+                                </div>
                                 <div class="min-w-0 text-sm">
                                     <p class="font-semibold text-gray-900" x-text="form.headline || '—'"></p>
                                     <p class="mt-1 text-xs leading-5 text-gray-600" x-text="form.primary_text || '—'"></p>
                                     <p class="mt-2 text-xs text-gray-500"><span class="font-medium text-gray-700">WhatsApp pre-fill:</span> <span x-text="form.welcome_message || 'Meta default (“Hello! Can I get more info on this?”)'"></span></p>
-                                    <p class="mt-1 text-xs text-gray-500"><span class="font-medium text-gray-700">Image:</span> <span x-text="imageSummary"></span></p>
+                                    <p class="mt-1 text-xs text-gray-500"><span class="font-medium text-gray-700">Format:</span> <span x-text="formatLabel"></span> · <span class="font-medium text-gray-700">Button:</span> Send message (WhatsApp)</p>
+                                    <p class="mt-1 text-xs text-gray-500"><span class="font-medium text-gray-700" x-text="form.format === 'video' ? 'Media:' : 'Image:'"></span> <span x-text="mediaSummary"></span></p>
                                 </div>
                             </dd>
                         </div>
@@ -524,14 +671,29 @@
                             </div>
                             <p class="px-3 pb-2 text-sm leading-5 text-gray-800" x-text="form.primary_text || 'Your primary text appears here.'"></p>
                             <div class="relative aspect-square bg-gray-200">
-                                <template x-if="form.imagePreview"><img :src="form.imagePreview" alt="" class="h-full w-full object-cover"></template>
-                                <template x-if="!form.imagePreview"><div class="flex h-full w-full items-center justify-center text-sm text-gray-400">Ad image</div></template>
+                                {{-- Normal: single image --}}
+                                <template x-if="form.format === 'image' && form.imagePreview"><img :src="form.imagePreview" alt="" class="h-full w-full object-cover"></template>
+                                <template x-if="form.format === 'image' && !form.imagePreview"><div class="flex h-full w-full items-center justify-center text-sm text-gray-400">Ad image</div></template>
+                                {{-- Video --}}
+                                <template x-if="form.format === 'video' && form.videoPreview"><video :src="form.videoPreview" muted playsinline preload="metadata" class="h-full w-full bg-black object-contain"></video></template>
+                                <template x-if="form.format === 'video' && !form.videoPreview"><div class="flex h-full w-full flex-col items-center justify-center gap-1 text-sm text-gray-400"><x-icon name="video" class="h-7 w-7" /> Ad video</div></template>
+                                {{-- Carousel: first card + dots --}}
+                                <template x-if="form.format === 'carousel'">
+                                    <div class="h-full w-full">
+                                        <template x-if="form.cards[0] && (form.cards[0].imagePreview || form.cards[0].image_url)"><img :src="form.cards[0].imagePreview || form.cards[0].image_url" alt="" class="h-full w-full object-cover"></template>
+                                        <template x-if="!form.cards[0] || (!form.cards[0].imagePreview && !form.cards[0].image_url)"><div class="flex h-full w-full items-center justify-center text-sm text-gray-400">Card 1 image</div></template>
+                                        <span class="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">1 / <span x-text="form.cards.length"></span></span>
+                                        <div class="absolute bottom-2 left-0 right-0 flex items-center justify-center gap-1">
+                                            <template x-for="(card, index) in form.cards" :key="index"><span class="h-1.5 rounded-full" :class="index === 0 ? 'w-4 bg-white' : 'w-1.5 bg-white/60'"></span></template>
+                                        </div>
+                                    </div>
+                                </template>
                             </div>
                             <div class="flex items-center justify-between gap-2 px-3 py-2.5">
                                 <div class="min-w-0">
                                     <p class="text-[11px] uppercase tracking-wide text-gray-400" x-text="form.image_url ? 'example.com' : 'WhatsApp'"></p>
-                                    <p class="truncate text-sm font-semibold text-gray-900" x-text="form.headline || 'Your headline'"></p>
-                                    <p class="truncate text-xs text-gray-500" x-text="form.description || 'Description (optional)'"></p>
+                                    <p class="truncate text-sm font-semibold text-gray-900" x-text="previewHeadline"></p>
+                                    <p class="truncate text-xs text-gray-500" x-text="previewDescription"></p>
                                 </div>
                                 <span class="inline-flex flex-shrink-0 items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white"><x-icon name="whatsapp" class="h-3.5 w-3.5" /> Send message</span>
                             </div>
@@ -552,6 +714,9 @@
 
     @push('scripts')
     <script>
+        // One carousel card in the wizard (image upload/path or image URL + headline + description).
+        function emptyCard() { return { image_path: '', image_url: '', imagePreview: '', headline: '', description: '' }; }
+
         function campaignWizard() {
             return {
                 step: 1,
@@ -570,6 +735,7 @@
                 csrf: @json($csrf),
                 ages: Array.from({ length: 53 }, (_, i) => i + 13),
 
+                carouselLimits: { min: @json($carouselLimits['min']), max: @json($carouselLimits['max']) },
                 form: {
                     name: '',
                     meta_integration_id: @json($pageList[0]['id'] ?? null),
@@ -577,6 +743,8 @@
                     objective: 'OUTCOME_ENGAGEMENT',
                     publish_mode: 'paused',
                     whatsapp_phone: @json($whatsappPhone),
+                    // Ad format: 'image' (Normal) | 'video' | 'carousel' — the CTA is always WhatsApp
+                    format: 'image',
                     headline: '',
                     primary_text: '',
                     description: '',
@@ -586,6 +754,12 @@
                     image_url: '',
                     imagePreview: '',
                     imageSource: 'upload',
+                    video_path: '',
+                    video_url: '',
+                    videoPreview: '',
+                    videoSource: 'upload',
+                    videoName: '',
+                    cards: [emptyCard(), emptyCard()],
                     ai_prompt: '',
                     countries: ['IN'],
                     age_min: 18,
@@ -603,6 +777,7 @@
                 },
                 uploading: false,
                 uploadError: '',
+                uploadErrorIndex: null,
                 submitting: false,
                 error: '',
                 countrySearch: '',
@@ -646,10 +821,29 @@
                     const range = (this.form.start_date || 'Now') + ' → ' + (this.form.end_date || 'until paused');
                     return (this.form.budget_type === 'daily' ? amount + ' per day' : amount + ' lifetime') + ' · ' + range + (this.estimatedTotal ? ' · est. ' + this.currencySymbol + this.estimatedTotal.toLocaleString('en-IN') : '');
                 },
-                get imageSummary() {
-                    if (this.form.image_path) return (this.form.imageSource === 'ai' ? 'AI-generated' : 'Uploaded') + ' — uploaded to your Meta image library on publish.';
-                    if (this.form.image_url) return 'From URL ' + this.form.image_url;
+                get formatLabel() { return { image: 'Normal (single image)', video: 'Video', carousel: 'Carousel' }[this.form.format] || 'Normal (single image)'; },
+                get mediaSummary() {
+                    const f = this.form;
+                    if (f.format === 'video') {
+                        const source = f.video_path ? 'Uploaded video' : (f.video_url ? 'Video from URL ' + f.video_url : 'No video yet');
+                        const thumb = f.image_path ? ' · custom thumbnail' : (f.image_url ? ' · thumbnail from URL' : ' · frame picked by Meta');
+                        return source + thumb;
+                    }
+                    if (f.format === 'carousel') {
+                        const withImage = f.cards.filter(c => c.image_path || c.image_url).length;
+                        return f.cards.length + ' cards (' + withImage + ' with image) — every card opens the same WhatsApp chat';
+                    }
+                    if (f.image_path) return (f.imageSource === 'ai' ? 'AI-generated' : 'Uploaded') + ' — uploaded to your Meta image library on publish.';
+                    if (f.image_url) return 'From URL ' + f.image_url;
                     return 'No image — the ad will be text only (add one for better results).';
+                },
+                get previewHeadline() {
+                    if (this.form.format === 'carousel') return (this.form.cards[0] && this.form.cards[0].headline) || 'Card 1 headline';
+                    return this.form.headline || 'Your headline';
+                },
+                get previewDescription() {
+                    if (this.form.format === 'carousel') return (this.form.cards[0] && this.form.cards[0].description) || 'Swipe to see more →';
+                    return this.form.description || 'Description (optional)';
                 },
 
                 init() {
@@ -676,11 +870,30 @@
                         if (!this.form.name.trim()) return 'Give the campaign a name.';
                     }
                     if (n === 2) {
-                        if (!this.form.headline.trim()) return 'Add a headline.';
+                        if (this.form.format !== 'carousel' && !this.form.headline.trim()) return 'Add a headline.';
                         if (!this.form.primary_text.trim()) return 'Add the primary text.';
-                        if (this.form.imageSource === 'url' && this.form.image_url && !/^https?:\/\//i.test(this.form.image_url)) return 'The image URL must start with http:// or https://';
-                        if (this.form.imageSource === 'url' && !this.form.image_url && !this.form.image_path) return 'Add an image URL, or switch to Upload / AI image.';
-                        if (this.form.imageSource === 'upload' && !this.form.image_path) return 'Upload an image or pick AI image.';
+                        if (this.form.format === 'image') {
+                            if (this.form.imageSource === 'url' && this.form.image_url && !/^https?:\/\//i.test(this.form.image_url)) return 'The image URL must start with http:// or https://';
+                            if (this.form.imageSource === 'url' && !this.form.image_url && !this.form.image_path) return 'Add an image URL, or switch to Upload / AI image.';
+                            if (this.form.imageSource === 'upload' && !this.form.image_path) return 'Upload an image or pick AI image.';
+                        }
+                        if (this.form.format === 'video') {
+                            if (this.form.videoSource === 'url') {
+                                if (!this.form.video_url || !/^https?:\/\//i.test(this.form.video_url)) return 'Paste a public video URL (starts with http:// or https://), or switch to Upload.';
+                            } else if (!this.form.video_path) {
+                                return 'Upload a video (MP4 or MOV), or switch to Video URL.';
+                            }
+                            if (this.form.image_url && !/^https?:\/\//i.test(this.form.image_url)) return 'The thumbnail URL must start with http:// or https://.';
+                        }
+                        if (this.form.format === 'carousel') {
+                            if (this.form.cards.length < this.carouselLimits.min) return 'A carousel needs at least ' + this.carouselLimits.min + ' cards.';
+                            for (let i = 0; i < this.form.cards.length; i++) {
+                                const card = this.form.cards[i];
+                                if (!(card.image_path || card.image_url)) return 'Card ' + (i + 1) + ' needs an image (upload one or paste an image URL).';
+                                if (card.image_url && !card.image_path && !/^https?:\/\//i.test(card.image_url)) return 'Card ' + (i + 1) + ': the image URL must start with http:// or https://.';
+                                if (!card.headline || !card.headline.trim()) return 'Card ' + (i + 1) + ' needs a headline.';
+                            }
+                        }
                     }
                     if (n === 3 && this.form.countries.length === 0) return 'Pick at least one country.';
                     if (n === 4) {
@@ -734,7 +947,47 @@
                     this.form.primary_text = v.primary_text;
                     this.form.description = v.description || '';
                     this.form.welcome_message = v.welcome_message || '';
+                    if (this.form.format === 'carousel') {
+                        // Cards keep their own headlines; fill only the ones still empty.
+                        this.form.cards.forEach(card => { if (!card.headline) card.headline = v.headline; });
+                    }
                     if (v.image_prompt && (!this.ai.imagePrompt || !this.form.image_path || this.form.imageSource === 'ai')) { this.ai.imagePrompt = v.image_prompt; if (!this.form.image_path) this.form.imageSource = 'ai'; }
+                },
+                setFormat(format) {
+                    this.form.format = format;
+                    this.error = '';
+                    if (format === 'carousel') { while (this.form.cards.length < this.carouselLimits.min) this.form.cards.push(emptyCard()); }
+                },
+                setVideoSource(source) {
+                    if (source === 'url') { this.form.video_path = ''; this.form.videoPreview = ''; this.form.videoName = ''; }
+                    else { this.form.video_url = ''; }
+                    this.form.videoSource = source;
+                    this.uploadError = '';
+                },
+                clearVideo() { this.form.video_path = ''; this.form.video_url = ''; this.form.videoPreview = ''; this.form.videoName = ''; },
+                async onVideoUpload(event) {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+                    const maxBytes = @json($uploadLimits['video_mb']) * 1024 * 1024;
+                    if (file.size > maxBytes) { this.uploadError = 'That video is ' + Math.round(file.size / 1024 / 1024) + ' MB — the server accepts up to ' + @json($uploadLimits['video_mb']) + ' MB. Compress it or use a video URL.'; return; }
+                    this.uploading = true; this.uploadError = '';
+                    try {
+                        const json = await this.post(this.urls.upload, { video: file });
+                        this.form.video_path = json.path; this.form.videoPreview = json.url; this.form.video_url = ''; this.form.videoName = file.name; this.form.videoSource = 'upload';
+                    } catch (e) { this.uploadError = e.message; } finally { this.uploading = false; event.target.value = ''; }
+                },
+                addCard() { if (this.form.cards.length < this.carouselLimits.max) this.form.cards.push(emptyCard()); },
+                removeCard(index) { if (this.form.cards.length > this.carouselLimits.min) this.form.cards.splice(index, 1); },
+                async onCardUpload(event, index) {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+                    const card = this.form.cards[index];
+                    if (!card) return;
+                    this.uploading = true; this.uploadError = ''; this.uploadErrorIndex = index;
+                    try {
+                        const json = await this.post(this.urls.upload, { image: file });
+                        card.image_path = json.path; card.imagePreview = json.url; card.image_url = '';
+                    } catch (e) { this.uploadError = e.message; } finally { this.uploading = false; event.target.value = ''; }
                 },
                 async generateImage() {
                     this.ai.imageLoading = true; this.ai.error = ''; this.ai.warning = '';
@@ -748,7 +1001,7 @@
                 async onUpload(event) {
                     const file = event.target.files && event.target.files[0];
                     if (!file) return;
-                    this.uploading = true; this.uploadError = '';
+                    this.uploading = true; this.uploadError = ''; this.uploadErrorIndex = null;
                     try {
                         const json = await this.post(this.urls.upload, { image: file });
                         this.form.image_path = json.path; this.form.imagePreview = json.url; this.form.image_url = ''; this.form.imageSource = 'upload';

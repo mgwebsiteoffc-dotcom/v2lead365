@@ -35,6 +35,14 @@ class WhatsappAdCampaignController extends Controller
 
     private const MAX_UPLOAD_KB = 6144;
 
+    /** Video ads: MP4/MOV/M4V up to 256 MB (PHP's upload_max_filesize may cap it lower). */
+    private const MAX_VIDEO_KB = 262144;
+
+    /** Carousel cards Meta accepts (child_attachments). */
+    private const CAROUSEL_MIN_CARDS = 2;
+
+    private const CAROUSEL_MAX_CARDS = 10;
+
     public function __construct(
         protected MetaAdsService $ads,
         protected AiCreativeService $ai,
@@ -184,6 +192,9 @@ class WhatsappAdCampaignController extends Controller
             'readiness' => $readiness,
             'countries' => self::COUNTRIES,
             'objectives' => MetaAdCampaign::OBJECTIVES,
+            'formats' => MetaAdsService::FORMATS,
+            'uploadLimits' => $this->uploadLimits(),
+            'carouselLimits' => ['min' => self::CAROUSEL_MIN_CARDS, 'max' => self::CAROUSEL_MAX_CARDS],
             'aiAvailable' => $this->ai->isAvailable($organization),
             'aiCopyCostHint' => $this->ai->estimateCopyCost(900, 900),
             'aiImageCost' => $this->ai->estimateImageCost(),
@@ -204,6 +215,9 @@ class WhatsappAdCampaignController extends Controller
     {
         $organizationId = $this->organizationId();
 
+        // Ad format: Normal (single image) · Video · Carousel. The button is always WhatsApp.
+        $format = in_array($request->input('format'), ['image', 'video', 'carousel'], true) ? $request->input('format') : 'image';
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:191'],
             'whatsapp_phone' => ['nullable', 'string', 'max:24'],
@@ -221,18 +235,29 @@ class WhatsappAdCampaignController extends Controller
             'age_max' => ['nullable', 'integer', 'between:13,65'],
             'genders' => ['nullable', 'array'],
             'genders.*' => ['integer', Rule::in([1, 2])],
-            'headline' => ['required', 'string', 'max:70'],
+            'format' => ['nullable', Rule::in(['image', 'video', 'carousel'])],
+            'headline' => [$format === 'carousel' ? 'nullable' : 'required', 'string', 'max:70'],
             'primary_text' => ['required', 'string', 'max:500'],
             'description' => ['nullable', 'string', 'max:80'],
             'welcome_message' => ['nullable', 'string', 'max:160'],
             'greeting' => ['nullable', 'string', 'max:200'],
             'image_path' => ['nullable', 'string', 'max:255'],
-            'image_url' => ['nullable', 'string', 'max:500', 'regex:#^https?://#i'],
+            'image_url' => ['nullable', 'string', 'max:500'],
+            'video_path' => ['nullable', 'string', 'max:255'],
+            'video_url' => ['nullable', 'string', 'max:500'],
+            'cards' => ['nullable', 'array', 'max:' . self::CAROUSEL_MAX_CARDS],
+            'cards.*.image_path' => ['nullable', 'string', 'max:255'],
+            'cards.*.image_url' => ['nullable', 'string', 'max:500'],
+            'cards.*.headline' => ['required', 'string', 'max:70'],
+            'cards.*.description' => ['nullable', 'string', 'max:80'],
             'ai_prompt' => ['nullable', 'string', 'max:1000'],
             'publish' => ['nullable', 'boolean'],
         ], [
             'name.required' => 'Give the campaign a name you will recognise in Ads Manager.',
             'headline.max' => 'Headlines longer than 70 characters get truncated by Meta.',
+            'headline.required' => 'Add a headline.',
+            'cards.max' => 'A carousel has at most ' . self::CAROUSEL_MAX_CARDS . ' cards.',
+            'cards.*.headline.required' => 'Every carousel card needs a headline.',
             'countries.min' => 'Pick at least one country.',
         ]);
 
@@ -248,6 +273,18 @@ class WhatsappAdCampaignController extends Controller
             return back()->withErrors(['age_max' => 'Maximum age must be greater than or equal to minimum age.'])->withInput();
         }
 
+        // Media per format (paths are re-checked against this organization's upload folder).
+        $imagePath = $this->ownedImagePath($data['image_path'] ?? null, $organizationId);
+        $videoPath = $format === 'video' ? $this->ownedVideoPath($data['video_path'] ?? null, $organizationId) : null;
+        $cards = $format === 'carousel' ? $this->carouselCards($data['cards'] ?? [], $organizationId) : [];
+
+        if ($format === 'video' && !$videoPath && !$this->publicImageUrl($data['video_url'] ?? null)) {
+            return back()->withErrors(['video_path' => 'Add a video: upload an MP4/MOV or paste a public video URL.'])->withInput();
+        }
+        if ($format === 'carousel' && ($cardError = $this->carouselError($cards)) !== null) {
+            return back()->withErrors(['cards' => $cardError])->withInput();
+        }
+
         $integration = MetaIntegration::query()
             ->where('organization_id', $organizationId)
             ->where('is_active', true)
@@ -260,8 +297,6 @@ class WhatsappAdCampaignController extends Controller
 
         $account = collect($this->ads->adAccounts($integration))
             ->first(fn (array $account) => preg_replace('/\D+/', '', (string) $account['id']) === preg_replace('/\D+/', '', $data['ad_account_id']));
-
-        $imagePath = $this->ownedImagePath($data['image_path'] ?? null, $organizationId);
 
         $campaign = MetaAdCampaign::create([
             'organization_id' => $organizationId,
@@ -289,13 +324,18 @@ class WhatsappAdCampaignController extends Controller
                 'genders' => array_values(array_map('intval', $data['genders'] ?? [])),
             ],
             'creative' => array_filter([
-                'headline' => trim($data['headline']),
+                'format' => $format,
+                'headline' => trim((string) ($data['headline'] ?? '')),
                 'primary_text' => trim($data['primary_text']),
-                'description' => trim((string) ($data['description'] ?? '')),
+                'description' => $format === 'carousel' ? null : trim((string) ($data['description'] ?? '')),
                 'welcome_message' => trim((string) ($data['welcome_message'] ?? '')),
                 'greeting' => trim((string) ($data['greeting'] ?? '')),
+                // image format: the ad image · video format: the optional thumbnail
                 'image_path' => $imagePath,
-                'image_url' => $imagePath ? null : trim((string) ($data['image_url'] ?? '')),
+                'image_url' => $imagePath ? null : $this->publicImageUrl($data['image_url'] ?? null),
+                'video_path' => $videoPath,
+                'video_url' => $videoPath ? null : ($format === 'video' ? $this->publicImageUrl($data['video_url'] ?? null) : null),
+                'cards' => $format === 'carousel' ? $cards : null,
                 'ai' => filled($data['ai_prompt'] ?? null) ? ['prompt' => trim($data['ai_prompt'])] : null,
             ], fn ($value) => $value !== null && $value !== ''),
         ]);
@@ -381,16 +421,43 @@ class WhatsappAdCampaignController extends Controller
         ]);
     }
 
+    /**
+     * Wizard media upload: an image (ad image, video thumbnail or carousel card)
+     * or an MP4/MOV video. Returns the stored path plus its public preview URL.
+     */
     public function upload(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:' . self::MAX_UPLOAD_KB],
-        ], ['image.max' => 'Images must be 6 MB or smaller.', 'image.mimes' => 'Use a JPG, PNG or WEBP image.']);
+            'image' => ['required_without:video', 'image', 'mimes:jpg,jpeg,png,webp', 'max:' . self::MAX_UPLOAD_KB],
+            'video' => ['required_without:image', 'file', 'mimes:mp4,mov,m4v', 'max:' . self::MAX_VIDEO_KB],
+        ], [
+            'image.max' => 'Images must be 6 MB or smaller.',
+            'image.mimes' => 'Use a JPG, PNG or WEBP image.',
+            'video.mimes' => 'Use an MP4, MOV or M4V video.',
+            'video.max' => 'Videos must be 256 MB or smaller.',
+        ]);
 
-        $path = $this->storeUpload($data['image'], $this->organizationId(), 'upload');
+        $organizationId = $this->organizationId();
+
+        if ($request->hasFile('video')) {
+            $video = $request->file('video');
+            $path = $this->storeVideoUpload($video, $organizationId);
+
+            return response()->json([
+                'success' => true,
+                'type' => 'video',
+                'path' => $path,
+                'url' => Storage::disk('public')->url($path),
+                'name' => $video->getClientOriginalName(),
+                'size' => $video->getSize(),
+            ]);
+        }
+
+        $path = $this->storeUpload($request->file('image'), $organizationId, 'upload');
 
         return response()->json([
             'success' => true,
+            'type' => 'image',
             'path' => $path,
             'url' => Storage::disk('public')->url($path),
         ]);
@@ -438,10 +505,125 @@ class WhatsappAdCampaignController extends Controller
         return $file->storeAs("whatsapp-ads/{$organizationId}", $prefix . '-' . Str::uuid() . '.' . $extension, 'public');
     }
 
+    /** Only accept video paths this organization stored through the wizard. */
+    protected function ownedVideoPath(?string $path, int $organizationId): ?string
+    {
+        if (!$path || !preg_match('#^whatsapp-ads/' . (int) $organizationId . '/video-[A-Za-z0-9._-]+\.(mp4|mov|m4v)$#', $path)) {
+            return null;
+        }
+
+        return Storage::disk('public')->exists($path) ? $path : null;
+    }
+
+    protected function storeVideoUpload($file, int $organizationId): string
+    {
+        $extension = strtolower($file->getClientOriginalExtension());
+        $extension = in_array($extension, ['mp4', 'mov', 'm4v'], true) ? $extension : 'mp4';
+
+        return $file->storeAs("whatsapp-ads/{$organizationId}", 'video-' . Str::uuid() . '.' . $extension, 'public');
+    }
+
+    /** Public http(s) URL or null. */
+    protected function publicImageUrl(?string $url): ?string
+    {
+        $url = trim((string) $url);
+
+        return $url !== '' && preg_match('#^https?://#i', $url) ? $url : null;
+    }
+
+    /**
+     * Normalise carousel cards: owned upload path or public image URL, headline, description.
+     */
+    protected function carouselCards(array $cards, int $organizationId): array
+    {
+        $normalized = [];
+
+        foreach (array_slice($cards, 0, self::CAROUSEL_MAX_CARDS) as $card) {
+            if (!is_array($card)) {
+                continue;
+            }
+
+            $imagePath = $this->ownedImagePath($card['image_path'] ?? null, $organizationId);
+
+            $normalized[] = array_filter([
+                'headline' => trim((string) ($card['headline'] ?? '')),
+                'description' => trim((string) ($card['description'] ?? '')),
+                'image_path' => $imagePath,
+                'image_url' => $imagePath ? null : $this->publicImageUrl($card['image_url'] ?? null),
+            ], fn ($value) => $value !== null && $value !== '');
+        }
+
+        return $normalized;
+    }
+
+    /** Why the carousel cannot be published, or null when it is fine. */
+    protected function carouselError(array $cards): ?string
+    {
+        if (count($cards) < self::CAROUSEL_MIN_CARDS) {
+            return 'A carousel needs at least ' . self::CAROUSEL_MIN_CARDS . ' cards — add another one.';
+        }
+
+        foreach ($cards as $index => $card) {
+            if (empty($card['headline'])) {
+                return 'Card ' . ($index + 1) . ' needs a headline.';
+            }
+            if (empty($card['image_path']) && empty($card['image_url'])) {
+                return 'Card ' . ($index + 1) . ' needs an image (upload one or paste an image URL).';
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Effective upload ceilings for the wizard: the app's own limits capped by
+     * PHP's upload_max_filesize / post_max_size.
+     */
+    protected function uploadLimits(): array
+    {
+        $phpMb = min($this->iniMegabytes('upload_max_filesize'), $this->iniMegabytes('post_max_size'));
+
+        return [
+            'image_mb' => (int) max(1, min((int) (self::MAX_UPLOAD_KB / 1024), $phpMb)),
+            'video_mb' => (int) max(1, min((int) (self::MAX_VIDEO_KB / 1024), $phpMb)),
+        ];
+    }
+
+    protected function iniMegabytes(string $key): int
+    {
+        $value = trim((string) ini_get($key));
+        if ($value === '') {
+            return PHP_INT_MAX;
+        }
+
+        $unit = strtolower(substr($value, -1));
+        $number = (int) $value;
+
+        if ($number < 0) {
+            return PHP_INT_MAX;
+        }
+
+        return match ($unit) {
+            'g' => $number * 1024,
+            'm' => $number,
+            'k' => max(1, (int) floor($number / 1024)),
+            default => max(1, (int) floor($number / 1024 / 1024)),
+        };
+    }
+
+    /** Remove every wizard upload a campaign references (image, video, card images). */
     protected function deleteCreativeImage(MetaAdCampaign $campaign): void
     {
-        $path = is_array($campaign->creative) ? ($campaign->creative['image_path'] ?? null) : null;
-        if (is_string($path) && Str::startsWith($path, 'whatsapp-ads/')) {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $paths = [$creative['image_path'] ?? null, $creative['video_path'] ?? null];
+
+        foreach ((array) ($creative['cards'] ?? []) as $card) {
+            if (is_array($card)) {
+                $paths[] = $card['image_path'] ?? null;
+            }
+        }
+
+        foreach (array_filter($paths, fn ($path) => is_string($path) && Str::startsWith($path, 'whatsapp-ads/')) as $path) {
             Storage::disk('public')->delete($path);
         }
     }

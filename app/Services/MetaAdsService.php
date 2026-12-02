@@ -229,62 +229,23 @@ class MetaAdsService extends MetaService
                 $campaign->update(['meta_adset_id' => (string) ($body['id'] ?? '')]);
             }
 
-            // 3 ── Creative (text + image + WhatsApp CTA + welcome message) ───
+            // 3 ── Creative (format: image | video | carousel — always a WhatsApp CTA) ──
             if (!$campaign->meta_creative_id) {
-                $creative = is_array($campaign->creative) ? $campaign->creative : [];
+                $whatsappLink = $campaign->phoneDigits()
+                    ? 'https://wa.me/' . $campaign->phoneDigits()
+                    : 'https://api.whatsapp.com/send';
 
-                $linkData = [
-                    'message' => trim((string) ($creative['primary_text'] ?? '')),
-                    'name' => trim((string) ($creative['headline'] ?? '')),
-                    'link' => $campaign->phoneDigits()
-                        ? 'https://wa.me/' . $campaign->phoneDigits()
-                        : 'https://api.whatsapp.com/send',
-                    'call_to_action' => [
-                        'type' => 'WHATSAPP_MESSAGE',
-                        'value' => ['app_destination' => 'WHATSAPP'],
-                    ],
-                ];
-
-                if (filled($creative['description'] ?? null)) {
-                    $linkData['description'] = trim((string) $creative['description']);
-                }
-                if (filled($creative['caption'] ?? null)) {
-                    $linkData['caption'] = trim((string) $creative['caption']);
-                }
-
-                $imageHash = $this->ensureImageHash($campaign, $adAccount, $token, $ctx);
-                if ($imageHash) {
-                    $linkData['image_hash'] = $imageHash;
-                } elseif (filled($creative['image_url'] ?? null) && preg_match('#^https?://#i', (string) $creative['image_url'])) {
-                    $linkData['picture'] = (string) $creative['image_url'];
-                }
-
-                if (filled($creative['welcome_message'] ?? null)) {
-                    $linkData['page_welcome_message'] = [
-                        'type' => 'VISUAL_EDITOR',
-                        'version' => 2,
-                        'landing_screen_type' => 'welcome_message',
-                        'media_type' => 'text',
-                        'text_format' => [
-                            'customer_action_type' => 'autofill_message',
-                            'message' => [
-                                'text' => filled($creative['greeting'] ?? null)
-                                    ? trim((string) $creative['greeting'])
-                                    : 'Hi! Thanks for messaging us. Send us a message and we will get back to you shortly.',
-                                'autofill_message' => ['content' => trim((string) $creative['welcome_message'])],
-                            ],
-                        ],
-                    ];
-                }
+                $story = match ($this->creativeFormat($campaign)) {
+                    'video' => ['video_data' => $this->videoData($campaign, $adAccount, $token, $ctx, $whatsappLink)],
+                    'carousel' => ['link_data' => $this->carouselLinkData($campaign, $adAccount, $token, $ctx, $whatsappLink)],
+                    default => ['link_data' => $this->imageLinkData($campaign, $adAccount, $token, $ctx, $whatsappLink)],
+                };
 
                 $body = $this->call('post', "{$adAccount}/adcreatives", [
                     'name' => $campaign->name . ' · Creative',
-                    'object_story_spec' => [
-                        'page_id' => (string) $campaign->page_id,
-                        'link_data' => $linkData,
-                    ],
+                    'object_story_spec' => ['page_id' => (string) $campaign->page_id] + $story,
                     'access_token' => $token,
-                ], $ctx + ['op' => 'ads_create_creative']);
+                ], $ctx + ['op' => 'ads_create_creative', 'format' => $this->creativeFormat($campaign)]);
 
                 $campaign->update(['meta_creative_id' => (string) ($body['id'] ?? '')]);
             }
@@ -452,10 +413,283 @@ class MetaAdsService extends MetaService
         return $spec;
     }
 
+    /* ===================================================================
+     |  Creative specs (image · video · carousel — every CTA opens WhatsApp)
+     |===================================================================*/
+
+    public const FORMATS = ['image' => 'Normal (single image)', 'video' => 'Video', 'carousel' => 'Carousel'];
+
+    protected function creativeFormat(MetaAdCampaign $campaign): string
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $format = (string) ($creative['format'] ?? 'image');
+
+        return isset(self::FORMATS[$format]) ? $format : 'image';
+    }
+
+    /** The button on every format: "Send message" → opens the WhatsApp chat. */
+    protected function whatsappCta(): array
+    {
+        return [
+            'type' => 'WHATSAPP_MESSAGE',
+            'value' => ['app_destination' => 'WHATSAPP'],
+        ];
+    }
+
+    /** Welcome screen shown in WhatsApp after the customer taps the ad. */
+    protected function welcomeMessageSpec(MetaAdCampaign $campaign): ?array
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+
+        if (!filled($creative['welcome_message'] ?? null)) {
+            return null;
+        }
+
+        return [
+            'type' => 'VISUAL_EDITOR',
+            'version' => 2,
+            'landing_screen_type' => 'welcome_message',
+            'media_type' => 'text',
+            'text_format' => [
+                'customer_action_type' => 'autofill_message',
+                'message' => [
+                    'text' => filled($creative['greeting'] ?? null)
+                        ? trim((string) $creative['greeting'])
+                        : 'Hi! Thanks for messaging us. Send us a message and we will get back to you shortly.',
+                    'autofill_message' => ['content' => trim((string) $creative['welcome_message'])],
+                ],
+            ],
+        ];
+    }
+
     /**
-     * Upload the creative image to the ad account's image library (once) and
-     * return its hash. Only local files are uploaded; remote URLs are passed
-     * through `picture` by the caller instead.
+     * Normal ad: one image, headline, primary text, "Send message" button.
+     */
+    protected function imageLinkData(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx, string $whatsappLink): array
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+
+        $linkData = [
+            'message' => trim((string) ($creative['primary_text'] ?? '')),
+            'name' => trim((string) ($creative['headline'] ?? '')),
+            'link' => $whatsappLink,
+            'call_to_action' => $this->whatsappCta(),
+        ];
+
+        if (filled($creative['description'] ?? null)) {
+            $linkData['description'] = trim((string) $creative['description']);
+        }
+        if (filled($creative['caption'] ?? null)) {
+            $linkData['caption'] = trim((string) $creative['caption']);
+        }
+
+        $imageHash = $this->ensureImageHash($campaign, $adAccount, $token, $ctx);
+        if ($imageHash) {
+            $linkData['image_hash'] = $imageHash;
+        } elseif ($this->publicUrl($creative['image_url'] ?? null)) {
+            $linkData['picture'] = (string) $creative['image_url'];
+        }
+
+        if ($welcome = $this->welcomeMessageSpec($campaign)) {
+            $linkData['page_welcome_message'] = $welcome;
+        }
+
+        return $linkData;
+    }
+
+    /**
+     * Video ad: an uploaded (or publicly hosted) MP4/MOV, optional thumbnail,
+     * headline as the video title. No `link` on the video CTA — video creatives
+     * reject it (error 1815630); the WhatsApp destination comes from
+     * call_to_action.value.app_destination.
+     */
+    protected function videoData(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx, string $whatsappLink): array
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+
+        $videoId = $this->ensureVideoId($campaign, $adAccount, $token, $ctx);
+        if (!$videoId) {
+            throw new RuntimeException('Add a video (upload an MP4/MOV or paste a public video URL) before publishing a video ad.');
+        }
+
+        $data = [
+            'video_id' => $videoId,
+            'message' => trim((string) ($creative['primary_text'] ?? '')),
+            'title' => trim((string) ($creative['headline'] ?? '')),
+            'call_to_action' => $this->whatsappCta(),
+        ];
+
+        if (filled($creative['description'] ?? null)) {
+            $data['link_description'] = trim((string) $creative['description']);
+        }
+
+        // Optional thumbnail: image_path is uploaded to the image library, image_url is passed through.
+        $thumbHash = $this->imageLibraryHash($campaign, $creative['image_path'] ?? null, $adAccount, $token, $ctx, 'thumbnail');
+        if ($thumbHash) {
+            $data['image_hash'] = $thumbHash;
+        } elseif ($this->publicUrl($creative['image_url'] ?? null)) {
+            $data['image_url'] = trim((string) $creative['image_url']);
+        }
+
+        if ($welcome = $this->welcomeMessageSpec($campaign)) {
+            // AdCreativeVideoData takes the welcome screen as a JSON string.
+            $data['page_welcome_message'] = json_encode($welcome, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Carousel: 2–10 swipeable cards. Every card points at the same WhatsApp
+     * chat — a per-card web link would silently turn the ad into a website ad.
+     */
+    protected function carouselLinkData(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx, string $whatsappLink): array
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $cards = array_slice(array_values(array_filter(
+            (array) ($creative['cards'] ?? []),
+            fn ($card) => is_array($card)
+        )), 0, 10);
+
+        if (count($cards) < 2) {
+            throw new RuntimeException('A carousel ad needs at least 2 cards (image + headline each).');
+        }
+
+        $children = [];
+        foreach ($cards as $index => $card) {
+            $child = [
+                'link' => $whatsappLink,
+                'name' => trim((string) ($card['headline'] ?? '')),
+                'description' => trim((string) ($card['description'] ?? '')),
+                'call_to_action' => $this->whatsappCta(),
+            ];
+
+            $hash = $this->imageLibraryHash($campaign, $card['image_path'] ?? null, $adAccount, $token, $ctx, 'card_' . ($index + 1));
+            if ($hash) {
+                $child['image_hash'] = $hash;
+            } elseif ($this->publicUrl($card['image_url'] ?? null)) {
+                $child['picture'] = trim((string) $card['image_url']);
+            } else {
+                throw new RuntimeException('Carousel card ' . ($index + 1) . ' has no image.');
+            }
+
+            $children[] = array_filter($child, fn ($value) => $value !== null && $value !== '');
+        }
+
+        $linkData = [
+            'message' => trim((string) ($creative['primary_text'] ?? '')),
+            'link' => $whatsappLink,
+            'child_attachments' => $children,
+            'multi_share_optimized' => true,
+            'multi_share_end_card' => false,
+            'call_to_action' => $this->whatsappCta(),
+        ];
+
+        if ($welcome = $this->welcomeMessageSpec($campaign)) {
+            $linkData['page_welcome_message'] = $welcome;
+        }
+
+        return $linkData;
+    }
+
+    protected function publicUrl(mixed $value): bool
+    {
+        return filled($value) && (bool) preg_match('#^https?://#i', (string) $value);
+    }
+
+    /**
+     * Image library hash for a stored creative image, cached per slot in
+     * creative.image_hashes so a retried publish never re-uploads.
+     */
+    protected function imageLibraryHash(MetaAdCampaign $campaign, mixed $path, string $adAccount, string $token, array $ctx, string $slot): ?string
+    {
+        $path = trim((string) (is_string($path) ? $path : ''));
+        if ($path === '' || !Storage::disk('public')->exists($path)) {
+            return null;
+        }
+
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $cache = is_array($creative['image_hashes'] ?? null) ? $creative['image_hashes'] : [];
+        $key = $slot . ':' . basename($path);
+
+        if (!empty($cache[$key])) {
+            return (string) $cache[$key];
+        }
+
+        $hash = $this->uploadImageHash($path, $adAccount, $token, $ctx);
+        $cache[$key] = $hash;
+        $creative['image_hashes'] = $cache;
+        $campaign->update(['creative' => $creative]);
+
+        return $hash;
+    }
+
+    /**
+     * Meta video id for the creative's video: an uploaded file is pushed to
+     * act_{id}/advideos (graph-video host), a public URL is imported by
+     * file_url. Cached in creative.video_id.
+     */
+    protected function ensureVideoId(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx): ?string
+    {
+        $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        if (!empty($creative['video_id'])) {
+            return (string) $creative['video_id'];
+        }
+
+        $path = trim((string) ($creative['video_path'] ?? ''));
+        $url = trim((string) ($creative['video_url'] ?? ''));
+        $endpoint = "https://graph-video.facebook.com/{$this->apiVersion}/{$adAccount}/advideos";
+
+        if ($path !== '' && Storage::disk('public')->exists($path)) {
+            $bytes = Storage::disk('public')->get($path);
+            $filename = basename($path) ?: 'creative.mp4';
+            @set_time_limit(600);
+            $started = microtime(true);
+
+            $response = Http::timeout(600)
+                ->attach('source', $bytes, $filename)
+                ->post($endpoint, ['access_token' => $token]);
+
+            $meta = ['file' => $filename, 'bytes' => strlen($bytes)];
+        } elseif ($this->publicUrl($url)) {
+            $started = microtime(true);
+
+            $response = Http::timeout(120)->post($endpoint, [
+                'file_url' => $url,
+                'access_token' => $token,
+            ]);
+
+            $meta = ['file_url' => $this->scrubUrl($url)];
+        } else {
+            return null;
+        }
+
+        $body = $response->json();
+        $ok = $response->successful() && is_array($body) && !empty($body['id']);
+
+        $this->log($ok ? 'info' : 'error', 'Ad video upload', $ctx + [
+            'op' => 'ads_upload_video',
+            'url' => $this->scrubUrl($endpoint),
+        ] + $meta + [
+            'status' => $response->status(),
+            'ok' => $ok,
+            'duration_ms' => (int) round((microtime(true) - $started) * 1000),
+            'body' => is_array($body) ? $body : Str::limit((string) $response->body(), 2000),
+        ]);
+
+        if (!$ok) {
+            throw new RuntimeException('Video upload failed: ' . $this->graphError(is_array($body) ? $body : []));
+        }
+
+        $creative['video_id'] = (string) $body['id'];
+        $campaign->update(['creative' => $creative]);
+
+        return (string) $body['id'];
+    }
+
+    /**
+     * Image-library hash of the main creative image (cached in the image_hash column).
+     * Only local files are uploaded; remote URLs are passed through `picture` instead.
      */
     protected function ensureImageHash(MetaAdCampaign $campaign, string $adAccount, string $token, array $ctx): ?string
     {
@@ -470,6 +704,17 @@ class MetaAdsService extends MetaService
             return null;
         }
 
+        $hash = $this->uploadImageHash($path, $adAccount, $token, $ctx);
+        $campaign->update(['image_hash' => $hash]);
+
+        return $hash;
+    }
+
+    /**
+     * Push one stored image to the ad account's image library and return its hash.
+     */
+    protected function uploadImageHash(string $path, string $adAccount, string $token, array $ctx): string
+    {
         $bytes = Storage::disk('public')->get($path);
         $filename = basename($path) ?: 'creative.png';
         $url = "{$this->baseUrl}/{$this->apiVersion}/{$adAccount}/adimages";
@@ -489,7 +734,7 @@ class MetaAdsService extends MetaService
             'bytes' => strlen($bytes),
             'status' => $response->status(),
             'ok' => $ok,
-            'duration_ms' => (int) round((microtime() - $started) * 1000),
+            'duration_ms' => (int) round((microtime(true) - $started) * 1000),
             'body' => is_array($body) ? $body : Str::limit((string) $response->body(), 2000),
         ]);
 
@@ -504,8 +749,6 @@ class MetaAdsService extends MetaService
         if (!$hash) {
             throw new RuntimeException('Image upload failed: Meta did not return an image hash.');
         }
-
-        $campaign->update(['image_hash' => (string) $hash]);
 
         return (string) $hash;
     }

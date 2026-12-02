@@ -120,7 +120,7 @@
                     then publish — Meta usually reviews new ads within minutes.
                 </p>
                 <ol class="mx-auto mt-6 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
-                    @foreach ([['Setup', 'Page, ad account, WhatsApp number'], ['Ad + AI creative', 'Headline, text, image, welcome message'], ['Audience → budget → publish', 'Countries, age, daily budget, duration']] as [$title, $detail])
+                    @foreach ([['Setup', 'Page, ad account, WhatsApp number'], ['Ad + AI creative', 'Normal, video or carousel — image, headline, text, welcome message; button always WhatsApp'], ['Audience → budget → publish', 'Countries, age, daily budget, duration']] as [$title, $detail])
                         <li class="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
                             <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Step {{ $loop->index + 1 }}</p>
                             <p class="mt-1 text-sm font-semibold text-gray-800">{{ $title }}</p>
@@ -163,6 +163,14 @@
                             @foreach ($campaigns as $campaign)
                                 @php
                                     $badge = $campaign->statusBadge();
+                                    $creative = is_array($campaign->creative) ? $campaign->creative : [];
+                                    $format = $creative['format'] ?? 'image';
+                                    $formatLabel = ['image' => 'Image', 'video' => 'Video', 'carousel' => 'Carousel'][$format] ?? 'Image';
+                                    $thumbPath = $creative['image_path'] ?? ($creative['cards'][0]['image_path'] ?? null);
+                                    $thumbUrl = $thumbPath ? null : ($creative['image_url'] ?? ($creative['cards'][0]['image_url'] ?? null));
+                                    $creativeLabel = $format === 'carousel'
+                                        ? count((array) ($creative['cards'] ?? [])) . ' cards'
+                                        : (string) ($creative['headline'] ?? '');
                                     $canPublish = in_array($campaign->status, [App\Models\MetaAdCampaign::STATUS_DRAFT, App\Models\MetaAdCampaign::STATUS_ERROR], true);
                                     $adUrl = $campaign->meta_ad_id ? 'https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=' . preg_replace('/\D+/', '', $campaign->ad_account_id) . '&selected_ad_ids=' . $campaign->meta_ad_id : null;
                                 @endphp
@@ -170,10 +178,12 @@
                                     <td class="px-5 py-3.5">
                                         <div class="flex items-start gap-3">
                                             <div class="h-10 w-10 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                                                @if (!empty($campaign->creative['image_path']))
-                                                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($campaign->creative['image_path']) }}" alt="" class="h-full w-full object-cover">
-                                                @elseif (!empty($campaign->creative['image_url']))
-                                                    <img src="{{ $campaign->creative['image_url'] }}" alt="" class="h-full w-full object-cover">
+                                                @if ($thumbPath)
+                                                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($thumbPath) }}" alt="" class="h-full w-full object-cover">
+                                                @elseif ($thumbUrl)
+                                                    <img src="{{ $thumbUrl }}" alt="" class="h-full w-full object-cover">
+                                                @elseif ($format === 'video')
+                                                    <div class="flex h-full w-full items-center justify-center bg-gray-900 text-white"><x-icon name="video" class="h-5 w-5" /></div>
                                                 @else
                                                     <div class="flex h-full w-full items-center justify-center text-gray-300"><x-icon name="whatsapp" class="h-5 w-5" /></div>
                                                 @endif
@@ -181,7 +191,7 @@
                                             <div class="min-w-0">
                                                 <p class="truncate font-semibold text-gray-900" title="{{ $campaign->name }}">{{ $campaign->name }}</p>
                                                 <p class="mt-0.5 text-xs text-gray-500">{{ $campaign->page_name ?: 'Page' }} · {{ $campaign->ad_account_name ?: $campaign->ad_account_id }}</p>
-                                                <p class="mt-0.5 text-xs text-gray-400">{{ str_replace('OUTCOME_', '', $campaign->objective) }} · {{ $campaign->creative['headline'] ?? '' }}</p>
+                                                <p class="mt-0.5 text-xs text-gray-400">{{ str_replace('OUTCOME_', '', $campaign->objective) }} · <span class="rounded bg-gray-100 px-1.5 py-0.5 font-medium text-gray-500">{{ $formatLabel }}</span>{{ $creativeLabel !== '' ? ' · ' . $creativeLabel : '' }}</p>
                                             </div>
                                         </div>
                                     </td>
