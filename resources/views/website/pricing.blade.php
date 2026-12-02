@@ -70,19 +70,19 @@
                                     <span class="per">/year</span>
                                 </div>
                                 @if($plan->annual_savings > 0)
-                                    <p class="plan-note">Save ₹{{ number_format($plan->annual_savings) }}/year</p>
+                                    <p class="plan-note">Save ₹{{ number_format($plan->annual_savings, 0, '.', ',') }}/year</p>
                                 @elseif($isFree)
                                     <p class="plan-note">Free forever</p>
                                 @endif
                             </div>
 
                             <ul class="plan-list">
-                                <li><span class="tick">✓</span> {{ $plan->leads_limit === -1 ? 'Unlimited' : number_format($plan->leads_limit) }} leads</li>
-                                <li><span class="tick">✓</span> {{ $plan->users_limit === -1 ? 'Unlimited' : $plan->users_limit }} team members</li>
-                                <li><span class="tick">✓</span> {{ $plan->forms_limit === -1 ? 'Unlimited' : $plan->forms_limit }} forms</li>
-                                <li><span class="tick">✓</span> {{ $plan->widgets_limit === -1 ? 'Unlimited' : $plan->widgets_limit }} widgets</li>
+                                <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $plan->leads_limit === -1 ? 'Unlimited' : number_format($plan->leads_limit, 0, '.', ',') }} leads</li>
+                                <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $plan->users_limit === -1 ? 'Unlimited' : $plan->users_limit }} team members</li>
+                                <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $plan->forms_limit === -1 ? 'Unlimited' : $plan->forms_limit }} forms</li>
+                                <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $plan->widgets_limit === -1 ? 'Unlimited' : $plan->widgets_limit }} widgets</li>
                                 <li>
-                                    <span class="tick">✓</span> Meta sync
+                                    <span class="tick"><x-icon name="check" :size="12"/></span> Meta sync
                                     @if(($plan->features['meta_sync'] ?? '') === 'realtime')
                                         <span style="font-size:11px;color:var(--green-700);font-weight:700">(real-time)</span>
                                     @endif
@@ -90,7 +90,7 @@
                                 @foreach($plan->features ?? [] as $feature => $enabled)
                                     @if(is_bool($enabled))
                                         <li class="{{ $enabled ? '' : 'off' }}">
-                                            <span class="{{ $enabled ? 'tick' : 'cross' }}">{{ $enabled ? '✓' : '✕' }}</span>
+                                            <span class="{{ $enabled ? 'tick' : 'cross' }}"><x-icon :name="$enabled ? 'check' : 'x'" :size="11"/></span>
                                             {{ ucwords(str_replace('_', ' ', $feature)) }}
                                         </li>
                                     @endif

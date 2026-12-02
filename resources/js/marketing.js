@@ -203,4 +203,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.5 });
         counters.forEach((c) => cio.observe(c));
     }
+
+    // "One CRM for every role" tabs (homepage)
+    const roleBoxes = document.querySelectorAll('[data-l365-tabs]');
+    roleBoxes.forEach((box) => {
+        const rTabs = [...box.querySelectorAll('[data-role-tab]')];
+        const rPanels = [...box.querySelectorAll('[data-role-panel]')];
+        rTabs.forEach((tab) => tab.addEventListener('click', () => {
+            const key = tab.dataset.roleTab;
+            rTabs.forEach((t) => {
+                const on = t === tab;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            rPanels.forEach((p) => {
+                const on = p.dataset.rolePanel === key;
+                p.classList.toggle('is-active', on);
+                if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+            });
+        }));
+    });
+
+    // FAQ "View more questions" (homepage)
+    const faqToggle = document.querySelector('[data-l365-faq-toggle]');
+    if (faqToggle) {
+        const section = faqToggle.closest('.l365-faq-section');
+        const grid = section?.querySelector('.l365-faq-grid');
+        const chevron = (up) => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${up ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6'}"/></svg>`;
+        faqToggle.addEventListener('click', () => {
+            if (!grid) return;
+            const expanded = grid.classList.toggle('is-expanded');
+            faqToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            faqToggle.innerHTML = (expanded ? 'View fewer questions ' : 'View more questions ') + chevron(expanded);
+            if (!expanded) section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
 });

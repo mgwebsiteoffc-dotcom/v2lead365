@@ -108,7 +108,7 @@
                                 <p>{{ $item['desc'] }}</p>
                                 <ul class="f-list">
                                     @foreach($item['features'] as $feat)
-                                        <li><span class="tick">✓</span> {{ $feat }}</li>
+                                        <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $feat }}</li>
                                     @endforeach
                                 </ul>
                             </div>

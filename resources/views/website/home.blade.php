@@ -281,6 +281,101 @@
         </section>
 
         {{-- ============================================================
+            ONE CRM FOR EVERY ROLE
+        ============================================================ --}}
+        <section class="l365-roles" aria-labelledby="l365-roles-title">
+            <div class="shell">
+                <header class="l365-section-heading reveal">
+                    <span class="l365-section-kicker">Built for the whole team</span>
+                    <h2 id="l365-roles-title">One CRM for <span>every role in your business.</span></h2>
+                    <p>From capturing leads to following up and reporting, Lead365 works for everyone who touches a customer conversation.</p>
+                </header>
+                <div class="l365-roles-box reveal d1" data-l365-tabs>
+                    <div class="l365-role-tabs" role="tablist" aria-label="Lead365 by role">
+                        <button type="button" class="l365-role-tab is-active" role="tab" aria-selected="true" data-role-tab="sales"><i aria-hidden="true"><x-icon name="trending-up" :size="16"/></i> Sales</button>
+                        <button type="button" class="l365-role-tab" role="tab" aria-selected="false" data-role-tab="marketing"><i aria-hidden="true"><x-icon name="megaphone" :size="16"/></i> Marketing</button>
+                        <button type="button" class="l365-role-tab" role="tab" aria-selected="false" data-role-tab="founder"><i aria-hidden="true"><x-icon name="briefcase" :size="16"/></i> Founder</button>
+                        <button type="button" class="l365-role-tab" role="tab" aria-selected="false" data-role-tab="operations"><i aria-hidden="true"><x-icon name="workflow" :size="16"/></i> Operations</button>
+                    </div>
+                    <div class="l365-role-panels">
+                        <div class="l365-role-panel is-active" data-role-panel="sales" role="tabpanel">
+                            <div class="l365-role-copy">
+                                <h3>Know who to call next, every morning.</h3>
+                                <p>Open one board, see the follow-ups due today, and call back while the buyer is still interested.</p>
+                                <ul>
+                                    <li><x-icon name="check" :size="12"/> Full pipeline visibility across stages</li>
+                                    <li><x-icon name="check" :size="12"/> Follow-up reminders with a clear owner</li>
+                                    <li><x-icon name="check" :size="12"/> WhatsApp and call context on every lead</li>
+                                    <li><x-icon name="check" :size="12"/> Site visits and demos booked without double-booking</li>
+                                </ul>
+                                <a class="l365-text-link" href="{{ route('website.features') }}">See the sales workspace <x-icon name="arrow-right" :size="14"/></a>
+                            </div>
+                            <div class="l365-role-visual" aria-hidden="true">
+                                <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="bell" :size="14"/></span><span><b>3 follow-ups due today</b><small>Maya, Rohan, Nisha</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-green"><x-icon name="phone-call" :size="14"/></span><span><b>Call logged</b><small>Amir Shah · 4 min · Site visit confirmed</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-blue"><x-icon name="calendar-check" :size="14"/></span><span><b>Demo scheduled</b><small>Tomorrow, 11:30 am</small></span></div>
+                            </div>
+                        </div>
+                        <div class="l365-role-panel" data-role-panel="marketing" role="tabpanel" hidden>
+                            <div class="l365-role-copy">
+                                <h3>Prove which ads bring real enquiries.</h3>
+                                <p>Campaign, ad set and UTMs stay attached to every lead, so spend follows performance, not guesswork.</p>
+                                <ul>
+                                    <li><x-icon name="check" :size="12"/> Meta Lead Ads synced in real time</li>
+                                    <li><x-icon name="check" :size="12"/> Website popups, widgets and forms</li>
+                                    <li><x-icon name="check" :size="12"/> Source and campaign attribution on every lead</li>
+                                    <li><x-icon name="check" :size="12"/> Reports that show what converts</li>
+                                </ul>
+                                <a class="l365-text-link" href="{{ route('website.features') }}">Explore lead capture <x-icon name="arrow-right" :size="14"/></a>
+                            </div>
+                            <div class="l365-role-visual" aria-hidden="true">
+                                <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="facebook" :size="14"/></span><span><b>New lead from Meta</b><small>Summer Offer · Form · 2 minutes ago</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-blue"><x-icon name="popup" :size="14"/></span><span><b>Popup captured a visitor</b><small>Homepage exit-intent · UTM saved</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-green"><x-icon name="chart" :size="14"/></span><span><b>Campaign report ready</b><small>Cost per qualified lead by ad set</small></span></div>
+                            </div>
+                        </div>
+                        <div class="l365-role-panel" data-role-panel="founder" role="tabpanel" hidden>
+                            <div class="l365-role-copy">
+                                <h3>See the whole pipeline without asking anyone.</h3>
+                                <p>One shared view of what came in, who owns it and what happens next, so reviews take minutes, not hours.</p>
+                                <ul>
+                                    <li><x-icon name="check" :size="12"/> One shared pipeline for the whole team</li>
+                                    <li><x-icon name="check" :size="12"/> Clear ownership on every lead</li>
+                                    <li><x-icon name="check" :size="12"/> Export leads and reports anytime</li>
+                                    <li><x-icon name="check" :size="12"/> Roles and permissions for every teammate</li>
+                                </ul>
+                                <a class="l365-text-link" href="{{ route('website.pricing') }}">See plans for your team <x-icon name="arrow-right" :size="14"/></a>
+                            </div>
+                            <div class="l365-role-visual" aria-hidden="true">
+                                <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="users" :size="14"/></span><span><b>6 reps, 1 pipeline</b><small>Everyone sees the same board</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-blue"><x-icon name="shield-check" :size="14"/></span><span><b>Roles &amp; permissions</b><small>Managers see all, reps see their own</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-green"><x-icon name="download" :size="14"/></span><span><b>Export ready</b><small>Leads and reports, whenever you need</small></span></div>
+                            </div>
+                        </div>
+                        <div class="l365-role-panel" data-role-panel="operations" role="tabpanel" hidden>
+                            <div class="l365-role-copy">
+                                <h3>Let the routine work run itself.</h3>
+                                <p>Route new leads to the right person, trigger WhatsApp follow-ups, and keep every record tidy without manual steps.</p>
+                                <ul>
+                                    <li><x-icon name="check" :size="12"/> Round-robin assignment for new leads</li>
+                                    <li><x-icon name="check" :size="12"/> Automated WhatsApp replies and follow-ups</li>
+                                    <li><x-icon name="check" :size="12"/> Stage-based triggers and webhooks</li>
+                                    <li><x-icon name="check" :size="12"/> Duplicate detection on incoming leads</li>
+                                </ul>
+                                <a class="l365-text-link" href="{{ route('website.whatsapp-automations.index') }}">Explore automations <x-icon name="arrow-right" :size="14"/></a>
+                            </div>
+                            <div class="l365-role-visual" aria-hidden="true">
+                                <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="bolt" :size="14"/></span><span><b>Workflow ran</b><small>New lead → assigned to Rohan</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-green"><x-icon name="whatsapp" :size="14"/></span><span><b>WhatsApp reply sent</b><small>Template: Thank you, we will call you shortly</small></span></div>
+                                <div class="l365-role-card"><span class="l365-role-card-icon l365-role-card-icon-blue"><x-icon name="sync" :size="14"/></span><span><b>Sync complete</b><small>Meta forms refreshed · 0 duplicates</small></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{-- ============================================================
             PRODUCT STORY: THREE CHAPTERS
         ============================================================ --}}
         <section class="l365-product-section" id="platform" aria-labelledby="l365-product-title">
@@ -505,16 +600,33 @@
         {{-- ============================================================
             TRUST / SECURITY STRIP
         ============================================================ --}}
-        <section class="l365-trust" aria-label="Built to be trusted with your customer data">
-            <div class="shell">
-                <ul class="l365-trust-grid">
-                    @foreach($trustPoints as $point)
-                        <li class="l365-trust-item reveal d{{ $loop->index }}">
-                            <span class="l365-trust-icon"><x-icon :name="$point[0]" :size="18"/></span>
-                            <div><b>{{ $point[1] }}</b><small>{{ $point[2] }}</small></div>
-                        </li>
-                    @endforeach
-                </ul>
+        <section class="l365-trust" aria-labelledby="l365-trust-title">
+            <div class="shell l365-support">
+                <div class="l365-support-copy reveal">
+                    <span class="l365-section-kicker">Support included</span>
+                    <h2 id="l365-trust-title">Do it all, <span>but never do it alone.</span></h2>
+                    <p>Every Lead365 plan comes with real people on WhatsApp, a clear setup path, and your data firmly in your hands.</p>
+                    <ul class="l365-support-list">
+                        @foreach($trustPoints as $point)
+                            <li class="reveal d{{ $loop->index }}"><span class="l365-support-icon"><x-icon :name="$point[0]" :size="18"/></span><span><b>{{ $point[1] }}</b><small>{{ $point[2] }}</small></span></li>
+                        @endforeach
+                    </ul>
+                </div>
+                <div class="l365-support-stats">
+                    <div class="l365-support-stat reveal d1">
+                        <b class="counter" data-target="{{ $businesses }}" data-suffix="+">{{ number_format($businesses, 0, '.', ',') }}+</b>
+                        <span>businesses run their daily follow-up on Lead365</span>
+                    </div>
+                    <div class="l365-support-stat reveal d2">
+                        <b class="counter" data-target="{{ $leadsCaptured }}" data-suffix="+">{{ number_format($leadsCaptured, 0, '.', ',') }}+</b>
+                        <span>leads captured from ads, WhatsApp and website forms</span>
+                    </div>
+                    <div class="l365-support-stat l365-support-stat-accent reveal d3">
+                        <b>5 min</b>
+                        <span>typical reply time when you message our team on WhatsApp</span>
+                    </div>
+                    <a class="l365-support-contact reveal d3" href="https://wa.me/917275013628?text={{ urlencode('Hi! I would like to see how Lead365 works.') }}" target="_blank" rel="noopener"><span class="l365-play" aria-hidden="true"><x-icon name="whatsapp" :size="12"/></span> Chat with the team on WhatsApp</a>
+                </div>
             </div>
         </section>
 
@@ -620,20 +732,29 @@
                 </header>
                 <div class="l365-faq-grid">
                     @foreach([
-                        ['q' => 'What is Lead365?', 'a' => 'Lead365 is a CRM for capturing, organizing, and following up with sales leads from channels like Meta Lead Ads, WhatsApp, and website forms.'],
-                        ['q' => 'Which lead sources can I connect?', 'a' => 'Lead365 supports Meta Lead Ads, website forms and widgets, WhatsApp enquiry workflows, and integrations through available connectors and APIs. Your exact setup depends on your workspace.'],
-                        ['q' => 'Can I assign leads to my team?', 'a' => 'Yes. Use your pipeline and assignment workflows to give leads a clear owner and keep follow-up visible to the team.'],
+                        ['q' => 'What is Lead365?', 'a' => 'Lead365 is a CRM for capturing, organizing, and following up with sales leads from channels like Meta Lead Ads, WhatsApp, and website forms. Small teams use it to replace scattered spreadsheets and chat threads with one shared pipeline.'],
+                        ['q' => 'Who is Lead365 built for?', 'a' => 'Businesses with one to twenty people on sales: real estate teams, coaching institutes, clinics, D2C brands, and B2B service companies that get leads from Meta ads, WhatsApp and their website and need faster, more accountable follow-up.'],
+                        ['q' => 'Which lead sources can I connect?', 'a' => 'Lead365 supports Meta Lead Ads, website forms and widgets, WhatsApp enquiry workflows, and integrations through available connectors and APIs. Your exact setup depends on the channels you already use.'],
+                        ['q' => 'Can I import my existing leads from a spreadsheet or another CRM?', 'a' => 'Yes. Bring your current leads in with a CSV import, map the columns once, and keep going. Our team will help you with the import on WhatsApp if you would rather not do it alone.'],
+                        ['q' => 'Can I assign leads to my team?', 'a' => 'Yes. Use your pipeline and assignment workflows to give leads a clear owner and keep follow-up visible to the team, including round-robin distribution for new enquiries.'],
+                        ['q' => 'Do I need a credit card to try it?', 'a' => 'No. The trial needs no credit card and you can cancel anytime. Your data stays available if you decide to come back later.'],
                         ['q' => 'Do I need a developer to get started?', 'a' => 'Most teams can set up their workspace without a developer. Website widgets may need a short install step, depending on how your site is managed.'],
-                        ['q' => 'Can I keep campaign and UTM details?', 'a' => 'Lead365 can keep available source, campaign, and UTM context with the lead so your team can understand where an enquiry started.'],
-                        ['q' => 'How can I see plans and pricing?', 'a' => 'Visit the pricing page for current plans and trial details. You can also request a walkthrough and ask our team about the right setup.'],
+                        ['q' => 'Can I keep campaign and UTM details?', 'a' => 'Lead365 can keep available source, campaign, and UTM context with the lead so your team can understand where an enquiry started and which ads actually convert.'],
+                        ['q' => 'Is my customer data safe?', 'a' => 'Access is protected by sign-in, roles and permissions, and your leads and reports can be exported whenever you need them. Your data stays yours.'],
+                        ['q' => 'What kind of support do I get?', 'a' => 'WhatsApp support from the Lead365 team with replies in about five minutes, help with setup and imports, and a help center for everyday questions.'],
+                        ['q' => 'Does Lead365 work on a phone?', 'a' => 'Lead365 runs in the browser, so your team can check the pipeline, update a lead or log a follow-up from a phone, tablet or laptop without installing anything.'],
+                        ['q' => 'How can I see plans and pricing?', 'a' => 'Visit the pricing page for current plans and trial details. You can also request a walkthrough and ask our team about the right setup for your team size.'],
                     ] as $faq)
-                        <details class="l365-faq-item reveal">
+                        <details class="l365-faq-item reveal {{ $loop->index >= 6 ? 'l365-faq-more' : '' }}">
                             <summary>{{ $faq['q'] }}<span aria-hidden="true"><x-icon name="plus" :size="14"/></span></summary>
                             <p>{{ $faq['a'] }}</p>
                         </details>
                     @endforeach
                 </div>
-                <div class="l365-faq-help"><span>Still have a question?</span><a href="{{ route('website.contact') }}">Talk to our team <x-icon name="arrow-up-right" :size="13"/></a></div>
+                <div class="l365-faq-actions">
+                    <button type="button" class="l365-button l365-button-secondary l365-faq-toggle" data-l365-faq-toggle aria-expanded="false">View more questions <x-icon name="chevron-down" :size="14"/></button>
+                    <div class="l365-faq-help"><span>Still have a question?</span><a href="{{ route('website.contact') }}">Talk to our team <x-icon name="arrow-up-right" :size="13"/></a></div>
+                </div>
             </div>
         </section>
 
@@ -644,12 +765,14 @@
             <div class="l365-final-glow" aria-hidden="true"></div>
             <div class="shell l365-final-inner reveal">
                 <span class="l365-section-kicker">Less chasing. More clarity.</span>
-                <h2>Make room for your <span>next great customer.</span></h2>
-                <p>Bring every enquiry into one lead journey with Lead365.</p>
-                <div>
+                <h2>Start following up better today. <span>Setup takes about 30 minutes.</span></h2>
+                <p>Bring every enquiry into one lead journey with Lead365, and give your team a clear next step on every lead.</p>
+                <div class="l365-final-actions">
                     <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="arrow-up-right" :size="15"/></a>
-                    <a class="l365-final-link" href="{{ route('website.pricing') }}">See plans &amp; pricing</a>
+                    <a class="l365-button l365-button-outline" href="{{ route('website.contact') }}"><span class="l365-play" aria-hidden="true"><x-icon name="play" :size="9"/></span> Schedule a demo</a>
+                    <a class="l365-final-link" href="{{ route('website.pricing') }}">See plans &amp; pricing <x-icon name="arrow-right" :size="13"/></a>
                 </div>
+                <p class="l365-final-meta"><span><x-icon name="check" :size="12"/> No credit card needed</span><i></i><span><x-icon name="check" :size="12"/> Cancel anytime</span><i></i><span><x-icon name="check" :size="12"/> Setup in about 30 minutes</span></p>
             </div>
         </section>
     </div>

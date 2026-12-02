@@ -1,11 +1,11 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Dtm5ziqv.css",
+    "file": "assets/app-GH9iCb1v.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/css/marketing.css": {
-    "file": "assets/marketing-BDJhSMqM.css",
+    "file": "assets/marketing-C9mwp42W.css",
     "src": "resources/css/marketing.css",
     "isEntry": true
   },
@@ -16,7 +16,7 @@
     "isEntry": true
   },
   "resources/js/marketing.js": {
-    "file": "assets/marketing-BYub5s8Q.js",
+    "file": "assets/marketing-ClQkxNK5.js",
     "name": "marketing",
     "src": "resources/js/marketing.js",
     "isEntry": true
