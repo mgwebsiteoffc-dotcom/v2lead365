@@ -20,6 +20,11 @@ class SitemapController extends Controller
         $staticPages = [
             ['url' => route('website.home'), 'priority' => '1.0', 'changefreq' => 'daily'],
             ['url' => route('website.features'), 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ...array_map(fn (string $slug) => [
+                'url' => route('website.feature', $slug),
+                'priority' => '0.7',
+                'changefreq' => 'weekly',
+            ], \App\Support\FeatureCatalog::slugs()),
             ['url' => route('website.pricing'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['url' => route('website.trial'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['url' => route('website.about'), 'priority' => '0.6', 'changefreq' => 'monthly'],
@@ -159,6 +164,7 @@ class SitemapController extends Controller
             '',
             '- [Home](' . route('website.home') . '): Product overview, features, pricing summary, testimonials, and FAQ.',
             '- [Features](' . route('website.features') . '): Full feature list — Meta Lead Ads sync, popups and forms, pipeline, automation, Conversions API.',
+            ...array_map(fn (string $slug) => '- [' . \App\Support\FeatureCatalog::find($slug)['name'] . '](' . route('website.feature', $slug) . '): ' . \App\Support\FeatureCatalog::find($slug)['short'], \App\Support\FeatureCatalog::slugs()),
             '- [Pricing](' . route('website.pricing') . '): Plans and pricing, billed monthly or annually.',
             '- [Industries](' . route('website.industries') . '): Industry-specific workflows (real estate, education/coaching, healthcare, D2C/e-commerce, B2B services).',
             '- [Use Cases](' . route('website.use-cases') . '): Lead workflows for Meta, websites, LinkedIn, WhatsApp, and distribution.',

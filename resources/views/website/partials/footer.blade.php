@@ -30,15 +30,28 @@
                 <span><x-icon name="headset" :size="14"/> Human support</span>
                 <span><x-icon name="flag" :size="14"/> Made in India</span>
             </div>
+            {{-- Startup / India badges. Drop a PNG at public/images/badges/<key>.png to replace a text tile with the official logo. --}}
+            <ul class="foot-startup-badges" aria-label="Programmes and initiatives">
+                @foreach(['startup-india' => ['Startup India', 'rocket'], 'vocal-for-local' => ['Vocal for Local', 'heart'], 'make-in-india' => ['Make in India', 'flag'], 'msme-friendly' => ['Built for MSMEs', 'briefcase']] as $badgeKey => $badge)
+                    <li>
+                        @if(file_exists(public_path('images/badges/' . $badgeKey . '.png')))
+                            <img src="{{ asset('images/badges/' . $badgeKey . '.png') }}" alt="{{ $badge[0] }} badge" loading="lazy" decoding="async">
+                        @else
+                            <span class="foot-badge-tile"><i aria-hidden="true"><x-icon :name="$badge[1]" :size="15"/></i>{{ $badge[0] }}</span>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
         </div>
 
         <nav class="fcols" aria-label="Footer navigation">
             <div class="fcol">
                 <h4>Platform</h4>
                 <a href="{{ route('website.features') }}">All features</a>
-                <a href="{{ route('website.features') }}">Meta Lead Ads sync</a>
-                <a href="{{ route('website.features') }}">Popups &amp; widgets</a>
-                <a href="{{ route('website.features') }}">Visual pipeline</a>
+                <a href="{{ route('website.feature', 'meta-lead-ads') }}">Meta Lead Ads sync</a>
+                <a href="{{ route('website.feature', 'website-popups') }}">Popups &amp; widgets</a>
+                <a href="{{ route('website.feature', 'form-builder') }}">Form builder</a>
+                <a href="{{ route('website.feature', 'visual-pipeline') }}">Visual pipeline</a>
                 <a href="{{ route('website.whatsapp-automations.index') }}">WhatsApp workflows</a>
                 <a href="{{ route('website.free-tools.index') }}">Free tools</a>
             </div>

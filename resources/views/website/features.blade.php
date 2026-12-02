@@ -1,124 +1,64 @@
 <x-website-layout
-    title="Features"
-    meta-description="All Lead365 CRM features for India: Meta lead sync, website popups, form builder, pipeline, WhatsApp automation, Conversions API, call tracking, and reports."
-    meta-keywords="Lead365 features, Meta leads CRM India, website popups, WhatsApp automation CRM, Conversions API CRM"
-    :schemas="[\App\Services\SeoService::softwareSchema()]"
-    :breadcrumbs="[['name' => 'Home', 'url' => route('website.home')], ['name' => 'Features']]"
+    title="Lead365 CRM Features"
+    meta-description="Explore Lead365 CRM features for Indian SMBs and MSMEs: Meta Lead Ads sync, website popups and widgets, lead form builder, visual pipeline, automation workflows and Conversions API. Each feature explained step by step."
+    meta-keywords="Lead365 features, CRM for SMB India, MSME CRM, Meta lead ads CRM, website popup lead capture, lead form builder, visual pipeline, WhatsApp automation, Conversions API"
+    :schemas="$schemas"
+    :breadcrumbs="$breadcrumbs"
 >
-    <x-slot:title>Features</x-slot:title>
-
     <div class="ld-site">
         <section class="page-hero">
             <div class="shell">
-                <span class="eyebrow" style="justify-content:center">The Platform</span>
-                <h1>Everything you need to <span class="serif">convert leads.</span></h1>
-                <p class="sub">One platform to capture, manage, and convert leads from Meta Ads, your website, and more.</p>
+                <span class="eyebrow">The product</span>
+                <h1>Six focused tools. <span class="serif">One simple CRM.</span></h1>
+                <p class="sub">Each piece of Lead365 does one job well, and every piece writes into the same pipeline. Open any feature to see exactly how it works, step by step.</p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $trialCta }} — all features included <span class="arrow">→</span></a>
+                    <a class="btn btn-ghost" href="{{ route('website.pricing') }}">See pricing</a>
+                </div>
             </div>
         </section>
 
-        <section class="features" style="padding-top:0">
+        <section class="features feature-index" style="padding-top:0">
             <div class="shell">
-                <div class="feat-rows">
-                    @foreach([
-                        [
-                            'image' => 'meta-leads.png',
-                            'title' => 'Meta Lead Ads Integration',
-                            'alt' => 'Lead365 Meta Lead Ads CRM auto-sync for India',
-                            'desc' => 'Auto-sync leads from Facebook & Instagram ads in real-time. No more downloading CSV files.',
-                            'features' => [
-                                'Real-time webhook sync',
-                                'Auto-tag by campaign name',
-                                'Instant push notifications',
-                                'Duplicate detection',
-                                'All lead fields captured',
-                            ],
-                        ],
-                        [
-                            'image' => 'popups.png',
-                            'title' => 'Website Popups & Widgets',
-                            'alt' => 'Lead365 website popup lead capture widgets',
-                            'desc' => 'Capture website visitors with entry popups, exit-intent popups, floating buttons, and slide-in bars.',
-                            'features' => [
-                                'Entry popup with time delay',
-                                'Exit-intent detection',
-                                'Floating chat button',
-                                'Mobile responsive',
-                                'A/B testing ready',
-                            ],
-                        ],
-                        [
-                            'image' => 'form-builder.png',
-                            'title' => 'Lead Form Builder',
-                            'alt' => 'Lead365 lead form builder for Indian businesses',
-                            'desc' => 'Create beautiful lead forms with 11 field types. Share via link, QR code, WhatsApp, or embed on website.',
-                            'features' => [
-                                'Drag-and-drop builder',
-                                '11 field types',
-                                'QR code generation',
-                                'WhatsApp share',
-                                'iFrame embed code',
-                            ],
-                        ],
-                        [
-                            'image' => 'pipeline.png',
-                            'title' => 'Visual Pipeline',
-                            'alt' => 'Lead365 visual CRM pipeline for lead management',
-                            'desc' => 'Drag-and-drop kanban board with industry-specific stages. See every lead\'s status at a glance.',
-                            'features' => [
-                                'Drag-and-drop cards',
-                                '10+ industry templates',
-                                'Custom stages & colors',
-                                'Quick lead modal',
-                                'Stage value tracking',
-                            ],
-                        ],
-                        [
-                            'image' => 'automation.png',
-                            'title' => 'Automation Workflows',
-                            'alt' => 'Lead365 WhatsApp and lead follow-up automation',
-                            'desc' => 'Set up auto-replies, auto-assignments, follow-up creation, and more. No coding required.',
-                            'features' => [
-                                'Auto WhatsApp reply',
-                                'Round-robin assignment',
-                                'Auto follow-up creation',
-                                'Stage-based triggers',
-                                'Webhook actions',
-                            ],
-                        ],
-                        [
-                            'image' => 'capi.png',
-                            'title' => 'Conversions API',
-                            'alt' => 'Lead365 Meta Conversions API CRM tracking',
-                            'desc' => 'Send conversion signals to Meta for better ad optimization. Reduce your CPL by 20-40%.',
-                            'features' => [
-                                'Server-side tracking',
-                                'Stage-to-event mapping',
-                                'PII hashing (SHA-256)',
-                                'Bulk retargeting',
-                                'Event deduplication',
-                            ],
-                        ],
-                    ] as $item)
-                        <div class="feat-row reveal {{ $loop->odd ? 'rev' : '' }}">
-                            <div class="feat-media">
-                                <img src="{{ asset('images/features/' . $item['image']) }}" alt="{{ $item['alt'] }}" loading="lazy">
-                            </div>
-                            <div class="feat-copy">
-                                <h2>{{ $item['title'] }}</h2>
-                                <p>{{ $item['desc'] }}</p>
-                                <ul class="f-list">
-                                    @foreach($item['features'] as $feat)
-                                        <li><span class="tick"><x-icon name="check" :size="12"/></span> {{ $feat }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
+                <div class="feature-card-grid">
+                    @foreach($features as $slug => $feature)
+                        <article class="feature-card reveal" id="{{ $slug }}">
+                            <header class="feature-card-head">
+                                <span class="ico"><x-icon :name="$feature['icon']" :size="22"/></span>
+                                <div>
+                                    <small>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }} / {{ count($features) }}</small>
+                                    <h2>{{ $feature['name'] }}</h2>
+                                </div>
+                            </header>
+                            <p>{{ $feature['short'] }}</p>
+                            <x-process-flow :steps="$feature['process']" compact :label="$feature['name'] . ' in four steps'"/>
+                            <a class="feature-card-link" href="{{ route('website.feature', $slug) }}">How {{ $feature['name'] }} works <x-icon name="arrow-right" :size="15"/></a>
+                        </article>
                     @endforeach
                 </div>
 
-                <div style="text-align:center;margin-top:20px">
-                    <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $trialCta }} — All Features Included <span class="arrow">→</span></a>
-                    <p class="sub" style="margin:14px auto 0">No credit card required • Instant setup</p>
+                <div class="feature-overall">
+                    <header class="ft-section-heading">
+                        <div>
+                            <span class="eyebrow">How it all fits together</span>
+                            <h2>Capture once. <span class="serif">Follow up everywhere.</span></h2>
+                        </div>
+                        <p>Ads, your website and WhatsApp feed one pipeline. Workflows assign and remind. Reports show what converts, and the Conversions API teaches Meta who your customers are.</p>
+                    </header>
+                    @php
+                        $overallSteps = [
+                            ['icon' => 'megaphone', 'title' => 'Capture', 'desc' => 'Meta lead ads, website popups, forms and WhatsApp enquiries arrive in one inbox.'],
+                            ['icon' => 'users', 'title' => 'Organise', 'desc' => 'Each lead gets a stage, an owner and the campaign it came from.'],
+                            ['icon' => 'workflow', 'title' => 'Follow up', 'desc' => 'Workflows send WhatsApp replies and create dated follow-ups automatically.'],
+                            ['icon' => 'chart', 'title' => 'Grow', 'desc' => 'Reports and the Conversions API show which ads bring customers, not just leads.'],
+                        ];
+                    @endphp
+                    <x-process-flow :steps="$overallSteps" label="How Lead365 fits together, step by step"/>
+                </div>
+
+                <div class="feature-index-cta">
+                    <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $trialCta }} — all features included <span class="arrow">→</span></a>
+                    <p class="sub" style="margin:14px auto 0">No credit card required. Set up in about 30 minutes.</p>
                 </div>
             </div>
         </section>

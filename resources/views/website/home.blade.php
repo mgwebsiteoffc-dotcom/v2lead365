@@ -1,6 +1,6 @@
 <x-website-layout
-    title="Lead365 CRM | Every Lead Gets a Next Step"
-    :meta-description="\App\Support\TrialOffer::text('Bring Meta leads, WhatsApp enquiries, and website forms into one CRM. Keep campaign context, ownership, and follow-up together with Lead365.')"
+    title="Lead365 CRM | Simple CRM for Indian SMBs & MSMEs"
+    :meta-description="\App\Support\TrialOffer::text('The simple, affordable CRM for Indian SMBs and MSMEs. Bring Meta lead ads, WhatsApp enquiries and website forms into one shared pipeline, keep campaign context and ownership, and follow up faster with Lead365.')"
     meta-keywords="CRM India, lead management CRM, Meta lead ads, WhatsApp CRM, lead follow-up automation, Lead365"
     :schemas="$schemas"
 >
@@ -61,9 +61,9 @@
             <div class="l365-hero-glow" aria-hidden="true"></div>
             <div class="shell l365-hero-layout">
                 <div class="l365-hero-copy reveal in">
-                    <span class="l365-eyebrow"><i></i> Built for Indian sales teams that live on WhatsApp and Meta ads</span>
-                    <h1 id="l365-hero-title">Every lead gets a <span>next step.</span></h1>
-                    <p class="l365-hero-lede">Leads scattered across Meta ads, WhatsApp chats, and website forms? Lead365 brings them into one shared pipeline, so your team knows who owns each lead and what to do next. No credit card needed.</p>
+                    <span class="l365-eyebrow"><i></i> Simple, affordable CRM for Indian SMBs &amp; MSMEs</span>
+                    <h1 id="l365-hero-title">Stop losing leads. <span>Start closing them.</span></h1>
+                    <p class="l365-hero-lede">Lead365 brings Meta ads, WhatsApp and website leads into one shared pipeline, so a small team always knows who owns each lead and what to do next. Set up in about 30 minutes. No credit card needed.</p>
                     <div class="l365-hero-actions">
                         <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="arrow-up-right" :size="15"/></a>
                         <a class="l365-button l365-button-secondary" href="{{ route('website.contact') }}"><span class="l365-play" aria-hidden="true"><x-icon name="play" :size="9"/></span> Schedule a demo</a>
@@ -139,26 +139,22 @@
         <section class="l365-proof" aria-label="Businesses that use Lead365">
             <div class="shell">
                 <p class="l365-proof-title">Trusted by <b>{{ number_format($businesses, 0, '.', ',') }}+</b> growing businesses across India</p>
-                <div class="l365-logo-wall" aria-label="Lead365 customers">
-                    @if($logoClients->isNotEmpty())
-                        @foreach($logoClients->take(8) as $client)
-                            <span class="l365-logo-item"><img src="{{ $client->logo_url }}" alt="{{ $client->company }} uses Lead365" loading="lazy" decoding="async"></span>
-                        @endforeach
-                    @else
-                        @foreach([
-                            ['Sharma Properties', 'Real estate · Pune'],
-                            ['Mehta Classes', 'Coaching · Jaipur'],
-                            ['Kulkarni Dental', 'Clinic · Nagpur'],
-                            ['Singh Motors', 'Automotive · Lucknow'],
-                            ['Nair Interiors', 'Design · Kochi'],
-                            ['Joshi Fitness', 'Fitness · Indore'],
-                            ['Verma Travels', 'Travel · Delhi'],
-                            ['Bloom Salon', 'Salon · Ghaziabad'],
-                        ] as $brand)
-                            <span class="l365-logo-item l365-logo-item-text"><b>{{ $brand[0] }}</b><small>{{ $brand[1] }}</small></span>
-                        @endforeach
-                    @endif
-                </div>
+                @if($logoClients->isNotEmpty())
+                    <div class="l365-logo-wall l365-logo-marquee" aria-label="Lead365 customers">
+                        <div class="l365-logo-track" style="--l365-logo-speed: {{ max(28, $logoClients->count() * 7) }}s">
+                            @for($copy = 0; $copy < 2; $copy++)
+                                <div class="l365-logo-set" @if($copy === 1) aria-hidden="true" @endif>
+                                    {{-- Repeat a short list so the strip always fills the width --}}
+                                    @for($rep = 0; $rep < max(1, (int) ceil(6 / max(1, $logoClients->count()))); $rep++)
+                                        @foreach($logoClients as $client)
+                                            <span class="l365-logo-item"><img src="{{ $client->logo_url }}" alt="{{ $client->company }} uses Lead365" loading="lazy" decoding="async"></span>
+                                        @endforeach
+                                    @endfor
+                                </div>
+                            @endfor
+                        </div>
+                    </div>
+                @endif
                 <div class="l365-channel-strip">
                     <span class="l365-channel-strip-label">Captures leads from</span>
                     <span><i class="l365-channel-symbol l365-channel-meta"><x-icon name="facebook" :size="13"/></i> Meta Lead Ads</span>
@@ -308,7 +304,7 @@
                                     <li><x-icon name="check" :size="12"/> WhatsApp and call context on every lead</li>
                                     <li><x-icon name="check" :size="12"/> Site visits and demos booked without double-booking</li>
                                 </ul>
-                                <a class="l365-text-link" href="{{ route('website.features') }}">See the sales workspace <x-icon name="arrow-right" :size="14"/></a>
+                                <a class="l365-text-link" href="{{ route('website.feature', 'visual-pipeline') }}">See the sales workspace <x-icon name="arrow-right" :size="14"/></a>
                             </div>
                             <div class="l365-role-visual" aria-hidden="true">
                                 <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="bell" :size="14"/></span><span><b>3 follow-ups due today</b><small>Maya, Rohan, Nisha</small></span></div>
@@ -326,7 +322,7 @@
                                     <li><x-icon name="check" :size="12"/> Source and campaign attribution on every lead</li>
                                     <li><x-icon name="check" :size="12"/> Reports that show what converts</li>
                                 </ul>
-                                <a class="l365-text-link" href="{{ route('website.features') }}">Explore lead capture <x-icon name="arrow-right" :size="14"/></a>
+                                <a class="l365-text-link" href="{{ route('website.feature', 'meta-lead-ads') }}">Explore lead capture <x-icon name="arrow-right" :size="14"/></a>
                             </div>
                             <div class="l365-role-visual" aria-hidden="true">
                                 <div class="l365-role-card"><span class="l365-role-card-icon"><x-icon name="facebook" :size="14"/></span><span><b>New lead from Meta</b><small>Summer Offer · Form · 2 minutes ago</small></span></div>
@@ -396,7 +392,7 @@
                             <li>WhatsApp conversations and campaign links</li>
                             <li>UTM and source details alongside the lead</li>
                         </ul>
-                        <a class="l365-text-link" href="{{ route('website.features') }}">Explore lead capture <x-icon name="arrow-right" :size="16"/></a>
+                        <a class="l365-text-link" href="{{ route('website.feature', 'meta-lead-ads') }}">Explore lead capture <x-icon name="arrow-right" :size="16"/></a>
                     </div>
                     <div class="l365-feature-visual l365-attribution-visual" aria-label="Campaign attribution example">
                         <div class="l365-visual-card l365-campaign-card">
@@ -447,7 +443,7 @@
                             <li>Lead and campaign details in one place</li>
                             <li>Follow-up status at a glance</li>
                         </ul>
-                        <a class="l365-text-link" href="{{ route('website.features') }}">See the platform <x-icon name="arrow-right" :size="16"/></a>
+                        <a class="l365-text-link" href="{{ route('website.feature', 'visual-pipeline') }}">See the pipeline <x-icon name="arrow-right" :size="16"/></a>
                     </div>
                     <div class="l365-feature-visual l365-insight-visual" aria-label="Lead pipeline overview example">
                         <div class="l365-insight-card">

@@ -60,11 +60,6 @@ class HomeController extends Controller
 
     }
 
-    public function features(): View
-    {
-        return view('website.features');
-    }
-
     public function pricing(): View
     {
         $plans = SubscriptionPlan::where('is_active', true)

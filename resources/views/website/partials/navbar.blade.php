@@ -12,12 +12,12 @@
         ['label' => 'Cities', 'url' => route('website.cities')],
     ];
     $productLinks = [
-        ['icon' => 'facebook', 'label' => 'Meta Lead Ads sync', 'desc' => 'Facebook & Instagram leads flow in, in real time.', 'url' => route('website.features')],
-        ['icon' => 'popup', 'label' => 'Popups & widgets', 'desc' => 'Popups, floating buttons and slide-ins for your site.', 'url' => route('website.features')],
-        ['icon' => 'form', 'label' => 'Form builder', 'desc' => 'Share forms by link, QR code, WhatsApp or embed.', 'url' => route('website.features')],
-        ['icon' => 'pipeline', 'label' => 'Visual pipeline', 'desc' => 'Drag-and-drop stages built for your industry.', 'url' => route('website.features')],
-        ['icon' => 'workflow', 'label' => 'Automations', 'desc' => 'Auto-replies, round-robin assignment, follow-ups.', 'url' => route('website.whatsapp-automations.index')],
-        ['icon' => 'chart', 'label' => 'Reports & attribution', 'desc' => 'See which campaigns and reps convert best.', 'url' => route('website.features')],
+        ['icon' => 'facebook', 'label' => 'Meta Lead Ads sync', 'desc' => 'Facebook & Instagram leads flow in, in real time.', 'url' => route('website.feature', 'meta-lead-ads')],
+        ['icon' => 'popup', 'label' => 'Popups & widgets', 'desc' => 'Popups, floating buttons and slide-ins for your site.', 'url' => route('website.feature', 'website-popups')],
+        ['icon' => 'form', 'label' => 'Form builder', 'desc' => 'Share forms by link, QR code, WhatsApp or embed.', 'url' => route('website.feature', 'form-builder')],
+        ['icon' => 'pipeline', 'label' => 'Visual pipeline', 'desc' => 'Drag-and-drop stages built for your industry.', 'url' => route('website.feature', 'visual-pipeline')],
+        ['icon' => 'workflow', 'label' => 'Automations', 'desc' => 'Auto-replies, round-robin assignment, follow-ups.', 'url' => route('website.feature', 'automations')],
+        ['icon' => 'cloud', 'label' => 'Conversions API', 'desc' => 'Tell Meta which leads became customers.', 'url' => route('website.feature', 'conversions-api')],
     ];
     $solutionLinks = [
         ['icon' => 'home', 'label' => 'Real estate', 'url' => route('website.industry', 'real_estate')],

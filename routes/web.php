@@ -57,7 +57,8 @@ Route::get('/blog/category/{slug}', [App\Http\Controllers\Website\BlogController
 Route::get('/blog/{slug}', [App\Http\Controllers\Website\BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/', [App\Http\Controllers\Website\HomeController::class, 'index'])->name('website.home');
-Route::get('/features', [App\Http\Controllers\Website\HomeController::class, 'features'])->name('website.features');
+Route::get('/features', [App\Http\Controllers\Website\FeatureController::class, 'index'])->name('website.features');
+Route::get('/features/{feature}', [App\Http\Controllers\Website\FeatureController::class, 'show'])->name('website.feature');
 Route::get('/pricing', [App\Http\Controllers\Website\HomeController::class, 'pricing'])->name('website.pricing');
 Route::get('/industries', [App\Http\Controllers\Website\IndustryController::class, 'index'])->name('website.industries');
 Route::get('/industries/{industry}', [App\Http\Controllers\Website\IndustryController::class, 'show'])->name('website.industry');
