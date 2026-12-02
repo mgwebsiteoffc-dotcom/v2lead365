@@ -18,7 +18,7 @@
             </div>
         </section>
 
-        <section class="pricing" style="padding-top:0" id="popular">
+        <section class="pricing" style="padding-top:0">
             <div class="shell">
                 <div class="chips" style="justify-content:center;margin-top:28px;margin-bottom:44px">
                     <a href="{{ route('blog.index') }}" class="chip {{ !request('category') && !request('tag') ? 'active' : '' }}">All Posts</a>
