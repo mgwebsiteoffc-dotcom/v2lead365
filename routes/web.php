@@ -15,6 +15,7 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\WhatsappClickLinkController;
+use App\Http\Controllers\UtmTrackerController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
@@ -231,6 +232,11 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/whatsapp-click-links', [WhatsappClickLinkController::class, 'store'])->name('whatsapp-click-links.store');
         Route::patch('/whatsapp-click-links/{link}/toggle', [WhatsappClickLinkController::class, 'toggle'])->name('whatsapp-click-links.toggle');
         Route::delete('/whatsapp-click-links/{link}', [WhatsappClickLinkController::class, 'destroy'])->name('whatsapp-click-links.destroy');
+    });
+
+    // UTM attribution report: which source / medium / campaign brings leads and revenue
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/reports/utm', [UtmTrackerController::class, 'index'])->name('utm-tracker.index');
     });
 
     // Follow-ups

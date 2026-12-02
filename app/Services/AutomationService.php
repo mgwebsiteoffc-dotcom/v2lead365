@@ -69,6 +69,9 @@ class AutomationService
                 'page' => $lead->source_page_id !== null ? (string) $lead->source_page_id : null,
                 'new_stage_id' => $context['new_stage_id'] ?? null,
                 'old_stage_id' => $context['old_stage_id'] ?? null,
+                // 'true' / 'false' strings so the builder's "equals true" condition compares cleanly
+                'new_stage_is_won' => ($context['new_stage_is_won'] ?? $lead->stage?->is_won) ? 'true' : 'false',
+                'new_stage_is_lost' => ($context['new_stage_is_lost'] ?? $lead->stage?->is_lost) ? 'true' : 'false',
                 default => null,
             };
 

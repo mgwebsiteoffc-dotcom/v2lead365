@@ -87,20 +87,11 @@ class LeadService
     }
     
     /**
-     * Get leads with filters, search, and pagination
+     * Apply the standard lead-list filters (search, source, stage, tag, UTM, dates) to a query.
+     * Shared by the leads list and the CSV export so both stay in sync.
      */
-    public function getLeads(
-        int $organizationId,
-        array $filters = [],
-        int $perPage = 25,
-        ?User $currentUser = null
-    ): LengthAwarePaginator {
-        $query = Lead::where('organization_id', $organizationId)
-            ->with(['stage', 'assignedUser'])
-            ->where('is_archived', false);
-
-        $this->applyVisibilityScope($query, $currentUser);
-
+    public function applyFilters(Builder $query, array $filters): Builder
+    {
         // Search
         if (!empty($filters['search'])) {
             $search = $filters['search'];
@@ -141,6 +132,13 @@ class LeadService
             $query->whereJsonContains('tags', $filters['tag']);
         }
 
+        // UTM attribution filters (utm tracker)
+        foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as $utmField) {
+            if (!empty($filters[$utmField])) {
+                $query->where($utmField, $filters[$utmField]);
+            }
+        }
+
         // Filter by date range
         if (!empty($filters['date_from'])) {
             $query->whereDate('created_at', '>=', $filters['date_from']);
@@ -148,6 +146,26 @@ class LeadService
         if (!empty($filters['date_to'])) {
             $query->whereDate('created_at', '<=', $filters['date_to']);
         }
+
+        return $query;
+    }
+
+    /**
+     * Get leads with filters, search, and pagination
+     */
+    public function getLeads(
+        int $organizationId,
+        array $filters = [],
+        int $perPage = 25,
+        ?User $currentUser = null
+    ): LengthAwarePaginator {
+        $query = Lead::where('organization_id', $organizationId)
+            ->with(['stage', 'assignedUser'])
+            ->where('is_archived', false);
+
+        $this->applyVisibilityScope($query, $currentUser);
+
+        $this->applyFilters($query, $filters);
 
         // Sort
         $sortField = $filters['sort'] ?? 'created_at';

@@ -102,6 +102,24 @@
                     </select>
                 </div>
 
+                <!-- Tag -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Tag</label>
+                    <input type="text" name="tag" value="{{ $filters['tag'] ?? '' }}" placeholder="whatsapp, hot, diwali-offer" class="input-field text-sm">
+                </div>
+
+                <!-- UTM source -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">UTM source</label>
+                    <input type="text" name="utm_source" value="{{ $filters['utm_source'] ?? '' }}" placeholder="facebook, google" class="input-field text-sm">
+                </div>
+
+                <!-- UTM campaign -->
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">UTM campaign</label>
+                    <input type="text" name="utm_campaign" value="{{ $filters['utm_campaign'] ?? '' }}" placeholder="diwali_2026" class="input-field text-sm">
+                </div>
+
                 <!-- Date From -->
                 <div>
                     <label class="block text-xs font-medium text-gray-500 mb-1">From Date</label>
@@ -244,6 +262,16 @@
                             </td>
                             <td class="py-3 px-4 hidden lg:table-cell">
                                 <span class="badge badge-gray text-xs">{{ $lead->source_icon }} {{ $lead->source_label }}</span>
+                                @if(!empty($lead->tags))
+                                    <div class="mt-1 flex flex-wrap gap-1">
+                                        @foreach(array_slice($lead->tags, 0, 2) as $tag)
+                                            <a href="{{ route('leads.index', array_merge(request()->query(), ['tag' => $tag])) }}" class="rounded-md bg-violet-50 px-1.5 py-0.5 text-[10px] font-medium text-violet-700 hover:bg-violet-100" title="Filter by tag {{ $tag }}">{{ $tag }}</a>
+                                        @endforeach
+                                        @if(count($lead->tags) > 2)
+                                            <span class="text-[10px] text-gray-400">+{{ count($lead->tags) - 2 }}</span>
+                                        @endif
+                                    </div>
+                                @endif
                             </td>
                             <td class="py-3 px-4">
                                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"

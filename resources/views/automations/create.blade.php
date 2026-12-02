@@ -8,23 +8,39 @@
     <div x-data="automationBuilder()" x-cloak>
         <!-- Templates Section -->
         <div class="card p-6 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-3">🚀 Start from a Template</h3>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <h3 class="font-semibold text-gray-800">🚀 Start from a Template</h3>
+                <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5" role="group" aria-label="Template category">
+                    <template x-for="option in templateFilters" :key="option.key">
+                        <button type="button" @click="templateFilter = option.key"
+                                :class="templateFilter === option.key ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-800'"
+                                class="rounded-md px-3 py-1 text-xs font-semibold transition-colors"
+                                x-text="option.label + ' (' + countTemplates(option.key) + ')'"
+                                :aria-pressed="templateFilter === option.key ? 'true' : 'false'"></button>
+                    </template>
+                </div>
+            </div>
+            <p class="text-xs text-gray-500 mb-3" x-show="templateFilter === 'whatsapp'">
+                Ready-made WhatsApp flows. Pick one, choose an approved template for each <strong>Send WhatsApp</strong> step, review the recipient and save — messages are billed from your wallet per delivered message.
+            </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                <template x-for="(template, index) in templates" :key="index">
+                <template x-for="template in filteredTemplates" :key="template.name">
                     <button type="button"
-                            @click="loadTemplate(index)"
-                            :class="selectedTemplate === index ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300 hover:bg-blue-50/30'"
+                            @click="loadTemplate(template)"
+                            :class="selectedTemplate === template.name ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'border-gray-200 hover:border-blue-300 hover:bg-blue-50/30'"
                             class="border-2 rounded-xl p-4 text-left transition-all cursor-pointer">
-                        <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center justify-between mb-2 gap-2">
                             <h4 class="font-medium text-gray-800 text-sm" x-text="template.name"></h4>
-                            <span x-show="selectedTemplate === index" class="text-blue-600 text-xs font-bold">✓ Selected</span>
+                            <span x-show="selectedTemplate === template.name" class="text-blue-600 text-xs font-bold flex-shrink-0">✓ Selected</span>
                         </div>
                         <p class="text-xs text-gray-500 mb-2" x-text="template.description"></p>
                         <div class="flex flex-wrap gap-1">
                             <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg" x-text="getTriggerIcon(template.trigger_type) + ' ' + getTriggerLabel(template.trigger_type)"></span>
                             <span class="text-gray-300 text-xs">→</span>
-                            <template x-for="action in template.actions" :key="action.type">
-                                <span class="text-xs bg-gray-50 text-gray-600 px-2 py-0.5 rounded-lg" x-text="getActionIcon(action.type) + ' ' + getActionLabel(action.type)"></span>
+                            <template x-for="(action, i) in template.actions" :key="action.type + '-' + i">
+                                <span class="text-xs px-2 py-0.5 rounded-lg"
+                                      :class="template.category === 'whatsapp' ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-50 text-gray-600'"
+                                      x-text="getActionIcon(action.type) + ' ' + getActionLabel(action.type)"></span>
                             </template>
                         </div>
                     </button>
@@ -668,6 +684,20 @@
         function automationBuilder() {
             return {
                 selectedTemplate: null,
+                templateFilter: 'all',
+                templateFilters: [
+                    { key: 'all', label: 'All' },
+                    { key: 'whatsapp', label: 'WhatsApp' },
+                    { key: 'general', label: 'General' },
+                ],
+                get filteredTemplates() {
+                    if (this.templateFilter === 'all') return this.templates;
+                    return this.templates.filter(t => (t.category || 'general') === this.templateFilter);
+                },
+                countTemplates(key) {
+                    if (key === 'all') return this.templates.length;
+                    return this.templates.filter(t => (t.category || 'general') === key).length;
+                },
 
                 // Trigger types
                 triggerTypes: {
@@ -723,14 +753,14 @@
                     { key: 'organization', label: 'Organization Name' },
                 ],
 
-                // Templates
+                // Templates (presets). category: 'general' | 'whatsapp'
                 templates: [
                     {
                         name: 'Instant Lead Response',
+                        category: 'general',
                         description: 'Notify admin the moment a new lead arrives',
                         trigger_type: 'lead_created',
                         conditions: [],
-                        noContactHours: 2,
                         actions: [
                             {
                                 type: 'send_notification',
@@ -741,10 +771,10 @@
                     },
                     {
                         name: 'Round-Robin Assignment',
+                        category: 'general',
                         description: 'Auto-assign new leads to agents equally',
                         trigger_type: 'lead_created',
                         conditions: [],
-                        noContactHours: 2,
                         actions: [
                             {
                                 type: 'assign_lead',
@@ -760,10 +790,10 @@
                     },
                     {
                         name: 'Meta Lead Quick Response',
+                        category: 'general',
                         description: 'Schedule a fast call-back for leads from Facebook/Instagram ads',
                         trigger_type: 'meta_lead_received',
                         conditions: [],
-                        noContactHours: 2,
                         actions: [
                             {
                                 type: 'create_follow_up',
@@ -779,6 +809,7 @@
                     },
                     {
                         name: 'No Contact Reminder',
+                        category: 'general',
                         description: 'Alert team when lead not contacted in 2 hours',
                         trigger_type: 'no_contact_x_hours',
                         conditions: [],
@@ -801,12 +832,12 @@
                     },
                     {
                         name: 'Won Deal Celebration',
+                        category: 'general',
                         description: 'Notify the whole team when a deal is won 🎉',
                         trigger_type: 'lead_stage_changed',
                         conditions: [
                             { field: 'new_stage_is_won', operator: 'equals', value: 'true' }
                         ],
-                        noContactHours: 2,
                         actions: [
                             {
                                 type: 'send_notification',
@@ -816,6 +847,194 @@
                             {
                                 type: 'add_tag',
                                 tag: 'won-customer'
+                            }
+                        ]
+                    },
+
+                    // ── WhatsApp presets ──────────────────────────────────────────
+                    {
+                        name: 'WhatsApp Welcome to Every New Lead',
+                        category: 'whatsapp',
+                        description: 'Send an approved WhatsApp template to the lead the moment they are added, with their name filled in',
+                        trigger_type: 'lead_created',
+                        conditions: [],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}']
+                            },
+                            {
+                                type: 'add_tag',
+                                tag: 'whatsapp-welcome-sent'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Click-to-WhatsApp Lead: Instant Reply',
+                        category: 'whatsapp',
+                        description: 'For leads that arrived from WhatsApp (ads, wa.me links, QR): acknowledge on WhatsApp and ping the assigned salesperson',
+                        trigger_type: 'lead_created',
+                        conditions: [
+                            { field: 'source', operator: 'equals', value: 'whatsapp' }
+                        ],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}']
+                            },
+                            {
+                                type: 'send_notification',
+                                message: '💬 New WhatsApp lead @{{name}} (@{{phone}}) — reply within 5 minutes for the best conversion.',
+                                notify_role: 'assigned'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Meta Ad Lead → WhatsApp + Call-back',
+                        category: 'whatsapp',
+                        description: 'Facebook/Instagram lead gets a WhatsApp confirmation and a 1-hour call-back task',
+                        trigger_type: 'meta_lead_received',
+                        conditions: [],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}']
+                            },
+                            {
+                                type: 'create_follow_up',
+                                follow_up_type: 'call',
+                                delay_hours: 1,
+                                notes: 'Call back Meta ad lead @{{name}} — respond within 1 hour for best results'
+                            },
+                            {
+                                type: 'add_tag',
+                                tag: 'meta-ad-lead'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Meeting Reminder on WhatsApp',
+                        category: 'whatsapp',
+                        description: 'Remind the client on WhatsApp the day before their meeting, with the meeting time filled in',
+                        trigger_type: 'meeting_reminder',
+                        conditions: [],
+                        reminderOffset: 'before',
+                        reminderTime: '10:00',
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}', '@{{meeting_time}}']
+                            }
+                        ]
+                    },
+                    {
+                        name: 'No-Contact 24h → WhatsApp Nudge',
+                        category: 'whatsapp',
+                        description: 'If a lead has heard nothing for 24 hours, send a WhatsApp follow-up and schedule a call',
+                        trigger_type: 'no_contact_x_hours',
+                        conditions: [],
+                        noContactHours: 24,
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}']
+                            },
+                            {
+                                type: 'create_follow_up',
+                                follow_up_type: 'call',
+                                delay_hours: 2,
+                                notes: 'WhatsApp nudge sent after 24h of no contact — call @{{name}} to follow up'
+                            },
+                            {
+                                type: 'add_tag',
+                                tag: 'whatsapp-nudge-sent'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Stage Change → Update Customer on WhatsApp',
+                        category: 'whatsapp',
+                        description: 'When a lead reaches the stage you pick, let the customer know on WhatsApp with the new stage name',
+                        trigger_type: 'lead_stage_changed',
+                        conditions: [],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}', '@{{stage}}']
+                            },
+                            {
+                                type: 'add_note',
+                                note: 'Customer updated on WhatsApp about stage change → @{{stage}}'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'Deal Won → WhatsApp Thank You',
+                        category: 'whatsapp',
+                        description: 'Send a thank-you WhatsApp template to the customer when the deal is marked won',
+                        trigger_type: 'lead_stage_changed',
+                        conditions: [
+                            { field: 'new_stage_is_won', operator: 'equals', value: 'true' }
+                        ],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'lead',
+                                recipient_user_id: '',
+                                template_name: '',
+                                body_params: ['@{{name}}']
+                            },
+                            {
+                                type: 'add_tag',
+                                tag: 'won-customer'
+                            }
+                        ]
+                    },
+                    {
+                        name: 'New Lead → Alert Sales Rep on WhatsApp',
+                        category: 'whatsapp',
+                        description: 'When a lead is assigned, the assigned salesperson gets the lead details on WhatsApp',
+                        trigger_type: 'lead_assigned',
+                        conditions: [],
+                        actions: [
+                            {
+                                type: 'send_whatsapp',
+                                mode: 'whatify_template',
+                                recipient_type: 'team',
+                                recipient_user_id: 'assigned',
+                                template_name: '',
+                                body_params: ['@{{name}}', '@{{phone}}', '@{{source}}']
+                            },
+                            {
+                                type: 'create_follow_up',
+                                follow_up_type: 'call',
+                                delay_hours: 1,
+                                notes: 'First call to @{{name}} (@{{source}})'
                             }
                         ]
                     }
@@ -835,14 +1054,16 @@
                 },
 
                 // Load template into form
-                loadTemplate(index) {
-                    const template = this.templates[index];
-                    this.selectedTemplate = index;
+                loadTemplate(template) {
+                    this.selectedTemplate = template.name;
 
                     this.form.name = template.name;
                     this.form.description = template.description;
                     this.form.trigger_type = template.trigger_type;
                     this.form.noContactHours = template.noContactHours || 2;
+                    this.form.reminderOffset = template.reminderOffset || 'same_day';
+                    this.form.reminderTime = template.reminderTime || '09:00';
+                    this.form.triggerStageId = template.triggerStageId || '';
                     this.form.conditions = JSON.parse(JSON.stringify(template.conditions || []));
 
                     // Deep clone actions
@@ -863,6 +1084,9 @@
                     this.form.actions = [];
                     this.form.conditions = [];
                     this.form.noContactHours = 2;
+                    this.form.reminderOffset = 'same_day';
+                    this.form.reminderTime = '09:00';
+                    this.form.triggerStageId = '';
                 },
 
                 // Add action with defaults

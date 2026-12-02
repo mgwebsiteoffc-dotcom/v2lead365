@@ -31,6 +31,7 @@ class LeadController extends Controller
         $filters = $request->only([
             'search', 'source', 'stage_id', 'priority',
             'assigned_to', 'tag', 'date_from', 'date_to',
+            'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
             'sort', 'direction',
         ]);
 
@@ -367,12 +368,19 @@ class LeadController extends Controller
         $orgId = $this->organizationId();
         $currentUser = auth()->user();
 
+        // Reuse the exact filters the list page supports so a filtered view can be exported
+        $filters = $request->only([
+            'search', 'source', 'stage_id', 'priority', 'assigned_to', 'tag', 'date_from', 'date_to',
+            'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+        ]);
+
         $leadsQuery = Lead::where('organization_id', $orgId)
             ->with(['stage', 'assignedUser'])
             ->where('is_archived', false)
             ->latest();
 
         $this->leadService->applyVisibilityScope($leadsQuery, $currentUser);
+        $this->leadService->applyFilters($leadsQuery, $filters);
 
         $leads = $leadsQuery->get();
 
@@ -390,7 +398,8 @@ class LeadController extends Controller
             fputcsv($file, [
                 'Name', 'Phone', 'Email', 'City', 'Source',
                 'Stage', 'Priority', 'Deal Value', 'Assigned To',
-                'Tags', 'Created At', 'Last Contacted',
+                'Tags', 'UTM Source', 'UTM Medium', 'UTM Campaign', 'UTM Content', 'UTM Term',
+                'Created At', 'Last Contacted',
             ]);
 
             foreach ($leads as $lead) {
@@ -405,6 +414,7 @@ class LeadController extends Controller
                     $lead->deal_value,
                     $lead->assignedUser?->name,
                     is_array($lead->tags) ? implode(', ', $lead->tags) : '',
+                    $lead->utm_source, $lead->utm_medium, $lead->utm_campaign, $lead->utm_content, $lead->utm_term,
                     $lead->created_at?->format('d/m/Y H:i'),
                     $lead->last_contacted_at?->format('d/m/Y H:i'),
                 ]);
