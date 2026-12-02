@@ -1,61 +1,76 @@
 @php
-    $navLinks = [
-        ['route' => 'website.features', 'label' => 'Features'],
-        ['route' => 'website.industries', 'label' => 'Industries'],
-        ['route' => 'blog.index', 'label' => 'Blog'],
-        ['route' => 'website.cities', 'label' => 'Cities'],
-        ['route' => 'website.pricing', 'label' => 'Pricing'],
-        ['route' => 'website.contact', 'label' => 'Contact'],
+    $resourceLinks = [
+        ['label' => 'WhatsApp workflows', 'url' => route('website.whatsapp-automations.index')],
+        ['label' => 'Free tools', 'url' => route('website.free-tools.index')],
+        ['label' => 'Help center', 'url' => route('website.help')],
+        ['label' => 'Blog & sales insights', 'url' => route('blog.index')],
+    ];
+    $companyLinks = [
+        ['label' => 'About Lead365', 'url' => route('website.about')],
+        ['label' => 'Careers', 'url' => route('website.careers')],
+        ['label' => 'Contact', 'url' => route('website.contact')],
+        ['label' => 'Cities', 'url' => route('website.cities')],
     ];
 @endphp
 
-<div class="ld-site" x-data="{ mobileOpen: false }">
-    <div class="announce">
-        Trusted by 500+ Indian businesses —
-        <a href="{{ $trialUrl }}">{{ $siteTrial ? 'Start your ' . $trialPriceLabel . ' ' . $siteTrial->name . ' trial today →' : 'Book a free demo today →' }}</a>
-    </div>
-
-    <header id="ldHeader">
-        <div class="nav-wrap">
-            <a class="logo" href="{{ route('website.home') }}">
-                <img src="{{ asset('images/logo.png') }}" alt="Lead365" style="height:36px;width:auto;display:block">
+<div class="ld-site ld-nav-shell">
+    <header class="ld-header" id="ldHeader">
+        <div class="ld-nav-wrap">
+            <a class="ld-brand" href="{{ route('website.home') }}" aria-label="Lead365 home">
+                <img src="{{ asset(request()->routeIs('website.home') ? 'images/logo-white.png' : 'images/logo.png') }}" alt="Lead365" width="176" height="48">
             </a>
 
-            <nav class="links">
-                @foreach($navLinks as $item)
-                    <a href="{{ route($item['route']) }}"
-                       style="{{ request()->routeIs($item['route'] . '*') ? 'color:var(--green-950)' : '' }}">
-                        {{ $item['label'] }}
-                    </a>
-                @endforeach
+            <nav class="ld-main-nav" aria-label="Main navigation">
+                <a class="ld-nav-link {{ request()->routeIs('website.features') ? 'is-active' : '' }}" href="{{ route('website.features') }}">Product</a>
+                <a class="ld-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry') ? 'is-active' : '' }}" href="{{ route('website.use-cases') }}">Solutions</a>
+                <a class="ld-nav-link {{ request()->routeIs('website.reviews') ? 'is-active' : '' }}" href="{{ route('website.reviews') }}">Customers</a>
+                <a class="ld-nav-link {{ request()->routeIs('website.pricing') ? 'is-active' : '' }}" href="{{ route('website.pricing') }}">Pricing</a>
+                <details class="ld-nav-dropdown">
+                    <summary class="ld-nav-link {{ request()->routeIs('website.free-tools.*', 'website.whatsapp-automations.*', 'website.help', 'blog.*') ? 'is-active' : '' }}">
+                        Resources <span class="ld-chevron" aria-hidden="true"></span>
+                    </summary>
+                    <div class="ld-nav-popover">
+                        @foreach($resourceLinks as $item)
+                            <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+                        @endforeach
+                    </div>
+                </details>
             </nav>
 
-            <div class="nav-cta">
+            <div class="ld-nav-actions">
                 @auth
-                    <a class="btn btn-ghost nav-small" href="{{ route('dashboard') }}">{{ __('website.nav.dashboard') }}</a>
+                    <a class="ld-login-link" href="{{ route('dashboard') }}">Dashboard</a>
                 @else
-                    <a class="btn btn-ghost nav-small" href="{{ route('login') }}">{{ __('website.nav.login') }}</a>
+                    <a class="ld-login-link" href="{{ route('login') }}">Log in</a>
                 @endauth
+                <a class="ld-nav-cta" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
 
-                <a class="btn btn-lime nav-small" href="{{ $trialUrl }}">
-                    {{ $trialCta }} <span class="arrow">→</span>
-                </a>
-
-                <button class="hamburger" @click="mobileOpen = true" aria-label="Open menu">☰</button>
+                <details class="ld-mobile-nav">
+                    <summary aria-label="Toggle navigation menu"><span class="ld-menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
+                    <nav class="ld-mobile-panel" aria-label="Mobile navigation">
+                        <a href="{{ route('website.features') }}">Product</a>
+                        <a href="{{ route('website.use-cases') }}">Solutions</a>
+                        <a href="{{ route('website.reviews') }}">Customers</a>
+                        <a href="{{ route('website.pricing') }}">Pricing</a>
+                        <div class="ld-mobile-divider"></div>
+                        <span class="ld-mobile-label">Resources</span>
+                        @foreach($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+                        @endforeach
+                        <div class="ld-mobile-divider"></div>
+                        <span class="ld-mobile-label">Company</span>
+                        @foreach($companyLinks as $item)
+                            <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+                        @endforeach
+                        @auth
+                            <a class="ld-mobile-secondary" href="{{ route('dashboard') }}">Dashboard</a>
+                        @else
+                            <a class="ld-mobile-secondary" href="{{ route('login') }}">Log in</a>
+                        @endauth
+                        <a class="ld-nav-cta ld-mobile-cta" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
+                    </nav>
+                </details>
             </div>
         </div>
     </header>
-
-    <div class="mobile-menu" :class="{ open: mobileOpen }">
-        <button class="mm-close" @click="mobileOpen = false" aria-label="Close menu">✕</button>
-        @foreach($navLinks as $item)
-            <a href="{{ route($item['route']) }}" @click="mobileOpen = false">{{ $item['label'] }}</a>
-        @endforeach
-        @auth
-            <a href="{{ route('dashboard') }}" @click="mobileOpen = false">{{ __('website.nav.dashboard') }}</a>
-        @else
-            <a href="{{ route('login') }}" @click="mobileOpen = false">{{ __('website.nav.login') }}</a>
-        @endauth
-        <a class="btn btn-lime" href="{{ $trialUrl }}" @click="mobileOpen = false">{{ $trialCta }} →</a>
-    </div>
 </div>

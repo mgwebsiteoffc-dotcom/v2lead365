@@ -348,6 +348,20 @@ class MessageService
         $conversation = $this->getOrCreateConversation($user, $contact, $account);
 
         $content = $this->extractIncomingContent($type, $messageData);
+        $clickCode = null;
+
+        // The tracked-link redirect appends a short reference to the prefilled
+        // message so the later webhook can re-attach that click's UTMs. Keep
+        // the code out of the inbox message while retaining it for attribution.
+        if ($type === 'text' && is_string($content)
+            && preg_match('/\\bRef:\\s*L365-([A-Z0-9]{8})\\b/i', $content, $matches)) {
+            $clickCode = strtoupper($matches[1]);
+            $content = trim((string) preg_replace('/(?:\\r?\\n\\s*)?Ref:\\s*L365-[A-Z0-9]{8}/i', '', $content));
+
+            if ($content === '') {
+                $content = '[Click-to-WhatsApp enquiry]';
+            }
+        }
 
         $media = null;
         if (in_array($type, ['image', 'video', 'audio', 'document', 'sticker'])) {
@@ -391,6 +405,10 @@ class MessageService
         ]);
 
         $contact->update(['last_message_at' => now()]);
+
+        // Store inbound WhatsApp enquiries in the CRM pipeline (best-effort).
+        app(\App\Services\WhatsappLeadCaptureService::class)
+            ->capture($account, $contact, $message, $messageData, $clickCode);
 
         // Mark as read on WhatsApp
         try {

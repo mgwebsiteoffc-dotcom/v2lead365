@@ -113,6 +113,7 @@ class Lead extends Model
         return match($this->source) {
             'meta_ad' => 'Meta Ad',
             'google_ad' => 'Google Ad',
+            'whatsapp' => 'WhatsApp Enquiry',
             'magicbricks' => 'MagicBricks',
             'justdial' => 'JustDial',
             'facebook_ad' => 'Facebook Ad',
@@ -133,6 +134,7 @@ class Lead extends Model
         return match($this->source) {
             'meta_ad', 'facebook_ad', 'instagram_ad' => '📘',
             'google_ad' => '🔍',
+            'whatsapp' => '💬',
             'magicbricks' => '🏢',
             'justdial' => '📒',
             'entry_popup', 'exit_popup', 'floating_widget' => '🖼️',

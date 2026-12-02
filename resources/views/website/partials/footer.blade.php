@@ -1,55 +1,57 @@
-@php
-    $industryLinks = [
-        'real_estate' => 'Real Estate',
-        'coaching' => 'Education / Coaching',
-        'healthcare' => 'Healthcare',
-        'ecommerce' => 'D2C / E-commerce',
-        'b2b_services' => 'B2B Services',
-    ];
-@endphp
-
 <div class="ld-site">
-<footer>
+<footer class="ld-footer">
     <div class="foot">
         <div class="foot-brand">
-            <a class="logo" href="{{ route('website.home') }}">
-                <img src="{{ asset('images/logo-white.png') }}" alt="Lead365" style="height:36px;width:auto;display:block">
+            <a class="logo" href="{{ route('website.home') }}" aria-label="Lead365 home">
+                <img src="{{ asset('images/logo-white.png') }}" alt="Lead365" width="176" height="48" loading="lazy">
             </a>
             <p>{{ __('website.footer.tagline') }}</p>
             <p class="by">A product by <strong>Akestech Infotech Pvt Ltd</strong></p>
             <div class="foot-contact">
                 <a href="tel:+917275013628">+91 7275013628</a>
-                <a href="https://wa.me/917275013628" target="_blank" rel="noopener">WhatsApp Us</a>
+                <a href="https://wa.me/917275013628" target="_blank" rel="noopener">WhatsApp Us <span aria-hidden="true">↗</span></a>
             </div>
         </div>
 
-        <div class="fcols">
+        <nav class="fcols" aria-label="Footer navigation">
             <div class="fcol">
-                <h4>{{ __('website.footer.product') }}</h4>
-                <a href="{{ route('website.features') }}">Features</a>
+                <h4>Platform</h4>
+                <a href="{{ route('website.features') }}">Explore features</a>
                 <a href="{{ route('website.pricing') }}">Pricing</a>
-                <a href="{{ route('blog.index') }}">Blog</a>
-                <a href="{{ $trialUrl }}">{{ $trialCta }}</a>
-                <a href="{{ route('login') }}">{{ __('website.nav.login') }}</a>
+                <a href="{{ route('website.free-tools.index') }}">Free tools</a>
+                <a href="{{ route('website.whatsapp-automations.index') }}">WhatsApp workflows</a>
+                <a class="footer-cta-link" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">→</span></a>
             </div>
 
             <div class="fcol">
-                <h4>{{ __('website.footer.industries') }}</h4>
-                @foreach($industryLinks as $key => $label)
-                    <a href="{{ route('website.industry', $key) }}">{{ $label }}</a>
-                @endforeach
-                <a href="{{ route('website.industries') }}">See all industries</a>
+                <h4>Solutions</h4>
+                <a href="{{ route('website.use-cases') }}">All use cases</a>
+                <a href="{{ route('website.industries') }}">Industries</a>
+                <a href="{{ route('website.use-cases') }}#facebook-lead-ads">Meta Lead Ads</a>
+                <a href="{{ route('website.use-cases') }}#wordpress-website">Website lead capture</a>
+                <a href="{{ route('website.use-cases') }}#whatsapp-crm">WhatsApp CRM</a>
+                <a href="{{ route('website.use-cases') }}#automatic-lead-distribution">Lead distribution</a>
             </div>
 
             <div class="fcol">
-                <h4>{{ __('website.footer.legal') }}</h4>
-                <a href="{{ route('website.terms') }}">{{ __('website.footer.terms') }}</a>
-                <a href="{{ route('website.privacy') }}">{{ __('website.footer.privacy') }}</a>
-                <a href="{{ route('website.refund') }}">{{ __('website.footer.refund') }}</a>
-                <a href="{{ route('website.contact') }}">Contact Us</a>
-                <a href="{{ route('website.about') }}">About Us</a>
+                <h4>Learn &amp; support</h4>
+                <a href="{{ route('website.reviews') }}">Customer stories</a>
+                <a href="{{ route('website.help') }}">Help center</a>
+                <a href="{{ route('website.help') }}#product-updates">Product updates</a>
+                <a href="{{ route('blog.index') }}">Blog &amp; sales insights</a>
             </div>
-        </div>
+
+            <div class="fcol">
+                <h4>Company</h4>
+                <a href="{{ route('website.about') }}">About Lead365</a>
+                <a href="{{ route('website.careers') }}">Careers</a>
+                <a href="{{ route('website.contact') }}">Contact</a>
+                <a href="{{ route('website.cities') }}">Cities</a>
+                <a href="{{ route('website.terms') }}">Terms of service</a>
+                <a href="{{ route('website.privacy') }}">Privacy policy</a>
+                <a href="{{ route('website.refund') }}">Refund policy</a>
+            </div>
+        </nav>
     </div>
 
     <div class="foot-cities">

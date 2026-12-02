@@ -1,0 +1,24 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-BTX2v-Ab.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/marketing.css": {
+    "file": "assets/marketing-B8yQ_ttT.css",
+    "src": "resources/css/marketing.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B3l2UzXa.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/marketing.js": {
+    "file": "assets/marketing-J8KzleH-.js",
+    "name": "marketing",
+    "src": "resources/js/marketing.js",
+    "isEntry": true
+  }
+}

@@ -2,13 +2,45 @@
 // Every selector is guarded so this file is safe to load on any page, even ones
 // that only render a subset of the marketing sections (e.g. no feature tabs).
 
+document.documentElement.classList.add('ld-js');
+
 document.addEventListener('DOMContentLoaded', () => {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
     // sticky header background on scroll
     const header = document.getElementById('ldHeader');
     if (header) {
         const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
         addEventListener('scroll', onScroll, { passive: true });
         onScroll();
+    }
+
+    // Keep native details menus mutually exclusive and easy to dismiss.
+    const navMenus = [...document.querySelectorAll('.ld-nav-dropdown, .ld-mobile-nav')];
+    if (navMenus.length) {
+        document.addEventListener('click', (event) => {
+            const activeMenu = event.target.closest('.ld-nav-dropdown, .ld-mobile-nav');
+            if (!activeMenu) {
+                navMenus.forEach((menu) => { menu.open = false; });
+                return;
+            }
+            if (event.target.closest('a')) {
+                navMenus.forEach((menu) => { menu.open = false; });
+                return;
+            }
+            if (event.target.closest('summary')) {
+                navMenus.forEach((menu) => {
+                    if (menu !== activeMenu) menu.open = false;
+                });
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape') return;
+            const openedMenus = navMenus.filter((menu) => menu.open);
+            openedMenus.forEach((menu) => { menu.open = false; });
+            openedMenus.at(-1)?.querySelector('summary')?.focus();
+        });
     }
 
     // reveal on scroll
@@ -39,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // hero chips auto-rotate
     const chips = [...document.querySelectorAll('#ldHeroChips .chip')];
-    if (chips.length) {
+    if (chips.length && !reduceMotion) {
         let ci = 0;
         setInterval(() => {
             chips[ci].classList.remove('active');
@@ -78,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tabs.forEach((t, j) => t.classList.toggle('active', j === i));
             panels.forEach((p, j) => p.classList.toggle('active', j === i));
         };
-        const startAuto = () => setInterval(() => setTab((ti + 1) % tabs.length), 6000);
+        const startAuto = () => reduceMotion ? null : setInterval(() => setTab((ti + 1) % tabs.length), 6000);
         tabs.forEach((t, i) => t.addEventListener('click', () => {
             setTab(i);
             clearInterval(auto);
@@ -150,6 +182,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 cio.unobserve(entry.target);
                 const el = entry.target;
                 const target = +el.dataset.target;
+                if (reduceMotion) {
+                    el.textContent = target;
+                    return;
+                }
                 const duration = 1400;
                 const t0 = performance.now();
                 const tick = (t) => {

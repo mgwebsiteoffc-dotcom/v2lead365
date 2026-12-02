@@ -14,6 +14,8 @@ use App\Http\Controllers\GoogleAdsWebhookController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PipelineController;
 use App\Http\Controllers\WidgetController;
+use App\Http\Controllers\WhatsappClickLinkController;
+use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
 use App\Http\Controllers\Website\TrialController;
@@ -25,6 +27,9 @@ use Illuminate\Support\Facades\Route;
 | Public Marketing Website
 |--------------------------------------------------------------------------
 */
+
+// Tracked WhatsApp click-to-chat links (public redirect, attribution is matched from the first inbound message)
+Route::get('/wa/{slug}', WhatsappClickRedirectController::class)->name('whatsapp-click.redirect');
 
 // Language switcher
 Route::get('/lang/{locale}', function (string $locale) {
@@ -56,6 +61,14 @@ Route::get('/features', [App\Http\Controllers\Website\HomeController::class, 'fe
 Route::get('/pricing', [App\Http\Controllers\Website\HomeController::class, 'pricing'])->name('website.pricing');
 Route::get('/industries', [App\Http\Controllers\Website\IndustryController::class, 'index'])->name('website.industries');
 Route::get('/industries/{industry}', [App\Http\Controllers\Website\IndustryController::class, 'show'])->name('website.industry');
+Route::get('/use-cases', [App\Http\Controllers\Website\MarketingPagesController::class, 'useCases'])->name('website.use-cases');
+Route::get('/free-tools', [App\Http\Controllers\Website\FreeToolController::class, 'index'])->name('website.free-tools.index');
+Route::get('/free-tools/{tool}', [App\Http\Controllers\Website\FreeToolController::class, 'show'])->name('website.free-tools.show');
+Route::get('/whatsapp-automations', [App\Http\Controllers\Website\MarketingPagesController::class, 'whatsappAutomations'])->name('website.whatsapp-automations.index');
+Route::get('/whatsapp-automations/{automation}', [App\Http\Controllers\Website\MarketingPagesController::class, 'whatsappAutomation'])->name('website.whatsapp-automations.show');
+Route::get('/reviews', [App\Http\Controllers\Website\MarketingPagesController::class, 'reviews'])->name('website.reviews');
+Route::get('/careers', [App\Http\Controllers\Website\MarketingPagesController::class, 'careers'])->name('website.careers');
+Route::get('/help', [App\Http\Controllers\Website\MarketingPagesController::class, 'help'])->name('website.help');
 Route::get('/about', [App\Http\Controllers\Website\HomeController::class, 'about'])->name('website.about');
 Route::get('/contact', [App\Http\Controllers\Website\HomeController::class, 'contact'])->name('website.contact');
 Route::post('/contact', [App\Http\Controllers\Website\HomeController::class, 'submitContact'])->name('website.contact.submit');
@@ -209,6 +222,14 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::middleware('role:admin,manager')->group(function () {
         Route::resource('widgets', WidgetController::class);
         Route::patch('/widgets/{widget}/toggle', [WidgetController::class, 'toggleStatus'])->name('widgets.toggle');
+    });
+
+    // WhatsApp click-to-ads link builder (links and clicks are scoped to the current organization)
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/whatsapp-click-links', [WhatsappClickLinkController::class, 'index'])->name('whatsapp-click-links.index');
+        Route::post('/whatsapp-click-links', [WhatsappClickLinkController::class, 'store'])->name('whatsapp-click-links.store');
+        Route::patch('/whatsapp-click-links/{link}/toggle', [WhatsappClickLinkController::class, 'toggle'])->name('whatsapp-click-links.toggle');
+        Route::delete('/whatsapp-click-links/{link}', [WhatsappClickLinkController::class, 'destroy'])->name('whatsapp-click-links.destroy');
     });
 
     // Follow-ups

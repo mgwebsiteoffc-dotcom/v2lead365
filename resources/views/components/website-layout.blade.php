@@ -17,6 +17,9 @@
     $pageTitle = str_contains($titleText, 'Lead365')
         ? $titleText
         : trim($titleText . ' | Lead365 CRM');
+    $bodyThemeClasses = request()->routeIs('website.home')
+        ? 'ld-marketing-body ld-home-body'
+        : (request()->routeIs('blog.*') ? 'ld-blog-body' : 'ld-marketing-body');
 @endphp
 
 <!DOCTYPE html>
@@ -57,7 +60,7 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/marketing.css', 'resources/js/marketing.js'])
 </head>
-<body class="ld-site font-sans antialiased">
+<body class="ld-site font-sans antialiased {{ $bodyThemeClasses }}">
 
     @include('website.partials.navbar')
 

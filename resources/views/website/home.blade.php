@@ -1,663 +1,364 @@
 <x-website-layout
-    title="Lead365 CRM | Never Lose a Lead Again in India"
-    :meta-description="\App\Support\TrialOffer::text('India\'s simplest CRM that auto-syncs Meta leads, captures visitors with popups & forms, and manages pipeline. ₹99 trial for 30 days.')"
-    meta-keywords="CRM India, Meta Ads CRM, Facebook Lead Ads CRM, lead management India, WhatsApp CRM, pipeline CRM, Lead365"
+    title="Lead365 CRM | Every Lead Gets a Next Step"
+    :meta-description="\App\Support\TrialOffer::text('Bring Meta leads, WhatsApp enquiries, and website forms into one CRM. Keep campaign context, ownership, and follow-up together with Lead365.')"
+    meta-keywords="CRM India, lead management CRM, Meta lead ads, WhatsApp CRM, lead follow-up automation, Lead365"
     :schemas="$schemas"
 >
-@php
-    $marqueeCompanies = collect($testimonials)->map(fn ($t) => $t['company'])->unique()->values();
-    $testimonialsDouble = array_merge($testimonials, $testimonials);
-    $half = (int) ceil(count($testimonialsDouble) / 2);
-    $tRowA = array_slice($testimonialsDouble, 0, $half);
-    $tRowB = array_slice($testimonialsDouble, $half);
-@endphp
-<div x-data="{ demoOpen: false }" class="ld-site">
+    @php
+        $logoClients = $clientStories->filter(fn ($client) => filled($client->logo_url))->values();
+        $industryHighlights = array_slice($industries, 0, 4, true);
+        $featuredTestimonials = array_slice($testimonials, 0, 3);
+    @endphp
 
-    {{-- ====== HERO ====== --}}
-    <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="trusted-pill reveal in"><span class="dot"></span> {{ __('website.hero.badge', ['count' => number_format($stats['businesses'])]) }}</div>
-        <h1>
-            {{ __('website.hero.title_1') }} <span class="serif">{{ __('website.hero.title_strike') }}</span> {{ __('website.hero.title_2') }}
-            <br><span class="hl">{{ __('website.hero.title_3') }}</span>
-        </h1>
-        <p class="hero-sub">{{ __('website.hero.subtitle') }}</p>
-        <div class="hero-ctas">
-            <a class="btn btn-primary" href="{{ $trialUrl }}">{{ $siteTrial ? __('website.hero.cta_primary') : $trialCta }} <span class="arrow">→</span></a>
-            <button type="button" class="btn btn-ghost" @click="demoOpen = true">▶ {{ __('website.hero.cta_secondary') }}</button>
-        </div>
-        <div class="hero-meta">
-            <span><span class="stars">★★★★★</span> {{ __('website.hero.trust_rating') }}</span>
-            <span>{{ __('website.hero.trust_card') }}</span>
-            <span>{{ __('website.hero.trust_setup') }}</span>
-        </div>
-
-        <div class="hero-chips" id="ldHeroChips">
-            <span class="chip active">Pipeline</span><span class="chip">Meta Sync</span><span class="chip">Popups</span><span class="chip">Lead Forms</span><span class="chip">Automation</span><span class="chip">CAPI</span><span class="chip">Call Tracking</span><span class="chip">Reports</span><span class="chip">Zapier &amp; API</span>
-        </div>
-
-        <div class="mock-wrap">
-            <div class="mockup" id="ldMockup">
-                <div class="mock-top">
-                    <span class="mock-dot" style="background:#FF5F57"></span>
-                    <span class="mock-dot" style="background:#FEBC2E"></span>
-                    <span class="mock-dot" style="background:#28C840"></span>
-                    <div class="mock-url">app.lead365.in/pipeline</div>
+    <div class="ld-site l365-home">
+        <section class="l365-hero" aria-labelledby="l365-hero-title">
+            <div class="l365-hero-grid" aria-hidden="true"></div>
+            <div class="l365-hero-glow" aria-hidden="true"></div>
+            <div class="shell l365-hero-layout">
+                <div class="l365-hero-copy reveal in">
+                    <span class="l365-eyebrow l365-eyebrow-light"><i></i> The lead-to-sale workspace</span>
+                    <h1 id="l365-hero-title">Every lead gets a <span>next step.</span></h1>
+                    <p>Bring Meta ads, WhatsApp enquiries, and website forms into one clear pipeline. Give your team the context and follow-up to move every conversation forward.</p>
+                    <div class="l365-hero-actions">
+                        <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
+                        <a class="l365-button l365-button-quiet" href="#lead-flow"><span class="l365-play" aria-hidden="true">▶</span> See how it works</a>
+                    </div>
+                    <div class="l365-hero-promises" aria-label="Lead365 benefits">
+                        <span><i aria-hidden="true">✓</i> One shared pipeline</span>
+                        <span><i aria-hidden="true">✓</i> Lead source stays attached</span>
+                        <span><i aria-hidden="true">✓</i> Follow-ups in one place</span>
+                    </div>
                 </div>
-                <div class="board">
-                    @foreach([
-                        ['label' => 'New Lead', 'count' => 3, 'cards' => [
-                            ['n' => 'Amit S', 'a' => 'AS', 'bg' => '#FFE1C2', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                            ['n' => 'Kavita R', 'a' => 'KR', 'bg' => '#D6E8FF', 'tag' => 'form', 'tag_label' => 'Form'],
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#E3FFD6', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                        ]],
-                        ['label' => 'Contacted', 'count' => 2, 'cards' => [
-                            ['n' => 'Sunita V', 'a' => 'SV', 'bg' => '#FFD6EE', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Priya M', 'a' => 'PM', 'bg' => '#FFF3C2', 'tag' => 'form', 'tag_label' => 'Form'],
-                        ]],
-                        ['label' => 'Interested', 'count' => 4, 'cards' => [
-                            ['n' => 'Amit S', 'a' => 'AS', 'bg' => '#E0D6FF', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#C2F0FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                        ]],
-                        ['label' => 'Won', 'count' => 4, 'cards' => [
-                            ['n' => 'Rajesh K', 'a' => 'RK', 'bg' => '#D9FFC2', 'tag' => 'popup', 'tag_label' => 'Popup'],
-                            ['n' => 'Sunita V', 'a' => 'SV', 'bg' => '#FFE1C2', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                            ['n' => 'Priya M', 'a' => 'PM', 'bg' => '#D6E8FF', 'tag' => 'meta-ad', 'tag_label' => 'Meta Ad'],
-                        ]],
-                    ] as $col)
-                        <div class="col">
-                            <div class="col-h">{{ $col['label'] }} <span class="count">{{ $col['count'] }}</span></div>
-                            @foreach($col['cards'] as $card)
-                                <div class="card">
-                                    <div class="nm"><span class="avatar" style="background:{{ $card['bg'] }}">{{ $card['a'] }}</span>{{ $card['n'] }}</div>
-                                    <div class="meta">98xxx <span class="tag {{ $card['tag'] }}">{{ $card['tag_label'] }}</span></div>
+
+                <div class="l365-hero-visual reveal d2" aria-label="Illustration of the Lead365 sales pipeline">
+                    <div class="l365-visual-aura" aria-hidden="true"></div>
+                    <div class="l365-orbit l365-orbit-one" aria-hidden="true"></div>
+                    <div class="l365-orbit l365-orbit-two" aria-hidden="true"></div>
+                    <div class="l365-app-window">
+                        <div class="l365-app-chrome">
+                            <div class="l365-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <span class="l365-window-address">app.lead365.in <b>·</b> Sales workspace</span>
+                            <span class="l365-window-status"><i></i> Demo workspace</span>
+                        </div>
+                        <div class="l365-app-body">
+                            <aside class="l365-app-rail" aria-hidden="true">
+                                <b class="l365-rail-mark">L</b>
+                                <span class="is-current">▦</span><span>◉</span><span>⌁</span><span>▤</span><span>⚙</span>
+                                <i class="l365-rail-avatar">AK</i>
+                            </aside>
+                            <div class="l365-app-content">
+                                <div class="l365-app-heading">
+                                    <div><small>SALES WORKSPACE</small><h2>Lead pipeline</h2></div>
+                                    <span class="l365-add-lead">＋ <span>Add lead</span></span>
                                 </div>
-                            @endforeach
+                                <div class="l365-app-stats">
+                                    <div><small>Open leads</small><b>126</b><span>Across 3 stages</span></div>
+                                    <div><small>Follow-ups due</small><b>08</b><span>Keep the day moving</span></div>
+                                    <div class="l365-app-stat-highlight"><small>Sources tracked</small><b>04</b><span>One shared view</span></div>
+                                </div>
+                                <div class="l365-pipeline-board">
+                                    <div class="l365-pipeline-column">
+                                        <div class="l365-pipeline-label"><span><i class="l365-dot-purple"></i> New enquiry</span><b>3</b></div>
+                                        <article class="l365-lead-card"><span class="l365-lead-avatar l365-avatar-lilac">MP</span><span><b>Maya Patel</b><small>Home enquiry</small></span><i class="l365-source-mark">M</i><em>2m</em></article>
+                                        <article class="l365-lead-card"><span class="l365-lead-avatar l365-avatar-peach">RK</span><span><b>Rohan Kumar</b><small>Course enquiry</small></span><i class="l365-source-mark l365-source-whatsapp">W</i><em>8m</em></article>
+                                    </div>
+                                    <div class="l365-pipeline-column">
+                                        <div class="l365-pipeline-label"><span><i class="l365-dot-blue"></i> In conversation</span><b>5</b></div>
+                                        <article class="l365-lead-card"><span class="l365-lead-avatar l365-avatar-blue">AS</span><span><b>Amir Shah</b><small>Site visit booked</small></span><i class="l365-source-mark">M</i><em>Today</em></article>
+                                        <article class="l365-lead-card l365-lead-muted"><span class="l365-lead-avatar l365-avatar-mint">NV</span><span><b>Nisha Verma</b><small>Follow-up today</small></span><i class="l365-source-mark l365-source-form">F</i><em>Due</em></article>
+                                    </div>
+                                    <div class="l365-pipeline-column l365-pipeline-won">
+                                        <div class="l365-pipeline-label"><span><i class="l365-dot-green"></i> Moving forward</span><b>2</b></div>
+                                        <article class="l365-lead-card"><span class="l365-lead-avatar l365-avatar-green">DS</span><span><b>Dev Sharma</b><small>Proposal shared</small></span><i class="l365-source-mark l365-source-form">F</i><em>1h</em></article>
+                                        <div class="l365-next-step"><span>↗</span><small>Every lead has a clear owner and next step.</small></div>
+                                    </div>
+                                </div>
+                                <div class="l365-app-bottom"><span><i></i> Lead source captured</span><span>Campaign · Owner · Next step <b>•••</b></span></div>
+                            </div>
                         </div>
-                    @endforeach
-                </div>
-            </div>
-            <div class="toast"><span class="ic"><x-icon name="bell" size="18" /></span><span><b>New lead from Meta Ad!</b><small>Rajesh Kumar • just now</small></span></div>
-            <div class="toast2"><span class="ring"><i>76%</i></span><span><b>Response rate</b><br><small style="color:var(--muted)">↑ 32% this month</small></span></div>
-        </div>
-    </section>
-
-    {{-- ====== TRUST BAR ====== --}}
-    <section class="trustbar">
-        <p class="reveal">Loved by growing Indian businesses</p>
-        <div class="marquee reveal">
-            <div class="marquee-track">
-                @for($i = 0; $i < 2; $i++)
-                    @foreach($marqueeCompanies as $index => $company)
-                        <span class="mlogo"><i><x-icon name="briefcase" size="15" /></i>{{ $company }}</span>
-                    @endforeach
-                @endfor
-            </div>
-        </div>
-    </section>
-
-    {{-- ====== WHY ====== --}}
-    <section class="why">
-        <div class="shell">
-            <span class="eyebrow reveal">Why Lead365?</span>
-            <p class="why-text" id="ldWhyText" data-accents="second,first,closes,more." style="margin-top:26px">
-                Your Meta ad leads are rotting in CSV files and WhatsApp groups. Lead365 syncs every lead the second it arrives, so your team calls first — and closes more.
-            </p>
-        </div>
-    </section>
-
-    {{-- ====== PROBLEM ====== --}}
-    <section class="problem">
-        <div class="shell">
-            <span class="eyebrow reveal" style="color:var(--lime)">The Problem</span>
-            <h2 class="reveal d1" style="margin-top:18px;max-width:760px">{{ __('website.problem.title') }} <span class="serif">{{ __('website.problem.subtitle') }}</span></h2>
-            <p class="sub reveal d2" style="margin-top:20px">{{ __('website.problem.desc') }}</p>
-            <div class="pgrid">
-                <div class="pcard reveal d1"><div class="ico"><x-icon name="file" size="22" /></div><h3>{{ __('website.problem.card_1_title') }}</h3><p>{{ __('website.problem.card_1_desc') }}</p></div>
-                <div class="pcard reveal d2"><div class="ico"><x-icon name="clock" size="22" /></div><h3>{{ __('website.problem.card_2_title') }}</h3><p>{{ __('website.problem.card_2_desc') }}</p></div>
-                <div class="pcard reveal d3"><div class="ico"><x-icon name="eye-off" size="22" /></div><h3>{{ __('website.problem.card_3_title') }}</h3><p>{{ __('website.problem.card_3_desc') }}</p></div>
-            </div>
-            <div class="stat-strip">
-                <div class="stat reveal d1"><div class="num"><span class="counter" data-target="{{ $stats['businesses'] }}">0</span><span class="suf">+</span></div><div class="lbl">Indian businesses onboard</div></div>
-                <div class="stat reveal d2"><div class="num"><span class="counter" data-target="40">0</span><span class="suf">%</span></div><div class="lbl">avg. reduction in cost per lead</div></div>
-                <div class="stat reveal d3"><div class="num"><span class="counter" data-target="5">0</span><span class="suf"> min</span></div><div class="lbl">avg. lead response time</div></div>
-                <div class="stat reveal d4"><div class="num"><span class="counter" data-target="15">0</span><span class="suf"> min</span></div><div class="lbl">to go fully live</div></div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ====== PLATFORM STACK ====== --}}
-    <section class="stack-sec" id="platform">
-        <div class="shell" style="text-align:center">
-            <span class="eyebrow reveal" style="justify-content:center">Lead365 Platform</span>
-            <h2 class="reveal d1" style="margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto">A complete lead operating system, <span class="serif">built for Indian businesses.</span></h2>
-            <div class="stack" style="text-align:left">
-                <div class="layer l1 reveal d1">
-                    <div class="l-head"><b>Lead365 Capture</b><em>Every lead, from every channel</em><span class="l-tag">Capture Layer</span></div>
-                    <div class="pills"><span class="pill">Meta Lead Ads Sync</span><span class="pill">Entry &amp; Exit Popups</span><span class="pill">Lead Forms</span><span class="pill">QR Codes</span><span class="pill">Website Embed</span></div>
-                </div>
-                <div class="stack-connector reveal d2"></div>
-                <div class="layer l2 reveal d2">
-                    <div class="l-head"><b>Lead365 Manage</b><em>One pipeline, full visibility</em><span class="l-tag">Pipeline Layer</span></div>
-                    <div class="pills"><span class="pill">Kanban Pipeline</span><span class="pill">Lead Assignment</span><span class="pill">Follow-up Tasks</span><span class="pill">Call Tracking</span><span class="pill">Team Roles</span></div>
-                </div>
-                <div class="stack-connector reveal d3"></div>
-                <div class="layer l3 reveal d3">
-                    <div class="l-head"><b>Lead365 Automate</b><em>Follow-ups on autopilot</em><span class="l-tag">Automation Layer</span></div>
-                    <div class="pills"><span class="pill">WhatsApp Auto-reply</span><span class="pill">Round-robin Assignment</span><span class="pill">Auto Follow-ups</span><span class="pill">Zapier</span><span class="pill">REST API</span></div>
-                </div>
-                <div class="stack-connector reveal d4"></div>
-                <div class="layer l4 reveal d4">
-                    <div class="l-head"><b>Lead365 Optimize</b><em>Better ads, lower CPL</em><span class="l-tag">Intelligence Layer</span></div>
-                    <div class="pills"><span class="pill">Conversions API</span><span class="pill">Campaign Reports</span><span class="pill">Team Leaderboards</span><span class="pill">Conversion Analytics</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ====== FEATURES ====== --}}
-    <section class="features" id="features">
-        <div class="shell">
-            <div class="f-head">
-                <div>
-                    <span class="eyebrow reveal">The Platform</span>
-                    <h2 class="reveal d1" style="margin-top:18px">{{ __('website.features.title') }} <span class="serif">{{ __('website.features.title_highlight') }}</span></h2>
-                </div>
-                <p class="sub reveal d2">{{ __('website.features.subtitle') }}</p>
-            </div>
-
-            <div class="tabs reveal" id="ldFeatureTabs">
-                <button class="tab active" data-tab="0">Meta Sync</button>
-                <button class="tab" data-tab="1">Popups &amp; Forms</button>
-                <button class="tab" data-tab="2">Pipeline</button>
-                <button class="tab" data-tab="3">Automation</button>
-                <button class="tab" data-tab="4">CAPI &amp; Reports</button>
-            </div>
-
-            <div class="f-panel active" data-panel="0">
-                <div>
-                    <h3>Meta Lead Ads sync, <em>in real-time.</em></h3>
-                    <p class="desc">Auto-sync leads from Facebook &amp; Instagram ads the moment they arrive. No CSV downloads. Instant notification on every new lead.</p>
-                    <ul class="f-list">
-                        <li><span class="tick">✓</span> One-click Facebook page connection</li>
-                        <li><span class="tick">✓</span> Instant WhatsApp &amp; app notifications</li>
-                        <li><span class="tick">✓</span> Campaign &amp; ad-set attribution on every lead</li>
-                        <li><span class="tick">✓</span> Zero manual exports, ever again</li>
-                    </ul>
-                    <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                </div>
-                <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="facebook" size="18" /></span><span><b>Facebook Lead Ad</b><small>Diwali Offer Campaign</small></span><span class="end">Synced • 2s</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="instagram" size="18" /></span><span><b>Instagram Lead Ad</b><small>Reel Boost — Interiors</small></span><span class="end">Synced • 4s</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="bell" size="18" /></span><span><b>Notification sent</b><small>Assigned to Priya (Sales)</small></span><span class="end">Instant</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="phone-call" size="18" /></span><span><b>Lead called</b><small>Response time: 4 min 32 sec</small></span><span class="end">↓ from 6 hrs</span></div>
-                </div>
-            </div>
-
-            <div class="f-panel" data-panel="1">
-                <div>
-                    <h3>Capture visitors with <em>popups &amp; forms.</em></h3>
-                    <p class="desc">Beautiful entry &amp; exit-intent popups, floating buttons, and shareable lead forms with QR codes. Embed anywhere with one line of code.</p>
-                    <ul class="f-list">
-                        <li><span class="tick">✓</span> Entry, exit-intent &amp; floating popups</li>
-                        <li><span class="tick">✓</span> Shareable forms with QR codes</li>
-                        <li><span class="tick">✓</span> Embed on any website — copy-paste one line</li>
-                        <li><span class="tick">✓</span> Share via WhatsApp in one tap</li>
-                    </ul>
-                    <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                </div>
-                <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="popup" size="18" /></span><span><b>Exit-intent popup</b><small>"Wait! Get 10% off your first visit"</small></span><span class="end">+18 leads/wk</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="form" size="18" /></span><span><b>Lead form</b><small>Embedded on landing page</small></span><span class="end">Live</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="qr" size="18" /></span><span><b>QR code form</b><small>Printed on store banner</small></span><span class="end">142 scans</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="whatsapp" size="18" /></span><span><b>WhatsApp share</b><small>Form link sent to broadcast list</small></span><span class="end">Sent</span></div>
-                </div>
-            </div>
-
-            <div class="f-panel" data-panel="2">
-                <div>
-                    <h3>Every lead's status, <em>at a glance.</em></h3>
-                    <p class="desc">Drag-and-drop kanban board. Move leads from New → Contacted → Interested → Won. Nothing slips through the cracks.</p>
-                    <ul class="f-list">
-                        <li><span class="tick">✓</span> Visual drag-and-drop pipeline</li>
-                        <li><span class="tick">✓</span> Custom stages for your business</li>
-                        <li><span class="tick">✓</span> Follow-up reminders on every card</li>
-                        <li><span class="tick">✓</span> Call tracking with Exotel / Knowlarity click-to-call</li>
-                    </ul>
-                    <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                </div>
-                <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="user-plus" size="18" /></span><span><b>New Lead</b><small>Kavita R — Meta Ad</small></span><span class="end">Just now</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="phone-call" size="18" /></span><span><b>Contacted</b><small>Sunita V — call logged 3:40</small></span><span class="end">Today</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="star" size="18" /></span><span><b>Interested</b><small>Rajesh K — site visit booked</small></span><span class="end">Follow-up set</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="trophy" size="18" /></span><span><b>Won</b><small>Priya M — deal closed ₹85,000</small></span><span class="end">This week</span></div>
-                </div>
-            </div>
-
-            <div class="f-panel" data-panel="3">
-                <div>
-                    <h3>Your follow-ups, <em>on autopilot.</em></h3>
-                    <p class="desc">Auto-reply on WhatsApp the moment a lead arrives, auto-assign agents round-robin, and auto-create follow-up tasks. Even at 2 AM.</p>
-                    <ul class="f-list">
-                        <li><span class="tick">✓</span> Instant WhatsApp auto-replies</li>
-                        <li><span class="tick">✓</span> Round-robin agent assignment</li>
-                        <li><span class="tick">✓</span> Auto-created follow-up tasks</li>
-                        <li><span class="tick">✓</span> Zapier + REST API — connect 5,000+ apps</li>
-                    </ul>
-                    <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                </div>
-                <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="bolt" size="18" /></span><span><b>New lead at 2:04 AM</b><small>From Meta Ad — "Gym Membership"</small></span><span class="end">Trigger</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="whatsapp" size="18" /></span><span><b>WhatsApp auto-reply</b><small>"Hi! Thanks for your interest…"</small></span><span class="end">2:04 AM</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="shuffle" size="18" /></span><span><b>Auto-assigned</b><small>Round-robin → Agent: Vikram</small></span><span class="end">2:04 AM</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="calendar" size="18" /></span><span><b>Follow-up created</b><small>Call at 9:30 AM tomorrow</small></span><span class="end">Scheduled</span></div>
-                </div>
-            </div>
-
-            <div class="f-panel" data-panel="4">
-                <div>
-                    <h3>Smarter ads, <em>lower CPL.</em></h3>
-                    <p class="desc">Send conversion signals back to Meta with Conversions API and cut your cost per lead by 20–40%. See exactly which campaigns print money.</p>
-                    <ul class="f-list">
-                        <li><span class="tick">✓</span> Conversions API — signals back to Meta</li>
-                        <li><span class="tick">✓</span> Campaign-wise conversion reports</li>
-                        <li><span class="tick">✓</span> Team performance leaderboards</li>
-                        <li><span class="tick">✓</span> Call logs, durations &amp; outcomes</li>
-                    </ul>
-                    <a class="btn btn-primary" style="margin-top:30px" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                </div>
-                <div class="f-visual">
-                    <div class="frow"><span class="fi"><x-icon name="send" size="18" /></span><span><b>CAPI event sent</b><small>Purchase → Meta Pixel</small></span><span class="end">Optimising</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="trending-down" size="18" /></span><span><b>Cost per lead</b><small>₹280 → ₹165 in 30 days</small></span><span class="end">−41%</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="trophy" size="18" /></span><span><b>Best campaign</b><small>"Festive Offer" — 34% conversion</small></span><span class="end">Top</span></div>
-                    <div class="frow"><span class="fi"><x-icon name="mail" size="18" /></span><span><b>Weekly report</b><small>Auto-emailed every Monday</small></span><span class="end">Sent</span></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ====== BENTO: UNDER THE HOOD ====== --}}
-    <section class="bento-sec">
-        <div class="shell" style="text-align:center">
-            <span class="eyebrow reveal" style="justify-content:center">Under the hood</span>
-            <h2 class="reveal d1" style="margin-top:18px">Watch your lead machine <span class="serif">at work.</span></h2>
-            <p class="sub reveal d2" style="margin:18px auto 0">Not a feature list — a living dashboard. Every card below is what Lead365 does for you, all day, automatically.</p>
-
-            <div class="bgrid">
-                <div class="b b-a dark reveal d1">
-                    <div class="bk">Live · Meta Lead Ads Sync</div>
-                    <h3>Leads land here the second someone taps your ad.</h3>
-                    <p>Facebook &amp; Instagram, synced in real-time. No CSV. No waiting.</p>
-                    <div class="feed">
-                        <div class="feeditem"><span class="fa"></span><span><b>Rajesh Kumar</b> · Diwali Offer</span><span class="live"></span><small>just now</small></div>
-                        <div class="feeditem"><span class="fa"></span><span><b>Kavita Reddy</b> · Reel Boost</span><span class="live"></span><small>2s ago</small></div>
-                        <div class="feeditem"><span class="fa"></span><span><b>Amit Shah</b> · Festive Leads</span><span class="live"></span><small>5s ago</small></div>
                     </div>
+                    <div class="l365-toast l365-toast-message"><span class="l365-toast-icon">W</span><span><b>New WhatsApp enquiry</b><small>Campaign details saved · just now</small></span><i>↗</i></div>
+                    <div class="l365-toast l365-toast-assignment"><span class="l365-toast-avatar">AK</span><span><b>Assigned to your team</b><small>Follow-up is on the board</small></span><i>✓</i></div>
+                    <div class="l365-visual-caption"><span><i></i> CAPTURE</span><b>→</b><span><i></i> ASSIGN</span><b>→</b><span><i></i> FOLLOW UP</span></div>
                 </div>
-                <div class="b b-tall reveal d2">
-                    <div class="bk">Pipeline View</div>
-                    <h3>Drag. Drop. Done.</h3>
-                    <p>Every lead's stage at a glance on a kanban board.</p>
-                    <div class="mini-kan">
-                        <div class="mk-col"><span>New</span><div class="mk-card hot"></div><div class="mk-card"></div><div class="mk-card"></div></div>
-                        <div class="mk-col"><span>Won</span><div class="mk-card"></div><div class="mk-card hot"></div></div>
-                    </div>
+            </div>
+        </section>
+
+        <section class="l365-proof" aria-label="Lead365 channels and product highlights">
+            <div class="shell">
+                <div class="l365-proof-intro">
+                    <span class="l365-section-kicker">A calmer way to manage inbound sales</span>
+                    <p>All your lead channels, in the same conversation.</p>
                 </div>
-                <div class="b b-tall reveal d3">
-                    <div class="bk">Entry &amp; Exit Popups</div>
-                    <h3>Catch them before they leave.</h3>
-                    <p>Exit-intent popups turn quitters into leads.</p>
-                    <div class="mini-pop">
-                        <div class="bar" style="width:70%"></div>
-                        <div class="bar" style="width:45%"></div>
-                        <div class="bar" style="width:58%"></div>
-                        <div class="pop"><i></i><span>Wait! Get <em>10% off</em> your first visit</span></div>
-                    </div>
+                <div class="l365-channel-list" aria-label="Lead sources">
+                    <span><i class="l365-channel-symbol l365-channel-meta">f</i> Meta Lead Ads</span>
+                    <span><i class="l365-channel-symbol l365-channel-wa">◉</i> WhatsApp</span>
+                    <span><i class="l365-channel-symbol l365-channel-web">⌘</i> Website forms</span>
+                    <span><i class="l365-channel-symbol l365-channel-api">↗</i> Integrations &amp; API</span>
                 </div>
-                <div class="b b-wide dark reveal d1">
-                    <div class="bk">Meta Conversions API</div>
-                    <h3>Your cost per lead, shrinking.</h3>
-                    <div class="capi-line">
-                        <span class="old">₹280</span><span class="new">₹165</span><span class="drop">−41% CPL</span>
-                        <div class="spark"><i></i><i></i><i></i><i></i><i></i></div>
-                    </div>
-                </div>
-                <div class="b lime reveal d2">
-                    <div class="bk">Lead Forms</div>
-                    <h3>Forms that go anywhere.</h3>
-                    <div class="mini-qr">
-                        <div class="qr">
-                            <i></i><i></i><i class="off"></i><i></i><i></i>
-                            <i></i><i class="off"></i><i></i><i class="off"></i><i></i>
-                            <i class="off"></i><i></i><i></i><i></i><i class="off"></i>
-                            <i></i><i class="off"></i><i></i><i class="off"></i><i></i>
-                            <i></i><i></i><i class="off"></i><i></i><i></i>
+                @if($logoClients->isNotEmpty())
+                    <div class="l365-client-logos">
+                        <p>Chosen by growing teams</p>
+                        <div class="l365-logo-window" aria-label="Lead365 client logos">
+                            <div class="l365-logo-track" style="--l365-logo-speed: {{ max(22, $logoClients->count() * 5) }}s">
+                                @for($copy = 0; $copy < 2; $copy++)
+                                    <div class="l365-logo-set" @if($copy === 1) aria-hidden="true" @endif>
+                                        @foreach($logoClients as $client)
+                                            <span class="l365-client-logo"><img src="{{ $client->logo_url }}" alt="{{ $client->company }}" loading="lazy" decoding="async"></span>
+                                        @endforeach
+                                    </div>
+                                @endfor
+                            </div>
                         </div>
-                        <small>Share as link, QR code, or straight on WhatsApp.</small>
                     </div>
-                </div>
-                <div class="b reveal d3">
-                    <div class="bk">Call Tracking</div>
-                    <h3>Every call, logged.</h3>
-                    <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    <p style="margin-top:10px">Click-to-call with Exotel &amp; Knowlarity.</p>
-                </div>
-                <div class="b reveal d1">
-                    <div class="bk">Automation</div>
-                    <h3>Runs while you sleep.</h3>
-                    <div class="flow">
-                        <span class="fc on">New lead</span><span class="ar">→</span>
-                        <span class="fc">WhatsApp reply</span><span class="ar">→</span>
-                        <span class="fc">Assign agent</span>
-                    </div>
-                </div>
-                <div class="b b-wide reveal d2">
-                    <div class="bk">Reports</div>
-                    <h3>Know which campaign prints money.</h3>
-                    <div class="rbars">
-                        <div class="rb" style="height:38%"></div>
-                        <div class="rb" style="height:56%"></div>
-                        <div class="rb" style="height:44%"></div>
-                        <div class="rb top" style="height:100%"></div>
-                        <div class="rb" style="height:68%"></div>
-                    </div>
-                </div>
-                <div class="b reveal d3">
-                    <div class="bk">Zapier &amp; REST API</div>
-                    <h3>5,000+ apps, one line.</h3>
-                    <div class="codeline"><span class="k">POST</span> /api/v1/leads <span class="cursor"></span></div>
-                </div>
+                @endif
             </div>
-            <a class="btn btn-primary reveal d2" style="margin-top:48px" href="{{ $trialUrl }}">Put it to work — {{ $trialCta }} <span class="arrow">→</span></a>
-        </div>
-    </section>
+        </section>
 
-    {{-- ====== LAUNCH TIMELINE / HOW IT WORKS ====== --}}
-    <section class="launch" id="how">
-        <div class="shell">
-            <div class="launch-grid">
-                <div class="l-left">
-                    <span class="eyebrow reveal" style="color:var(--lime)">Lead365 Launch</span>
-                    <h2 class="reveal d1" style="margin-top:18px">{{ __('website.how_it_works.title') }} <span class="serif">{{ __('website.how_it_works.title_highlight') }}</span></h2>
-                    <p class="sub reveal d2">No consultants. No onboarding calls. No developers. A timer starts when you sign up — and most businesses beat it.</p>
-                    <div class="l-clock reveal d3">
-                        <span class="cface" id="ldClockFace">15:00</span>
-                        <small>average time to a fully live lead machine</small>
+        <section class="l365-flow-section" id="lead-flow" aria-labelledby="l365-flow-title">
+            <div class="shell">
+                <header class="l365-section-heading reveal">
+                    <span class="l365-section-kicker">From first touch to next step</span>
+                    <h2 id="l365-flow-title">No more leads falling <span>between the cracks.</span></h2>
+                    <p>One connected path helps your team see what came in, who owns it, and what should happen next.</p>
+                </header>
+                <div class="l365-flow-diagram reveal d1">
+                    <div class="l365-flow-sources">
+                        <div class="l365-flow-label">LEADS COME FROM</div>
+                        <div class="l365-flow-source"><i class="l365-channel-symbol l365-channel-meta">f</i><span><b>Meta Lead Ads</b><small>Campaign source saved</small></span><i class="l365-flow-check">✓</i></div>
+                        <div class="l365-flow-source"><i class="l365-channel-symbol l365-channel-wa">◉</i><span><b>WhatsApp</b><small>Enquiry captured</small></span><i class="l365-flow-check">✓</i></div>
+                        <div class="l365-flow-source"><i class="l365-channel-symbol l365-channel-web">⌘</i><span><b>Website forms</b><small>Details sent to CRM</small></span><i class="l365-flow-check">✓</i></div>
+                    </div>
+                    <div class="l365-flow-link" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="l365-flow-hub">
+                        <span class="l365-hub-overline">ONE SHARED PIPELINE</span>
+                        <div class="l365-hub-icon"><span>365</span></div>
+                        <h3>Lead365 CRM</h3>
+                        <p>Source · Conversation · Owner · Next step</p>
+                        <div class="l365-hub-status"><i></i> Everything in context</div>
+                    </div>
+                    <div class="l365-flow-link l365-flow-link-out" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="l365-flow-outcome">
+                        <div class="l365-flow-label">YOUR TEAM CAN</div>
+                        <div class="l365-outcome-card"><i class="l365-outcome-icon">↗</i><span><b>Respond sooner</b><small>Keep the conversation moving</small></span></div>
+                        <div class="l365-outcome-card"><i class="l365-outcome-icon l365-outcome-icon-purple">◎</i><span><b>Assign ownership</b><small>Know who is following up</small></span></div>
+                        <div class="l365-outcome-card"><i class="l365-outcome-icon l365-outcome-icon-peach">⌁</i><span><b>See what converts</b><small>Keep campaign context attached</small></span></div>
                     </div>
                 </div>
-                <div class="tline" id="ldTline">
-                    <div class="rail"><div class="rail-fill" id="ldRailFill"></div></div>
-                    <div class="titem">
-                        <span class="tdot"></span>
-                        <span class="min">Minute 00</span>
-                        <h3>{{ __('website.how_it_works.step_1') }}</h3>
-                        <p>{{ __('website.how_it_works.step_1_desc') }}</p>
-                        <div class="tchips"><span>OTP login</span><span>No credit card</span></div>
+                <div class="l365-flow-note"><span>01</span> Capture <b>→</b> Organize <b>→</b> Follow up <b>→</b> Grow</div>
+            </div>
+        </section>
+
+        <section class="l365-product-section" id="platform" aria-labelledby="l365-product-title">
+            <div class="shell">
+                <header class="l365-section-heading l365-section-heading-left reveal">
+                    <span class="l365-section-kicker">Built for the way sales teams work</span>
+                    <h2 id="l365-product-title">The right tools. <span>In the right order.</span></h2>
+                    <p>Lead365 connects the small daily actions that make a big difference to your sales pipeline.</p>
+                </header>
+
+                <article class="l365-feature-row reveal">
+                    <div class="l365-feature-copy">
+                        <span class="l365-feature-number">01 <i>— CAPTURE &amp; CONTEXT</i></span>
+                        <h3>Know where every lead came from.</h3>
+                        <p>Bring new enquiries into one inbox with the channel, campaign, and useful details attached—so your team starts with context, not guesswork.</p>
+                        <ul><li>Meta Lead Ads and website enquiries</li><li>WhatsApp conversations and campaign links</li><li>UTM and source details alongside the lead</li></ul>
+                        <a class="l365-text-link" href="{{ route('website.features') }}">Explore lead capture <span>→</span></a>
                     </div>
-                    <div class="titem">
-                        <span class="tdot"></span>
-                        <span class="min">Minute 03</span>
-                        <h3>{{ __('website.how_it_works.step_2') }}</h3>
-                        <p>{{ __('website.how_it_works.step_2_desc') }}</p>
-                        <div class="tchips"><span>One-click OAuth</span><span>All campaigns synced</span></div>
+                    <div class="l365-feature-visual l365-attribution-visual" aria-label="Campaign attribution example">
+                        <div class="l365-visual-card l365-campaign-card">
+                            <div class="l365-mini-card-heading"><span><i class="l365-mini-mark">f</i><b>Campaign activity</b></span><small><i></i> Live</small></div>
+                            <div class="l365-campaign-flow"><div class="l365-campaign-node"><span>AD CLICK</span><b>Summer enquiry campaign</b><small>Facebook · Lead ad</small></div><i class="l365-campaign-arrow">↓</i><div class="l365-campaign-node l365-campaign-node-chat"><span>NEW CONVERSATION</span><b>WhatsApp enquiry</b><small>Contact saved to pipeline</small></div></div>
+                            <div class="l365-campaign-tags"><span>utm_source: facebook</span><span>campaign: summer_offer</span><span>owner: sales team</span></div>
+                        </div>
+                        <div class="l365-floating-label"><i>✓</i> Source attached</div>
                     </div>
-                    <div class="titem">
-                        <span class="tdot"></span>
-                        <span class="min">Minute 08</span>
-                        <h3>{{ __('website.how_it_works.step_3') }}</h3>
-                        <p>{{ __('website.how_it_works.step_3_desc') }}</p>
-                        <div class="tchips"><span>One line of code</span><span>Works on any site</span></div>
+                </article>
+
+                <article class="l365-feature-row l365-feature-row-reverse reveal">
+                    <div class="l365-feature-copy">
+                        <span class="l365-feature-number">02 <i>— ROUTING &amp; FOLLOW-UP</i></span>
+                        <h3>Make the next step easy to see.</h3>
+                        <p>Give your team a clear view of new enquiries, follow-ups, and ownership. Set up workflows to keep the right conversation moving.</p>
+                        <ul><li>Assign leads to the right teammate</li><li>Organize work in a visual pipeline</li><li>Keep follow-up tasks close to the lead</li></ul>
+                        <a class="l365-text-link" href="{{ route('website.whatsapp-automations.index') }}">Explore automations <span>→</span></a>
                     </div>
-                    <div class="titem done-card">
-                        <span class="tdot"></span>
-                        <span class="min">Minute 15</span>
-                        <h3>{{ __('website.how_it_works.step_4') }}</h3>
-                        <p>{{ __('website.how_it_works.step_4_desc') }}</p>
-                        <div class="tchips"><span>First lead in</span><span>Automations on</span><span>Reports tracking</span></div>
+                    <div class="l365-feature-visual l365-automation-visual" aria-label="Lead follow-up workflow example">
+                        <div class="l365-automation-board">
+                            <div class="l365-automation-title"><span><i></i> WORKFLOW BUILDER</span><b>Lead follow-up</b></div>
+                            <div class="l365-automation-node"><i class="l365-node-icon l365-node-trigger">✦</i><span><small>WHEN</small><b>A new lead arrives</b></span><i class="l365-node-check">✓</i></div>
+                            <div class="l365-automation-connector"><i></i></div>
+                            <div class="l365-automation-node"><i class="l365-node-icon l365-node-assign">↗</i><span><small>THEN</small><b>Assign to sales team</b></span><i class="l365-node-check">✓</i></div>
+                            <div class="l365-automation-connector"><i></i></div>
+                            <div class="l365-automation-node"><i class="l365-node-icon l365-node-message">◉</i><span><small>NEXT</small><b>Prepare a WhatsApp follow-up</b></span><i class="l365-node-check">✓</i></div>
+                            <div class="l365-automation-footer"><span><i></i> 3 steps in this workflow</span><span>View details →</span></div>
+                        </div>
                     </div>
+                </article>
+
+                <article class="l365-feature-row reveal">
+                    <div class="l365-feature-copy">
+                        <span class="l365-feature-number">03 <i>— PIPELINE &amp; INSIGHT</i></span>
+                        <h3>See progress, not just activity.</h3>
+                        <p>Give everyone a shared picture of what is new, what needs attention, and where conversations are moving—without another spreadsheet.</p>
+                        <ul><li>Visual stages for the whole team</li><li>Lead and campaign details in one place</li><li>Follow-up status at a glance</li></ul>
+                        <a class="l365-text-link" href="{{ route('website.features') }}">See the platform <span>→</span></a>
+                    </div>
+                    <div class="l365-feature-visual l365-insight-visual" aria-label="Lead pipeline overview example">
+                        <div class="l365-insight-card">
+                            <div class="l365-insight-header"><span><small>OVERVIEW</small><b>Pipeline snapshot</b></span><span class="l365-insight-filter">This month⌄</span></div>
+                            <div class="l365-insight-total"><b>Lead activity</b><span>All sources <i>●</i></span></div>
+                            <svg class="l365-chart" viewBox="0 0 520 170" role="img" aria-label="Illustrative upward trend chart">
+                                <defs><linearGradient id="lead365-chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9875e8" stop-opacity=".26"/><stop offset="1" stop-color="#9875e8" stop-opacity="0"/></linearGradient></defs>
+                                <path d="M0 138 C32 132 48 111 77 117 S119 132 148 100 S187 103 215 88 S258 101 286 72 S326 81 355 61 S397 69 425 40 S477 56 520 18 L520 170 L0 170Z" fill="url(#lead365-chart-fill)"/>
+                                <path d="M0 138 C32 132 48 111 77 117 S119 132 148 100 S187 103 215 88 S258 101 286 72 S326 81 355 61 S397 69 425 40 S477 56 520 18" fill="none" stroke="#8462dc" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="425" cy="40" r="6" fill="#fff" stroke="#8462dc" stroke-width="4"/>
+                            </svg>
+                            <div class="l365-chart-labels"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+                            <div class="l365-insight-footer"><span><i class="l365-insight-dot"></i> New leads</span><span><i class="l365-insight-dot l365-insight-dot-soft"></i> Follow-ups</span><b>View reports ↗</b></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        @if(!empty($industryHighlights))
+            <section class="l365-solutions" id="solutions" aria-labelledby="l365-solutions-title">
+                <div class="shell">
+                    <header class="l365-section-heading reveal">
+                        <span class="l365-section-kicker">Made for your kind of sales</span>
+                        <h2 id="l365-solutions-title">Different businesses. <span>One clearer pipeline.</span></h2>
+                        <p>Start with a workflow that feels familiar to your team, then make it your own.</p>
+                    </header>
+                    <div class="l365-solution-grid">
+                        @foreach($industryHighlights as $slug => $industry)
+                            <a class="l365-solution-card reveal {{ $loop->even ? 'd2' : 'd1' }}" href="{{ route('website.industry', $slug) }}">
+                                <span class="l365-solution-icon" aria-hidden="true">{{ $loop->iteration < 3 ? '✳' : '⌁' }}</span>
+                                <span class="l365-solution-label">WORKFLOWS FOR</span>
+                                <h3>{{ $industry['label'] }}</h3>
+                                <p>{{ $industry['hero'] }}</p>
+                                <span class="l365-solution-link">See the workflow <b>→</b></span>
+                            </a>
+                        @endforeach
+                    </div>
+                    <a class="l365-inline-cta" href="{{ route('website.industries') }}">Explore all industries <span>→</span></a>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
+        @endif
 
-    {{-- ====== INDUSTRIES ====== --}}
-    <section class="industries" id="industries">
-        <div class="shell">
-            <span class="eyebrow reveal" style="color:var(--lime)">Industries</span>
-            <h2 class="reveal d1" style="margin-top:18px;max-width:720px">Built for how <span class="serif">your business</span> gets leads.</h2>
-
-            <div class="ind-tabs reveal d2" id="ldIndTabs">
-                @foreach($industries as $key => $industry)
-                    <button class="ind-tab {{ $loop->first ? 'active' : '' }}" data-ind="{{ $loop->index }}"><x-icon :name="$industry['icon']" size="16" /> {{ $industry['label'] }}</button>
-                @endforeach
-            </div>
-
-            @foreach($industries as $key => $industry)
-                <div class="ind-panel {{ $loop->first ? 'active' : '' }}" data-indp="{{ $loop->index }}">
-                    <div>
-                        <h3>For <em>{{ $industry['label'] }}</em></h3>
-                        <p class="desc">{{ $industry['hero'] }} {{ $industry['subtitle'] }}</p>
-                        <ul class="ind-list">
-                            @foreach($industry['features'] as $feature)
-                                <li><span class="tick">✓</span> {{ $feature['title'] }}</li>
-                            @endforeach
-                        </ul>
-                        <a class="btn btn-lime" style="margin-top:24px" href="{{ route('website.industry', $key) }}">See the {{ $industry['label'] }} workflow →</a>
+        @if(count($featuredTestimonials))
+            <section class="l365-customer-stories" id="customers" aria-labelledby="l365-customer-title">
+                <div class="shell">
+                    <header class="l365-section-heading reveal">
+                        <span class="l365-section-kicker">Customer stories</span>
+                        <h2 id="l365-customer-title">Built around real <span>sales conversations.</span></h2>
+                        <p>Hear from teams using Lead365 to keep every enquiry and follow-up together.</p>
+                    </header>
+                    <div class="l365-quote-grid">
+                        @foreach($featuredTestimonials as $story)
+                            <article class="l365-quote-card reveal {{ $loop->even ? 'd2' : 'd1' }}">
+                                @if(!empty($story['rating']))<div class="l365-quote-stars" role="img" aria-label="{{ $story['rating'] }} out of 5 stars">{{ str_repeat('★', min(5, max(0, (int) $story['rating']))) }}</div>@endif
+                                <blockquote>“{{ $story['text'] }}”</blockquote>
+                                @if(!empty($story['metric']))<span class="l365-quote-metric">{{ $story['metric'] }}</span>@endif
+                                <div class="l365-quote-author"><span>{{ $story['avatar'] }}</span><div><b>{{ $story['name'] }}</b><small>{{ $story['role'] }} · {{ $story['company'] }}</small></div></div>
+                            </article>
+                        @endforeach
                     </div>
-                    <div class="ind-card">
-                        @foreach($industry['features'] as $feature)
-                            <div class="ind-stat"><span class="big"><x-icon :name="$industry['icon']" size="22" /></span><small>{{ $feature['description'] }}</small></div>
+                    <a class="l365-inline-cta" href="{{ route('website.reviews') }}">More customer stories <span>→</span></a>
+                </div>
+            </section>
+        @endif
+
+        @if($videoTestimonials->isNotEmpty())
+            <section class="l365-video-section" aria-labelledby="l365-video-title">
+                <div class="shell">
+                    <div class="l365-video-heading reveal">
+                        <div><span class="l365-section-kicker">In their own words</span><h2 id="l365-video-title">See Lead365 in <span>real workflows.</span></h2></div>
+                        <a class="l365-text-link" href="{{ route('website.reviews') }}">All customer stories <span>→</span></a>
+                    </div>
+                    <div class="l365-video-grid">
+                        @foreach($videoTestimonials->take(3) as $story)
+                            <article class="l365-video-card reveal {{ $loop->even ? 'd2' : 'd1' }}">
+                                <div class="l365-video-frame"><iframe src="{{ $story->video_embed_url }}" title="{{ $story->video_caption ?: 'Customer story from ' . $story->client_name . ' at ' . $story->company }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                                <div class="l365-video-caption"><span><b>{{ $story->company }}</b><small>{{ $story->client_name }}{{ $story->role ? ' · ' . $story->role : '' }}</small></span><span aria-hidden="true">↗</span></div>
+                            </article>
                         @endforeach
                     </div>
                 </div>
-            @endforeach
-        </div>
-    </section>
+            </section>
+        @endif
 
-    {{-- ====== INTEGRATIONS ====== --}}
-    <section class="integrations" id="integrations">
-        <div class="shell">
-            <div class="orb-grid">
-                <div class="orb-copy">
-                    <span class="eyebrow reveal">Integrations</span>
-                    <h2 class="reveal d1" style="margin-top:18px">Everything orbits <span class="serif">your pipeline.</span></h2>
-                    <p class="sub reveal d2">Your ads, your WhatsApp, your phone system, your favourite apps — all wired into one place. Nothing to duct-tape together.</p>
-                    <div class="orb-rows">
-                        <div class="orb-row reveal d1"><span class="oi"><x-icon name="megaphone" size="19" /></span><span><b>Ad platforms</b><small>Facebook &amp; Instagram Lead Ads, Conversions API</small></span><span class="oarr">→</span></div>
-                        <div class="orb-row reveal d2"><span class="oi"><x-icon name="message" size="19" /></span><span><b>Messaging</b><small>WhatsApp auto-replies, form sharing &amp; broadcasts</small></span><span class="oarr">→</span></div>
-                        <div class="orb-row reveal d3"><span class="oi"><x-icon name="phone-call" size="19" /></span><span><b>Telephony</b><small>Exotel &amp; Knowlarity click-to-call with call logging</small></span><span class="oarr">→</span></div>
-                        <div class="orb-row reveal d4"><span class="oi"><x-icon name="bolt" size="19" /></span><span><b>Automation</b><small>Zapier (5,000+ apps) and a full REST API</small></span><span class="oarr">→</span></div>
+        <section class="l365-demo-section" id="demo" aria-labelledby="l365-demo-title">
+            <div class="shell l365-demo-layout">
+                <div class="l365-demo-copy reveal">
+                    <span class="l365-section-kicker">Make your next move</span>
+                    <h2 id="l365-demo-title">Let's build a better <span>lead journey.</span></h2>
+                    <p>Tell us a little about your team. We’ll help you see how Lead365 can fit the way you already sell.</p>
+                    <div class="l365-demo-points">
+                        <span><i>✓</i> A walkthrough shaped around your workflow</span>
+                        <span><i>✓</i> Straight answers about setup and pricing</span>
+                        <span><i>✓</i> No pressure to change your process overnight</span>
                     </div>
+                    <div class="l365-demo-contact"><span>Prefer a quick chat?</span><a href="https://wa.me/917275013628?text={{ urlencode('Hi! I would like to see how Lead365 can help my team manage leads.') }}" target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp <b>↗</b></a></div>
                 </div>
-                <div class="orb-stage reveal d2">
-                    <div class="glow"></div>
-                    <div class="oring o1">
-                        <span class="sat" style="--a:0deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:60deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:120deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:180deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:240deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:300deg"><span class="satin"></span></span>
-                    </div>
-                    <div class="oring o2">
-                        <span class="sat" style="--a:45deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:165deg"><span class="satin"></span></span>
-                        <span class="sat" style="--a:285deg"><span class="satin"></span></span>
-                    </div>
-                    <div class="orb-hub"><span>365</span></div>
-                    <div class="orb-badge b1"><span class="live"></span> Lead synced · just now</div>
-                    <div class="orb-badge b2">Zap triggered · 5,000+ apps</div>
+                <div class="l365-demo-form-card reveal d2">
+                    <div class="l365-form-heading"><span class="l365-form-icon">✦</span><span><b>Talk to the Lead365 team</b><small>Share your details and what you need.</small></span></div>
+                    @if(session('success'))<div class="l365-form-success">{{ session('success') }}</div>@endif
+                    <form action="{{ route('website.contact.submit') }}" method="POST" class="l365-demo-form">
+                        @csrf
+                        <input type="hidden" name="subject" value="Lead365 product walkthrough request">
+                        <label for="l365-contact-name">Your name</label>
+                        <input id="l365-contact-name" name="name" type="text" value="{{ old('name') }}" placeholder="e.g. Aditi Sharma" autocomplete="name" required>
+                        @error('name')<small class="l365-form-error">{{ $message }}</small>@enderror
+                        <label for="l365-contact-email">Work email</label>
+                        <input id="l365-contact-email" name="email" type="email" value="{{ old('email') }}" placeholder="you@company.com" autocomplete="email" required>
+                        @error('email')<small class="l365-form-error">{{ $message }}</small>@enderror
+                        <label for="l365-contact-phone">Phone number <span>Optional</span></label>
+                        <input id="l365-contact-phone" name="phone" type="tel" value="{{ old('phone') }}" placeholder="+91" autocomplete="tel">
+                        @error('phone')<small class="l365-form-error">{{ $message }}</small>@enderror
+                        <label for="l365-contact-message">What would you like to improve?</label>
+                        <textarea id="l365-contact-message" name="message" rows="3" placeholder="Tell us where leads get stuck today..." required>{{ old('message') }}</textarea>
+                        @error('message')<small class="l365-form-error">{{ $message }}</small>@enderror
+                        <button class="l365-button l365-button-primary" type="submit">Request a walkthrough <span aria-hidden="true">↗</span></button>
+                        <small class="l365-form-note">Your details are only used to respond to this request.</small>
+                    </form>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    {{-- ====== TESTIMONIALS ====== --}}
-    <section class="testimonials" id="testimonials">
-        <div class="t-head shell">
-            <span class="eyebrow reveal" style="justify-content:center">Testimonials</span>
-            <h2 class="reveal d1" style="margin-top:18px">{{ __('website.testimonials_title') }}</h2>
-        </div>
-        <div class="t-marquee reveal">
-            <div class="t-track">
-                @foreach($tRowA as $t)
-                    <div class="tcard">
-                        <div class="stars">{{ str_repeat('★', $t['rating']) }}</div>
-                        <p>"{{ $t['text'] }}"</p>
-                        <div class="who"><span class="avatar" style="background:#E3EDFF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-        <div class="t-marquee reveal d2">
-            <div class="t-track rev">
-                @foreach($tRowB as $t)
-                    <div class="tcard">
-                        <div class="stars">{{ str_repeat('★', $t['rating']) }}</div>
-                        <p>"{{ $t['text'] }}"</p>
-                        <div class="who"><span class="avatar" style="background:#EDE4FF">{{ $t['avatar'] }}</span><span><b>{{ $t['name'] }}</b><small>{{ $t['role'] }}, {{ $t['company'] }}</small></span></div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- ====== COMPARISON ====== --}}
-    <section class="compare">
-        <div class="shell" style="text-align:center">
-            <span class="eyebrow reveal" style="justify-content:center">The Difference</span>
-            <h2 class="reveal d1" style="margin-top:18px">CSV files vs legacy CRMs vs <span class="serif">Lead365.</span></h2>
-            <div class="cmp-wrap reveal d2">
-                <table class="cmp-table">
-                    <thead>
-                        <tr>
-                            <th></th>
-                            <th>CSV + WhatsApp groups</th>
-                            <th>Legacy CRM</th>
-                            <th class="hl-col">Lead365</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Meta lead arrives in system</td><td class="cmp-x">✕ Manual download</td><td class="cmp-mid">~ Needs setup &amp; connectors</td><td class="hl-col cmp-yes">✓ Auto-sync in seconds</td></tr>
-                        <tr><td>Lead response time</td><td class="cmp-x">6+ hours</td><td class="cmp-mid">~ 1–2 hours</td><td class="hl-col cmp-yes">✓ 5 minutes</td></tr>
-                        <tr><td>WhatsApp auto-reply</td><td class="cmp-x">✕ None</td><td class="cmp-x">✕ Paid add-on</td><td class="hl-col cmp-yes">✓ Built-in</td></tr>
-                        <tr><td>Website popups &amp; forms</td><td class="cmp-x">✕ Separate tool</td><td class="cmp-x">✕ Separate tool</td><td class="hl-col cmp-yes">✓ Included</td></tr>
-                        <tr><td>Conversions API to Meta</td><td class="cmp-x">✕ Impossible</td><td class="cmp-mid">~ Complex setup</td><td class="hl-col cmp-yes">✓ One click</td></tr>
-                        <tr><td>Setup time</td><td class="cmp-mid">~ Chaos from day one</td><td class="cmp-x">✕ Weeks + consultants</td><td class="hl-col cmp-yes">✓ 15 minutes</td></tr>
-                        <tr><td>Cost</td><td class="cmp-mid">Free (but leads leak)</td><td class="cmp-x">₹5,000+/user/month</td><td class="hl-col cmp-yes">✓ {{ $trialPriceLabel ?? '₹99' }} trial → ₹{{ number_format((float) ($siteTrial->monthly_price ?? 1999)) }}/mo</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <a class="btn btn-primary reveal d3" style="margin-top:44px" href="{{ $trialUrl }}">Make the switch — {{ $trialCta }} <span class="arrow">→</span></a>
-        </div>
-    </section>
-
-    {{-- ====== PRICING ====== --}}
-    <section class="pricing" id="pricing">
-        <div class="shell">
-            <div class="p-grid">
-                <div class="p-copy">
-                    <span class="eyebrow reveal">Pricing</span>
-                    <h2 class="reveal d1" style="margin-top:18px">{{ __('website.pricing.title') }}</h2>
-                    <p class="sub reveal d2" style="margin-top:18px">{{ __('website.pricing.subtitle') }}</p>
-                    <ul class="p-points reveal d3">
-                        <li><span class="tick">✓</span> No credit card required to explore</li>
-                        <li><span class="tick">✓</span> Cancel anytime — no questions asked</li>
-                        <li><span class="tick">✓</span> 100% refund if not satisfied</li>
-                    </ul>
+        <section class="l365-faq-section" id="faq" aria-labelledby="l365-faq-title">
+            <div class="shell">
+                <header class="l365-section-heading reveal">
+                    <span class="l365-section-kicker">Frequently asked questions</span>
+                    <h2 id="l365-faq-title">A few things you <span>might be wondering.</span></h2>
+                </header>
+                <div class="l365-faq-grid">
+                    @foreach([
+                        ['q' => 'What is Lead365?', 'a' => 'Lead365 is a CRM for capturing, organizing, and following up with sales leads from channels like Meta Lead Ads, WhatsApp, and website forms.'],
+                        ['q' => 'Which lead sources can I connect?', 'a' => 'Lead365 supports Meta Lead Ads, website forms and widgets, WhatsApp enquiry workflows, and integrations through available connectors and APIs. Your exact setup depends on your workspace.'],
+                        ['q' => 'Can I assign leads to my team?', 'a' => 'Yes. Use your pipeline and assignment workflows to give leads a clear owner and keep follow-up visible to the team.'],
+                        ['q' => 'Do I need a developer to get started?', 'a' => 'Most teams can set up their workspace without a developer. Website widgets may need a short install step, depending on how your site is managed.'],
+                        ['q' => 'Can I keep campaign and UTM details?', 'a' => 'Lead365 can keep available source, campaign, and UTM context with the lead so your team can understand where an enquiry started.'],
+                        ['q' => 'How can I see plans and pricing?', 'a' => 'Visit the pricing page for current plans and trial details. You can also request a walkthrough and ask our team about the right setup.'],
+                    ] as $faq)
+                        <details class="l365-faq-item reveal">
+                            <summary>{{ $faq['q'] }}<span aria-hidden="true">+</span></summary>
+                            <p>{{ $faq['a'] }}</p>
+                        </details>
+                    @endforeach
                 </div>
-                @if($siteTrial)
-                <div class="price-card reveal d2">
-                    <span class="offer-tag">{{ __('website.pricing.trial_badge') }}</span>
-                    <div class="price-line">
-                        <span class="big"><span class="cur">₹</span>{{ rtrim(rtrim(number_format((float) $siteTrial->trial_price, 2), '0'), '.') }}</span>
-                        <span class="per">for {{ $siteTrial->trial_days }} days of {{ $siteTrial->name }} — full access</span>
-                    </div>
-                    <p class="price-desc">{{ __('website.pricing.trial_desc') }}</p>
-                    <div class="inc">
-                        <span><span class="tick">✓</span> 5,000 leads</span>
-                        <span><span class="tick">✓</span> 10 team members</span>
-                        <span><span class="tick">✓</span> Meta sync</span>
-                        <span><span class="tick">✓</span> Automations</span>
-                        <span><span class="tick">✓</span> Conversions API</span>
-                        <span><span class="tick">✓</span> API access</span>
-                    </div>
-                    <a class="btn btn-lime" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                    <p class="price-foot">{{ __('website.pricing.trial_note') }} &nbsp;·&nbsp; <a href="{{ route('website.pricing') }}">See all plans &amp; features →</a></p>
-                </div>
-                @else
-                <div class="price-card reveal d2">
-                    <span class="offer-tag">See it live</span>
-                    <div class="price-line"><span class="big" style="font-size:44px">Free demo</span></div>
-                    <p class="price-desc">Get a guided walkthrough of Lead365 and see how it fits your lead flow.</p>
-                    <a class="btn btn-lime" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
-                    <p class="price-foot"><a href="{{ route('website.pricing') }}">See all plans &amp; features →</a></p>
-                </div>
-                @endif
+                <div class="l365-faq-help"><span>Still have a question?</span><a href="{{ route('website.contact') }}">Talk to our team <b>↗</b></a></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    {{-- ====== FAQ ====== --}}
-    <section class="faq" id="faq">
-        <div class="shell" style="text-align:center">
-            <span class="eyebrow reveal" style="justify-content:center">FAQ</span>
-            <h2 class="reveal d1" style="margin-top:18px">Questions? <span class="serif">Answered.</span></h2>
-            <div class="faq-list reveal d2" style="text-align:left">
-                @foreach([
-                    ['q' => \App\Support\TrialOffer::text('How does the ₹99 trial work?'), 'a' => \App\Support\TrialOffer::text('Pay ₹99 once and get full access to every Pro feature for 30 days — 5,000 leads, 10 team members, Meta sync, automations, CAPI and API access. Cancel anytime before the trial ends, no questions asked. After the trial it\'s ₹1,999/month or ₹19,990/year.')],
-                    ['q' => 'How fast do Meta leads appear in Lead365?', 'a' => 'Within seconds. Once you connect your Facebook page (one click), every lead from Facebook and Instagram Lead Ads syncs in real-time with an instant notification — no CSV downloads, ever.'],
-                    ['q' => 'Do I need a developer to set it up?', 'a' => 'No. Signup takes your phone number and business details, Meta connects in one click, and the website popup is a single copy-paste line of code. Most businesses are fully live in under 15 minutes.'],
-                    ['q' => 'Will it work with my existing website?', 'a' => 'Yes — popups and forms work on any website (WordPress, Shopify, Wix, custom code). You can also share lead forms as links, QR codes, or directly on WhatsApp without a website at all.'],
-                    ['q' => 'How does the Conversions API reduce my cost per lead?', 'a' => 'Lead365 sends conversion signals (like "deal won") back to Meta, so Meta\'s algorithm learns which leads actually convert and optimises delivery towards similar people. Customers typically see a 20–40% drop in CPL.'],
-                    ['q' => 'What if I need help?', 'a' => 'We reply on WhatsApp within 5 minutes during business hours. And if you\'re not satisfied, there\'s a 100% refund — no questions asked.'],
-                ] as $faq)
-                    <div class="faq-item">
-                        <button class="faq-q">{{ $faq['q'] }}<span class="fx">+</span></button>
-                        <div class="faq-a"><p>{{ $faq['a'] }}</p></div>
-                    </div>
-                @endforeach
+        <section class="l365-final-cta">
+            <div class="l365-final-glow" aria-hidden="true"></div>
+            <div class="shell l365-final-inner reveal">
+                <span class="l365-section-kicker">Less chasing. More clarity.</span>
+                <h2>Make room for your <span>next great customer.</span></h2>
+                <p>Bring every enquiry into one lead journey with Lead365.</p>
+                <div><a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a><a class="l365-final-link" href="{{ route('website.pricing') }}">See plans &amp; pricing</a></div>
             </div>
-            <a class="btn btn-ghost reveal d3" style="margin-top:44px" href="https://wa.me/917275013628?text={{ urlencode('Hi! I have a question about Lead365 CRM.') }}">Still have questions? Chat on WhatsApp</a>
-        </div>
-    </section>
-
-    {{-- ====== FINAL CTA ====== --}}
-    <section class="final">
-        <span class="watermark">365</span>
-        <div style="position:relative;z-index:1">
-            <h2 class="reveal">{{ __('website.cta_final.title') }}</h2>
-            <p class="sub reveal d1" style="max-width:520px;margin-left:auto;margin-right:auto">{{ __('website.cta_final.subtitle', ['count' => number_format($stats['businesses'])]) }}</p>
-            <div class="hero-ctas reveal d2">
-                <a class="btn btn-lime" href="{{ $trialUrl }}">{{ $siteTrial ? __('website.cta_final.button') : $trialCta }} <span class="arrow">→</span></a>
-                <a class="btn" style="border:1.5px solid rgba(246,244,236,.3);color:var(--cream)" href="{{ route('website.pricing') }}">See all plans</a>
-            </div>
-            <div class="hero-meta reveal d3">
-                <span>✓ {{ $siteTrial ? $siteTrial->trial_days : 30 }}-day {{ $siteTrial->name ?? 'Pro' }} trial</span><span>✓ All features</span><span>✓ Cancel anytime</span><span>✓ 100% refund if not satisfied</span>
-            </div>
-        </div>
-    </section>
-
-    {{-- Demo modal --}}
-    <div x-show="demoOpen" x-cloak @keydown.escape.window="demoOpen = false"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-       <div class="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-white shadow-2xl">
-           <button type="button"
-                   @click="demoOpen = false"
-                   class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow hover:bg-gray-100">
-               <span class="text-2xl leading-none">×</span>
-           </button>
-           <div class="aspect-video bg-gray-950 text-white flex flex-col items-center justify-center px-6 py-8 text-center">
-               <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
-                   ▶ 63-second demo
-               </div>
-               <h3 class="mt-4 text-xl font-bold">See how Meta leads sync into Lead365</h3>
-               <p class="mt-2 max-w-xl text-sm text-gray-300">This demo modal shows how leads from Meta ads flow into the Lead365 pipeline and trigger faster follow-up.</p>
-           </div>
-           <div class="p-6">
-               <p class="text-sm text-gray-600">Watch the short walkthrough to understand how Lead365 captures leads, syncs them instantly, and keeps your team on top of every conversation.</p>
-           </div>
-       </div>
+        </section>
     </div>
-</div>
 </x-website-layout>
