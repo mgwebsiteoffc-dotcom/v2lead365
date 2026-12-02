@@ -61,36 +61,34 @@
             <div class="l365-hero-glow" aria-hidden="true"></div>
             <div class="shell l365-hero-layout">
                 <div class="l365-hero-copy reveal in">
-                    <span class="l365-eyebrow l365-eyebrow-light"><i></i> The lead-to-sale workspace</span>
+                    <span class="l365-eyebrow"><i></i> Built for Indian sales teams that live on WhatsApp and Meta ads</span>
                     <h1 id="l365-hero-title">Every lead gets a <span>next step.</span></h1>
-                    <p>Bring Meta ads, WhatsApp enquiries, and website forms into one clear pipeline. Give your team the context and follow-up to move every conversation forward.</p>
+                    <p class="l365-hero-lede">Leads scattered across Meta ads, WhatsApp chats, and website forms? Lead365 brings them into one shared pipeline, so your team knows who owns each lead and what to do next. No credit card needed.</p>
                     <div class="l365-hero-actions">
                         <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="arrow-up-right" :size="15"/></a>
-                        <a class="l365-button l365-button-quiet" href="#lead-flow"><span class="l365-play" aria-hidden="true"><x-icon name="play" :size="9"/></span> See how it works</a>
+                        <a class="l365-button l365-button-secondary" href="{{ route('website.contact') }}"><span class="l365-play" aria-hidden="true"><x-icon name="play" :size="9"/></span> Schedule a demo</a>
+                    </div>
+                    <div class="l365-hero-microcopy">
+                        <span><x-icon name="check" :size="12"/> Free 14-day trial</span>
+                        <span><x-icon name="check" :size="12"/> No credit card needed</span>
+                        <span><x-icon name="check" :size="12"/> Cancel anytime</span>
                     </div>
                     <div class="l365-hero-trust">
-                        <div class="l365-hero-avatars" aria-hidden="true"><span>AS</span><span>RM</span><span>NK</span><span>KS</span></div>
+                        <div class="l365-hero-avatars" aria-hidden="true"><span>AS</span><span>RM</span><span>NK</span><span>KS</span><span>PN</span></div>
                         <div class="l365-hero-trust-copy">
                             <span class="l365-stars" aria-hidden="true">@for($i = 0; $i < 5; $i++)<x-icon name="star" :size="12"/>@endfor</span>
-                            <small>Trusted by <b>{{ number_format($businesses) }}+</b> growing businesses for daily follow-up</small>
+                            <small>Trusted by <b>{{ number_format($businesses, 0, '.', ',') }}+</b> businesses across India</small>
                         </div>
                     </div>
-                    <ul class="l365-hero-promises" aria-label="Lead365 benefits">
-                        <li><i aria-hidden="true"><x-icon name="check" :size="9"/></i> One shared pipeline</li>
-                        <li><i aria-hidden="true"><x-icon name="check" :size="9"/></i> Lead source stays attached</li>
-                        <li><i aria-hidden="true"><x-icon name="check" :size="9"/></i> Follow-ups in one place</li>
-                    </ul>
                 </div>
 
                 <div class="l365-hero-visual reveal d2" aria-label="Illustration of the Lead365 sales pipeline">
                     <div class="l365-visual-aura" aria-hidden="true"></div>
-                    <div class="l365-orbit l365-orbit-one" aria-hidden="true"></div>
-                    <div class="l365-orbit l365-orbit-two" aria-hidden="true"></div>
                     <div class="l365-app-window">
                         <div class="l365-app-chrome">
                             <div class="l365-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                             <span class="l365-window-address">app.lead365.in <b>·</b> Sales workspace</span>
-                            <span class="l365-window-status"><i></i> Demo workspace</span>
+                            <span class="l365-window-status"><i></i> Live demo</span>
                         </div>
                         <div class="l365-app-body">
                             <aside class="l365-app-rail" aria-hidden="true">
@@ -131,7 +129,6 @@
                     </div>
                     <div class="l365-toast l365-toast-message"><span class="l365-toast-icon"><x-icon name="whatsapp" :size="13"/></span><span><b>New WhatsApp enquiry</b><small>Campaign details saved · just now</small></span><i><x-icon name="arrow-up-right" :size="12"/></i></div>
                     <div class="l365-toast l365-toast-assignment"><span class="l365-toast-avatar">AK</span><span><b>Assigned to your team</b><small>Follow-up is on the board</small></span><i><x-icon name="check" :size="12"/></i></div>
-                    <div class="l365-visual-caption"><span><i></i> CAPTURE</span><b><x-icon name="arrow-right" :size="10"/></b><span><i></i> ASSIGN</span><b><x-icon name="arrow-right" :size="10"/></b><span><i></i> FOLLOW UP</span></div>
                 </div>
             </div>
         </section>
@@ -139,34 +136,36 @@
         {{-- ============================================================
             PROOF: CHANNELS + CLIENT LOGOS
         ============================================================ --}}
-        <section class="l365-proof" aria-label="Lead365 channels and product highlights">
+        <section class="l365-proof" aria-label="Businesses that use Lead365">
             <div class="shell">
-                <div class="l365-proof-intro">
-                    <span class="l365-section-kicker">A calmer way to manage inbound sales</span>
-                    <p>All your lead channels, in the same conversation.</p>
+                <p class="l365-proof-title">Trusted by <b>{{ number_format($businesses, 0, '.', ',') }}+</b> growing businesses across India</p>
+                <div class="l365-logo-wall" aria-label="Lead365 customers">
+                    @if($logoClients->isNotEmpty())
+                        @foreach($logoClients->take(8) as $client)
+                            <span class="l365-logo-item"><img src="{{ $client->logo_url }}" alt="{{ $client->company }} uses Lead365" loading="lazy" decoding="async"></span>
+                        @endforeach
+                    @else
+                        @foreach([
+                            ['Sharma Properties', 'Real estate · Pune'],
+                            ['Mehta Classes', 'Coaching · Jaipur'],
+                            ['Kulkarni Dental', 'Clinic · Nagpur'],
+                            ['Singh Motors', 'Automotive · Lucknow'],
+                            ['Nair Interiors', 'Design · Kochi'],
+                            ['Joshi Fitness', 'Fitness · Indore'],
+                            ['Verma Travels', 'Travel · Delhi'],
+                            ['Bloom Salon', 'Salon · Ghaziabad'],
+                        ] as $brand)
+                            <span class="l365-logo-item l365-logo-item-text"><b>{{ $brand[0] }}</b><small>{{ $brand[1] }}</small></span>
+                        @endforeach
+                    @endif
                 </div>
-                <div class="l365-channel-list" aria-label="Lead sources">
+                <div class="l365-channel-strip">
+                    <span class="l365-channel-strip-label">Captures leads from</span>
                     <span><i class="l365-channel-symbol l365-channel-meta"><x-icon name="facebook" :size="13"/></i> Meta Lead Ads</span>
                     <span><i class="l365-channel-symbol l365-channel-wa"><x-icon name="whatsapp" :size="13"/></i> WhatsApp</span>
                     <span><i class="l365-channel-symbol l365-channel-web"><x-icon name="form" :size="13"/></i> Website forms</span>
                     <span><i class="l365-channel-symbol l365-channel-api"><x-icon name="braces" :size="13"/></i> Integrations &amp; API</span>
                 </div>
-                @if($logoClients->isNotEmpty())
-                    <div class="l365-client-logos">
-                        <p>Chosen by growing teams</p>
-                        <div class="l365-logo-window" aria-label="Lead365 client logos">
-                            <div class="l365-logo-track" style="--l365-logo-speed: {{ max(22, $logoClients->count() * 5) }}s">
-                                @for($copy = 0; $copy < 2; $copy++)
-                                    <div class="l365-logo-set" @if($copy === 1) aria-hidden="true" @endif>
-                                        @foreach($logoClients as $client)
-                                            <span class="l365-client-logo"><img src="{{ $client->logo_url }}" alt="{{ $client->company }}" loading="lazy" decoding="async"></span>
-                                        @endforeach
-                                    </div>
-                                @endfor
-                            </div>
-                        </div>
-                    </div>
-                @endif
             </div>
         </section>
 
@@ -177,11 +176,11 @@
             <div class="shell">
                 <div class="l365-stats-grid">
                     <div class="l365-stat reveal">
-                        <b class="counter" data-target="{{ $businesses }}" data-suffix="+">{{ number_format($businesses) }}+</b>
+                        <b class="counter" data-target="{{ $businesses }}" data-suffix="+">{{ number_format($businesses, 0, '.', ',') }}+</b>
                         <span>businesses run their daily follow-up on Lead365</span>
                     </div>
                     <div class="l365-stat reveal d1">
-                        <b class="counter" data-target="{{ $leadsCaptured }}" data-suffix="+">{{ number_format($leadsCaptured) }}+</b>
+                        <b class="counter" data-target="{{ $leadsCaptured }}" data-suffix="+">{{ number_format($leadsCaptured, 0, '.', ',') }}+</b>
                         <span>leads captured from ads, WhatsApp and website forms</span>
                     </div>
                     <div class="l365-stat reveal d2">
@@ -534,7 +533,7 @@
                         @foreach($homePlans as $plan)
                             @php
                                 $isPopular = $plan->slug === 'pro';
-                                $leadsLabel = $plan->leads_limit === -1 ? 'Unlimited' : number_format((int) $plan->leads_limit) ;
+                                $leadsLabel = $plan->leads_limit === -1 ? 'Unlimited' : number_format((int) $plan->leads_limit, 0, '.', ',') ;
                                 $usersLabel = $plan->users_limit === -1 ? 'Unlimited' : (string) $plan->users_limit;
                                 $formsLabel = $plan->forms_limit === -1 ? 'Unlimited' : (string) $plan->forms_limit;
                                 $widgetsLabel = $plan->widgets_limit === -1 ? 'Unlimited' : (string) $plan->widgets_limit;

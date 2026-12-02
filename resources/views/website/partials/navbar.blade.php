@@ -17,7 +17,7 @@
     <header class="ld-header" id="ldHeader">
         <div class="ld-nav-wrap">
             <a class="ld-brand" href="{{ route('website.home') }}" aria-label="Lead365 home">
-                <img src="{{ asset(request()->routeIs('website.home') ? 'images/logo-white.png' : 'images/logo.png') }}" alt="Lead365" width="176" height="48">
+                <img src="{{ asset('images/logo.png') }}" alt="Lead365" width="176" height="48">
             </a>
 
             <nav class="ld-main-nav" aria-label="Main navigation">
