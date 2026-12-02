@@ -52,13 +52,36 @@ class OrganizationController extends Controller
             $query->where('is_active', false);
         }
 
+        // Filter by WhatsApp Ads add-on state (settings JSON, see Organization::setAddon / markAddonRequested)
+        if ($request->addon === 'whatsapp_ads') {
+            $query->whereRaw("JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) = 'true'");
+        } elseif ($request->addon === 'requested') {
+            $query->whereRaw("JSON_EXTRACT(settings, '$.addon_requests.whatsapp_ads') IS NOT NULL")
+                ->whereRaw("(JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) IS NULL OR JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) <> 'true')");
+        }
+
         $sort = $request->get('sort', 'created_at');
         $dir = $request->get('direction', 'desc');
         $query->orderBy($sort, $dir);
 
         $organizations = $query->paginate(25)->withQueryString();
 
-        return view('super-admin.organizations.index', compact('organizations'));
+        // Summary tiles + pending WhatsApp Ads add-on requests
+        $all = Organization::query()->whereNotNull('settings')->get();
+        $stats = [
+            'total' => Organization::count(),
+            'active' => Organization::where('is_active', true)->count(),
+            'paid' => Organization::whereIn('plan', ['starter', 'pro', 'business'])->count(),
+            'whatsapp_ads' => $all->filter(fn (Organization $o) => $o->hasWhatsappAds())->count(),
+            'pending_requests' => $all->filter(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads') && !$o->hasWhatsappAds())->count(),
+        ];
+        $pendingRequests = $all
+            ->filter(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads') && !$o->hasWhatsappAds())
+            ->sortByDesc(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads'))
+            ->take(8)
+            ->values();
+
+        return view('super-admin.organizations.index', compact('organizations', 'stats', 'pendingRequests'));
     }
 
     /**
@@ -193,6 +216,35 @@ class OrganizationController extends Controller
         );
 
         return back()->with('success', "Plan changed to {$request->plan} for {$durationDays} days.");
+    }
+
+    /**
+     * Switch a paid add-on (config('leadflow.addons')) on or off for an organisation —
+     * done once the customer's request (Support ticket) and payment are settled.
+     */
+    public function toggleAddon(Request $request, Organization $organization, string $addon): RedirectResponse
+    {
+        $config = (array) config("leadflow.addons.{$addon}", []);
+        abort_unless($config !== [], 404);
+
+        $enabled = !$organization->addonEnabled($addon);
+        $label = (string) ($config['label'] ?? ucfirst($addon));
+        $price = (float) ($config['price'] ?? 0);
+
+        $organization->setAddon($addon, $enabled, $price);
+
+        SystemLog::log(
+            'addon_toggled',
+            "Add-on '{$label}' " . ($enabled ? 'enabled' : 'disabled') . " for '{$organization->name}'",
+            Auth::guard('super_admin')->id(),
+            [
+                'model_type' => 'Organization',
+                'model_id' => $organization->id,
+                'new_values' => ['addon' => $addon, 'enabled' => $enabled, 'price' => $price],
+            ]
+        );
+
+        return back()->with('success', "{$label} add-on " . ($enabled ? 'enabled' : 'disabled') . " for {$organization->name}.");
     }
 
     /**

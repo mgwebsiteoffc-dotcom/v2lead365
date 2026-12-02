@@ -99,6 +99,31 @@ return [
         'whatify' => ['label' => 'Whatify (WhatsApp)', 'icon' => '📲'],
         'aisensy' => ['label' => 'AiSensy (WhatsApp)', 'icon' => '🟢'],
         'api' => ['label' => 'REST API, API tokens & outgoing webhooks (Zapier / Pabbly)', 'icon' => '📡'],
+        // Paid add-on: also granted per organisation (Super Admin > Organizations > Add-ons)
+        'whatsapp_ads' => ['label' => 'WhatsApp Ads add-on (click-to-WhatsApp campaign builder)', 'icon' => '📣'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Add-ons — paid extras on top of any plan, enabled per organisation
+    |--------------------------------------------------------------------------| Customers request the add-on from the restricted screen; the
+    | Super Admin switches it on for that organisation once the charge is settled.
+    */
+    'addons' => [
+        'whatsapp_ads' => [
+            'label' => 'WhatsApp Ads',
+            'price' => (float) env('WHATSAPP_ADS_ADDON_PRICE', 1999),
+            'currency' => 'INR',
+            'period' => 'month',
+            'icon' => 'megaphone',
+            'summary' => 'Create, publish and monitor click-to-WhatsApp ad campaigns from Lead365 — Normal, Video and Carousel formats with AI creative.',
+            'features' => [
+                'Ads Manager style campaign builder (Normal · Video · Carousel)',
+                'AI-written ad copy and AI-generated images',
+                'Publish, pause, resume and sync results from Meta',
+                'Cost per conversation next to won deals',
+            ],
+        ],
     ],
 
     'plans' => [

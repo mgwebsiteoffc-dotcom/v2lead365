@@ -106,6 +106,25 @@ $icons = [
     'video' => [$stroke, '<path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11M2 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>'],
     'smartphone' => [$stroke, '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'],
     'flag' => [$stroke, '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'],
+
+    // Admin panel: records, billing and actions (line icons, 1.7 stroke)
+    'search' => [$stroke, '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'],
+    'filter' => [$stroke, '<path d="M3 5h18l-7 8v5l-4 2v-7z"/>'],
+    'power' => [$stroke, '<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>'],
+    'trash' => [$stroke, '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'],
+    'alert-triangle' => [$stroke, '<path d="m12 3 9.5 17H2.5z"/><path d="M12 9v5M12 17.5h.01"/>'],
+    'info' => [$stroke, '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'],
+    'credit-card' => [$stroke, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'],
+    'receipt' => [$stroke, '<path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
+    'building' => [$stroke, '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/>'],
+    'log-in' => [$stroke, '<path d="M10 17l5-5-5-5M15 12H3"/><path d="M13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/>'],
+    'external-link' => [$stroke, '<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>'],
+    'user' => [$stroke, '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'],
+    'package' => [$stroke, '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>'],
+    'image' => [$stroke, '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-9 9"/>'],
+    'sliders' => [$stroke, '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>'],
+    'toggle-on' => [$stroke, '<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="16" cy="12" r="3" fill="currentColor"/>'],
+    'toggle-off' => [$stroke, '<rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="8" cy="12" r="3" fill="currentColor"/>'],
 ];
 
 $icon = $icons[$name] ?? $icons['grid'];

@@ -1,11 +1,19 @@
 <x-super-admin-layout>
     <x-slot:title>New Organization</x-slot:title>
 
-    <a href="{{ route('super.organizations.index') }}" class="text-sm text-gray-400 hover:text-gray-200 mb-4 inline-block">← Back to Organizations</a>
+    <a href="{{ route('super.organizations.index') }}" class="mb-4 inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-200">
+        <x-icon name="arrow-right" class="h-4 w-4 rotate-180" /> Back to Organizations
+    </a>
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold tracking-tight text-white">New Organization</h2>
+        <p class="mt-1 text-sm text-gray-400">Create a workspace, pick its plan and add the first admin who will sign in to it.</p>
+    </div>
 
     @if($errors->any())
-        <div class="bg-red-900/40 border border-red-700 text-red-300 rounded-xl p-4 mb-6 text-sm">
-            Please fix the errors below before submitting.
+        <div class="flex items-start gap-2 rounded-xl border border-red-700 bg-red-900/40 p-4 text-sm text-red-300 mb-6">
+            <x-icon name="alert-triangle" class="mt-0.5 h-4 w-4 flex-shrink-0" />
+            <span>Please fix the errors below before submitting.</span>
         </div>
     @endif
 
@@ -14,7 +22,10 @@
 
         {{-- Organization details --}}
         <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 space-y-4">
-            <h3 class="text-white font-semibold">🏢 Organization</h3>
+            <h3 class="flex items-center gap-2.5 text-white font-semibold">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-900/40 text-blue-300"><x-icon name="building" class="h-4 w-4" /></span>
+                Organization
+            </h3>
 
             <div>
                 <label class="block text-sm text-gray-300 mb-1">Name *</label>
@@ -105,7 +116,10 @@
         {{-- Admin user --}}
         <div class="space-y-6">
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 space-y-4">
-                <h3 class="text-white font-semibold">👤 Admin User</h3>
+                <h3 class="flex items-center gap-2.5 text-white font-semibold">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-900/40 text-purple-300"><x-icon name="user" class="h-4 w-4" /></span>
+                    Admin User
+                </h3>
                 <p class="text-gray-500 text-xs">This user gets the <span class="text-gray-300">admin</span> role and can sign in immediately.</p>
 
                 <div>
@@ -148,10 +162,10 @@
             </div>
 
             <div class="flex items-center gap-3">
-                <button type="submit" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700">
-                    Create Organization
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">
+                    <x-icon name="plus" class="h-4 w-4" /> Create Organization
                 </button>
-                <a href="{{ route('super.organizations.index') }}" class="px-5 py-2.5 bg-gray-700 text-gray-300 rounded-xl text-sm hover:bg-gray-600">
+                <a href="{{ route('super.organizations.index') }}" class="inline-flex items-center rounded-xl bg-gray-700 px-5 py-2.5 text-sm text-gray-300 hover:bg-gray-600">
                     Cancel
                 </a>
             </div>

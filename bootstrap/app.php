@@ -40,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'org.scope' => \App\Http\Middleware\OrganizationScope::class,
             'super.admin' => \App\Http\Middleware\SuperAdminAuth::class,
             'plan.integration' => \App\Http\Middleware\EnsurePlanIntegration::class,
+            'addon' => \App\Http\Middleware\EnsureAddonAccess::class,
             'api.token' => \App\Http\Middleware\ApiTokenAuth::class,
         ]);
 

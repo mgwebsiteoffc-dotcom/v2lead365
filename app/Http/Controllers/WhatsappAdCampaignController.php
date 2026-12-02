@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\MetaAdCampaign;
 use App\Models\MetaIntegration;
 use App\Models\Organization;
+use App\Models\SuperAdmin;
+use App\Models\SupportTicket;
+use App\Models\SystemLog;
+use App\Notifications\SupportTicketUpdate;
 use App\Services\AiCreativeService;
 use App\Services\MetaAdsService;
 use App\Services\WalletService;
@@ -13,6 +17,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -349,6 +355,76 @@ class WhatsappAdCampaignController extends Controller
         }
 
         return redirect()->route('whatsapp-ads.index')->with('success', 'Campaign saved as draft. Publish it when you are ready.');
+    }
+
+    /* ===================================================================
+     |  Add-on request (workspace without WhatsApp Ads on its plan)
+     |===================================================================*/
+
+    /**
+     * "Request add-on" from the restricted screen: opens a billing support ticket
+     * for the Super Admin team and remembers the request on the organisation.
+     */
+    public function requestAddon(Request $request): RedirectResponse
+    {
+        $organization = $this->organization();
+        abort_unless($organization, 404);
+
+        $addon = (array) config('leadflow.addons.whatsapp_ads', []);
+        $label = (string) ($addon['label'] ?? 'WhatsApp Ads');
+        $price = '₹' . number_format((float) ($addon['price'] ?? 1999));
+
+        if ($organization->hasWhatsappAds()) {
+            return redirect()->route('whatsapp-ads.index')->with('success', "{$label} is already active on this workspace.");
+        }
+
+        $user = $request->user();
+        $subject = "Add-on request: {$label} ({$price}/month)";
+        $description = implode("\n", array_filter([
+            "Organisation: {$organization->name}",
+            'Current plan: ' . ucfirst((string) ($organization->plan ?: 'free')),
+            'Requested by: ' . ($user?->name ?? '-') . ($user?->email ? " ({$user->email})" : ''),
+            '',
+            "Please enable the {$label} add-on ({$price}/month, in addition to the plan) for this organisation.",
+            'Enable it from Super Admin → Organizations → ' . $organization->name . ' → Add-ons once the payment is confirmed.',
+        ]));
+
+        $ticket = null;
+
+        try {
+            $ticket = SupportTicket::create([
+                'organization_id' => $organization->id,
+                'user_id' => $user?->id,
+                'subject' => $subject,
+                'description' => $description,
+                'category' => 'billing',
+                'priority' => 'medium',
+                'status' => 'open',
+            ]);
+
+            $staff = SuperAdmin::where('is_active', true)->get();
+            if ($staff->isNotEmpty()) {
+                Notification::send($staff, new SupportTicketUpdate($ticket, "Add-on request {$ticket->ticket_number}: {$subject}", 'staff'));
+            }
+        } catch (\Throwable $e) {
+            // The request is still recorded on the organisation (below) if the support tables are unavailable.
+            Log::warning('Add-on request ticket could not be created', ['organization_id' => $organization->id, 'exception' => $e->getMessage()]);
+        }
+
+        $organization->markAddonRequested('whatsapp_ads');
+
+        SystemLog::log(
+            'addon_requested',
+            "{$label} add-on requested by '{$organization->name}'" . ($ticket ? " ({$ticket->ticket_number})" : ''),
+            null,
+            ['model_type' => 'Organization', 'model_id' => $organization->id, 'new_values' => ['addon' => 'whatsapp_ads', 'price' => $price]]
+        );
+
+        return redirect()->route('whatsapp-ads.index')->with(
+            'success',
+            "Request sent — our team will enable {$label} ({$price}/month) on your workspace after confirming the payment."
+                . ($ticket ? ' Track it under Support as ' . $ticket->ticket_number . '.' : '')
+        );
     }
 
     /* ===================================================================

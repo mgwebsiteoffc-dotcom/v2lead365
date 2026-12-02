@@ -101,6 +101,78 @@ class Organization extends Model
         return $plan ? $plan->allowsIntegration($integration) : true;
     }
 
+    /**
+     * Plan explicitly lists this integration (NULL = plan never restricted = not an
+     * explicit grant). Used for paid add-ons that must be granted, never implied.
+     */
+    public function hasExplicitIntegration(string $integration): bool
+    {
+        $plan = $this->planModel();
+
+        return $plan && is_array($plan->integrations) && in_array($integration, $plan->integrations, true);
+    }
+
+    /**
+     * Add-ons switched on for this organisation (config('leadflow.addons') keys),
+     * stored under settings.addons[key] = ['enabled' => bool, 'since' => iso, 'price' => float].
+     */
+    public function addonEnabled(string $key): bool
+    {
+        $addons = is_array($this->settings['addons'] ?? null) ? $this->settings['addons'] : [];
+
+        return !empty($addons[$key]['enabled'] ?? false);
+    }
+
+    public function addons(): array
+    {
+        return is_array($this->settings['addons'] ?? null) ? $this->settings['addons'] : [];
+    }
+
+    public function setAddon(string $key, bool $enabled, ?float $price = null): void
+    {
+        $settings = is_array($this->settings) ? $this->settings : [];
+        $addons = is_array($settings['addons'] ?? null) ? $settings['addons'] : [];
+
+        $addons[$key] = [
+            'enabled' => $enabled,
+            'since' => $enabled ? now()->toIso8601String() : ($addons[$key]['since'] ?? null),
+            'price' => $price ?? ($addons[$key]['price'] ?? null),
+        ];
+        $settings['addons'] = $addons;
+
+        $this->update(['settings' => $settings]);
+    }
+
+    /** Add-on access: switched on for this organisation, or included explicitly by its plan. */
+    public function hasAddon(string $key): bool
+    {
+        return $this->addonEnabled($key) || $this->hasExplicitIntegration($key);
+    }
+
+    /** WhatsApp Ads (campaign builder): the paid add-on, or included by the plan explicitly. */
+    public function hasWhatsappAds(): bool
+    {
+        return $this->hasAddon('whatsapp_ads');
+    }
+
+    /** When the organisation last asked for an add-on (settings.addon_requests[key] = iso). */
+    public function addonRequestedAt(string $key): ?string
+    {
+        $requests = is_array($this->settings['addon_requests'] ?? null) ? $this->settings['addon_requests'] : [];
+
+        return is_string($requests[$key] ?? null) ? $requests[$key] : null;
+    }
+
+    public function markAddonRequested(string $key): void
+    {
+        $settings = is_array($this->settings) ? $this->settings : [];
+        $requests = is_array($settings['addon_requests'] ?? null) ? $settings['addon_requests'] : [];
+        $requests[$key] = now()->toIso8601String();
+        $settings['addon_requests'] = $requests;
+
+        $this->update(['settings' => $settings]);
+    }
+
     public function getPlanLimits(): array
     {
         $plan = $this->plan ?: 'free';

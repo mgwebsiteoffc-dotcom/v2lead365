@@ -241,8 +241,12 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::get('/reports/utm', [UtmTrackerController::class, 'index'])->name('utm-tracker.index');
     });
 
-    // WhatsApp campaign builder: click-to-WhatsApp ads created, published and monitored from the dashboard
+    // WhatsApp campaign builder: click-to-WhatsApp ads created, published and monitored from the dashboard.
+    // Paid add-on (₹1,999/month): workspaces without it see a restricted screen and can request it.
     Route::middleware('role:admin,manager')->group(function () {
+        Route::post('/whatsapp/ads/request-addon', [WhatsappAdCampaignController::class, 'requestAddon'])->middleware('role:admin')->name('whatsapp-ads.request-addon');
+
+        Route::middleware('addon:whatsapp_ads')->group(function () {
         Route::get('/whatsapp/ads', [WhatsappAdCampaignController::class, 'index'])->name('whatsapp-ads.index');
         Route::get('/whatsapp/ads/create', [WhatsappAdCampaignController::class, 'create'])->name('whatsapp-ads.create');
         Route::post('/whatsapp/ads', [WhatsappAdCampaignController::class, 'store'])->name('whatsapp-ads.store');
@@ -254,6 +258,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/whatsapp/ads/{campaign}/sync', [WhatsappAdCampaignController::class, 'sync'])->name('whatsapp-ads.sync');
         Route::post('/whatsapp/ads/{campaign}/status', [WhatsappAdCampaignController::class, 'setStatus'])->name('whatsapp-ads.status');
         Route::delete('/whatsapp/ads/{campaign}', [WhatsappAdCampaignController::class, 'destroy'])->name('whatsapp-ads.destroy');
+        });
     });
 
     // WhatsApp Business number (WABA): the organisation's own Cloud API number, found via the

@@ -46,7 +46,8 @@
                 $navItems[] = ['route' => 'widgets.index', 'icon' => 'puzzle', 'label' => 'Widgets'];
                 $navItems[] = ['route' => 'whatsapp-click-links.index', 'icon' => 'whatsapp', 'label' => 'Click-to-WhatsApp Ads'];
                 $navItems[] = ['route' => 'utm-tracker.index', 'icon' => 'target', 'label' => 'UTM Tracker'];
-                $navItems[] = ['route' => 'whatsapp-ads.index', 'icon' => 'megaphone', 'label' => 'WhatsApp Campaigns'];
+                // Paid add-on: without access the link opens a "restricted" screen with the price and a request button
+                $navItems[] = ['route' => 'whatsapp-ads.index', 'icon' => 'megaphone', 'label' => 'WhatsApp Campaigns', 'badge' => ($currentUser->organization && !$currentUser->organization->hasWhatsappAds()) ? 'Add-on' : null];
                 $navItems[] = ['route' => 'automations.index', 'icon' => 'bolt', 'label' => 'Automations'];
             }
 
@@ -71,6 +72,9 @@
                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
                 <x-icon :name="$item['icon']" class="w-5 h-5" />
                 {{ $item['label'] }}
+                @if (!empty($item['badge']))
+                    <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">{{ $item['badge'] }}</span>
+                @endif
             </a>
         @endforeach
 
