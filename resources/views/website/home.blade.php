@@ -12,28 +12,18 @@
 
     <div class="ld-site l365-home">
         <section class="l365-hero" aria-labelledby="l365-hero-title">
-            <div class="l365-hero-grid" aria-hidden="true"></div>
-            <div class="l365-hero-glow" aria-hidden="true"></div>
             <div class="shell l365-hero-layout">
-                <div class="l365-hero-copy reveal in">
-                    <span class="l365-eyebrow l365-eyebrow-light"><i></i> The lead-to-sale workspace</span>
-                    <h1 id="l365-hero-title">Every lead gets a <span>next step.</span></h1>
-                    <p>Bring Meta ads, WhatsApp enquiries, and website forms into one clear pipeline. Give your team the context and follow-up to move every conversation forward.</p>
+                <div class="l365-hero-copy">
+                    <span class="l365-eyebrow l365-eyebrow-light"><i></i> THE CRM FOR INBOUND SALES</span>
+                    <h1 id="l365-hero-title">Turn more leads<br> into <span>customers.</span></h1>
+                    <p>Capture leads from Meta Ads, WhatsApp, and website forms. Give your team one place to see who’s following up and what needs to happen next.</p>
                     <div class="l365-hero-actions">
                         <a class="l365-button l365-button-primary" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
-                        <a class="l365-button l365-button-quiet" href="#lead-flow"><span class="l365-play" aria-hidden="true">▶</span> See how it works</a>
-                    </div>
-                    <div class="l365-hero-promises" aria-label="Lead365 benefits">
-                        <span><i aria-hidden="true">✓</i> One shared pipeline</span>
-                        <span><i aria-hidden="true">✓</i> Lead source stays attached</span>
-                        <span><i aria-hidden="true">✓</i> Follow-ups in one place</span>
+                        <a class="l365-button l365-button-quiet" href="#lead-flow">See how it works <span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
 
-                <div class="l365-hero-visual reveal d2" aria-label="Illustration of the Lead365 sales pipeline">
-                    <div class="l365-visual-aura" aria-hidden="true"></div>
-                    <div class="l365-orbit l365-orbit-one" aria-hidden="true"></div>
-                    <div class="l365-orbit l365-orbit-two" aria-hidden="true"></div>
+                <div class="l365-hero-visual" role="img" aria-label="Lead365 demo pipeline with sample leads, owners, and follow-up tasks">
                     <div class="l365-app-window">
                         <div class="l365-app-chrome">
                             <div class="l365-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -79,7 +69,7 @@
                     </div>
                     <div class="l365-toast l365-toast-message"><span class="l365-toast-icon">W</span><span><b>New WhatsApp enquiry</b><small>Campaign details saved · just now</small></span><i>↗</i></div>
                     <div class="l365-toast l365-toast-assignment"><span class="l365-toast-avatar">AK</span><span><b>Assigned to your team</b><small>Follow-up is on the board</small></span><i>✓</i></div>
-                    <div class="l365-visual-caption"><span><i></i> CAPTURE</span><b>→</b><span><i></i> ASSIGN</span><b>→</b><span><i></i> FOLLOW UP</span></div>
+
                 </div>
             </div>
         </section>
@@ -87,8 +77,7 @@
         <section class="l365-proof" aria-label="Lead365 channels and product highlights">
             <div class="shell">
                 <div class="l365-proof-intro">
-                    <span class="l365-section-kicker">A calmer way to manage inbound sales</span>
-                    <p>All your lead channels, in the same conversation.</p>
+                    <span class="l365-section-kicker">CONNECT THE TOOLS YOU ALREADY USE</span>
                 </div>
                 <div class="l365-channel-list" aria-label="Lead sources">
                     <span><i class="l365-channel-symbol l365-channel-meta">f</i> Meta Lead Ads</span>
@@ -100,18 +89,34 @@
                     <div class="l365-client-logos">
                         <p>Chosen by growing teams</p>
                         <div class="l365-logo-window" aria-label="Lead365 client logos">
-                            <div class="l365-logo-track" style="--l365-logo-speed: {{ max(22, $logoClients->count() * 5) }}s">
-                                @for($copy = 0; $copy < 2; $copy++)
-                                    <div class="l365-logo-set" @if($copy === 1) aria-hidden="true" @endif>
-                                        @foreach($logoClients as $client)
-                                            <span class="l365-client-logo"><img src="{{ $client->logo_url }}" alt="{{ $client->company }}" loading="lazy" decoding="async"></span>
-                                        @endforeach
-                                    </div>
-                                @endfor
+                            <div class="l365-logo-set">
+                                @foreach($logoClients as $client)
+                                    <span class="l365-client-logo"><img src="{{ $client->logo_url }}" alt="{{ $client->company }}" loading="lazy" decoding="async"></span>
+                                @endforeach
                             </div>
                         </div>
                     </div>
                 @endif
+            </div>
+        </section>
+
+        <section class="ld-sales-steps" aria-labelledby="ld-sales-steps-title">
+            <div class="shell">
+                <span class="eyebrow">The follow-up gap</span>
+                <h2 id="ld-sales-steps-title">Where good leads get lost</h2>
+                <div class="ld-step-grid">
+                    @foreach([
+                        ['01', '↙', 'Enquiries in too many places', 'Pull Meta Ads, WhatsApp, and form enquiries into one pipeline instead of checking each channel separately.'],
+                        ['02', '◎', 'No clear owner', 'Assign each lead to a teammate so everyone knows who’s making the next call.'],
+                        ['03', '◷', 'Follow-ups that slip', 'Keep the next task beside the conversation so your team can pick up where it left off.'],
+                    ] as [$number, $icon, $heading, $description])
+                        <article>
+                            <div class="ld-step-top" aria-hidden="true"><span>{{ $icon }}</span><small>{{ $number }} / 03</small></div>
+                            <h3>{{ $heading }}</h3>
+                            <p>{{ $description }}</p>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         </section>
 
