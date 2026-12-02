@@ -44,6 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // reveal on scroll
+    // Fire as soon as the element's top edge enters the viewport (minus a small
+    // bottom margin). A ratio threshold such as 0.14 can never be reached by a
+    // block taller than ~7x the viewport, which would leave it hidden forever.
     const revealEls = document.querySelectorAll('.ld-site .reveal');
     if (revealEls.length) {
         const io = new IntersectionObserver((entries) => {
@@ -53,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     io.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.14 });
+        }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
         revealEls.forEach((el) => io.observe(el));
     }
 
