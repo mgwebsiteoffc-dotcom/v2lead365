@@ -1,0 +1,126 @@
+<x-app-layout>
+    <x-slot:title>Connect WhatsApp number · Embedded Signup</x-slot:title>
+
+    <div class="mx-auto max-w-3xl space-y-6">
+        <x-integration-tabs group="whatsapp" />
+
+        <div class="card p-6">
+            <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp Business number</a>
+            <h2 class="text-xl font-bold tracking-tight text-gray-900">Connect with Meta Embedded Signup</h2>
+            <p class="mt-1 text-sm leading-6 text-gray-500">
+                Meta's official flow: sign in to Facebook, pick or create a WhatsApp Business Account, add a phone number and verify it with an OTP.
+                Lead365 receives the account and number ids, registers the number for the Cloud API and subscribes to its webhooks — the same steps as the automatic link during Page connect.
+            </p>
+
+            <div id="statusArea" class="hidden mt-5">
+                <div id="statusLoading" class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
+                    <span class="h-4 w-4 animate-spin rounded-full border-2 border-blue-300 border-t-blue-700"></span>
+                    <span>Setting up your WhatsApp number… this takes a few seconds.</span>
+                </div>
+                <div id="statusError" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" id="fbLoginBtn" onclick="launchWhatsAppSignup()"
+                        class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">
+                    <x-icon name="whatsapp" class="mr-2 h-5 w-5" /> Continue with Facebook
+                </button>
+                <a href="{{ $indexUrl }}" class="text-sm font-semibold text-gray-500 hover:text-gray-800">Cancel</a>
+            </div>
+
+            <div class="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-4 text-xs leading-5 text-gray-500">
+                <p class="font-semibold text-gray-700">Before you start</p>
+                <ul class="mt-1 list-disc pl-4">
+                    <li>Use a phone number that is not already on the WhatsApp or WhatsApp Business apps (or delete it from them first).</li>
+                    <li>You need a role on the Facebook Business Portfolio that will own the WhatsApp Business Account.</li>
+                    <li>Meta reviews new numbers and business profiles; sending limits start low and grow with quality.</li>
+                </ul>
+            </div>
+        </div>
+
+        <form id="callbackForm" method="POST" action="{{ $callbackUrl }}" class="hidden">
+            @csrf
+            <input type="hidden" name="code" id="fbCode">
+            <input type="hidden" name="waba_id" id="fbWabaId">
+            <input type="hidden" name="phone_number_id" id="fbPhoneNumberId">
+        </form>
+    </div>
+
+    @push('scripts')
+<script>
+    // Embedded Signup posts its session info (waba_id / phone_number_id) to the
+    // parent window before the login callback fires — capture it first.
+    let waSessionInfo = { waba_id: null, phone_number_id: null, business_id: null };
+    let waCancelReason = null;
+
+    window.addEventListener('message', function (event) {
+        if (!event.origin.endsWith('facebook.com')) return;
+        let data = event.data;
+        if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) { return; } }
+        if (!data || data.type !== 'WA_EMBEDDED_SIGNUP') return;
+
+        if (data.event === 'FINISH' && data.data) {
+            waSessionInfo.waba_id = data.data.waba_id || waSessionInfo.waba_id;
+            waSessionInfo.phone_number_id = data.data.phone_number_id || waSessionInfo.phone_number_id;
+            waSessionInfo.business_id = data.data.business_id || waSessionInfo.business_id;
+        } else if (data.event === 'CANCEL' && data.data) {
+            waCancelReason = data.data.error_message || (data.data.current_step ? 'Stopped at step: ' + data.data.current_step : null);
+        }
+    });
+
+    window.fbAsyncInit = function () {
+        FB.init({ appId: '{{ $appId }}', autoLogAppEvents: true, xfbml: true, version: '{{ $sdkVersion }}' });
+    };
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_US/sdk.js';
+        js.async = true; js.defer = true;
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
+    function waShow(kind, message) {
+        document.getElementById('statusArea').classList.remove('hidden');
+        document.getElementById('statusLoading').classList.toggle('hidden', kind !== 'loading');
+        document.getElementById('statusError').classList.toggle('hidden', kind !== 'error');
+        if (kind === 'error') { document.getElementById('errorMessage').textContent = message; }
+    }
+
+    function launchWhatsAppSignup() {
+        const btn = document.getElementById('fbLoginBtn');
+        if (typeof FB === 'undefined') { waShow('error', 'Facebook SDK not loaded. Check your connection and refresh the page.'); return; }
+
+        btn.disabled = true;
+        waSessionInfo = { waba_id: null, phone_number_id: null, business_id: null };
+        waCancelReason = null;
+
+        FB.login(function (response) {
+            if (!response.authResponse) {
+                btn.disabled = false;
+                waShow('error', waCancelReason || 'Facebook login was cancelled. Please try again.');
+                return;
+            }
+
+            const code = response.authResponse.code || response.authResponse.accessToken || '';
+            waShow('loading');
+
+            // Give the WA_EMBEDDED_SIGNUP FINISH message a moment to arrive.
+            setTimeout(function () {
+                document.getElementById('fbCode').value = code;
+                document.getElementById('fbWabaId').value = waSessionInfo.waba_id || '';
+                document.getElementById('fbPhoneNumberId').value = waSessionInfo.phone_number_id || '';
+                document.getElementById('callbackForm').submit();
+            }, 1500);
+        }, {
+            config_id: '{{ $configId }}',
+            response_type: 'code',
+            override_default_response_type: true,
+            extras: { setup: {} }
+        });
+    }
+</script>
+    @endpush
+</x-app-layout>

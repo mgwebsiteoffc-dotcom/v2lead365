@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Lead;
-use App\Models\WhatsappAccount;
+use App\Services\WhatsappBusinessService;
 use App\Models\WhatsappClick;
 use App\Models\WhatsappClickLink;
 use Illuminate\Http\RedirectResponse;
@@ -13,6 +13,8 @@ use Illuminate\View\View;
 
 class WhatsappClickLinkController extends Controller
 {
+    public function __construct(protected WhatsappBusinessService $whatsapp) {}
+
     /**
      * Click-to-WhatsApp ads workspace: funnel for the selected period, tracked
      * links with per-link performance, native Meta click-to-WhatsApp ad
@@ -295,23 +297,14 @@ class WhatsappClickLinkController extends Controller
      */
     private function readiness(int $organizationId, int $activeLinks): array
     {
-        $account = WhatsappAccount::query()
-            ->whereHas('user', fn ($query) => $query->where('organization_id', $organizationId))
-            ->where(fn ($query) => $query->whereIn('status', ['connected', 'active'])->orWhereNotNull('connected_at'))
-            ->latest('connected_at')
-            ->first();
-
-        $phone = null;
-
-        if ($account) {
-            $digits = preg_replace('/\D+/', '', (string) ($account->phone_number ?: $account->display_name));
-            $phone = $digits !== '' ? '+'.$digits : null;
-        }
+        // Primary (or most recently connected) WhatsApp Business number of the organization.
+        $account = $this->whatsapp->primaryAccount($organizationId);
+        $phone = $this->whatsapp->primaryPhone($organizationId);
 
         return [
-            'connected' => (bool) $account,
+            'connected' => (bool) $account && in_array($account->status, ['connected', 'active'], true),
             'phone' => $phone,
-            'webhook' => (bool) $account && !empty($account->webhook_url),
+            'webhook' => (bool) $account && (!empty($account->webhook_url) || !empty($account->settings['webhook_subscribed'] ?? null)),
             'active_links' => $activeLinks,
         ];
     }

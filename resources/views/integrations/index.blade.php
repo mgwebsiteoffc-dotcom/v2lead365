@@ -88,6 +88,18 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
+            <div class="text-4xl mb-2">⭐</div>
+            <h3 class="font-semibold text-gray-800">WhatsApp Business number</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-3">Your own WhatsApp API number for click-to-WhatsApp ads, tracked links and chats — linked in the same step as your Facebook Page</p>
+            <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
+                Auth: Facebook login / Embedded Signup
+            </div>
+            <a href="{{ route('whatsapp-business.index') }}" class="btn-primary btn-sm text-xs">
+                Manage numbers →
+            </a>
+        </div>
+
+        <div class="card p-5 text-center hover:shadow-md transition-shadow">
             <div class="text-4xl mb-2">🔍</div>
             <h3 class="font-semibold text-gray-800">Google Ads</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Capture Google lead form leads and send offline conversions back to Google Ads</p>

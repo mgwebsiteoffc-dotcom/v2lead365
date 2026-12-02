@@ -11,6 +11,16 @@ return [
         // Without it the OAuth dialog lets the user pick a Page but the
         // resulting token carries no Page access, so /me/accounts is empty.
         'login_config_id' => env('META_LOGIN_CONFIG_ID'),
+        // Extra Facebook Login scopes requested by "Connect Facebook Page" so the
+        // same login also links the WhatsApp Business number (WABA) that
+        // click-to-WhatsApp ads, tracked links and inbound chats use. Requires the
+        // WhatsApp product on this Meta app — if Facebook's login dialog then shows
+        // "Invalid Scopes", set META_WHATSAPP_SCOPES to an empty string and connect
+        // the number from Integrations → WhatsApp → Business number instead.
+        'whatsapp_scopes' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('META_WHATSAPP_SCOPES', 'whatsapp_business_management,whatsapp_business_messaging'))
+        ))),
     ],
 
     'google_ads' => [

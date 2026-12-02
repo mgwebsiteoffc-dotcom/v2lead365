@@ -84,7 +84,7 @@
                                 <li class="flex items-start gap-2"><span x-text="readiness.page ? '✓' : '○'" class="font-bold"></span> Facebook Page connected @unless($readiness['page'])<a class="ml-1 font-semibold underline" href="{{ route('meta.index') }}">Connect</a>@endunless</li>
                                 <li class="flex items-start gap-2"><span x-text="readiness.token ? '✓' : '○'" class="font-bold"></span> Ads permission granted @unless($readiness['token'])<a class="ml-1 font-semibold underline" href="{{ route('meta.connect') }}">Reconnect Facebook</a>@endunless</li>
                                 <li class="flex items-start gap-2"><span x-text="readiness.ad_account ? '✓' : '○'" class="font-bold"></span> Usable ad account found</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.whatsapp ? '✓' : '○'" class="font-bold"></span> WhatsApp Business number linked to the Page @unless($readiness['whatsapp'])<a class="ml-1 font-semibold underline" href="{{ route('whatsapp-click-links.index') }}">WhatsApp setup</a>@endunless</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.whatsapp ? '✓' : '○'" class="font-bold"></span> WhatsApp Business number linked to the Page @unless($readiness['whatsapp'])<a class="ml-1 font-semibold underline" href="{{ route('whatsapp-business.index') }}">Connect number</a>@endunless</li>
                             </ul>
                             <p class="mt-2 text-xs text-amber-700">You can build and save the campaign now; publishing unlocks once these are done.</p>
                         </div>
@@ -127,16 +127,28 @@
                         </div>
                         <div class="sm:col-span-2">
                             <span class="mb-1 block text-sm font-medium text-gray-700">WhatsApp number customers will chat with</span>
-                            <div class="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
-                                @if ($whatsappPhone)
+                            @if (count($whatsappNumbers) > 1)
+                                <div class="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
+                                    <x-icon name="whatsapp" class="h-4 w-4 text-emerald-600" />
+                                    <select x-model="form.whatsapp_phone" class="input-field w-auto py-1 text-sm">
+                                        <template x-for="number in whatsappNumbers" :key="number.phone">
+                                            <option :value="number.phone" x-text="number.label + (number.primary ? ' — primary' : '') + (number.status === 'pending' ? ' (pending on Meta)' : '')"></option>
+                                        </template>
+                                    </select>
+                                    <span class="text-xs text-gray-500">from your connected WhatsApp Business numbers — <a href="{{ route('whatsapp-business.index') }}" class="font-semibold text-blue-700 hover:underline">manage</a></span>
+                                </div>
+                            @elseif ($whatsappPhone)
+                                <div class="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
                                     <x-icon name="whatsapp" class="h-4 w-4 text-emerald-600" />
                                     <span class="font-semibold text-gray-800">{{ $whatsappPhone }}</span>
                                     <span class="text-xs text-gray-500">from your connected WhatsApp Business number</span>
-                                @else
-                                    <span class="text-gray-600">No WhatsApp number connected yet — Meta will use the number linked to the Page.</span>
-                                    <a href="{{ route('whatsapp-click-links.index') }}" class="text-xs font-semibold text-blue-700 hover:underline">Connect</a>
-                                @endif
-                            </div>
+                                </div>
+                            @else
+                                <div class="flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm">
+                                    <span class="text-gray-700">No WhatsApp Business number connected yet — connect one before publishing so ads open the right chat.</span>
+                                    <a href="{{ route('whatsapp-business.index') }}" class="text-xs font-semibold text-blue-700 hover:underline">Connect number</a>
+                                </div>
+                            @endif
                         </div>
                         <div class="sm:col-span-2">
                             <span class="mb-1 block text-sm font-medium text-gray-700">After publishing</span>
@@ -552,6 +564,7 @@
                 countryOptions: @json($countryOptions),
                 objectives: @json($objectives),
                 whatsappPhone: @json($whatsappPhone),
+                whatsappNumbers: @json($whatsappNumbers),
                 walletBalance: @json($walletBalance),
                 urls: { copy: @json($aiCopyUrl), image: @json($aiImageUrl), upload: @json($uploadUrl) },
                 csrf: @json($csrf),
@@ -563,6 +576,7 @@
                     ad_account_id: @json($firstUsableAccount['id'] ?? ''),
                     objective: 'OUTCOME_ENGAGEMENT',
                     publish_mode: 'paused',
+                    whatsapp_phone: @json($whatsappPhone),
                     headline: '',
                     primary_text: '',
                     description: '',

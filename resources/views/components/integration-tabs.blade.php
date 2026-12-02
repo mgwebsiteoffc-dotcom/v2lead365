@@ -13,6 +13,7 @@
             'tabs' => [
                 ['route' => 'whatify.index', 'label' => '📲 Whatify'],
                 ['route' => 'aisensy.index', 'label' => '🟢 AiSensy'],
+                ['route' => 'whatsapp-business.index', 'label' => '⭐ Your number (WABA)'],
             ],
         ],
         'meta' => [

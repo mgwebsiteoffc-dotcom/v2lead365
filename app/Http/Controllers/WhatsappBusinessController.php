@@ -1,0 +1,262 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\WhatsappAccount;
+use App\Services\WhatsappBusinessService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+use Illuminate\View\View;
+
+/**
+ * "Business number (WABA)" integration tab: the organisation's own WhatsApp
+ * Business API numbers — found through the Facebook Page login or Meta's
+ * Embedded Signup — registered for the Cloud API and subscribed to webhooks.
+ */
+class WhatsappBusinessController extends Controller
+{
+    public function __construct(protected WhatsappBusinessService $whatsapp) {}
+
+    public function index(): View
+    {
+        $organizationId = $this->organizationId();
+
+        $accounts = $this->whatsapp->accountsForOrganization($organizationId);
+        $primary = $this->whatsapp->primaryAccount($organizationId);
+
+        $integration = $this->whatsapp->getActiveIntegration($organizationId);
+        $token = $integration ? $this->whatsapp->getUserAccessToken($integration) : null;
+        $scopes = $token
+            ? $this->whatsapp->scopeStatus($token)
+            : ['granted' => [], 'missing' => WhatsappBusinessService::REQUIRED_SCOPES, 'has_business_management' => false];
+
+        $embedded = $this->embeddedSignupConfig();
+
+        return view('whatsapp.business.index', [
+            'accounts' => $accounts,
+            'primary' => $primary,
+            'hasPage' => (bool) $integration,
+            'scopes' => $scopes,
+            'requiredScopes' => WhatsappBusinessService::REQUIRED_SCOPES,
+            'whatsappScopesRequested' => config('leadflow.meta.whatsapp_scopes', []) !== [],
+            'embedded' => $embedded,
+            'webhookUrl' => url('/api/webhook/whatsapp'),
+            'webhookVerifyTokenSet' => filled(config('whatify.whatsapp.verify_token')),
+            'connectUrl' => route('meta.connect'),
+            'adsUrl' => Route::has('whatsapp-ads.index') ? route('whatsapp-ads.index') : null,
+            'ctwaUrl' => route('whatsapp-click-links.index'),
+        ]);
+    }
+
+    /**
+     * Find and connect the WhatsApp numbers behind the connected Facebook
+     * Page's login (same permissions the Page connect asked for).
+     */
+    public function sync(): RedirectResponse
+    {
+        $organizationId = $this->organizationId();
+        $integration = $this->whatsapp->getActiveIntegration($organizationId);
+        $token = $integration ? $this->whatsapp->getUserAccessToken($integration) : null;
+
+        if (!$integration || !$token) {
+            return back()->with('error', 'Connect a Facebook Page first — your WhatsApp Business number is found through the same Facebook login.');
+        }
+
+        $summary = $this->whatsapp->syncFromFacebookLogin(request()->user(), $token, [(string) $integration->page_id]);
+
+        $flash = $this->flashForSummary($summary);
+        $type = array_key_first($flash);
+
+        return redirect()->route('whatsapp-business.index')->with($type, $flash[$type]);
+    }
+
+    public function retry(WhatsappAccount $account): RedirectResponse
+    {
+        $this->authorizeAccount($account);
+
+        $account = $this->whatsapp->retrySetup($account);
+
+        $label = $this->label($account);
+
+        return back()->with(
+            $account->status === 'connected' ? 'success' : 'warning',
+            $account->status === 'connected'
+                ? "WhatsApp number {$label} is registered and subscribed to webhooks."
+                : "Meta has not confirmed {$label} yet (" . $this->missingSteps($account) . '). Retry in a minute — this is usually a short delay after the permission grant.'
+        );
+    }
+
+    public function primary(WhatsappAccount $account): RedirectResponse
+    {
+        $this->authorizeAccount($account);
+        $this->whatsapp->setPrimary($account);
+
+        return back()->with('success', $this->label($account) . ' is now the primary number for click-to-WhatsApp ads and tracked links.');
+    }
+
+    public function disconnect(WhatsappAccount $account): RedirectResponse
+    {
+        $this->authorizeAccount($account);
+        $this->whatsapp->disconnect($account);
+
+        return back()->with('success', $this->label($account) . ' disconnected. Meta keeps the number; reconnect any time.');
+    }
+
+    /**
+     * Meta's Embedded Signup dialog (creates or links a WhatsApp Business
+     * number). Fallback when the Page login cannot see the WABA.
+     */
+    public function embeddedSignup(): View|RedirectResponse
+    {
+        $embedded = $this->embeddedSignupConfig();
+
+        if (!$embedded['enabled']) {
+            return back()->with('error', 'WhatsApp Embedded Signup is not configured on this Lead365 installation (WHATIFY_WHATSAPP_APP_ID / CONFIG_ID). Use "Find numbers from Facebook login" instead.');
+        }
+
+        return view('whatsapp.business.embedded-signup', [
+            'appId' => $embedded['app_id'],
+            'configId' => $embedded['config_id'],
+            'sdkVersion' => $embedded['version'],
+            'callbackUrl' => route('whatsapp-business.embedded-signup.callback'),
+            'indexUrl' => route('whatsapp-business.index'),
+        ]);
+    }
+
+    public function embeddedSignupCallback(Request $request): RedirectResponse
+    {
+        $code = trim((string) $request->input('code', ''));
+        $wabaId = trim((string) $request->input('waba_id', ''));
+        $phoneNumberId = trim((string) $request->input('phone_number_id', ''));
+
+        if ($code === '') {
+            return redirect()->route('whatsapp-business.index')->with('error', 'Facebook login was cancelled before the WhatsApp number was chosen.');
+        }
+
+        // The SDK sometimes hands back a token instead of a code.
+        $token = str_starts_with($code, 'EAA') ? $code : $this->whatsapp->exchangeCodeForToken($code);
+
+        if (!$token) {
+            return redirect()->route('whatsapp-business.index')->with('error', 'Could not exchange the Facebook code for a token. Please try the signup again.');
+        }
+
+        $user = $request->user();
+        $number = null;
+
+        if ($wabaId !== '' && $phoneNumberId !== '') {
+            $number = $this->whatsapp->numberDetails($token, $wabaId, $phoneNumberId);
+        }
+
+        if (!$number) {
+            $numbers = $this->whatsapp->discoverNumbers($token);
+            $number = $phoneNumberId !== ''
+                ? collect($numbers)->firstWhere('phone_number_id', $phoneNumberId)
+                : $numbers[0] ?? null;
+
+            if (!$number && $wabaId !== '') {
+                $number = collect($numbers)->firstWhere('waba_id', $wabaId) ?: null;
+            }
+        }
+
+        if (!$number) {
+            return redirect()->route('whatsapp-business.index')->with('error', 'No WhatsApp Business number was found for this Facebook login. Finish creating the number in Meta Business Suite → WhatsApp Manager, then press "Find numbers from Facebook login".');
+        }
+
+        $account = $this->whatsapp->saveNumber($user, $token, $number, [], 3);
+        $label = $this->label($account);
+
+        // First explicitly connected number becomes the one ads and links use.
+        $primary = $this->whatsapp->primaryAccount($this->organizationId());
+        if (!$primary || empty($primary->settings['is_primary'] ?? null)) {
+            $this->whatsapp->setPrimary($account);
+        }
+
+        return redirect()->route('whatsapp-business.index')->with(
+            $account->status === 'connected' ? 'success' : 'warning',
+            $account->status === 'connected'
+                ? "WhatsApp number {$label} connected — registered for the Cloud API and subscribed to webhooks."
+                : "WhatsApp number {$label} added, but Meta has not confirmed " . $this->missingSteps($account) . '. Press "Retry setup" in a minute.'
+        );
+    }
+
+    /* ===================================================================
+     |  Helpers
+     |===================================================================*/
+
+    protected function authorizeAccount(WhatsappAccount $account): void
+    {
+        abort_unless($account->user && (int) $account->user->organization_id === $this->organizationId(), 404);
+    }
+
+    /**
+     * @return array{enabled: bool, app_id: ?string, config_id: ?string, version: string}
+     */
+    protected function embeddedSignupConfig(): array
+    {
+        $appId = config('whatify.whatsapp.app_id') ?: config('leadflow.meta.app_id');
+        $configId = config('whatify.whatsapp.config_id');
+
+        return [
+            'enabled' => filled($appId) && filled($configId),
+            'app_id' => $appId ?: null,
+            'config_id' => $configId ?: null,
+            'version' => (string) (config('whatify.whatsapp.api_version') ?: config('leadflow.meta.api_version', 'v21.0')),
+        ];
+    }
+
+    protected function label(WhatsappAccount $account): string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $account->phone_number) ?? '';
+
+        return strlen($digits) >= 8 ? '+' . $digits : ($account->display_name ?: 'WhatsApp number');
+    }
+
+    protected function missingSteps(WhatsappAccount $account): string
+    {
+        $settings = is_array($account->settings) ? $account->settings : [];
+        $missing = [];
+        if (empty($settings['cloud_api_registered'])) {
+            $missing[] = 'phone registration (needed to send)';
+        }
+        if (empty($settings['webhook_subscribed'])) {
+            $missing[] = 'the webhook subscription (needed to receive)';
+        }
+
+        return $missing ? implode(' and ', $missing) : 'the connection';
+    }
+
+    /**
+     * @param  array{found: int, connected: string[], pending: string[], error: ?string, missing_scopes: string[]}  $summary
+     * @return array<string, string>
+     */
+    protected function flashForSummary(array $summary): array
+    {
+        if ($summary['error']) {
+            $expired = stripos($summary['error'], 'session') !== false || stripos($summary['error'], 'expired') !== false || str_contains($summary['error'], '(#190)');
+
+            return ['error' => 'Could not read your WhatsApp Business numbers from Meta: ' . $summary['error']
+                . ($expired ? ' The stored Facebook login has expired — reconnect your Facebook Page (Meta → Lead Capture) to refresh it.' : '')];
+        }
+
+        if ($summary['found'] === 0) {
+            $missing = $summary['missing_scopes'];
+
+            return [
+                'warning' => $missing
+                    ? 'Your Facebook login did not include the WhatsApp permissions (' . implode(', ', $missing) . '). Press "Reconnect Facebook with WhatsApp permissions" and finish the login, or use Embedded Signup below.'
+                    : 'No WhatsApp Business number is linked to this Facebook account yet. Create one with Embedded Signup below, or link a number to your Page in Meta Business Suite and press "Find numbers" again.',
+            ];
+        }
+
+        $parts = [];
+        if ($summary['connected']) {
+            $parts[] = 'connected ' . implode(', ', $summary['connected']);
+        }
+        if ($summary['pending']) {
+            $parts[] = 'added ' . implode(', ', $summary['pending']) . ' (Meta has not confirmed registration/webhook yet — press "Retry setup" in a minute)';
+        }
+
+        return [$summary['pending'] === [] ? 'success' : 'warning' => 'WhatsApp numbers ' . implode('; ', $parts) . '.'];
+    }
+}

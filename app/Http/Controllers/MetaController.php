@@ -7,6 +7,7 @@ use App\Models\MetaSyncLog;
 use App\Models\Organization;
 use App\Services\MetaLeadProcessor;
 use App\Services\MetaService;
+use App\Services\WhatsappBusinessService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,8 @@ class MetaController extends Controller
 {
     public function __construct(
         protected MetaService $metaService,
-        protected MetaLeadProcessor $leadProcessor
+        protected MetaLeadProcessor $leadProcessor,
+        protected WhatsappBusinessService $whatsappBusiness
     ) {}
 
     /**
@@ -58,7 +60,13 @@ class MetaController extends Controller
         $pagesLimit = $organization->metaPagesLimit();
         $canAddMore = $organization->canConnectMetaPages();
 
-        return view('meta.index', compact('integrations', 'syncLogs', 'pagesLimit', 'canAddMore'));
+        // WhatsApp Business number linked through the same Facebook login (shown next to the Pages).
+        $whatsappPrimary = $this->whatsappBusiness->primaryAccount($orgId);
+        $whatsappCount = $this->whatsappBusiness->accountsForOrganization($orgId)
+            ->filter(fn ($account) => in_array($account->status, ['connected', 'active', 'pending'], true))
+            ->count();
+
+        return view('meta.index', compact('integrations', 'syncLogs', 'pagesLimit', 'canAddMore', 'whatsappPrimary', 'whatsappCount'));
     }
 
     /**
@@ -331,6 +339,26 @@ class MetaController extends Controller
             }
         }
 
+        // Same Facebook login, same moment: link the WhatsApp Business number that
+        // click-to-WhatsApp ads and inbound chats use (never blocks the Page connect).
+        $whatsappNote = ['type' => null, 'text' => null];
+        if (!empty($connectedNames) && $accessToken) {
+            try {
+                $summary = $this->whatsappBusiness->syncFromFacebookLogin(
+                    $request->user(),
+                    $accessToken,
+                    $selectedPages->pluck('id')->map(fn ($id) => (string) $id)->all()
+                );
+                $whatsappNote = $this->describeWhatsappSync($summary);
+            } catch (\Throwable $e) {
+                $this->metaService->log('error', 'savePage: WhatsApp number sync failed', [
+                    'organization_id' => $orgId,
+                    'exception' => get_class($e) . ': ' . $e->getMessage(),
+                ]);
+                $whatsappNote = ['type' => 'warning', 'text' => 'WhatsApp number could not be linked automatically — open Integrations → WhatsApp → Your number (WABA) to connect it.'];
+            }
+        }
+
         if (!empty($connectedNames)) {
             session()->forget(['meta_access_token', 'meta_pages']);
         }
@@ -340,10 +368,17 @@ class MetaController extends Controller
                 ->withErrors(['error' => 'Could not connect the selected Pages. ' . implode(' | ', $failures)]);
         }
 
-        $redirect = redirect()->route('meta.index')
-            ->with('success', '✅ Connected ' . count($connectedNames) . ' Facebook Page(s): ' . implode(', ', $connectedNames) . '.');
+        $success = '✅ Connected ' . count($connectedNames) . ' Facebook Page(s): ' . implode(', ', $connectedNames) . '.';
+        if (($whatsappNote['type'] ?? null) === 'success') {
+            $success .= ' ' . $whatsappNote['text'];
+        }
+
+        $redirect = redirect()->route('meta.index')->with('success', $success);
 
         $warnings = [];
+        if (in_array($whatsappNote['type'] ?? null, ['warning', 'error'], true)) {
+            $warnings[] = $whatsappNote['text'];
+        }
         if (!empty($webhookWarnings)) {
             $warnings[] = '⚠️ Real-time lead sync could not be enabled for: ' . implode('; ', $webhookWarnings)
                 . ' — Manual and scheduled sync still work. Fix the Page permission (enable Two-Factor '
@@ -358,6 +393,35 @@ class MetaController extends Controller
         }
 
         return $redirect;
+    }
+
+    /**
+     * Human summary of the WhatsApp numbers found during the Page connect.
+     *
+     * @param  array{found: int, connected: string[], pending: string[], error: ?string, missing_scopes: string[]}  $summary
+     * @return array{type: ?string, text: ?string}
+     */
+    protected function describeWhatsappSync(array $summary): array
+    {
+        if (!empty($summary['error'])) {
+            return ['type' => 'warning', 'text' => '⚠️ WhatsApp number: could not be read from Meta (' . $summary['error'] . '). Open Integrations → WhatsApp → Your number (WABA) to connect it.'];
+        }
+
+        if ($summary['found'] === 0) {
+            if (!empty($summary['missing_scopes'])) {
+                return ['type' => 'warning', 'text' => '⚠️ WhatsApp number: your Facebook login did not include the WhatsApp permissions (' . implode(', ', $summary['missing_scopes']) . '). Open Integrations → WhatsApp → Your number (WABA) to connect it for click-to-WhatsApp ads and inbound chats.'];
+            }
+
+            return ['type' => 'warning', 'text' => '⚠️ No WhatsApp Business number is linked to this Facebook account yet. Open Integrations → WhatsApp → Your number (WABA) to connect one — it is required for click-to-WhatsApp ads.'];
+        }
+
+        $text = 'WhatsApp number ' . implode(', ', $summary['connected']) . ' linked for click-to-WhatsApp ads and chats.';
+
+        if (!empty($summary['pending'])) {
+            return ['type' => 'warning', 'text' => '⚠️ WhatsApp number ' . implode(', ', $summary['pending']) . ' added, but Meta has not confirmed registration/webhook yet — open Integrations → WhatsApp → Your number (WABA) and press "Retry setup" in a minute.'];
+        }
+
+        return ['type' => 'success', 'text' => $text];
     }
 
     /**

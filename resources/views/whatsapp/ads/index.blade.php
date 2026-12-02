@@ -18,7 +18,7 @@
             ['ok' => $readiness['page'], 'title' => 'Facebook Page connected', 'detail' => $readiness['page'] ? 'Pages from Integrations → Meta are available.' : 'Connect the Page that owns the WhatsApp number.', 'url' => route('meta.index'), 'cta' => 'Connect'],
             ['ok' => $readiness['token'], 'title' => 'Ads permission granted', 'detail' => $readiness['token'] ? 'The Page token can create ads.' : 'Reconnect Facebook and allow ads_management + pages_manage_ads.', 'url' => route('meta.connect'), 'cta' => 'Reconnect'],
             ['ok' => $readiness['ad_account'], 'title' => 'Ad account available', 'detail' => $readiness['ad_account'] ? collect($readiness['accounts'])->where('usable', true)->pluck('name')->implode(', ') : 'No usable ad account found for this Facebook user. Create one in Business Manager or ask for access.', 'url' => route('meta.index'), 'cta' => 'Check'],
-            ['ok' => $readiness['whatsapp'], 'title' => 'WhatsApp number linked to the Page', 'detail' => $readiness['whatsapp'] ? ('Chats open on ' . ($readiness['whatsapp_phone'] ?: 'your WhatsApp Business number') . '.') : 'Connect your WhatsApp Business number and link it to the Page in Meta Business Manager.', 'url' => route('whatsapp-click-links.index'), 'cta' => 'WhatsApp'],
+            ['ok' => $readiness['whatsapp'], 'title' => 'WhatsApp number linked to the Page', 'detail' => $readiness['whatsapp'] ? ('Chats open on ' . ($readiness['whatsapp_phone'] ?: 'your WhatsApp Business number') . '.') : 'Connect your WhatsApp Business number (Integrations → WhatsApp → Your number) and link it to the Page in Meta Business Manager.', 'url' => route('whatsapp-business.index'), 'cta' => 'Connect number'],
         ];
     @endphp
 

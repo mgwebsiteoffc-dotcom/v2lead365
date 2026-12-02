@@ -153,7 +153,7 @@ class MetaService
             'client_id' => $this->appId,
             'redirect_uri' => $redirectUri,
             'state' => $state,
-            'scope' => implode(',', [
+            'scope' => implode(',', array_merge([
                 'pages_show_list',
                 'pages_read_engagement',
                 'leads_retrieval',
@@ -163,7 +163,7 @@ class MetaService
                 // Needed to enumerate Pages owned by a Business Portfolio
                 // (New Pages Experience) when /me/accounts is empty.
                 'business_management',
-            ]),
+            ], array_values(array_filter((array) config('leadflow.meta.whatsapp_scopes', []))))),
             'response_type' => 'code',
             // Ask Facebook to echo the granted/declined scopes back on the callback.
             'return_scopes' => 'true',

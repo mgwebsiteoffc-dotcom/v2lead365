@@ -57,7 +57,7 @@
 
             if ($canManage) {
                 $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'Wallet'];
-                $bottomItems[] = ['route' => 'api-tokens.index', 'icon' => 'plug', 'label' => 'Integrations', 'also' => ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*']];
+                $bottomItems[] = ['route' => 'api-tokens.index', 'icon' => 'plug', 'label' => 'Integrations', 'also' => ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*', 'whatsapp-business.*']];
             }
         @endphp
 

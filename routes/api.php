@@ -120,3 +120,19 @@ Route::prefix('v1/pabbly')->middleware('api.token')->group(function () {
         ], 201);
     });
 });
+
+/*
+|--------------------------------------------------------------------------
+| Meta WhatsApp Business webhook (inbound messages + delivery statuses)
+|--------------------------------------------------------------------------
+| Callback URL to configure once on the Meta app (WhatsApp → Configuration):
+|   {APP_URL}/api/webhook/whatsapp
+| GET  = Meta's verification handshake (hub.mode / hub.verify_token / hub.challenge)
+| POST = messages, statuses and template updates; the controller validates the
+|        X-Hub-Signature-256 header against the app secret before processing.
+| Each WABA is subscribed to this app automatically when a number is connected
+| (Integrations → WhatsApp → Your number).
+*/
+
+Route::get('/webhook/whatsapp', [\App\Http\Controllers\Webhook\WhatsappWebhookController::class, 'verify']);
+Route::post('/webhook/whatsapp', [\App\Http\Controllers\Webhook\WhatsappWebhookController::class, 'handle']);

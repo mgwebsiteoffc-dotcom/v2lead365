@@ -46,6 +46,43 @@
                 </div>
             </div>
 
+            {{-- WhatsApp Business number linked through the same Facebook login --}}
+            @php
+                $waDigits = preg_replace('/\D+/', '', (string) ($whatsappPrimary?->phone_number ?? '')) ?? '';
+                $waLabel = strlen($waDigits) >= 8 ? '+' . $waDigits : ($whatsappPrimary?->display_name ?: '');
+                $waConnected = $whatsappPrimary && in_array($whatsappPrimary->status, ['connected', 'active'], true);
+            @endphp
+            @if (Route::has('whatsapp-business.index'))
+            <div class="card p-5 mb-6 {{ $waConnected ? 'border-emerald-200' : 'border-amber-200' }}">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl {{ $waConnected ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600' }}">
+                            <x-icon name="whatsapp" class="h-5 w-5" />
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">WhatsApp Business number</p>
+                            @if ($waConnected)
+                                <p class="text-xs text-gray-500 mt-0.5">
+                                    <span class="font-medium text-emerald-700">{{ $waLabel }}</span> linked — click-to-WhatsApp ads, tracked links and inbound chats use this number.
+                                    @if ($whatsappCount > 1) · {{ $whatsappCount }} numbers connected @endif
+                                </p>
+                            @elseif ($whatsappPrimary)
+                                <p class="text-xs text-gray-500 mt-0.5">{{ $waLabel ?: 'A number' }} found, but Meta has not confirmed registration / webhook yet. Press “Retry setup”.</p>
+                            @else
+                                <p class="text-xs text-gray-500 mt-0.5">Not linked yet. Connecting a Page normally links it automatically; if Facebook did not ask for WhatsApp permissions, connect it here.</p>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        @if (! $waConnected)
+                            <a href="{{ route('meta.connect') }}" class="btn-secondary btn-sm" title="Re-authorise Facebook — the login now also asks for the WhatsApp permissions">Reconnect with WhatsApp permissions</a>
+                        @endif
+                        <a href="{{ route('whatsapp-business.index') }}" class="{{ $waConnected ? 'btn-secondary' : 'btn-primary' }} btn-sm">{{ $waConnected ? 'Manage number' : 'Connect WhatsApp number' }}</a>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             @foreach($integrations as $integration)
                 @php $leadForms = $integration->available_forms ?? []; @endphp
 
@@ -361,6 +398,7 @@
                 <h3 class="text-lg font-bold text-gray-800 mb-2">Connect Your Facebook Page</h3>
                 <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
                     Auto-sync leads from your Facebook and Instagram Lead Ads. Select specific forms and import historical leads.
+                    The same Facebook login also links your WhatsApp Business number (WABA) for click-to-WhatsApp ads and chats.
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8 max-w-lg mx-auto text-left">
@@ -370,6 +408,7 @@
                         ['✅', 'Real-time webhook sync'],
                         ['✅', 'Automatic deduplication'],
                         ['✅', 'Campaign & ad tracking'],
+                        ['✅', 'Links your WhatsApp Business number too'],
                         ['✅', '2-minute setup'],
                     ] as $benefit)
                         <div class="flex items-center gap-2 text-sm text-gray-600">

@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\MetaAdCampaign;
 use App\Models\MetaIntegration;
 use App\Models\Organization;
-use App\Models\WhatsappAccount;
 use App\Services\AiCreativeService;
 use App\Services\MetaAdsService;
 use App\Services\WalletService;
+use App\Services\WhatsappBusinessService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -38,7 +38,8 @@ class WhatsappAdCampaignController extends Controller
     public function __construct(
         protected MetaAdsService $ads,
         protected AiCreativeService $ai,
-        protected WalletService $wallet
+        protected WalletService $wallet,
+        protected WhatsappBusinessService $whatsapp
     ) {}
 
     /* ===================================================================
@@ -159,6 +160,24 @@ class WhatsappAdCampaignController extends Controller
 
         $readiness = $this->ads->readiness($organizationId, $this->whatsappPhone($organizationId));
 
+        // Numbers the campaign can send customers to (the primary one is pre-selected).
+        $whatsappNumbers = $this->whatsapp->accountsForOrganization($organizationId)
+            ->filter(fn ($account) => in_array($account->status, ['connected', 'active', 'pending'], true))
+            ->map(function ($account) {
+                $digits = preg_replace('/\D+/', '', (string) ($account->phone_number ?: '')) ?? '';
+                $phone = strlen($digits) >= 8 ? '+' . $digits : null;
+
+                return [
+                    'phone' => $phone,
+                    'label' => trim(($account->display_name ?: '') . ($phone ? ' (' . $phone . ')' : '')) ?: $phone,
+                    'primary' => !empty($account->settings['is_primary'] ?? null),
+                    'status' => $account->status,
+                ];
+            })
+            ->filter(fn ($number) => $number['phone'] !== null)
+            ->values()
+            ->all();
+
         return view('whatsapp.ads.create', [
             'pages' => $pages,
             'accountsByPage' => $accountsByPage,
@@ -176,6 +195,7 @@ class WhatsappAdCampaignController extends Controller
             'aiImageUrl' => route('whatsapp-ads.ai.image'),
             'uploadUrl' => route('whatsapp-ads.upload'),
             'whatsappPhone' => $readiness['whatsapp_phone'],
+            'whatsappNumbers' => $whatsappNumbers,
             'csrf' => csrf_token(),
         ]);
     }
@@ -186,6 +206,7 @@ class WhatsappAdCampaignController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:191'],
+            'whatsapp_phone' => ['nullable', 'string', 'max:24'],
             'meta_integration_id' => ['required', 'integer'],
             'ad_account_id' => ['required', 'string', 'max:40'],
             'objective' => ['required', Rule::in(array_keys(MetaAdCampaign::OBJECTIVES))],
@@ -250,7 +271,7 @@ class WhatsappAdCampaignController extends Controller
             'page_name' => (string) ($integration->page_name ?: ''),
             'ad_account_id' => (string) ($account['id'] ?? $data['ad_account_id']),
             'ad_account_name' => (string) ($account['name'] ?? ''),
-            'whatsapp_phone' => $this->whatsappPhone($organizationId),
+            'whatsapp_phone' => $this->normalizePhone($data['whatsapp_phone'] ?? null) ?: $this->whatsappPhone($organizationId),
             'name' => trim($data['name']),
             'objective' => $data['objective'],
             'publish_mode' => $data['publish_mode'],
@@ -386,17 +407,13 @@ class WhatsappAdCampaignController extends Controller
 
     protected function whatsappPhone(int $organizationId): ?string
     {
-        $account = WhatsappAccount::query()
-            ->whereHas('user', fn ($query) => $query->where('organization_id', $organizationId))
-            ->where(fn ($query) => $query->whereIn('status', ['connected', 'active'])->orWhereNotNull('connected_at'))
-            ->latest('connected_at')
-            ->first();
+        return $this->whatsapp->primaryPhone($organizationId);
+    }
 
-        if (!$account) {
-            return null;
-        }
-
-        $digits = preg_replace('/\D+/', '', (string) ($account->phone_number ?: $account->display_name));
+    /** "+919876543210" from any user input; null when nothing usable was given. */
+    protected function normalizePhone(?string $phone): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $phone) ?? '';
 
         return strlen($digits) >= 8 ? '+' . $digits : null;
     }

@@ -17,6 +17,7 @@ use App\Http\Controllers\WidgetController;
 use App\Http\Controllers\WhatsappClickLinkController;
 use App\Http\Controllers\UtmTrackerController;
 use App\Http\Controllers\WhatsappAdCampaignController;
+use App\Http\Controllers\WhatsappBusinessController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
@@ -253,6 +254,18 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/whatsapp/ads/{campaign}/sync', [WhatsappAdCampaignController::class, 'sync'])->name('whatsapp-ads.sync');
         Route::post('/whatsapp/ads/{campaign}/status', [WhatsappAdCampaignController::class, 'setStatus'])->name('whatsapp-ads.status');
         Route::delete('/whatsapp/ads/{campaign}', [WhatsappAdCampaignController::class, 'destroy'])->name('whatsapp-ads.destroy');
+    });
+
+    // WhatsApp Business number (WABA): the organisation's own Cloud API number, found via the
+    // Facebook Page login or Meta Embedded Signup; registered + subscribed to webhooks
+    Route::middleware('role:admin,manager')->group(function () {
+        Route::get('/whatsapp/business', [WhatsappBusinessController::class, 'index'])->name('whatsapp-business.index');
+        Route::post('/whatsapp/business/sync', [WhatsappBusinessController::class, 'sync'])->name('whatsapp-business.sync');
+        Route::get('/whatsapp/business/embedded-signup', [WhatsappBusinessController::class, 'embeddedSignup'])->name('whatsapp-business.embedded-signup');
+        Route::post('/whatsapp/business/embedded-signup/callback', [WhatsappBusinessController::class, 'embeddedSignupCallback'])->name('whatsapp-business.embedded-signup.callback');
+        Route::post('/whatsapp/business/{account}/retry', [WhatsappBusinessController::class, 'retry'])->name('whatsapp-business.retry');
+        Route::post('/whatsapp/business/{account}/primary', [WhatsappBusinessController::class, 'primary'])->name('whatsapp-business.primary');
+        Route::post('/whatsapp/business/{account}/disconnect', [WhatsappBusinessController::class, 'disconnect'])->name('whatsapp-business.disconnect');
     });
 
     // Follow-ups
