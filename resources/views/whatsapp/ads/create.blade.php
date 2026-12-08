@@ -464,7 +464,7 @@
                                     <label for="primary_text" class="block text-sm font-medium text-gray-700">Primary text <span class="text-red-500">*</span></label>
                                     <span class="text-xs" :class="form.primary_text.length > 125 ? 'text-amber-600' : 'text-gray-400'" x-text="form.primary_text.length + ' / 125 recommended'"></span>
                                 </div>
-                                <textarea id="primary_text" rows="3" name="primary_text" x-model="form.primary_text" maxlength="500" class="input-field" placeholder="One clear benefit, one soft call to action. e.g. Hand-packed Diwali boxes with dry fruits and kaju katli. Message us on WhatsApp to pre-order — free delivery in Jaipur." required></textarea>
+                                <textarea id="primary_text" rows="3" name="primary_text" x-model="form.primary_text" maxlength="2200" class="input-field" placeholder="One clear benefit, one soft call to action. e.g. Hand-packed Diwali boxes with dry fruits and kaju katli. Message us on WhatsApp to pre-order — free delivery in Jaipur." required></textarea>
                             </div>
                             <div x-show="form.format !== 'carousel'">
                                 <label for="description" class="mb-1 block text-sm font-medium text-gray-700">Description <span class="text-xs font-normal text-gray-400">optional</span></label>
@@ -480,6 +480,51 @@
                                 <input id="greeting" type="text" name="greeting" x-model="form.greeting" maxlength="200" class="input-field" placeholder="Hi! Thanks for messaging Sharma Sweets. How can we help?">
                             </div>
                         </div>
+
+                        {{-- Welcome screen: pre-filled message · quick replies (ice breakers) · call button --}}
+                        <div class="mt-5 rounded-xl border border-gray-200 bg-gray-50/60 p-4">
+                            <div class="mb-3">
+                                <p class="text-sm font-semibold text-gray-800">What the customer can do on the welcome screen</p>
+                                <p class="text-xs text-gray-500">Pick one — the pre-filled message above, tappable quick replies, or a Call button.</p>
+                            </div>
+                            <div class="grid gap-2 sm:grid-cols-3">
+                                <label class="cursor-pointer rounded-xl border p-3 transition-colors" :class="welcomeMode === 'prefill' ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-200' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <input type="radio" name="welcome_mode" value="prefill" x-model="welcomeMode" class="sr-only">
+                                    <span class="block text-sm font-semibold text-gray-800">Pre-filled message</span>
+                                    <span class="block text-xs text-gray-500">The customer presses send on the message you wrote above.</span>
+                                </label>
+                                <label class="cursor-pointer rounded-xl border p-3 transition-colors" :class="welcomeMode === 'icebreakers' ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-200' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <input type="radio" name="welcome_mode" value="icebreakers" x-model="welcomeMode" class="sr-only">
+                                    <span class="block text-sm font-semibold text-gray-800">Quick replies</span>
+                                    <span class="block text-xs text-gray-500">Up to 3 tappable options — e.g. "Share price list". No typing needed.</span>
+                                </label>
+                                <label class="cursor-pointer rounded-xl border p-3 transition-colors" :class="welcomeMode === 'call' ? 'border-blue-500 bg-blue-50 ring-1 ring-blue-200' : 'border-gray-200 bg-white hover:border-blue-200'">
+                                    <input type="radio" name="welcome_mode" value="call" x-model="welcomeMode" class="sr-only">
+                                    <span class="block text-sm font-semibold text-gray-800">Call button</span>
+                                    <span class="block text-xs text-gray-500">Adds a Call button next to the greeting (Engagement objective only).</span>
+                                </label>
+                            </div>
+                            <div x-show="welcomeMode === 'icebreakers'" class="mt-3 grid gap-2 sm:grid-cols-3">
+                                <template x-for="(title, index) in form.icebreakers" :key="'icebreaker-' + index">
+                                    <input type="text" :name="'icebreakers[' + index + ']'" x-model="form.icebreakers[index]" maxlength="60" class="input-field bg-white py-2 text-sm" :placeholder="['e.g. Share price list', 'e.g. Book a visit', 'e.g. Talk to sales'][index]">
+                                </template>
+                                <p class="text-xs text-gray-500 sm:col-span-3">Keep each option under 40 characters. Leave the third empty if you only need two.</p>
+                            </div>
+                            <div x-show="welcomeMode === 'call'" class="mt-3">
+                                <template x-if="welcomeMode === 'call'"><input type="hidden" name="call_prompt" value="1"></template>
+                                <input type="text" name="call_prompt_message" x-model="form.call_prompt_message" maxlength="160" class="input-field bg-white py-2 text-sm" placeholder="Call prompt text · e.g. Prefer to talk? Call us now and we will help you right away.">
+                                <p class="mt-1 text-xs text-gray-500">Shown above the Call button. Customers call the WhatsApp Business number of this campaign.</p>
+                            </div>
+                        </div>
+
+                        {{-- Advantage+ creative (optional) --}}
+                        <label class="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 p-3">
+                            <input type="checkbox" name="enhancements" value="1" x-model="form.enhancements" class="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span>
+                                <span class="block text-sm font-medium text-gray-800">Advantage+ creative enhancements <span class="text-xs font-normal text-gray-400">optional</span></span>
+                                <span class="block text-xs text-gray-500">Meta may adjust brightness, contrast and text placement automatically to improve results. Off = the ad looks exactly as you designed it.</span>
+                            </span>
+                        </label>
                     </div>
                 </section>
 
@@ -487,9 +532,28 @@
                 <section x-show="step === 3" class="card space-y-5 p-6">
                     <div>
                         <h3 class="text-base font-semibold text-gray-900">3 · Audience</h3>
-                        <p class="text-xs text-gray-500">Keep it broad enough for Meta to find people who message — narrow audiences raise your cost per conversation.</p>
+                        <p class="text-xs text-gray-500">Keep it broad enough for Meta to find people who message — narrow audiences raise your cost per conversation. Meta optimises for <strong class="font-medium text-gray-600">conversations</strong>.</p>
                     </div>
-                    <div>
+
+                    {{-- Saved audiences: reuse a set of locations / interests / demographics --}}
+                    <div class="flex flex-wrap items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Saved audiences</span>
+                        <select x-model="selectedAudience" @change="loadAudience()" class="w-auto rounded-lg border-gray-300 bg-white py-1 pl-2 pr-8 text-xs font-medium text-gray-700 focus:border-blue-500 focus:ring-blue-500">
+                            <option value="">— Load an audience —</option>
+                            <template x-for="aud in savedAudiences" :key="aud.key">
+                                <option :value="aud.key" x-text="aud.name"></option>
+                            </template>
+                        </select>
+                        <button type="button" x-show="selectedAudience" @click="deleteAudience()" class="text-xs font-medium text-red-600 hover:text-red-700">Delete</button>
+                        <span class="hidden h-4 w-px bg-gray-200 sm:block"></span>
+                        <input type="text" x-model="audienceName" maxlength="60" placeholder="Name this audience" class="w-44 rounded-lg border-gray-300 bg-white py-1 px-2 text-xs focus:border-blue-500 focus:ring-blue-500">
+                        <button type="button" @click="saveAudience()" :disabled="audienceSaving" class="inline-flex items-center gap-1 rounded-lg bg-gray-800 px-2.5 py-1 text-xs font-semibold text-white hover:bg-gray-700 disabled:opacity-50">
+                            <x-icon name="star" class="h-3 w-3" /> <span x-text="audienceSaving ? 'Saving…' : 'Save current audience'"></span>
+                        </button>
+                        <p x-show="audienceMessage" x-text="audienceMessage" class="basis-full text-xs sm:basis-auto" :class="audienceError ? 'text-red-600' : 'text-emerald-600'"></p>
+                    </div>
+
+                    <div class="relative">
                         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                             <span class="text-sm font-medium text-gray-700">Locations</span>
                             <input type="search" x-model="countrySearch" placeholder="Search country…" class="input-field w-48 py-1 text-xs">
@@ -507,6 +571,36 @@
                             <input type="hidden" name="countries[]" :value="code">
                         </template>
                         <p class="mt-2 text-xs text-gray-500"><span x-text="form.countries.length"></span> selected. Meta shows the ad only in these countries.</p>
+
+                        {{-- Detailed locations: cities / states / pin codes from Meta's search --}}
+                        <div class="mt-4 border-t border-gray-100 pt-4">
+                            <span class="text-sm font-medium text-gray-700">Cities, states or pin codes <span class="text-xs font-normal text-gray-400">optional · narrows the countries above</span></span>
+                            <div class="relative mt-2">
+                                <input type="search" x-model="locationQuery" @input.debounce.400ms="searchTargeting('location')" @keydown.enter.prevent
+                                       class="input-field py-2 text-sm" placeholder="Start typing a city, state or pin code…">
+                                <span x-show="locationLoading" class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
+                            </div>
+                            <div x-show="locationResults.length" class="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                                <template x-for="result in locationResults" :key="result.value">
+                                    <button type="button" @click="addPlace(result)" class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-gray-50">
+                                        <span class="truncate font-medium text-gray-800" x-text="result.label"></span>
+                                        <span class="flex-shrink-0 text-xs text-gray-400" x-text="result.hint"></span>
+                                    </button>
+                                </template>
+                            </div>
+                            <p x-show="locationError" x-text="locationError" class="mt-1 text-xs text-amber-700"></p>
+                            <div class="mt-2 flex flex-wrap gap-1.5">
+                                <template x-for="place in form.places" :key="place.type + '-' + place.key">
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-100">
+                                        <span x-text="place.name"></span>
+                                        <button type="button" @click="removePlace(place)" class="text-blue-400 hover:text-blue-700" aria-label="Remove"><x-icon name="x" class="h-3 w-3" /></button>
+                                    </span>
+                                </template>
+                            </div>
+                            <input type="hidden" name="cities" x-bind:value="placesJson('city')">
+                            <input type="hidden" name="regions" x-bind:value="placesJson('region')">
+                            <input type="hidden" name="zips" x-bind:value="placesJson('zip')">
+                        </div>
                     </div>
                     <div class="grid gap-4 sm:grid-cols-3">
                         <div>
@@ -530,6 +624,75 @@
                             </div>
                             <template x-if="form.gender !== 'all'"><input type="hidden" name="genders[]" :value="form.gender"></template>
                         </div>
+                    </div>
+
+                    {{-- Interests (detailed targeting) --}}
+                    <div class="relative">
+                        <span class="mb-1 block text-sm font-medium text-gray-700">Interests <span class="text-xs font-normal text-gray-400">optional · detailed targeting from Meta</span></span>
+                        <div class="relative">
+                            <input type="search" x-model="interestQuery" @input.debounce.400ms="searchTargeting('interest')" @keydown.enter.prevent
+                                   class="input-field py-2 text-sm" placeholder="Search interests · e.g. online shopping, real estate, travel">
+                            <span x-show="interestLoading" class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
+                        </div>
+                        <div x-show="interestResults.length" class="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                            <template x-for="result in interestResults" :key="result.value">
+                                <button type="button" @click="addInterest(result)" class="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-gray-50">
+                                    <span class="truncate font-medium text-gray-800" x-text="result.label"></span>
+                                    <span class="flex-shrink-0 text-xs text-gray-400" x-text="result.hint"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <p x-show="interestError" x-text="interestError" class="mt-1 text-xs text-amber-700"></p>
+                        <div class="mt-2 flex min-h-[26px] flex-wrap gap-1.5">
+                            <template x-for="interest in form.interests" :key="interest.id">
+                                <span class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-violet-700 ring-1 ring-inset ring-violet-100">
+                                    <span x-text="interest.name"></span>
+                                    <button type="button" @click="removeInterest(interest)" class="text-violet-400 hover:text-violet-700" aria-label="Remove"><x-icon name="x" class="h-3 w-3" /></button>
+                                </span>
+                            </template>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">People with any of these interests (OR). Leave empty to target everyone in the locations.</p>
+                        <input type="hidden" name="interests" x-bind:value="JSON.stringify(form.interests)">
+                    </div>
+
+                    {{-- Platforms & placements --}}
+                    <div>
+                        <span class="mb-1 block text-sm font-medium text-gray-700">Platforms</span>
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="platform in [['facebook', 'Facebook'], ['instagram', 'Instagram']]" :key="platform[0]">
+                                <button type="button" @click="togglePlatform(platform[0])"
+                                        class="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+                                        :class="form.platforms.includes(platform[0]) ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'"
+                                        x-text="platform[1] + (form.platforms.includes(platform[0]) ? ' ✓' : '')"></button>
+                            </template>
+                        </div>
+                        <template x-for="platform in form.platforms" :key="'p-' + platform"><input type="hidden" name="platforms[]" :value="platform"></template>
+                        <p class="mt-1 text-xs text-gray-500">Facebook is the default. Instagram needs an Instagram account linked to your Facebook Page.</p>
+
+                        <div class="mt-4 flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-medium text-gray-700">Placements</span>
+                            <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5" role="group" aria-label="Placements">
+                                <button type="button" @click="form.placements_mode = 'auto'" class="rounded-md px-3 py-1 text-xs font-semibold" :class="form.placements_mode === 'auto' ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'">Automatic</button>
+                                <button type="button" @click="form.placements_mode = 'manual'" class="rounded-md px-3 py-1 text-xs font-semibold" :class="form.placements_mode === 'manual' ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700'">Choose manually</button>
+                            </div>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500" x-text="form.placements_mode === 'auto' ? 'Meta places the ad where it performs best (Advantage+ placements) on the platforms above.' : 'Pick where the ad may appear. Feed and Stories usually give WhatsApp ads the most conversations.'"></p>
+                        <div x-show="form.placements_mode === 'manual'" class="mt-3 grid gap-2 sm:grid-cols-2">
+                            <template x-for="position in facebookPositions" :key="'fb-' + position.key">
+                                <label class="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-700" x-show="form.platforms.includes('facebook')">
+                                    <input type="checkbox" :value="position.key" x-model="form.placements" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span x-text="position.label"></span>
+                                </label>
+                            </template>
+                            <template x-for="position in instagramPositions" :key="'ig-' + position.key">
+                                <label class="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-700" x-show="form.platforms.includes('instagram')">
+                                    <input type="checkbox" :value="position.key" x-model="form.placements" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span x-text="position.label"></span>
+                                </label>
+                            </template>
+                        </div>
+                        <input type="hidden" name="placements_mode" x-bind:value="form.placements_mode">
+                        <template x-for="placement in form.placements" :key="'pl-' + placement"><input type="hidden" name="placements[]" :value="placement"></template>
                     </div>
                 </section>
 
@@ -604,7 +767,12 @@
                         <div><dt class="text-xs font-medium text-gray-400">Ad account</dt><dd class="font-medium text-gray-800" x-text="accountName || '—'"></dd></div>
                         <div><dt class="text-xs font-medium text-gray-400">Campaign name</dt><dd class="font-medium text-gray-800" x-text="form.name || '—'"></dd></div>
                         <div><dt class="text-xs font-medium text-gray-400">Objective · after publishing</dt><dd class="font-medium text-gray-800" x-text="objectiveLabel + ' · ' + (form.publish_mode === 'active' ? 'live' : 'paused')"></dd></div>
-                        <div><dt class="text-xs font-medium text-gray-400">Audience</dt><dd class="font-medium text-gray-800" x-text="audienceSummary"></dd></div>
+                        <div class="sm:col-span-2">
+                            <dt class="text-xs font-medium text-gray-400">Audience</dt>
+                            <dd class="font-medium text-gray-800" x-text="audienceSummary"></dd>
+                            <dd class="mt-0.5 text-xs text-gray-500" x-text="audienceExtras"></dd>
+                        </div>
+                        <div><dt class="text-xs font-medium text-gray-400">WhatsApp welcome screen</dt><dd class="font-medium text-gray-800" x-text="welcomeSummary"></dd></div>
                         <div><dt class="text-xs font-medium text-gray-400">Budget</dt><dd class="font-medium text-gray-800" x-text="budgetSummary"></dd></div>
                         <div class="sm:col-span-2"><dt class="text-xs font-medium text-gray-400">Ad</dt>
                             <dd class="mt-1 grid gap-3 rounded-xl border border-gray-200 p-3 sm:grid-cols-[96px_minmax(0,1fr)]">
@@ -731,7 +899,13 @@
                 whatsappPhone: @json($whatsappPhone),
                 whatsappNumbers: @json($whatsappNumbers),
                 walletBalance: @json($walletBalance),
-                urls: { copy: @json($aiCopyUrl), image: @json($aiImageUrl), upload: @json($uploadUrl) },
+                savedAudiences: @json($savedAudiences),
+                facebookPositions: @json(collect($facebookPositions)->map(fn (string $label, string $key) => ['key' => $key, 'label' => $label])->values()->all()),
+                instagramPositions: @json(collect($instagramPositions)->map(fn (string $label, string $key) => ['key' => $key, 'label' => $label])->values()->all()),
+                urls: {
+                    copy: @json($aiCopyUrl), image: @json($aiImageUrl), upload: @json($uploadUrl),
+                    targetingSearch: @json($targetingSearchUrl), audienceStore: @json($audienceStoreUrl), audienceDestroy: @json($audienceDestroyUrl),
+                },
                 csrf: @json($csrf),
                 ages: Array.from({ length: 53 }, (_, i) => i + 13),
 
@@ -761,7 +935,17 @@
                     videoName: '',
                     cards: [emptyCard(), emptyCard()],
                     ai_prompt: '',
+                    // Welcome screen extras
+                    icebreakers: ['', '', ''],
+                    call_prompt_message: '',
+                    enhancements: false,
+                    // Audience extras
                     countries: ['IN'],
+                    places: [],            // [{key, name, type: city|region|zip}] from Meta's location search
+                    interests: [],         // [{id, name}] from Meta's interest search
+                    platforms: ['facebook'],   // Instagram is opt-in: the Page must have an Instagram account linked
+                    placements_mode: 'auto',
+                    placements: [],
                     age_min: 18,
                     age_max: 65,
                     gender: 'all',
@@ -781,6 +965,20 @@
                 submitting: false,
                 error: '',
                 countrySearch: '',
+                welcomeMode: 'prefill',
+                selectedAudience: '',
+                audienceName: '',
+                audienceSaving: false,
+                audienceMessage: '',
+                audienceError: false,
+                locationQuery: '',
+                locationResults: [],
+                locationLoading: false,
+                locationError: '',
+                interestQuery: '',
+                interestResults: [],
+                interestLoading: false,
+                interestError: '',
 
                 get accounts() { return this.accountsByPage[this.form.meta_integration_id] || []; },
                 get account() { return this.accounts.find(a => a.id === this.form.ad_account_id) || null; },
@@ -815,6 +1013,23 @@
                     const max = this.form.age_max >= 65 ? '65+' : String(this.form.age_max);
                     const gender = this.form.gender === 'all' ? 'All genders' : (this.form.gender === '1' ? 'Men' : 'Women');
                     return names.join(', ') + ' · ' + this.form.age_min + '–' + max + ' · ' + gender;
+                },
+                get audienceExtras() {
+                    const f = this.form;
+                    const parts = [];
+                    if (f.places.length) parts.push(f.places.map(p => p.name).join(', '));
+                    if (f.interests.length) parts.push('Interests: ' + f.interests.map(i => i.name).join(', '));
+                    parts.push('Platforms: ' + f.platforms.map(p => p === 'facebook' ? 'Facebook' : 'Instagram').join(' + '));
+                    if (f.placements_mode === 'manual') parts.push('Placements: ' + (f.placements.length ? f.placements.map(k => (this.facebookPositions.find(p => p.key === k) || this.instagramPositions.find(p => p.key === k) || {}).label || k).join(', ') : 'automatic'));
+                    return parts.join(' · ');
+                },
+                get welcomeSummary() {
+                    if (this.welcomeMode === 'call') return 'Call button' + (this.form.call_prompt_message ? ' · "' + this.form.call_prompt_message + '"' : '');
+                    if (this.welcomeMode === 'icebreakers') {
+                        const titles = this.form.icebreakers.filter(t => t.trim());
+                        return titles.length ? 'Quick replies: ' + titles.join(' | ') : 'Quick replies (add at least one)';
+                    }
+                    return this.form.welcome_message ? 'Pre-filled message' : 'Meta default greeting';
                 },
                 get budgetSummary() {
                     const amount = this.currencySymbol + (Number(this.form.budget_amount) || 0).toLocaleString('en-IN');
@@ -852,6 +1067,108 @@
                 onPageChange() {
                     const usable = this.accounts.filter(a => a.usable);
                     this.form.ad_account_id = usable.length ? usable[0].id : (this.accounts[0]?.id || '');
+                },
+                syncWelcomeMode() {
+                    // Only the chosen welcome-screen option is submitted
+                    if (this.welcomeMode !== 'icebreakers') this.form.icebreakers = ['', '', ''];
+                    if (this.welcomeMode !== 'call') this.form.call_prompt_message = '';
+                },
+                placesJson(type) {
+                    return JSON.stringify(this.form.places.filter(p => p.type === type).map(p => ({ key: p.key, name: p.name })));
+                },
+                togglePlatform(platform) {
+                    const i = this.form.platforms.indexOf(platform);
+                    if (i === -1) this.form.platforms.push(platform);
+                    else if (this.form.platforms.length > 1) this.form.platforms.splice(i, 1);
+                },
+                async searchTargeting(kind) {
+                    const query = (kind === 'location' ? this.locationQuery : this.interestQuery).trim();
+                    if (query.length < 2) { this[kind === 'location' ? 'locationResults' : 'interestResults'] = []; return; }
+                    this[kind + 'Loading'] = true;
+                    this[kind + 'Error'] = '';
+                    try {
+                        const response = await fetch(this.urls.targetingSearch + '?type=' + kind + '&q=' + encodeURIComponent(query), { headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
+                        const json = await response.json().catch(() => ({}));
+                        if (!response.ok) throw new Error(json.message || 'Search failed (' + response.status + ')');
+                        this[kind + 'Results'] = kind === 'location' ? (json.items || []).filter(item => item.type !== 'country') : (json.items || []);
+                    } catch (error) {
+                        this[kind + 'Results'] = [];
+                        this[kind + 'Error'] = error.message;
+                    } finally {
+                        this[kind + 'Loading'] = false;
+                    }
+                },
+                addPlace(result) {
+                    if (!this.form.places.some(p => p.key === result.value)) this.form.places.push({ key: result.value, name: result.label, type: result.type || 'city' });
+                    this.locationQuery = ''; this.locationResults = [];
+                },
+                removePlace(place) { this.form.places = this.form.places.filter(p => p !== place); },
+                addInterest(result) {
+                    if (!this.form.interests.some(i => i.id === result.value)) this.form.interests.push({ id: result.value, name: result.label });
+                    this.interestQuery = ''; this.interestResults = [];
+                },
+                removeInterest(interest) { this.form.interests = this.form.interests.filter(i => i !== interest); },
+                loadAudience() {
+                    const saved = this.savedAudiences.find(a => a.key === this.selectedAudience);
+                    if (!saved) return;
+                    const t = saved.audience || {};
+                    const f = this.form;
+                    f.countries = Array.isArray(t.countries) && t.countries.length ? t.countries.slice(0, 25) : f.countries;
+                    f.places = [];
+                    [['cities', 'city'], ['regions', 'region'], ['zips', 'zip']].forEach(([key, type]) => (t[key] || []).forEach(p => f.places.push({ key: p.key, name: p.name, type })));
+                    f.interests = (t.interests || []).map(i => ({ id: i.id, name: i.name }));
+                    f.age_min = t.age_min || 18;
+                    f.age_max = t.age_max || 65;
+                    f.gender = t.gender || 'all';
+                    f.platforms = Array.isArray(t.platforms) && t.platforms.length ? t.platforms.slice() : ['facebook'];
+                    f.placements_mode = t.placements_mode || 'auto';
+                    f.placements = Array.isArray(t.placements) ? t.placements.slice() : [];
+                    this.audienceMessage = 'Loaded "' + saved.name + '" — adjust anything and save it under a new name if needed.';
+                    this.audienceError = false;
+                },
+                async saveAudience() {
+                    if (!this.audienceName.trim()) { this.audienceMessage = 'Give the audience a name first.'; this.audienceError = true; return; }
+                    this.audienceSaving = true;
+                    try {
+                        const body = new FormData();
+                        body.append('_token', this.csrf);
+                        body.append('name', this.audienceName.trim());
+                        body.append('audience', JSON.stringify({
+                            countries: this.form.countries,
+                            cities: JSON.parse(this.placesJson('city')), regions: JSON.parse(this.placesJson('region')), zips: JSON.parse(this.placesJson('zip')),
+                            interests: this.form.interests, age_min: this.form.age_min, age_max: this.form.age_max, gender: this.form.gender,
+                            platforms: this.form.platforms, placements_mode: this.form.placements_mode, placements: this.form.placements,
+                        }));
+                        const response = await fetch(this.urls.audienceStore, { method: 'POST', body, headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
+                        const json = await response.json().catch(() => ({}));
+                        if (!response.ok) throw new Error(json.message || 'Could not save the audience (' + response.status + ')');
+                        this.savedAudiences.push({ key: json.key, name: json.name, audience: json.audience });
+                        this.selectedAudience = json.key;
+                        this.audienceName = '';
+                        this.audienceMessage = 'Audience saved — it will be available next time you create a campaign.';
+                        this.audienceError = false;
+                    } catch (error) {
+                        this.audienceMessage = error.message;
+                        this.audienceError = true;
+                    } finally {
+                        this.audienceSaving = false;
+                    }
+                },
+                async deleteAudience() {
+                    const key = this.selectedAudience;
+                    if (!key) return;
+                    if (!confirm('Delete this saved audience?')) return;
+                    try {
+                        const response = await fetch(this.urls.audienceDestroy.replace('__KEY__', encodeURIComponent(key)), { method: 'DELETE', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-CSRF-TOKEN': this.csrf }, credentials: 'same-origin' });
+                        if (!response.ok) throw new Error('Could not delete the audience.');
+                        this.savedAudiences = this.savedAudiences.filter(a => a.key !== key);
+                        this.selectedAudience = '';
+                        this.audienceMessage = 'Audience deleted.';
+                        this.audienceError = false;
+                    } catch (error) {
+                        this.audienceMessage = error.message;
+                        this.audienceError = true;
+                    }
                 },
                 toggleCountry(code) {
                     const i = this.form.countries.indexOf(code);
@@ -1019,7 +1336,7 @@
                     for (let n = 1; n <= 4; n++) { const message = this.validateStep(n); if (message) { event.preventDefault(); this.error = message; this.step = n; return; } }
                     this.submitting = true;
                 },
-                onSubmit() { if (this.submitting) return; this.submitting = true; },
+                onSubmit() { this.syncWelcomeMode(); if (this.submitting) return; this.submitting = true; },
             };
         }
     </script>

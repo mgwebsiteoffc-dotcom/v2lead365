@@ -216,6 +216,12 @@ class WhatsappAdCampaignController extends Controller
             'whatsappPhone' => $readiness['whatsapp_phone'],
             'whatsappNumbers' => $whatsappNumbers,
             'csrf' => csrf_token(),
+            'savedAudiences' => $this->savedAudiences($organization),
+            'targetingSearchUrl' => route('whatsapp-ads.targeting-search'),
+            'audienceStoreUrl' => route('whatsapp-ads.audiences.store'),
+            'audienceDestroyUrl' => route('whatsapp-ads.audiences.destroy', ['key' => '__KEY__']),
+            'facebookPositions' => MetaAdsService::FACEBOOK_POSITIONS,
+            'instagramPositions' => MetaAdsService::INSTAGRAM_POSITIONS,
         ]);
     }
 
@@ -245,7 +251,7 @@ class WhatsappAdCampaignController extends Controller
             'genders.*' => ['integer', Rule::in([1, 2])],
             'format' => ['nullable', Rule::in(['image', 'video', 'carousel'])],
             'headline' => [$format === 'carousel' ? 'nullable' : 'required', 'string', 'max:70'],
-            'primary_text' => ['required', 'string', 'max:500'],
+            'primary_text' => ['required', 'string', 'max:2200'],
             'description' => ['nullable', 'string', 'max:80'],
             'welcome_message' => ['nullable', 'string', 'max:160'],
             'greeting' => ['nullable', 'string', 'max:200'],
@@ -259,6 +265,21 @@ class WhatsappAdCampaignController extends Controller
             'cards.*.headline' => ['required', 'string', 'max:70'],
             'cards.*.description' => ['nullable', 'string', 'max:80'],
             'ai_prompt' => ['nullable', 'string', 'max:1000'],
+            // AiSensy-style extras: detailed targeting, platforms/placements, welcome-screen options
+            'interests' => ['nullable', 'string', 'max:6000'],
+            'cities' => ['nullable', 'string', 'max:6000'],
+            'regions' => ['nullable', 'string', 'max:6000'],
+            'zips' => ['nullable', 'string', 'max:6000'],
+            'platforms' => ['nullable', 'array', 'max:2'],
+            'platforms.*' => ['string', Rule::in(['facebook', 'instagram'])],
+            'placements_mode' => ['nullable', Rule::in(['auto', 'manual'])],
+            'placements' => ['nullable', 'array', 'max:12'],
+            'placements.*' => ['string', Rule::in(array_merge(array_keys(MetaAdsService::FACEBOOK_POSITIONS), array_keys(MetaAdsService::INSTAGRAM_POSITIONS)))],
+            'icebreakers' => ['nullable', 'array', 'max:3'],
+            'icebreakers.*' => ['nullable', 'string', 'max:60'],
+            'call_prompt' => ['nullable', 'boolean'],
+            'call_prompt_message' => ['nullable', 'string', 'max:160'],
+            'enhancements' => ['nullable', 'boolean'],
             'publish' => ['nullable', 'boolean'],
         ], [
             'name.required' => 'Give the campaign a name you will recognise in Ads Manager.',
@@ -330,6 +351,12 @@ class WhatsappAdCampaignController extends Controller
                 'age_min' => (int) ($data['age_min'] ?? 18),
                 'age_max' => (int) ($data['age_max'] ?? 65),
                 'genders' => array_values(array_map('intval', $data['genders'] ?? [])),
+                'cities' => $this->decodeTargetingList($data['cities'] ?? null, 'key'),
+                'regions' => $this->decodeTargetingList($data['regions'] ?? null, 'key'),
+                'zips' => $this->decodeTargetingList($data['zips'] ?? null, 'key'),
+                'interests' => $this->decodeTargetingList($data['interests'] ?? null, 'id'),
+                'platforms' => array_values(array_intersect((array) ($data['platforms'] ?? []), ['facebook', 'instagram'])),
+                'placements' => ($data['placements_mode'] ?? 'auto') === 'manual' ? array_values(array_unique((array) ($data['placements'] ?? []))) : [],
             ],
             'creative' => array_filter([
                 'format' => $format,
@@ -345,7 +372,12 @@ class WhatsappAdCampaignController extends Controller
                 'video_url' => $videoPath ? null : ($format === 'video' ? $this->publicImageUrl($data['video_url'] ?? null) : null),
                 'cards' => $format === 'carousel' ? $cards : null,
                 'ai' => filled($data['ai_prompt'] ?? null) ? ['prompt' => trim($data['ai_prompt'])] : null,
-            ], fn ($value) => $value !== null && $value !== ''),
+                // Welcome screen extras (mutually exclusive: call prompt > ice breakers > pre-filled message)
+                'icebreakers' => array_values(array_filter(array_map(fn ($title) => trim((string) $title), (array) ($data['icebreakers'] ?? [])), fn ($title) => $title !== '')),
+                'call_prompt' => !empty($data['call_prompt']) ? true : null,
+                'call_prompt_message' => !empty($data['call_prompt']) ? trim((string) ($data['call_prompt_message'] ?? '')) : null,
+                'enhancements' => !empty($data['enhancements']) ? true : null,
+            ], fn ($value) => $value !== null && $value !== '' && $value !== []),
         ]);
 
         if (!empty($data['publish'])) {
@@ -355,6 +387,101 @@ class WhatsappAdCampaignController extends Controller
         }
 
         return redirect()->route('whatsapp-ads.index')->with('success', 'Campaign saved as draft. Publish it when you are ready.');
+    }
+
+    /* ===================================================================
+     |  Targeting search · saved audiences
+     |===================================================================*/
+
+    /** Hidden inputs carry JSON lists from the wizard: interests [{id,name}], places [{key,name}]. */
+    protected function decodeTargetingList(?string $json, string $valueKey): array
+    {
+        $items = is_string($json) && $json !== '' ? json_decode($json, true) : [];
+
+        return collect(is_array($items) ? $items : [])
+            ->map(fn ($item) => is_array($item) && !empty($item[$valueKey]) ? [$valueKey => (string) $item[$valueKey], 'name' => (string) ($item['name'] ?? '')] : null)
+            ->filter()
+            ->unique($valueKey)
+            ->values()
+            ->all();
+    }
+
+    /** Meta targeting search (interests · cities / regions / pin codes) for the wizard's type-ahead boxes. */
+    public function searchTargeting(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'type' => ['required', Rule::in(['interest', 'location'])],
+            'q' => ['required', 'string', 'min:2', 'max:80'],
+        ]);
+
+        try {
+            return response()->json(['items' => $this->ads->search($this->organizationId(), $data['type'], $data['q'])]);
+        } catch (\Throwable $e) {
+            return response()->json(['items' => [], 'message' => $e->getMessage()], 422);
+        }
+    }
+
+    /** Whitelisted audience payload stored with a saved audience. */
+    protected function audiencePayload(array $audience): array
+    {
+        $list = fn (?array $items, string $valueKey) => collect((array) $items)
+            ->map(fn ($item) => is_array($item) && !empty($item[$valueKey]) ? [$valueKey => (string) $item[$valueKey], 'name' => (string) ($item['name'] ?? '')] : null)
+            ->filter()->unique($valueKey)->values()->all();
+
+        return [
+            'countries' => array_values(array_filter(array_map(fn ($c) => strtoupper(substr((string) $c, 0, 2)), (array) ($audience['countries'] ?? [])), fn ($c) => strlen($c) === 2)),
+            'cities' => $list($audience['cities'] ?? null, 'key'),
+            'regions' => $list($audience['regions'] ?? null, 'key'),
+            'zips' => $list($audience['zips'] ?? null, 'key'),
+            'interests' => $list($audience['interests'] ?? null, 'id'),
+            'age_min' => (int) ($audience['age_min'] ?? 18),
+            'age_max' => (int) ($audience['age_max'] ?? 65),
+            'gender' => in_array(($audience['gender'] ?? 'all'), ['1', '2'], true) ? (string) $audience['gender'] : 'all',
+            'platforms' => array_values(array_intersect((array) ($audience['platforms'] ?? []), ['facebook', 'instagram'])),
+            'placements_mode' => ($audience['placements_mode'] ?? 'auto') === 'manual' ? 'manual' : 'auto',
+            'placements' => array_values(array_intersect((array) ($audience['placements'] ?? []), array_merge(array_keys(MetaAdsService::FACEBOOK_POSITIONS), array_keys(MetaAdsService::INSTAGRAM_POSITIONS)))),
+        ];
+    }
+
+    /** Saved audiences live on the organisation: settings.ads_saved_audiences[key] = {name, audience, created_at}. */
+    protected function savedAudiences($organization): array
+    {
+        $saved = $organization && is_array($organization->settings['ads_saved_audiences'] ?? null) ? $organization->settings['ads_saved_audiences'] : [];
+
+        return collect($saved)->map(fn (array $row, string $key) => ['key' => $key] + $row)->values()->all();
+    }
+
+    public function storeAudience(Request $request): JsonResponse
+    {
+        $organization = $this->organization();
+        abort_unless($organization, 404);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:60'],
+            'audience' => ['required', 'array'],
+        ]);
+
+        $settings = is_array($organization->settings) ? $organization->settings : [];
+        $saved = is_array($settings['ads_saved_audiences'] ?? null) ? $settings['ads_saved_audiences'] : [];
+        $key = substr((string) Str::uuid(), 0, 8);
+        $saved[$key] = ['name' => trim($data['name']), 'audience' => $this->audiencePayload($data['audience']), 'created_at' => now()->toIso8601String()];
+        $settings['ads_saved_audiences'] = array_slice($saved, -20, null, true);
+
+        $organization->update(['settings' => $settings]);
+
+        return response()->json(['key' => $key, 'name' => $saved[$key]['name'], 'audience' => $saved[$key]['audience']]);
+    }
+
+    public function destroyAudience(Request $request, string $key): JsonResponse
+    {
+        $organization = $this->organization();
+        abort_unless($organization, 404);
+
+        $settings = is_array($organization->settings) ? $organization->settings : [];
+        unset($settings['ads_saved_audiences'][$key]);
+        $organization->update(['settings' => $settings]);
+
+        return response()->json(['ok' => true]);
     }
 
     /* ===================================================================

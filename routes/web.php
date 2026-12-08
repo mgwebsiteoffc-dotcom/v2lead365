@@ -248,6 +248,10 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
 
         Route::middleware('addon:whatsapp_ads')->group(function () {
         Route::get('/whatsapp/ads', [WhatsappAdCampaignController::class, 'index'])->name('whatsapp-ads.index');
+        // Campaign builder extras: Meta targeting search (interests, cities, pin codes) + saved audiences
+        Route::get('/whatsapp/ads/targeting-search', [WhatsappAdCampaignController::class, 'searchTargeting'])->name('whatsapp-ads.targeting-search');
+        Route::post('/whatsapp/ads/audiences', [WhatsappAdCampaignController::class, 'storeAudience'])->name('whatsapp-ads.audiences.store');
+        Route::delete('/whatsapp/ads/audiences/{key}', [WhatsappAdCampaignController::class, 'destroyAudience'])->name('whatsapp-ads.audiences.destroy');
         Route::get('/whatsapp/ads/create', [WhatsappAdCampaignController::class, 'create'])->name('whatsapp-ads.create');
         Route::post('/whatsapp/ads', [WhatsappAdCampaignController::class, 'store'])->name('whatsapp-ads.store');
         Route::post('/whatsapp/ads/sync', [WhatsappAdCampaignController::class, 'syncAll'])->name('whatsapp-ads.sync-all');

@@ -241,11 +241,17 @@ class MetaAdsService extends MetaService
                     default => ['link_data' => $this->imageLinkData($campaign, $adAccount, $token, $ctx, $whatsappLink)],
                 };
 
-                $body = $this->call('post', "{$adAccount}/adcreatives", [
+                $creativeBody = [
                     'name' => $campaign->name . ' · Creative',
                     'object_story_spec' => ['page_id' => (string) $campaign->page_id] + $story,
                     'access_token' => $token,
-                ], $ctx + ['op' => 'ads_create_creative', 'format' => $this->creativeFormat($campaign)]);
+                ];
+                // Optional "Advantage+ creative" standard enhancements (brightness / text optimisation applied by Meta)
+                if (!empty(is_array($campaign->creative) ? ($campaign->creative['enhancements'] ?? false) : false)) {
+                    $creativeBody['degrees_of_freedom_spec'] = ['creative_features_spec' => ['standard_enhancements' => ['enroll_status' => 'OPT_IN']]];
+                }
+
+                $body = $this->call('post', "{$adAccount}/adcreatives", $creativeBody, $ctx + ['op' => 'ads_create_creative', 'format' => $this->creativeFormat($campaign)]);
 
                 $campaign->update(['meta_creative_id' => (string) ($body['id'] ?? '')]);
             }
@@ -388,6 +394,73 @@ class MetaAdsService extends MetaService
      |  Helpers
      |===================================================================*/
 
+    /* ===================================================================
+     |  Targeting search (interests · cities / regions / pin codes)
+     |===================================================================*/
+
+    public const SEARCH_TYPES = ['interest' => 'adinterest', 'location' => 'adgeolocation'];
+
+    /**
+     * Meta targeting search for the campaign builder. Uses the user token when the
+     * workspace still has one (search is a user-token endpoint), else the Page token.
+     * Returns [['value' => id|key, 'label' => name, 'hint' => '…', 'type' => '…']].
+     */
+    public function search(int $organizationId, string $type, string $query): array
+    {
+        $metaType = self::SEARCH_TYPES[$type] ?? null;
+        if ($metaType === null) {
+            throw new RuntimeException('Unknown targeting search type.');
+        }
+
+        $integration = $this->getActiveIntegration($organizationId);
+        $token = $integration ? ($this->getUserAccessToken($integration) ?: $this->accessToken($integration)) : null;
+        if (!$token) {
+            throw new RuntimeException('Facebook is not connected to this workspace. Reconnect it under Integrations → Meta.');
+        }
+
+        $params = [
+            'type' => $metaType,
+            'q' => $query,
+            'limit' => 12,
+            'locale' => 'en_IN',
+            'access_token' => $token,
+        ];
+        if ($type === 'location') {
+            $params['location_types'] = '["city","region","zip","country"]';
+        }
+
+        $body = $this->call('get', 'search', $params, ['organization_id' => $organizationId, 'op' => 'ads_targeting_search', 'search_type' => $type]);
+
+        return array_values(array_map(
+            fn (array $row) => $this->formatSearchResult($type, $row),
+            array_filter((array) ($body['data'] ?? []), 'is_array')
+        ));
+    }
+
+    protected function formatSearchResult(string $type, array $row): array
+    {
+        if ($type === 'interest') {
+            $size = (float) ($row['audience_size_lower_bound'] ?? $row['audience_size'] ?? 0);
+
+            return [
+                'value' => (string) ($row['id'] ?? ''),
+                'label' => (string) ($row['name'] ?? ''),
+                'hint' => $size > 0 ? number_format($size / 1000000, 1) . 'M people' : '',
+                'type' => (string) ($row['topic'] ?? 'interest'),
+            ];
+        }
+
+        $typeLabel = ['city' => 'City', 'region' => 'State / region', 'zip' => 'Pin code', 'country' => 'Country'][(string) ($row['type'] ?? '')] ?? (string) ($row['type'] ?? '');
+        $hint = implode(', ', array_filter([(string) ($row['region'] ?? ''), (string) ($row['country'] ?? '')]));
+
+        return [
+            'value' => (string) ($row['key'] ?? ''),
+            'label' => (string) ($row['name'] ?? ''),
+            'hint' => trim($typeLabel . ($hint ? ' · ' . $hint : ''), ' ,'),
+            'type' => (string) ($row['type'] ?? ''),
+        ];
+    }
+
     protected function targetingSpec(MetaAdCampaign $campaign): array
     {
         $targeting = is_array($campaign->targeting) ? $campaign->targeting : [];
@@ -396,7 +469,43 @@ class MetaAdsService extends MetaService
             (array) ($targeting['countries'] ?? [])
         ))));
 
-        $spec = ['geo_locations' => ['countries' => $countries ?: ['IN']]];
+        // Countries + optional cities / regions / pin codes picked from Meta's location search
+        $geo = $countries !== [] ? ['countries' => $countries] : [];
+        foreach (['cities', 'regions', 'zips'] as $key) {
+            $keys = array_values(array_unique(array_filter(array_map(
+                fn ($item) => is_array($item) ? (string) ($item['key'] ?? '') : '',
+                (array) ($targeting[$key] ?? [])
+            ))));
+            if ($keys !== []) {
+                $geo[$key] = array_map(fn (string $key) => ['key' => $key], $keys);
+            }
+        }
+        $spec = ['geo_locations' => $geo ?: ['countries' => ['IN']]];
+
+        // Detailed targeting: interests from Meta's search (OR within one segment)
+        $interests = array_values(array_filter(array_map(
+            fn ($item) => is_array($item) && !empty($item['id']) ? ['id' => (string) $item['id'], 'name' => (string) ($item['name'] ?? '')] : null,
+            (array) ($targeting['interests'] ?? [])
+        )));
+        if ($interests !== []) {
+            $spec['flexible_spec'] = [['interests' => $interests]];
+        }
+
+        // Platforms (facebook / instagram) and, when chosen, manual placements
+        $platforms = array_values(array_intersect((array) ($targeting['platforms'] ?? []), ['facebook', 'instagram']));
+        if ($platforms !== []) {
+            $spec['publisher_platforms'] = $platforms;
+            $spec['device_platforms'] = ['mobile', 'desktop'];
+            $placements = (array) ($targeting['placements'] ?? []);
+            $facebook = array_values(array_intersect($placements, array_keys(self::FACEBOOK_POSITIONS)));
+            $instagram = array_values(array_intersect($placements, array_keys(self::INSTAGRAM_POSITIONS)));
+            if (in_array('facebook', $platforms, true) && $facebook !== []) {
+                $spec['facebook_positions'] = $facebook;
+            }
+            if (in_array('instagram', $platforms, true) && $instagram !== []) {
+                $spec['instagram_positions'] = $instagram;
+            }
+        }
 
         $ageMin = (int) ($targeting['age_min'] ?? 18);
         $ageMax = (int) ($targeting['age_max'] ?? 65);
@@ -419,6 +528,11 @@ class MetaAdsService extends MetaService
 
     public const FORMATS = ['image' => 'Normal (single image)', 'video' => 'Video', 'carousel' => 'Carousel'];
 
+    /** Manual placements (Advantage+ placements = leave both lists empty and only pick platforms). */
+    public const FACEBOOK_POSITIONS = ['feed' => 'Facebook Feed', 'marketplace' => 'Facebook Marketplace', 'video_feeds' => 'Facebook Video feeds', 'story' => 'Facebook Stories', 'facebook_reels' => 'Facebook Reels'];
+
+    public const INSTAGRAM_POSITIONS = ['stream' => 'Instagram Feed', 'story' => 'Instagram Stories', 'explore' => 'Instagram Explore', 'reel' => 'Instagram Reels'];
+
     protected function creativeFormat(MetaAdCampaign $campaign): string
     {
         $creative = is_array($campaign->creative) ? $campaign->creative : [];
@@ -440,22 +554,53 @@ class MetaAdsService extends MetaService
     protected function welcomeMessageSpec(MetaAdCampaign $campaign): ?array
     {
         $creative = is_array($campaign->creative) ? $campaign->creative : [];
+        $greeting = filled($creative['greeting'] ?? null)
+            ? trim((string) $creative['greeting'])
+            : 'Hi! Thanks for messaging us. Send us a message and we will get back to you shortly.';
+        $base = ['type' => 'VISUAL_EDITOR', 'version' => 2, 'landing_screen_type' => 'welcome_message', 'media_type' => 'text'];
 
+        // 1 · Call prompt — a "Call" button on the welcome screen (objective must be OUTCOME_ENGAGEMENT)
+        if (!empty($creative['call_prompt'])) {
+            return ['landing_screen_type' => 'ctwa_call_prompt'] + $base + [
+                'text_format' => [
+                    'message' => [
+                        'text' => $greeting,
+                        'call_prompt_message' => filled($creative['call_prompt_message'] ?? null)
+                            ? trim((string) $creative['call_prompt_message'])
+                            : 'Prefer to talk? Call us now and we will help you right away.',
+                    ],
+                ],
+            ];
+        }
+
+        // 2 · Ice breakers — up to 3 tappable replies shown under the greeting
+        $icebreakers = array_values(array_filter(array_map(
+            fn ($title) => Str::limit(trim((string) $title), 60, ''),
+            array_slice((array) ($creative['icebreakers'] ?? []), 0, 3)
+        ), fn ($title) => $title !== ''));
+
+        if ($icebreakers !== []) {
+            return $base + [
+                'text_format' => [
+                    'customer_action_type' => 'ice_breakers',
+                    'message' => [
+                        'text' => $greeting,
+                        'ice_breakers' => array_map(fn (string $title) => ['title' => $title], $icebreakers),
+                    ],
+                ],
+            ];
+        }
+
+        // 3 · Pre-filled message (default)
         if (!filled($creative['welcome_message'] ?? null)) {
             return null;
         }
 
-        return [
-            'type' => 'VISUAL_EDITOR',
-            'version' => 2,
-            'landing_screen_type' => 'welcome_message',
-            'media_type' => 'text',
+        return $base + [
             'text_format' => [
                 'customer_action_type' => 'autofill_message',
                 'message' => [
-                    'text' => filled($creative['greeting'] ?? null)
-                        ? trim((string) $creative['greeting'])
-                        : 'Hi! Thanks for messaging us. Send us a message and we will get back to you shortly.',
+                    'text' => $greeting,
                     'autofill_message' => ['content' => trim((string) $creative['welcome_message'])],
                 ],
             ],
