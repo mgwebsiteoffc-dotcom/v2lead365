@@ -66,22 +66,15 @@ class OrganizationController extends Controller
 
         $organizations = $query->paginate(25)->withQueryString();
 
-        // Summary tiles + pending WhatsApp Ads add-on requests
-        $all = Organization::query()->whereNotNull('settings')->get();
-        $stats = [
-            'total' => Organization::count(),
-            'active' => Organization::where('is_active', true)->count(),
-            'paid' => Organization::whereIn('plan', ['starter', 'pro', 'business'])->count(),
-            'whatsapp_ads' => $all->filter(fn (Organization $o) => $o->hasWhatsappAds())->count(),
-            'pending_requests' => $all->filter(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads') && !$o->hasWhatsappAds())->count(),
-        ];
-        $pendingRequests = $all
-            ->filter(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads') && !$o->hasWhatsappAds())
+        // Organisations that asked for the WhatsApp Ads add-on and are still waiting for it
+        $pendingRequests = Organization::query()
+            ->whereRaw("JSON_EXTRACT(settings, '$.addon_requests.whatsapp_ads') IS NOT NULL")
+            ->get()
+            ->filter(fn (Organization $o) => !$o->hasWhatsappAds())
             ->sortByDesc(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads'))
-            ->take(8)
             ->values();
 
-        return view('super-admin.organizations.index', compact('organizations', 'stats', 'pendingRequests'));
+        return view('super-admin.organizations.index', compact('organizations', 'pendingRequests'));
     }
 
     /**
