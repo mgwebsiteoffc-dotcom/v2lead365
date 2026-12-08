@@ -31,56 +31,62 @@
     <nav class="px-4 py-4 space-y-1 overflow-y-auto h-[calc(100vh-8rem)]">
         @php
             $currentUser = auth()->user();
-            $canManage = in_array($currentUser->role, ['admin', 'manager']);
 
-            $navItems = [
-                ['route' => 'dashboard', 'icon' => 'dashboard', 'label' => 'Dashboard'],
-                ['route' => 'leads.index', 'icon' => 'users', 'label' => 'Leads'],
-                ['route' => 'pipeline.index', 'icon' => 'pipeline', 'label' => 'Pipeline'],
-                ['route' => 'calls.index', 'icon' => 'phone', 'label' => 'Call Tracking'],
-                ['route' => 'follow-ups.index', 'icon' => 'clock', 'label' => 'Follow-ups'],
-            ];
-
-            if ($canManage) {
-                $navItems[] = ['route' => 'forms.index', 'icon' => 'form', 'label' => 'Lead Forms'];
-                $navItems[] = ['route' => 'widgets.index', 'icon' => 'puzzle', 'label' => 'Widgets'];
-                $navItems[] = ['route' => 'whatsapp-click-links.index', 'icon' => 'whatsapp', 'label' => 'Click-to-WhatsApp Ads'];
-                $navItems[] = ['route' => 'utm-tracker.index', 'icon' => 'target', 'label' => 'UTM Tracker'];
-                // Paid add-on: without access the link opens a "restricted" screen with the price and a request button
-                $navItems[] = ['route' => 'whatsapp-ads.index', 'icon' => 'megaphone', 'label' => 'WhatsApp Campaigns', 'badge' => ($currentUser->organization && !$currentUser->organization->hasWhatsappAds()) ? 'Add-on' : null];
-                $navItems[] = ['route' => 'automations.index', 'icon' => 'bolt', 'label' => 'Automations'];
+            // Sidebar is driven by the module catalog: only live modules the member can access appear.
+            $navGroups = [];
+            foreach (config('leadflow.modules', []) as $key => $module) {
+                if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !$currentUser->canAccessModule((string) $key)) {
+                    continue;
+                }
+                $navGroups[$module['group'] ?? 'operations'][] = [
+                    'route' => $module['nav'][0],
+                    'icon' => (string) ($module['icon'] ?? 'grid'),
+                    'label' => (string) $module['nav'][1],
+                    'also' => $key === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [],
+                    'addon' => $key === 'whatsapp-ads' && !$currentUser->organization?->hasWhatsappAds(),
+                ];
             }
+            $groupLabels = ['sales' => 'Sales', 'operations' => 'Work', 'hr' => 'Team & HR'];
 
             $bottomItems = [
-                ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Settings'],
-                ['route' => 'support.index', 'icon' => 'message', 'label' => 'Support'],
+                ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Settings', 'also' => ['settings.*']],
+                ['route' => 'support.index', 'icon' => 'message', 'label' => 'Support', 'also' => []],
             ];
-
-            if ($canManage) {
-                $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'Wallet'];
-                $bottomItems[] = ['route' => 'api-tokens.index', 'icon' => 'plug', 'label' => 'Integrations', 'also' => ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*', 'whatsapp-business.*']];
+            if ($currentUser->isManager()) {
+                $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'Wallet', 'also' => []];
             }
         @endphp
 
-        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2">Main</div>
+        <a href="{{ route('dashboard') }}"
+           class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+                  {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+            <x-icon name="dashboard" class="w-5 h-5" />
+            Dashboard
+        </a>
 
-        @foreach($navItems as $item)
-            <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
-                      {{ request()->routeIs($item['route'] . '*')
-                         ? 'bg-blue-50 text-blue-700'
-                         : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                <x-icon :name="$item['icon']" class="w-5 h-5" />
-                {{ $item['label'] }}
-                @if (!empty($item['badge']))
-                    <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">{{ $item['badge'] }}</span>
-                @endif
-            </a>
+        @foreach ($groupLabels as $group => $heading)
+            @if (!empty($navGroups[$group]))
+                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2 mt-6">{{ $heading }}</div>
+
+                @foreach ($navGroups[$group] as $item)
+                    <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+                              {{ (request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])))
+                                 ? 'bg-blue-50 text-blue-700'
+                                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                        <x-icon :name="$item['icon']" class="w-5 h-5" />
+                        {{ $item['label'] }}
+                        @if (!empty($item['addon']))
+                            <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Add-on</span>
+                        @endif
+                    </a>
+                @endforeach
+            @endif
         @endforeach
 
         <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2 mt-6">Settings</div>
 
-        @foreach($bottomItems as $item)
+        @foreach ($bottomItems as $item)
             <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
                class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
                       {{ (request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])))

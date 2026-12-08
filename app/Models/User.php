@@ -24,6 +24,7 @@ class User extends Authenticatable
         'password',
         'avatar',
         'role',
+        'module_access',
         'is_active',
         'otp',
         'otp_expires_at',
@@ -44,6 +45,7 @@ class User extends Authenticatable
         'last_login_at' => 'datetime',
         'is_active' => 'boolean',
         'notification_preferences' => 'array',
+        'module_access' => 'array',
         'password' => 'hashed',
     ];
 
@@ -65,6 +67,37 @@ class User extends Authenticatable
     public function followUps(): HasMany
     {
         return $this->hasMany(FollowUp::class);
+    }
+
+    /**
+     * Module-based access (config('leadflow.modules')). Admins get everything; other
+     * members use their explicit list (module_access) or the module's role defaults.
+     */
+    public function canAccessModule(string $key): bool
+    {
+        $organization = $this->organization;
+
+        if (!$organization || !$organization->hasModule($key)) {
+            return false;
+        }
+
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        $access = $this->module_access;
+
+        if (is_array($access)) {
+            return in_array($key, $access, true);
+        }
+
+        return in_array($this->role, (array) config("leadflow.modules.{$key}.roles", ['admin', 'manager', 'agent']), true);
+    }
+
+    /** Modules this member can open right now (live modules only, in catalog order). */
+    public function accessibleModules(): array
+    {
+        return array_keys(array_filter((array) config('leadflow.modules', []), fn ($module, $key) => is_array($module) && ($module['status'] ?? 'live') === 'live' && $this->canAccessModule((string) $key), ARRAY_FILTER_USE_BOTH));
     }
 
     public function isAdmin(): bool

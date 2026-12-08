@@ -189,47 +189,51 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Leads
+    Route::middleware('module:leads')->group(function () {
     Route::resource('leads', LeadController::class);
     Route::post('/leads/bulk-action', [LeadController::class, 'bulkAction'])->name('leads.bulk-action');
     Route::post('/leads/{lead}/note', [LeadController::class, 'addNote'])->name('leads.add-note');
     Route::patch('/leads/{lead}/stage', [LeadController::class, 'updateStage'])->name('leads.update-stage');
     Route::patch('/leads/{lead}/assign', [LeadController::class, 'assign'])->name('leads.assign');
-    Route::get('/leads-export', [LeadController::class, 'export'])->middleware('role:admin,manager')->name('leads.export');
+    Route::get('/leads-export', [LeadController::class, 'export'])->middleware(['role:admin,manager', 'module:leads'])->name('leads.export');
+    });
 
     // Import
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:leads'])->group(function () {
         Route::get('/import', [LeadImportController::class, 'show'])->name('leads.import');
         Route::post('/import', [LeadImportController::class, 'process'])->name('leads.import.process');
         Route::get('/import/template', [LeadImportController::class, 'downloadTemplate'])->name('leads.import.template');
     });
 
     // Pipeline
+    Route::middleware('module:pipeline')->group(function () {
     Route::get('/pipeline', [PipelineController::class, 'index'])->name('pipeline.index');
     Route::post('/pipeline/move-lead', [PipelineController::class, 'moveLead'])->name('pipeline.move-lead');
     Route::get('/pipeline/stage-cards/{stage}', [PipelineController::class, 'stageCards'])->name('pipeline.stage-cards');
     Route::get('/pipeline/lead-card/{lead}', [PipelineController::class, 'getLeadCard'])->name('pipeline.lead-card');
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:pipeline'])->group(function () {
         Route::get('/pipeline/stages', [PipelineController::class, 'stages'])->name('pipeline.stages');
         Route::post('/pipeline/stages', [PipelineController::class, 'addStage'])->name('pipeline.stages.add');
         Route::put('/pipeline/stages/{stage}', [PipelineController::class, 'updateStage'])->name('pipeline.stages.update');
         Route::delete('/pipeline/stages/{stage}', [PipelineController::class, 'deleteStage'])->name('pipeline.stages.delete');
         Route::post('/pipeline/stages/reorder', [PipelineController::class, 'reorderStages'])->name('pipeline.stages.reorder');
     });
+    });
 
     // Forms
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:forms'])->group(function () {
         Route::resource('forms', FormController::class);
         Route::patch('/forms/{form}/toggle', [FormController::class, 'toggleStatus'])->name('forms.toggle');
     });
 
     // Widgets
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:widgets'])->group(function () {
         Route::resource('widgets', WidgetController::class);
         Route::patch('/widgets/{widget}/toggle', [WidgetController::class, 'toggleStatus'])->name('widgets.toggle');
     });
 
     // WhatsApp click-to-ads link builder (links and clicks are scoped to the current organization)
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:click-links'])->group(function () {
         Route::get('/whatsapp-click-links', [WhatsappClickLinkController::class, 'index'])->name('whatsapp-click-links.index');
         Route::post('/whatsapp-click-links', [WhatsappClickLinkController::class, 'store'])->name('whatsapp-click-links.store');
         Route::patch('/whatsapp-click-links/{link}/toggle', [WhatsappClickLinkController::class, 'toggle'])->name('whatsapp-click-links.toggle');
@@ -237,13 +241,13 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
 
     // UTM attribution report: which source / medium / campaign brings leads and revenue
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:utm'])->group(function () {
         Route::get('/reports/utm', [UtmTrackerController::class, 'index'])->name('utm-tracker.index');
     });
 
     // WhatsApp campaign builder: click-to-WhatsApp ads created, published and monitored from the dashboard.
     // Paid add-on (₹1,999/month): workspaces without it see a restricted screen and can request it.
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:whatsapp-ads'])->group(function () {
         Route::post('/whatsapp/ads/request-addon', [WhatsappAdCampaignController::class, 'requestAddon'])->middleware('role:admin')->name('whatsapp-ads.request-addon');
 
         Route::middleware('addon:whatsapp_ads')->group(function () {
@@ -267,7 +271,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
 
     // WhatsApp Business number (WABA): the organisation's own Cloud API number, found via the
     // Facebook Page login or Meta Embedded Signup; registered + subscribed to webhooks
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:whatsapp-lead-capture'])->group(function () {
         Route::get('/whatsapp/business', [WhatsappBusinessController::class, 'index'])->name('whatsapp-business.index');
         Route::post('/whatsapp/business/sync', [WhatsappBusinessController::class, 'sync'])->name('whatsapp-business.sync');
         Route::get('/whatsapp/business/embedded-signup', [WhatsappBusinessController::class, 'embeddedSignup'])->name('whatsapp-business.embedded-signup');
@@ -283,10 +287,12 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
 
     // Follow-ups
+    Route::middleware('module:follow-ups')->group(function () {
     Route::get('/follow-ups', [FollowUpController::class, 'index'])->name('follow-ups.index');
     Route::post('/follow-ups', [FollowUpController::class, 'store'])->name('follow-ups.store');
     Route::patch('/follow-ups/{followUp}/done', [FollowUpController::class, 'markDone'])->name('follow-ups.mark-done');
     Route::patch('/follow-ups/{followUp}/reschedule', [FollowUpController::class, 'reschedule'])->name('follow-ups.reschedule');
+    });
 
     // Support / Help desk (available to every user in the organization)
     Route::prefix('support')->group(function () {
@@ -332,6 +338,8 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::middleware('role:admin')->group(function () {
             // Team
             Route::get('/team', [App\Http\Controllers\SettingsController::class, 'team'])->name('settings.team');
+            Route::get('/access', [App\Http\Controllers\SettingsController::class, 'access'])->name('settings.access');
+            Route::post('/access', [App\Http\Controllers\SettingsController::class, 'updateAccess'])->name('settings.update-access');
             Route::post('/team', [App\Http\Controllers\SettingsController::class, 'inviteMember'])->name('settings.invite-member');
             Route::put('/team/{user}', [App\Http\Controllers\SettingsController::class, 'updateMember'])->name('settings.update-member');
             Route::patch('/team/{user}/toggle', [App\Http\Controllers\SettingsController::class, 'toggleMember'])->name('settings.toggle-member');
@@ -346,7 +354,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
 
     // Automations
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:automations'])->group(function () {
         Route::resource('automations', App\Http\Controllers\AutomationController::class);
         Route::patch('/automations/{automation}/toggle', [App\Http\Controllers\AutomationController::class, 'toggle'])->name('automations.toggle');
         Route::get('/automations/{automation}/logs', [App\Http\Controllers\AutomationController::class, 'logs'])->name('automations.logs');
@@ -354,7 +362,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
 
     // API Tokens & Webhooks (Integrations)
-    Route::middleware('role:admin,manager')->group(function () {
+    Route::middleware(['role:admin,manager', 'module:integrations'])->group(function () {
         Route::get('/integrations', [App\Http\Controllers\ApiTokenController::class, 'index'])->name('api-tokens.index');
         Route::post('/integrations/tokens', [App\Http\Controllers\ApiTokenController::class, 'store'])->name('api-tokens.store')->middleware('plan.integration:api');
         Route::delete('/integrations/tokens/{apiToken}', [App\Http\Controllers\ApiTokenController::class, 'destroy'])->name('api-tokens.destroy')->middleware('plan.integration:api');
@@ -365,6 +373,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
     
      // Call Tracking
+    Route::middleware('module:calls')->group(function () {
     Route::get('/calls', [App\Http\Controllers\CallController::class, 'index'])->name('calls.index');
     Route::post('/calls/log', [App\Http\Controllers\CallController::class, 'logCall'])->name('calls.log');
     Route::patch('/calls/{callLog}/notes', [App\Http\Controllers\CallController::class, 'updateNotes'])->name('calls.update-notes');
@@ -372,6 +381,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::get('/calls/tracking-numbers', [App\Http\Controllers\CallController::class, 'trackingNumbers'])->name('calls.tracking-numbers');
     Route::post('/calls/tracking-numbers', [App\Http\Controllers\CallController::class, 'addTrackingNumber'])->name('calls.add-tracking-number');
     Route::delete('/calls/tracking-numbers/{number}', [App\Http\Controllers\CallController::class, 'deleteTrackingNumber'])->name('calls.delete-tracking-number');
+    });
     
     
     // Billing & Payments
@@ -458,5 +468,113 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/recharge/order', [App\Http\Controllers\WalletController::class, 'rechargeOrder'])->name('wallet.recharge-order');
         Route::post('/recharge/verify', [App\Http\Controllers\WalletController::class, 'rechargeVerify'])->name('wallet.recharge-verify');
         Route::post('/recharge/failed', [App\Http\Controllers\WalletController::class, 'rechargeFailed'])->name('wallet.recharge-failed');
+    });
+    // ----------------------------------------------------------------------
+    // Feature modules (config('leadflow.php') → modules). Every route sits behind
+    // module:<key> (organisation switch + per-member access); ModuleController::guard()
+    // keeps records scoped to the current organisation.
+    // ----------------------------------------------------------------------
+    Route::middleware('module:tasks')->prefix('tasks')->name('tasks.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\TaskController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\TaskController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\TaskController::class, 'store'])->name('store');
+        Route::get('/{task}/edit', [App\Http\Controllers\Modules\TaskController::class, 'edit'])->name('edit');
+        Route::put('/{task}', [App\Http\Controllers\Modules\TaskController::class, 'update'])->name('update');
+        Route::patch('/{task}/toggle', [App\Http\Controllers\Modules\TaskController::class, 'toggle'])->name('toggle');
+        Route::delete('/{task}', [App\Http\Controllers\Modules\TaskController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:projects')->prefix('projects')->name('projects.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\ProjectController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\ProjectController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\ProjectController::class, 'store'])->name('store');
+        Route::get('/{project}', [App\Http\Controllers\Modules\ProjectController::class, 'show'])->name('show');
+        Route::get('/{project}/edit', [App\Http\Controllers\Modules\ProjectController::class, 'edit'])->name('edit');
+        Route::put('/{project}', [App\Http\Controllers\Modules\ProjectController::class, 'update'])->name('update');
+        Route::delete('/{project}', [App\Http\Controllers\Modules\ProjectController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:calendar')->get('calendar', [App\Http\Controllers\Modules\CalendarController::class, 'index'])->name('calendar.index');
+
+    Route::middleware('module:meetings')->prefix('meetings')->name('meetings.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\MeetingController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\MeetingController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\MeetingController::class, 'store'])->name('store');
+        Route::get('/{meeting}/edit', [App\Http\Controllers\Modules\MeetingController::class, 'edit'])->name('edit');
+        Route::put('/{meeting}', [App\Http\Controllers\Modules\MeetingController::class, 'update'])->name('update');
+        Route::patch('/{meeting}/status', [App\Http\Controllers\Modules\MeetingController::class, 'status'])->name('status');
+        Route::delete('/{meeting}', [App\Http\Controllers\Modules\MeetingController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:notes')->prefix('notes')->name('notes.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\NoteController::class, 'index'])->name('index');
+        Route::post('/', [App\Http\Controllers\Modules\NoteController::class, 'store'])->name('store');
+        Route::put('/{note}', [App\Http\Controllers\Modules\NoteController::class, 'update'])->name('update');
+        Route::patch('/{note}/pin', [App\Http\Controllers\Modules\NoteController::class, 'togglePin'])->name('pin');
+        Route::delete('/{note}', [App\Http\Controllers\Modules\NoteController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:targets')->prefix('targets')->name('targets.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\TargetController::class, 'index'])->name('index');
+        Route::post('/', [App\Http\Controllers\Modules\TargetController::class, 'store'])->name('store');
+        Route::delete('/{target}', [App\Http\Controllers\Modules\TargetController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:documents')->prefix('sales-documents')->name('sales-documents.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\SalesDocumentController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\SalesDocumentController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\SalesDocumentController::class, 'store'])->name('store');
+        Route::get('/{document}', [App\Http\Controllers\Modules\SalesDocumentController::class, 'show'])->name('show');
+        Route::get('/{document}/edit', [App\Http\Controllers\Modules\SalesDocumentController::class, 'edit'])->name('edit');
+        Route::put('/{document}', [App\Http\Controllers\Modules\SalesDocumentController::class, 'update'])->name('update');
+        Route::patch('/{document}/status', [App\Http\Controllers\Modules\SalesDocumentController::class, 'status'])->name('status');
+        Route::post('/{document}/convert', [App\Http\Controllers\Modules\SalesDocumentController::class, 'convert'])->name('convert');
+        Route::delete('/{document}', [App\Http\Controllers\Modules\SalesDocumentController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:greetings')->prefix('greetings')->name('greetings.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\GreetingController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\GreetingController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\GreetingController::class, 'store'])->name('store');
+        Route::get('/{greeting}/edit', [App\Http\Controllers\Modules\GreetingController::class, 'edit'])->name('edit');
+        Route::put('/{greeting}', [App\Http\Controllers\Modules\GreetingController::class, 'update'])->name('update');
+        Route::get('/{greeting}/send', [App\Http\Controllers\Modules\GreetingController::class, 'sendPage'])->name('send');
+        Route::post('/{greeting}/sent', [App\Http\Controllers\Modules\GreetingController::class, 'markSent'])->name('sent');
+        Route::delete('/{greeting}', [App\Http\Controllers\Modules\GreetingController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('module:chat')->prefix('chat')->name('chat.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\ChatController::class, 'index'])->name('index');
+        Route::get('/messages', [App\Http\Controllers\Modules\ChatController::class, 'messages'])->name('messages');
+        Route::post('/', [App\Http\Controllers\Modules\ChatController::class, 'store'])->name('store');
+    });
+
+    Route::middleware('module:hiring')->prefix('hiring')->name('hiring.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\HiringController::class, 'index'])->name('index');
+        Route::post('/jobs', [App\Http\Controllers\Modules\HiringController::class, 'storeJob'])->name('jobs.store');
+        Route::put('/jobs/{job}', [App\Http\Controllers\Modules\HiringController::class, 'updateJob'])->name('jobs.update');
+        Route::delete('/jobs/{job}', [App\Http\Controllers\Modules\HiringController::class, 'destroyJob'])->name('jobs.destroy');
+        Route::post('/candidates', [App\Http\Controllers\Modules\HiringController::class, 'storeCandidate'])->name('candidates.store');
+        Route::patch('/candidates/{candidate}/stage', [App\Http\Controllers\Modules\HiringController::class, 'stage'])->name('candidates.stage');
+        Route::put('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'updateCandidate'])->name('candidates.update');
+        Route::delete('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'destroyCandidate'])->name('candidates.destroy');
+    });
+
+    Route::middleware('module:hrms')->prefix('hrms')->name('hrms.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\HrmsController::class, 'index'])->name('index');
+        Route::post('/profiles', [App\Http\Controllers\Modules\HrmsController::class, 'storeProfile'])->name('profiles.store');
+        Route::put('/profiles/{profile}', [App\Http\Controllers\Modules\HrmsController::class, 'updateProfile'])->name('profiles.update');
+        Route::get('/attendance', [App\Http\Controllers\Modules\HrmsController::class, 'attendance'])->name('attendance');
+        Route::post('/attendance/mark', [App\Http\Controllers\Modules\HrmsController::class, 'markAttendance'])->name('attendance.mark');
+        Route::get('/leaves', [App\Http\Controllers\Modules\HrmsController::class, 'leaves'])->name('leaves');
+        Route::post('/leaves', [App\Http\Controllers\Modules\HrmsController::class, 'storeLeave'])->name('leaves.store');
+        Route::patch('/leaves/{leave}/status', [App\Http\Controllers\Modules\HrmsController::class, 'leaveStatus'])->name('leaves.status');
+    });
+
+    Route::middleware('module:payroll')->prefix('payroll')->name('payroll.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\PayrollController::class, 'index'])->name('index');
+        Route::post('/generate', [App\Http\Controllers\Modules\PayrollController::class, 'generate'])->name('generate');
+        Route::get('/{run}', [App\Http\Controllers\Modules\PayrollController::class, 'show'])->name('show');
+        Route::patch('/{run}/pay', [App\Http\Controllers\Modules\PayrollController::class, 'markPaid'])->name('pay');
     });
 });

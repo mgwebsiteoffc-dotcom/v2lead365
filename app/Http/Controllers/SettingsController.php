@@ -121,6 +121,47 @@ class SettingsController extends Controller
     }
 
     /**
+     * Module access per team member (Settings → Team access).
+     */
+    public function access(): View
+    {
+        $organization = $this->organization();
+        $members = User::where('organization_id', $organization->id)
+            ->orderByRaw("FIELD(role, 'admin', 'manager', 'agent')")
+            ->get();
+        $modules = collect((array) config('leadflow.modules', []))
+            ->filter(fn ($module) => is_array($module) && ($module['status'] ?? 'live') === 'live')
+            ->groupBy('group');
+
+        return view('settings.access', compact('organization', 'members', 'modules'));
+    }
+
+    public function updateAccess(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'access' => ['nullable', 'array'],
+            'access.*' => ['nullable', 'array'],
+            'access.*.*' => ['nullable', 'string'],
+        ]);
+
+        $allowed = array_keys(array_filter((array) config('leadflow.modules', []), fn ($module) => is_array($module) && ($module['status'] ?? 'live') === 'live'));
+        $organizationId = $this->organization()->id;
+
+        // The matrix is the source of truth: what is ticked for a member is exactly what they get
+        // (a member with nothing ticked gets an empty list, not their previous access).
+        $posted = (array) ($data['access'] ?? []);
+
+        $members = User::where('organization_id', $organizationId)->where('role', '!=', 'admin')->get();
+
+        foreach ($members as $member) {
+            $selected = array_keys((array) ($posted[$member->id] ?? []));
+            $member->update(['module_access' => array_values(array_intersect($allowed, $selected))]);
+        }
+
+        return back()->with('success', 'Team access saved. Each member now sees only the modules you selected.');
+    }
+
+    /**
      * Show team management page
      */
     public function team(): View

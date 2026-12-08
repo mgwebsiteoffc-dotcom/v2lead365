@@ -3,19 +3,11 @@
 
     <div class="max-w-4xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">⚙️ Settings</h2>
+            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
         </div>
 
-        <!-- Nav -->
-        <div class="flex gap-2 mb-6 overflow-x-auto">
-            @foreach(['settings.index' => '🏢 Business', 'settings.team' => '👥 Team', 'settings.billing' => '💳 Billing'] as $route => $label)
-                <a href="{{ route($route) }}"
-                   class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
-                          {{ request()->routeIs($route) ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                    {{ $label }}
-                </a>
-            @endforeach
-        </div>
+
+        @include('settings.partials.nav')
 
         <!-- Current Plan -->
         <div class="card p-6 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
@@ -78,7 +70,7 @@
                 <div class="card p-5 {{ $isCurrent ? 'ring-2 ring-blue-500 border-blue-200' : '' }} {{ $key === 'pro' ? 'bg-blue-50 border-blue-100' : '' }}">
                     @if($key === 'pro')
                         <div class="text-center mb-2">
-                            <span class="badge badge-blue text-xs">⭐ Most Popular</span>
+                            <span class="badge badge-blue text-xs">Most Popular</span>
                         </div>
                     @endif
 
@@ -138,7 +130,7 @@
 
         <!-- FAQ -->
         <div class="card p-6">
-            <h3 class="font-semibold text-gray-800 mb-4">❓ FAQs</h3>
+            <h3 class="font-semibold text-gray-800 mb-4">FAQs</h3>
             <div class="space-y-3" x-data="{ openFaq: null }">
                 @foreach([
                     ['q' => 'Can I upgrade or downgrade at any time?', 'a' => 'Yes! You can change your plan at any time. When upgrading, you\'ll be charged the prorated difference. When downgrading, the new plan takes effect at the end of your current billing cycle.'],
@@ -167,7 +159,7 @@
         <!-- Support -->
         <div class="card p-6 mt-6 bg-green-50 border-green-100 text-center">
             <p class="text-sm text-green-700">
-                Need help choosing a plan? 💬
+                Need help choosing a plan?
                 <a href="https://wa.me/917275013628" target="_blank" class="font-semibold underline">Chat with us on WhatsApp</a>
                 or email
                 <a href="mailto:support@leadflow.in" class="font-semibold underline">support@leadflow.in</a>

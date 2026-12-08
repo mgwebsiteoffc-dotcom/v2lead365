@@ -155,6 +155,43 @@ class Organization extends Model
         return $this->hasAddon('whatsapp_ads');
     }
 
+    /**
+     * Module availability for this workspace (config('leadflow.modules')). A module is
+     * available when it is live and the Super Admin has not switched it off for the
+     * organisation (settings.modules_disabled[]).
+     */
+    public function hasModule(string $key): bool
+    {
+        $module = config("leadflow.modules.{$key}");
+
+        if (!is_array($module) || ($module['status'] ?? 'live') !== 'live') {
+            return false;
+        }
+
+        return !in_array($key, $this->disabledModules(), true);
+    }
+
+    public function disabledModules(): array
+    {
+        $disabled = is_array($this->settings['modules_disabled'] ?? null) ? $this->settings['modules_disabled'] : [];
+
+        return array_values(array_filter($disabled, 'is_string'));
+    }
+
+    public function setModuleEnabled(string $key, bool $enabled): void
+    {
+        $settings = is_array($this->settings) ? $this->settings : [];
+        $disabled = is_array($settings['modules_disabled'] ?? null) ? $settings['modules_disabled'] : [];
+        $disabled = array_values(array_diff($disabled, [$key]));
+
+        if (!$enabled) {
+            $disabled[] = $key;
+        }
+
+        $settings['modules_disabled'] = $disabled;
+        $this->update(['settings' => $settings]);
+    }
+
     /** When the organisation last asked for an add-on (settings.addon_requests[key] = iso). */
     public function addonRequestedAt(string $key): ?string
     {

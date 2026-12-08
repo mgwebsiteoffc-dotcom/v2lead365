@@ -101,6 +101,32 @@
                 </div>
             </div>
 
+            {{-- Feature modules — on/off for this customer --}}
+            <div id="modules" class="bg-gray-800 border border-gray-700 rounded-xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-semibold text-white">Feature modules</h3>
+                    <span class="text-xs text-gray-500">What this customer can use. Inside the app, the admin decides who sees what (Settings → Team access).</span>
+                </div>
+                <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach (collect((array) config('leadflow.modules'))->filter(fn ($m) => is_array($m) && ($m['status'] ?? 'live') === 'live')->groupBy('group') as $group => $items)
+                        <div class="rounded-lg border border-gray-700/60 bg-gray-900/40 p-3">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-2">{{ ['sales' => 'Sales', 'operations' => 'Work', 'hr' => 'Team & HR'][$group] ?? ucfirst((string) $group) }}</p>
+                            <div class="space-y-1.5">
+                                @foreach ($items as $key => $module)
+                                    <form method="POST" action="{{ route('super.organizations.toggle-module', ['organization' => $organization, 'module' => $key]) }}" class="flex items-center justify-between gap-2">
+                                        @csrf @method('PATCH')
+                                        <span class="text-sm {{ $organization->hasModule($key) ? 'text-gray-200' : 'text-gray-500 line-through' }}">{{ $module['name'] }}</span>
+                                        <button type="submit" class="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium {{ $organization->hasModule($key) ? 'bg-emerald-600/20 text-emerald-300' : 'bg-gray-700 text-gray-300' }}">
+                                            {{ $organization->hasModule($key) ? 'On' : 'Off' }}
+                                        </button>
+                                    </form>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             {{-- Add-ons --}}
             <div id="addons" class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">

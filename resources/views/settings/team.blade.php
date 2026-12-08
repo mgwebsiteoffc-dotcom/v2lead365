@@ -3,19 +3,11 @@
 
     <div class="max-w-3xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">⚙️ Settings</h2>
+            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
         </div>
 
-        <!-- Nav -->
-        <div class="flex gap-2 mb-6 overflow-x-auto">
-            @foreach(['settings.index' => '🏢 Business', 'settings.team' => '👥 Team', 'settings.billing' => '💳 Billing'] as $route => $label)
-                <a href="{{ route($route) }}"
-                   class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
-                          {{ request()->routeIs($route) ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                    {{ $label }}
-                </a>
-            @endforeach
-        </div>
+
+        @include('settings.partials.nav')
 
         <!-- Plan Info -->
         <div class="card p-4 mb-6 flex items-center justify-between bg-blue-50 border-blue-100">
@@ -31,7 +23,7 @@
         <!-- Add Team Member -->
         @if($canAddMore && auth()->user()->isAdmin())
             <div class="card p-6 mb-6" x-data="{ setPassword: {{ $errors->has('password') ? 'true' : 'false' }} }">
-                <h3 class="font-semibold text-gray-800 mb-4">➕ Add Team Member</h3>
+                <h3 class="font-semibold text-gray-800 mb-4">Add Team Member</h3>
                 <form method="POST" action="{{ route('settings.invite-member') }}">
                     @csrf
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -56,9 +48,9 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
                             <select name="role" class="input-field">
-                                <option value="agent">🧑‍💼 Sales Agent</option>
-                                <option value="manager">📊 Manager</option>
-                                <option value="admin">👑 Admin</option>
+                                <option value="agent">Sales Agent</option>
+                                <option value="manager">Manager</option>
+                                <option value="admin">Admin</option>
                             </select>
                         </div>
                     </div>
@@ -93,15 +85,15 @@
         <div class="card p-4 mb-6">
             <div class="grid grid-cols-3 gap-3 text-xs text-gray-500">
                 <div class="bg-gray-50 rounded-lg p-3">
-                    <p class="font-semibold text-gray-700 mb-1">👑 Admin</p>
+                    <p class="font-semibold text-gray-700 mb-1">Admin</p>
                     <p>Full access: settings, team, billing, all leads</p>
                 </div>
                 <div class="bg-gray-50 rounded-lg p-3">
-                    <p class="font-semibold text-gray-700 mb-1">📊 Manager</p>
+                    <p class="font-semibold text-gray-700 mb-1">Manager</p>
                     <p>View all leads, reports, assign team members</p>
                 </div>
                 <div class="bg-gray-50 rounded-lg p-3">
-                    <p class="font-semibold text-gray-700 mb-1">🧑‍💼 Agent</p>
+                    <p class="font-semibold text-gray-700 mb-1">Agent</p>
                     <p>View and manage assigned leads only</p>
                 </div>
             </div>
@@ -110,7 +102,7 @@
         <!-- Team Members List -->
         <div class="card">
             <div class="p-4 border-b border-gray-100">
-                <h3 class="font-semibold text-gray-800">👥 Team Members ({{ $members->count() }})</h3>
+                <h3 class="font-semibold text-gray-800">Team Members ({{ $members->count() }})</h3>
             </div>
 
             <div class="divide-y divide-gray-50">
@@ -129,11 +121,11 @@
                                     @endif
                                 </div>
                                 <div class="flex items-center gap-3 text-xs text-gray-400 mt-0.5">
-                                    <span>📱 {{ $member->phone }}</span>
+                                    <span>{{ $member->phone }}</span>
                                     @if($member->email)
-                                        <span>📧 {{ $member->email }}</span>
+                                        <span>{{ $member->email }}</span>
                                     @endif
-                                    <span>📥 {{ $member->leads_count }} leads</span>
+                                    <span>{{ $member->leads_count }} leads</span>
                                 </div>
                             </div>
                         </div>
@@ -141,10 +133,10 @@
                         <div class="flex items-center gap-2">
                             @php
                                 $roleConfig = match($member->role) {
-                                    'admin' => ['👑', 'Admin', 'badge-purple'],
-                                    'manager' => ['📊', 'Manager', 'badge-blue'],
-                                    'agent' => ['🧑‍💼', 'Agent', 'badge-gray'],
-                                    default => ['👤', $member->role, 'badge-gray'],
+                                    'admin' => ['', 'Admin', 'badge-purple'],
+                                    'manager' => ['', 'Manager', 'badge-blue'],
+                                    'agent' => ['', 'Agent', 'badge-gray'],
+                                    default => ['', $member->role, 'badge-gray'],
                                 };
                             @endphp
                             <span class="badge {{ $roleConfig[2] }} text-xs">{{ $roleConfig[0] }} {{ $roleConfig[1] }}</span>
@@ -162,7 +154,7 @@
                                         <!-- Edit Profile -->
                                         <button type="button" @click="open = false; editOpen = true"
                                                 class="w-full text-left px-3 py-1.5 text-xs hover:bg-gray-50 text-gray-700">
-                                            ✏️ Edit Profile
+                                            Edit Profile
                                         </button>
 
                                         <hr class="my-1">
@@ -171,7 +163,7 @@
                                         <form method="POST" action="{{ route('settings.toggle-member', $member) }}">
                                             @csrf @method('PATCH')
                                             <button type="submit" class="w-full text-left px-3 py-1.5 text-xs hover:bg-gray-50 {{ $member->is_active ? 'text-orange-600' : 'text-green-600' }}">
-                                                {{ $member->is_active ? '⏸️ Deactivate' : '▶️ Activate' }}
+                                                {{ $member->is_active ? 'Deactivate' : 'Activate' }}
                                             </button>
                                         </form>
 
@@ -180,7 +172,7 @@
                                               onsubmit="return confirm('Remove {{ $member->name }} from the team? Their assigned leads will be unassigned.')">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="w-full text-left px-3 py-1.5 text-xs text-red-600 hover:bg-red-50">
-                                                🗑️ Remove
+                                                Remove
                                             </button>
                                         </form>
                                     </div>
@@ -211,14 +203,14 @@
                                                     <div>
                                                         <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
                                                         <select name="role" class="input-field">
-                                                            <option value="agent" {{ $member->role === 'agent' ? 'selected' : '' }}>🧑‍💼 Sales Agent</option>
-                                                            <option value="manager" {{ $member->role === 'manager' ? 'selected' : '' }}>📊 Manager</option>
-                                                            <option value="admin" {{ $member->role === 'admin' ? 'selected' : '' }}>👑 Admin</option>
+                                                            <option value="agent" {{ $member->role === 'agent' ? 'selected' : '' }}>Sales Agent</option>
+                                                            <option value="manager" {{ $member->role === 'manager' ? 'selected' : '' }}>Manager</option>
+                                                            <option value="admin" {{ $member->role === 'admin' ? 'selected' : '' }}>Admin</option>
                                                         </select>
                                                     </div>
 
                                                     @if($member->password)
-                                                        <p class="text-xs text-gray-400">🔒 Password already set for this member.</p>
+                                                        <p class="text-xs text-gray-400">Password already set for this member.</p>
                                                     @else
                                                         <div>
                                                             <label class="block text-sm font-medium text-gray-700 mb-1">Set Password (optional)</label>
@@ -250,7 +242,7 @@
         <!-- Info -->
         <div class="card p-4 mt-6 bg-yellow-50 border-yellow-100">
             <p class="text-sm text-yellow-700">
-                💡 <strong>Tip:</strong> Team members login using their phone number + OTP (or a password, if you set one when adding them). Share their phone number and ask them to login at <code class="bg-yellow-100 px-1 rounded">{{ url('/login') }}</code>
+                <strong>Tip:</strong> Team members login using their phone number + OTP (or a password, if you set one when adding them). Share their phone number and ask them to login at <code class="bg-yellow-100 px-1 rounded">{{ url('/login') }}</code>
             </p>
         </div>
     </div>

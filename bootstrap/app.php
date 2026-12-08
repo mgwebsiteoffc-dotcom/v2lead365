@@ -41,6 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'super.admin' => \App\Http\Middleware\SuperAdminAuth::class,
             'plan.integration' => \App\Http\Middleware\EnsurePlanIntegration::class,
             'addon' => \App\Http\Middleware\EnsureAddonAccess::class,
+            'module' => \App\Http\Middleware\EnsureModuleAccess::class,
             'api.token' => \App\Http\Middleware\ApiTokenAuth::class,
         ]);
 

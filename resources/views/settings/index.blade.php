@@ -7,40 +7,17 @@
         @endphp
 
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">⚙️ Settings</h2>
+            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
             <p class="text-gray-500 text-sm">Manage your account and business settings</p>
         </div>
 
-        <!-- Settings Navigation -->
-        <div class="flex gap-2 mb-6 overflow-x-auto">
-            @foreach([
-                'settings.index' => '👤 Profile',
-            ] as $route => $label)
-                <a href="{{ route($route) }}"
-                   class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
-                          {{ request()->routeIs($route) ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                    {{ $label }}
-                </a>
-            @endforeach
 
-            @if($isAdmin)
-                @foreach([
-                    'settings.team' => '👥 Team',
-                    'settings.billing' => '💳 Billing',
-                ] as $route => $label)
-                    <a href="{{ route($route) }}"
-                       class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
-                              {{ request()->routeIs($route) ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                        {{ $label }}
-                    </a>
-                @endforeach
-            @endif
-        </div>
+        @include('settings.partials.nav')
 
         <!-- Business Profile -->
         @if($canManageOrganization)
             <div class="card p-6 mb-6">
-                <h3 class="font-semibold text-gray-800 mb-4">🏢 Business Profile</h3>
+                <h3 class="font-semibold text-gray-800 mb-4">Business Profile</h3>
                 <form method="POST" action="{{ route('settings.update-business') }}">
                     @csrf @method('PUT')
 
@@ -101,7 +78,7 @@
 
         <!-- Personal Profile -->
         <div class="card p-6 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-4">👤 Personal Profile</h3>
+            <h3 class="font-semibold text-gray-800 mb-4">Personal Profile</h3>
             <form method="POST" action="{{ route('settings.update-profile') }}" enctype="multipart/form-data">
                 @csrf @method('PUT')
 
@@ -138,7 +115,7 @@
 
         <!-- Password -->
         <div class="card p-6 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-4">🔒 Password</h3>
+            <h3 class="font-semibold text-gray-800 mb-4">Password</h3>
             <form method="POST" action="{{ route('settings.update-password') }}">
                 @csrf @method('PUT')
 
@@ -169,7 +146,7 @@
 
         <!-- Notification Preferences -->
         <div class="card p-6 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-4">🔔 Notification Preferences</h3>
+            <h3 class="font-semibold text-gray-800 mb-4">Notification Preferences</h3>
             <form method="POST" action="{{ route('settings.update-notifications') }}">
                 @csrf @method('PUT')
 
@@ -178,7 +155,7 @@
                 <div class="space-y-3">
                     <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
                         <div>
-                            <p class="text-sm font-medium text-gray-700">📥 New Lead Notifications</p>
+                            <p class="text-sm font-medium text-gray-700">New Lead Notifications</p>
                             <p class="text-xs text-gray-400">Get notified when a new lead is captured</p>
                         </div>
                         <input type="checkbox" name="notify_new_lead" value="1"
@@ -188,7 +165,7 @@
 
                     <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
                         <div>
-                            <p class="text-sm font-medium text-gray-700">📅 Follow-up Reminders</p>
+                            <p class="text-sm font-medium text-gray-700">Follow-up Reminders</p>
                             <p class="text-xs text-gray-400">Reminders for scheduled follow-ups</p>
                         </div>
                         <input type="checkbox" name="notify_follow_up" value="1"
@@ -198,7 +175,7 @@
 
                     <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
                         <div>
-                            <p class="text-sm font-medium text-gray-700">👤 Lead Assignment</p>
+                            <p class="text-sm font-medium text-gray-700">Lead Assignment</p>
                             <p class="text-xs text-gray-400">When a lead is assigned to you</p>
                         </div>
                         <input type="checkbox" name="notify_lead_assigned" value="1"
@@ -208,7 +185,7 @@
 
                     <label class="flex items-center justify-between p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
                         <div>
-                            <p class="text-sm font-medium text-gray-700">📧 Email Notifications</p>
+                            <p class="text-sm font-medium text-gray-700">Email Notifications</p>
                             <p class="text-xs text-gray-400">Also receive notifications via email</p>
                         </div>
                         <input type="checkbox" name="notify_email" value="1"
@@ -226,12 +203,12 @@
         <!-- Danger Zone -->
         @if($canManageOrganization)
             <div class="card p-6 border-red-200">
-                <h3 class="font-semibold text-red-600 mb-2">⚠️ Danger Zone</h3>
+                <h3 class="font-semibold text-red-600 mb-2">Danger Zone</h3>
                 <p class="text-sm text-gray-500 mb-4">Once you delete your account, there is no going back. All your data will be permanently deleted.</p>
 
             <div x-data="{ showDelete: false }">
                 <button @click="showDelete = true" class="btn-sm text-red-600 border border-red-200 rounded-xl px-4 py-2 hover:bg-red-50 font-medium">
-                    🗑️ Delete Account
+                    Delete Account
                 </button>
 
                 <div x-show="showDelete" x-transition class="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">

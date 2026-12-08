@@ -179,6 +179,10 @@
         </div>
     </div>
 
+    @php
+        $modules = auth()->user()->accessibleModules();
+    @endphp
+    @if (in_array('follow-ups', $modules, true))
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <!-- Today's Follow-ups -->
         <div class="card p-5">
@@ -235,7 +239,9 @@
             @endif
         </div>
     </div>
+    @endif
 
+    @if (in_array('leads', $modules, true))
     <!-- Recent Leads -->
     <div class="card p-5">
         <div class="flex items-center justify-between mb-4">
@@ -303,32 +309,40 @@
         @endif
     </div>
 
-    <!-- Quick Actions -->
+    @endif
+
+    <!-- Quick Actions (only the modules this member can use) -->
     <div class="card p-6 mt-6">
         <h3 class="font-semibold text-gray-800 mb-4">⚡ Quick Actions</h3>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            @if (in_array('leads', $modules, true))
             <a href="{{ route('leads.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
                 <span class="text-2xl">➕</span>
                 <span class="text-sm font-medium text-blue-700">Add Lead</span>
             </a>
-            @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
+            @endif
+            @if(in_array('leads', $modules, true) && auth()->user()->isManager())
                 <a href="{{ route('leads.import') }}"
                    class="flex flex-col items-center gap-2 p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
                     <span class="text-2xl">📥</span>
                     <span class="text-sm font-medium text-green-700">Import Leads</span>
                 </a>
             @endif
-            <a href="{{ Route::has('forms.create') ? route('forms.create') : '#' }}"
+            @if (in_array('forms', $modules, true) && auth()->user()->isManager())
+            <a href="{{ route('forms.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors">
                 <span class="text-2xl">📋</span>
                 <span class="text-sm font-medium text-purple-700">Create Form</span>
             </a>
-            <a href="{{ Route::has('widgets.create') ? route('widgets.create') : '#' }}"
+            @endif
+            @if (in_array('widgets', $modules, true) && auth()->user()->isManager())
+            <a href="{{ route('widgets.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-orange-50 rounded-xl hover:bg-orange-100 transition-colors">
                 <span class="text-2xl">🖼️</span>
                 <span class="text-sm font-medium text-orange-700">Create Popup</span>
             </a>
+            @endif
         </div>
     </div>
 </x-app-layout>

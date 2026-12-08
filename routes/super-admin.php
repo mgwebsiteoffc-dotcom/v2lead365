@@ -50,6 +50,7 @@ Route::middleware('super.admin')->group(function () {
     Route::patch('/organizations/{organization}/toggle', [OrganizationController::class, 'toggleStatus'])->name('super.organizations.toggle');
     Route::patch('/organizations/{organization}/plan', [OrganizationController::class, 'changePlan'])->name('super.organizations.change-plan');
     Route::patch('/organizations/{organization}/addons/{addon}', [OrganizationController::class, 'toggleAddon'])->name('super.organizations.toggle-addon');
+    Route::patch('/organizations/{organization}/modules/{module}', [OrganizationController::class, 'toggleModule'])->name('super.organizations.toggle-module');
     Route::post('/organizations/{organization}/impersonate', [OrganizationController::class, 'impersonate'])->name('super.organizations.impersonate');
     Route::delete('/organizations/{organization}', [OrganizationController::class, 'destroy'])->name('super.organizations.destroy');
     Route::get('/stop-impersonate', [OrganizationController::class, 'stopImpersonate'])->name('super.stop-impersonate');

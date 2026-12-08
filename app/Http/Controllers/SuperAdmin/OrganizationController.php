@@ -240,6 +240,21 @@ class OrganizationController extends Controller
         return back()->with('success', "{$label} add-on " . ($enabled ? 'enabled' : 'disabled') . " for {$organization->name}.");
     }
 
+    /** Toggle one feature module (config('leadflow.modules')) on/off for an organisation. */
+    public function toggleModule(Request $request, Organization $organization, string $module): RedirectResponse
+    {
+        $config = (array) config("leadflow.modules.{$module}", []);
+        abort_unless($config !== [] && ($config['status'] ?? 'live') === 'live', 404);
+
+        $enabled = !$organization->hasModule($module);
+        $organization->setModuleEnabled($module, $enabled);
+        $label = (string) ($config['name'] ?? ucfirst(str_replace('_', ' ', $module)));
+
+        SystemLog::log('module_toggled', "Module '{$label}' " . ($enabled ? 'enabled' : 'disabled') . " for '{$organization->name}'", Auth::guard('super_admin')->id(), ['model_type' => 'Organization', 'model_id' => $organization->id, 'new_values' => ['module' => $module, 'enabled' => $enabled]]);
+
+        return back()->with('success', "{$label} " . ($enabled ? 'enabled' : 'disabled') . " for {$organization->name}.");
+    }
+
     /**
      * Login as organization admin (impersonation)
      */

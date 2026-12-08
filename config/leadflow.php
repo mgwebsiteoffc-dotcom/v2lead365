@@ -126,6 +126,54 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Modules (what each workspace and each team member can use)
+    |--------------------------------------------------------------------------
+    | key => label, group (sales | operations | hr), icon (x-icon name), description,
+    | roles = who gets it by default (admins always get every module),
+    | nav = [route name, sidebar label] for the sidebar (null = no sidebar link),
+    | status = live | soon (shown as roadmap, not usable) | app (mobile app feature).
+    | Super admins switch modules off per organisation; workspace admins fine-tune
+    | access per team member on Settings → Team access.
+    */
+    'modules' => [
+        // Sales & engagement
+        'leads' => ['label' => 'Lead Management', 'group' => 'sales', 'icon' => 'users', 'description' => 'Capture, track, assign, follow up and nurture leads through your pipeline.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['leads.index', 'Leads'], 'status' => 'live'],
+        'pipeline' => ['label' => 'Pipeline', 'group' => 'sales', 'icon' => 'pipeline', 'description' => 'Drag-and-drop deal pipeline with stage-wise value.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['pipeline.index', 'Pipeline'], 'status' => 'live'],
+        'calls' => ['label' => 'Call Tracking & Analyzer', 'group' => 'sales', 'icon' => 'phone', 'description' => 'Virtual numbers, call logs, recordings and call performance reports.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['calls.index', 'Call Tracking'], 'status' => 'live'],
+        'call-recording' => ['label' => 'Call Recording (Android)', 'group' => 'sales', 'icon' => 'phone-call', 'description' => 'The Lead365 Android app auto-detects call recordings and attaches them to the lead.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => null, 'status' => 'app'],
+        'whatsapp-lead-capture' => ['label' => 'WhatsApp Lead Capture', 'group' => 'sales', 'icon' => 'whatsapp', 'description' => 'Every WhatsApp conversation becomes a lead automatically.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['whatsapp-business.index', 'WhatsApp Inbox'], 'status' => 'live'],
+        'whatsapp-ads' => ['label' => 'Campaign & Channels · WhatsApp Ads', 'group' => 'sales', 'icon' => 'megaphone', 'description' => 'Click-to-WhatsApp campaigns built, published and monitored from the dashboard.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp-ads.index', 'WhatsApp Campaigns'], 'status' => 'live'],
+        'click-links' => ['label' => 'Click-to-WhatsApp Links', 'group' => 'sales', 'icon' => 'link', 'description' => 'wa.me links with UTM and click analytics.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp-click-links.index', 'Click-to-WhatsApp Ads'], 'status' => 'live'],
+        'automations' => ['label' => 'Boost Sales · Automations', 'group' => 'sales', 'icon' => 'bolt', 'description' => 'Route hot leads to the right salesperson automatically and trigger WhatsApp updates.', 'roles' => ['admin', 'manager'], 'nav' => ['automations.index', 'Automations'], 'status' => 'live'],
+        'targets' => ['label' => 'Target Management', 'group' => 'sales', 'icon' => 'target', 'description' => 'Monthly deal, revenue and call targets per team member with live progress.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['targets.index', 'Targets'], 'status' => 'live'],
+        'documents' => ['label' => 'Invoice & Quotation', 'group' => 'sales', 'icon' => 'file-spreadsheet', 'description' => 'GST and non-GST invoices and quotations with payments, reminders and WhatsApp sharing.', 'roles' => ['admin', 'manager'], 'nav' => ['sales-documents.index', 'Invoices & Quotes'], 'status' => 'live'],
+
+        // Operations & projects
+        'tasks' => ['label' => 'Task Management', 'group' => 'operations', 'icon' => 'check-circle', 'description' => 'Plan, delegate and monitor tasks for every lead and project.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['tasks.index', 'Tasks'], 'status' => 'live'],
+        'calendar' => ['label' => 'Calendar', 'group' => 'operations', 'icon' => 'calendar', 'description' => 'Follow-ups, meetings and task deadlines in one calendar.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['calendar.index', 'Calendar'], 'status' => 'live'],
+        'meetings' => ['label' => 'Reminders & Meetings', 'group' => 'operations', 'icon' => 'clock', 'description' => 'Schedule client meetings and reminders with notifications.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['meetings.index', 'Meetings & Reminders'], 'status' => 'live'],
+        'follow-ups' => ['label' => 'Customer Reminders & Follow-ups', 'group' => 'operations', 'icon' => 'bell', 'description' => 'Never miss a follow-up: reminders per lead with outcomes.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['follow-ups.index', 'Follow-ups'], 'status' => 'live'],
+        'notes' => ['label' => 'Notes Management', 'group' => 'operations', 'icon' => 'file', 'description' => 'Organise, pin and search notes across the team.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['notes.index', 'Notes'], 'status' => 'live'],
+        'chat' => ['label' => 'Live Chat (Team)', 'group' => 'operations', 'icon' => 'message-circle', 'description' => 'Instant team chat for quick updates and collaboration.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['chat.index', 'Team Chat'], 'status' => 'live'],
+        'projects' => ['label' => 'Project Management', 'group' => 'operations', 'icon' => 'layers', 'description' => 'Projects with tasks, progress and deadlines.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['projects.index', 'Projects'], 'status' => 'live'],
+        'greetings' => ['label' => 'Greetings', 'group' => 'operations', 'icon' => 'heart', 'description' => 'Personalised festive and birthday greetings sent on WhatsApp.', 'roles' => ['admin', 'manager'], 'nav' => ['greetings.index', 'Greetings'], 'status' => 'live'],
+        'service' => ['label' => 'Service Management', 'group' => 'operations', 'icon' => 'wrench', 'description' => 'Customer service jobs from intake to closure.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => null, 'status' => 'soon'],
+        'forms' => ['label' => 'Lead Forms', 'group' => 'operations', 'icon' => 'form', 'description' => 'Lead capture forms with notifications.', 'roles' => ['admin', 'manager'], 'nav' => ['forms.index', 'Lead Forms'], 'status' => 'live'],
+        'widgets' => ['label' => 'Widgets', 'group' => 'operations', 'icon' => 'puzzle', 'description' => 'Chat and callback widgets for your website.', 'roles' => ['admin', 'manager'], 'nav' => ['widgets.index', 'Widgets'], 'status' => 'live'],
+        'utm' => ['label' => 'UTM Tracker', 'group' => 'operations', 'icon' => 'chart', 'description' => 'Track which campaigns bring leads.', 'roles' => ['admin', 'manager'], 'nav' => ['utm-tracker.index', 'UTM Tracker'], 'status' => 'live'],
+        'integrations' => ['label' => 'Integrations', 'group' => 'operations', 'icon' => 'plug', 'description' => 'Meta, Google Ads, WhatsApp Business, portals, API tokens and webhooks.', 'roles' => ['admin', 'manager'], 'nav' => ['api-tokens.index', 'Integrations'], 'status' => 'live'],
+
+        // HR & workforce
+        'hrms' => ['label' => 'HRMS · Staff Management', 'group' => 'hr', 'icon' => 'briefcase', 'description' => 'Staff profiles, attendance and leave in one place.', 'roles' => ['admin', 'manager'], 'nav' => ['hrms.index', 'Staff & Attendance'], 'status' => 'live'],
+        'attendance' => ['label' => 'Face Attendance (App)', 'group' => 'hr', 'icon' => 'user-check', 'description' => 'AI face recognition with anti-spoofing and geo-fencing in the mobile app.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => null, 'status' => 'soon'],
+        'payroll' => ['label' => 'Payroll Management', 'group' => 'hr', 'icon' => 'indian-rupee', 'description' => 'Monthly payroll from attendance and salary in a click.', 'roles' => ['admin'], 'nav' => ['payroll.index', 'Payroll'], 'status' => 'live'],
+        'hiring' => ['label' => 'Hiring', 'group' => 'hr', 'icon' => 'user-plus', 'description' => 'Job postings and a candidate pipeline from application to offer.', 'roles' => ['admin', 'manager'], 'nav' => ['hiring.index', 'Hiring'], 'status' => 'live'],
+        'field-tracking' => ['label' => 'Field Staff Tracking', 'group' => 'hr', 'icon' => 'pin', 'description' => 'Live GPS location, route history and task updates for field staff.', 'roles' => ['admin', 'manager'], 'nav' => null, 'status' => 'soon'],
+        'monitoring' => ['label' => 'Employee Monitoring', 'group' => 'hr', 'icon' => 'monitor', 'description' => 'Daily activity, tasks and output tracking for the team.', 'roles' => ['admin', 'manager'], 'nav' => null, 'status' => 'soon'],
+    ],
+
     'plans' => [
         'free' => [
             'name' => 'Free',
