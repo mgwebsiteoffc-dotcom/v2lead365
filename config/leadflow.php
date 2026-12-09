@@ -138,6 +138,24 @@ return [
     | access per team member on Settings → Team access.
     */
     // Sidebar / Team access / Super Admin grouping — one place to rearrange the menu.
+    // Recommended modules per industry (Settings > Business industry). "Apply" on the dashboard
+    // switches the recommended modules on; it never switches anything off.
+    'industry_modules' => [
+        'real_estate' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'whatsapp-ads', 'tasks', 'meetings', 'projects'],
+        'coaching' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'whatsapp-ads', 'campaigns', 'meetings', 'notes', 'hiring', 'hrms'],
+        'healthcare' => ['leads', 'follow-ups', 'meetings', 'tasks', 'notes', 'documents', 'attendance', 'payroll', 'greetings'],
+        'ecommerce' => ['leads', 'campaigns', 'whatsapp-ads', 'click-links', 'greetings', 'documents', 'targets', 'forms', 'widgets'],
+        'b2b_services' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'projects', 'tasks', 'meetings', 'notes', 'automations'],
+        'gym_fitness' => ['leads', 'follow-ups', 'targets', 'documents', 'greetings', 'attendance', 'hrms', 'campaigns'],
+        'wedding_events' => ['leads', 'pipeline', 'follow-ups', 'meetings', 'projects', 'tasks', 'documents', 'greetings', 'service'],
+        'home_services' => ['leads', 'service', 'tasks', 'documents', 'follow-ups', 'calls', 'attendance', 'greetings'],
+        'digital_agency' => ['leads', 'pipeline', 'projects', 'tasks', 'documents', 'targets', 'notes', 'chat', 'automations'],
+        'automobile' => ['leads', 'pipeline', 'follow-ups', 'service', 'documents', 'targets', 'attendance'],
+        'insurance' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'greetings', 'automations'],
+        'restaurant' => ['leads', 'campaigns', 'greetings', 'meetings', 'hrms', 'attendance', 'payroll'],
+        'other' => ['leads', 'pipeline', 'follow-ups', 'tasks', 'documents', 'meetings'],
+    ],
+
     'menu_groups' => [
         'sales' => ['label' => 'Sales', 'modules' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'automations']],
         'messaging' => ['label' => 'WhatsApp & Campaigns', 'modules' => ['whatsapp-lead-capture', 'whatsapp-ads', 'campaigns', 'click-links', 'greetings']],

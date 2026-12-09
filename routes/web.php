@@ -187,6 +187,9 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::patch('/dashboard/modules/{module}', [DashboardController::class, 'toggleModule'])->name('dashboard.modules.toggle');
+    Route::post('/dashboard/modules', [DashboardController::class, 'pinModules'])->name('dashboard.modules.pin');
+    Route::post('/dashboard/industry', [DashboardController::class, 'applyIndustry'])->name('dashboard.industry');
 
     // Leads
     Route::middleware('module:leads')->group(function () {

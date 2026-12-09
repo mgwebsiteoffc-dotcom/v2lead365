@@ -25,6 +25,7 @@ class User extends Authenticatable
         'avatar',
         'role',
         'module_access',
+        'dashboard_modules',
         'is_active',
         'otp',
         'otp_expires_at',
@@ -46,6 +47,7 @@ class User extends Authenticatable
         'is_active' => 'boolean',
         'notification_preferences' => 'array',
         'module_access' => 'array',
+        'dashboard_modules' => 'array',
         'password' => 'hashed',
     ];
 
@@ -98,6 +100,18 @@ class User extends Authenticatable
     public function accessibleModules(): array
     {
         return array_keys(array_filter((array) config('leadflow.modules', []), fn ($module, $key) => is_array($module) && ($module['status'] ?? 'live') === 'live' && $this->canAccessModule((string) $key), ARRAY_FILTER_USE_BOTH));
+    }
+
+    /** Modules this member keeps on the dashboard (empty = every accessible module). */
+    public function pinnedModules(): array
+    {
+        return array_values(array_filter(array_map('strval', (array) ($this->dashboard_modules ?? [])), fn ($key) => $this->canAccessModule($key)));
+    }
+
+    public function pinModules(array $keys): void
+    {
+        $allowed = $this->accessibleModules();
+        $this->update(['dashboard_modules' => array_values(array_intersect($allowed, $keys))]);
     }
 
     public function isAdmin(): bool

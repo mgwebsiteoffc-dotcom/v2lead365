@@ -179,6 +179,83 @@
         </div>
     </div>
 
+    {{-- Your modules: today's numbers per module; admins switch modules on/off and apply the industry preset --}}
+    @if (session('success'))
+        <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{{ session('success') }}</div>
+    @endif
+
+    <section class="card p-5 mb-6" x-data="{ edit: false }">
+        <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <h3 class="font-semibold text-gray-800">Your modules</h3>
+                <p class="mt-0.5 text-sm text-gray-500">
+                    Everything in your workspace with today's numbers.
+                    @if ($isAdmin)
+                        Switch a module on or off for your team, and choose what stays on this dashboard.
+                    @else
+                        Choose the modules you want to see here every day.
+                    @endif
+                </p>
+                @if ($isAdmin && $recommended)
+                    <p class="mt-1 text-xs text-gray-400">Recommended for {{ $industries[$industry] ?? $industry }}: {{ collect($recommended)->map(fn ($k) => config("leadflow.modules.{$k}.label"))->filter()->implode(', ') }}.</p>
+                @endif
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                @if ($isAdmin)
+                    <form method="POST" action="{{ route('dashboard.industry') }}" class="flex flex-wrap items-center gap-2">
+                        @csrf
+                        <label for="industry" class="text-xs font-medium text-gray-500">Industry</label>
+                        <select id="industry" name="industry" class="input-field w-auto py-1.5 text-sm">
+                            @foreach ($industries as $key => $label)
+                                <option value="{{ $key }}" {{ $industry === $key ? 'selected' : '' }}>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="btn-secondary btn-sm">Apply recommended modules</button>
+                    </form>
+                @endif
+                <button type="button" @click="edit = !edit" class="btn-secondary btn-sm inline-flex items-center gap-1.5" :class="edit ? 'bg-blue-600 !text-white border-blue-600' : ''">
+                    <x-icon name="sliders" class="h-4 w-4" />
+                    <span x-text="edit ? 'Done' : '{{ $isAdmin ? 'Manage modules' : 'Choose modules' }}'"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            @foreach ($moduleTiles as $m)
+                <div class="relative rounded-xl border p-3 transition-colors {{ $m['enabled'] ? 'border-gray-200 bg-white hover:border-blue-300' : 'border-dashed border-gray-200 bg-gray-50' }}">
+                    @if ($isAdmin && $edit)
+                        <form method="POST" action="{{ route('dashboard.modules.toggle', $m['key']) }}" class="absolute right-2 top-2">
+                            @csrf @method('PATCH')
+                            <button type="submit" class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ $m['enabled'] ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600' }}">
+                                {{ $m['enabled'] ? 'On' : 'Off' }}
+                            </button>
+                        </form>
+                    @endif
+                    <a href="{{ $m['enabled'] ? $m['url'] : '#' }}" class="block {{ $m['enabled'] ? '' : 'pointer-events-none opacity-60' }}">
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg {{ $m['enabled'] ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-400' }}"><x-icon :name="$m['icon']" class="h-5 w-5" /></span>
+                        <div class="mt-2 pr-8 text-sm font-semibold text-gray-800">{{ $m['label'] }}</div>
+                        <div class="mt-0.5 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</div>
+                    </a>
+                    @if ($edit && $m['enabled'])
+                        <label class="mt-2 flex items-center gap-1.5 text-xs text-gray-600">
+                            <input type="checkbox" name="modules[]" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ $m['pinned'] ? 'checked' : '' }} class="h-3.5 w-3.5 rounded border-gray-300 text-blue-600">
+                            On my dashboard
+                        </label>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+
+        <form id="dashboard-modules-form" method="POST" action="{{ route('dashboard.modules.pin') }}" class="mt-4 flex flex-wrap items-center gap-3" x-show="edit" style="display:none">
+            @csrf
+            <button type="submit" class="btn-primary btn-sm">Save my dashboard</button>
+            <span class="text-xs text-gray-500">Keep at least one module ticked.</span>
+            @if ($isAdmin)
+                <a href="{{ route('settings.access') }}" class="ml-auto text-xs font-medium text-blue-600 hover:underline">Decide who can access each module: Team access</a>
+            @endif
+        </form>
+    </section>
+
     @php
         $modules = auth()->user()->accessibleModules();
     @endphp
