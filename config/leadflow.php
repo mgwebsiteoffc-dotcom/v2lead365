@@ -137,6 +137,15 @@ return [
     | Super admins switch modules off per organisation; workspace admins fine-tune
     | access per team member on Settings → Team access.
     */
+    // Sidebar / Team access / Super Admin grouping — one place to rearrange the menu.
+    'menu_groups' => [
+        'sales' => ['label' => 'Sales', 'modules' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'automations']],
+        'messaging' => ['label' => 'WhatsApp & Campaigns', 'modules' => ['whatsapp-lead-capture', 'whatsapp-ads', 'campaigns', 'click-links', 'greetings']],
+        'work' => ['label' => 'Work', 'modules' => ['tasks', 'calendar', 'meetings', 'notes', 'chat', 'projects', 'service']],
+        'capture' => ['label' => 'Capture & Tools', 'modules' => ['forms', 'widgets', 'utm', 'integrations']],
+        'hr' => ['label' => 'Team & HR', 'modules' => ['hrms', 'payroll', 'hiring']],
+    ],
+
     'modules' => [
         // Sales & engagement
         'leads' => ['label' => 'Lead Management', 'group' => 'sales', 'icon' => 'users', 'description' => 'Capture, track, assign, follow up and nurture leads through your pipeline.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['leads.index', 'Leads'], 'status' => 'live'],

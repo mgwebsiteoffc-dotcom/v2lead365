@@ -5,6 +5,7 @@ use App\Http\Controllers\SuperAdmin\AuthController;
 use App\Http\Controllers\SuperAdmin\BlogController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
 use App\Http\Controllers\SuperAdmin\InvoiceController;
+use App\Http\Controllers\SuperAdmin\ModuleController;
 use App\Http\Controllers\SuperAdmin\OrganizationController;
 use App\Http\Controllers\SuperAdmin\PlanController;
 use App\Http\Controllers\SuperAdmin\ProfileController;
@@ -44,6 +45,8 @@ Route::middleware('super.admin')->group(function () {
 
     // Organizations
     Route::get('/organizations', [OrganizationController::class, 'index'])->name('super.organizations.index');
+    Route::get('/modules', [ModuleController::class, 'index'])->name('super.modules.index');
+    Route::patch('/modules/{module}', [ModuleController::class, 'toggle'])->name('super.modules.toggle');
     Route::get('/organizations/create', [OrganizationController::class, 'create'])->name('super.organizations.create');
     Route::post('/organizations', [OrganizationController::class, 'store'])->name('super.organizations.store');
     Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->name('super.organizations.show');

@@ -129,9 +129,16 @@ class SettingsController extends Controller
         $members = User::where('organization_id', $organization->id)
             ->orderByRaw("FIELD(role, 'admin', 'manager', 'agent')")
             ->get();
-        $modules = collect((array) config('leadflow.modules', []))
-            ->filter(fn ($module) => is_array($module) && ($module['status'] ?? 'live') === 'live')
-            ->groupBy('group');
+        // Grouped exactly like the sidebar (config('leadflow.menu_groups')) so the matrix reads the same way.
+        $modules = [];
+        foreach ((array) config('leadflow.menu_groups', []) as $group) {
+            foreach ($group['modules'] ?? [] as $key) {
+                $module = config("leadflow.modules.{$key}");
+                if (is_array($module) && ($module['status'] ?? 'live') === 'live' && \App\Support\PlatformModules::isEnabled((string) $key)) {
+                    $modules[$group['label']][$key] = $module;
+                }
+            }
+        }
 
         return view('settings.access', compact('organization', 'members', 'modules'));
     }

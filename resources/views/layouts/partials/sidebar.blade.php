@@ -28,25 +28,33 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="px-4 py-4 space-y-1 overflow-y-auto h-[calc(100vh-8rem)]">
+    <nav class="sidebar-nav px-3 py-4 space-y-1 overflow-y-auto h-[calc(100vh-8rem)]">
         @php
             $currentUser = auth()->user();
 
-            // Sidebar is driven by the module catalog: only live modules the member can access appear.
-            $navGroups = [];
-            foreach (config('leadflow.modules', []) as $key => $module) {
-                if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !$currentUser->canAccessModule((string) $key)) {
-                    continue;
+            // Sidebar = collapsible module groups (config('leadflow.menu_groups')). Only live
+            // modules this member can access appear; the active group opens automatically.
+            $menuGroups = [];
+            foreach ((array) config('leadflow.menu_groups', []) as $group) {
+                $items = [];
+                foreach ($group['modules'] ?? [] as $key) {
+                    $module = config("leadflow.modules.{$key}");
+                    if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !$currentUser->canAccessModule((string) $key)) {
+                        continue;
+                    }
+                    $items[] = [
+                        'route' => $module['nav'][0],
+                        'icon' => (string) ($module['icon'] ?? 'grid'),
+                        'label' => (string) $module['nav'][1],
+                        'also' => $key === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [],
+                        'addon' => $key === 'whatsapp-ads' && !$currentUser->organization?->hasWhatsappAds(),
+                    ];
                 }
-                $navGroups[$module['group'] ?? 'operations'][] = [
-                    'route' => $module['nav'][0],
-                    'icon' => (string) ($module['icon'] ?? 'grid'),
-                    'label' => (string) $module['nav'][1],
-                    'also' => $key === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [],
-                    'addon' => $key === 'whatsapp-ads' && !$currentUser->organization?->hasWhatsappAds(),
-                ];
+                if ($items) {
+                    $menuGroups[] = ['id' => md5((string) $group['label']), 'label' => (string) $group['label'], 'items' => $items];
+                }
             }
-            $groupLabels = ['sales' => 'Sales', 'operations' => 'Work', 'hr' => 'Team & HR'];
+            $itemActive = fn (array $item): bool => request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? []));
 
             $bottomItems = [
                 ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Settings', 'also' => ['settings.*']],
@@ -64,39 +72,58 @@
             Dashboard
         </a>
 
-        @foreach ($groupLabels as $group => $heading)
-            @if (!empty($navGroups[$group]))
-                <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2 mt-6">{{ $heading }}</div>
-
-                @foreach ($navGroups[$group] as $item)
-                    <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
-                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
-                              {{ (request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])))
-                                 ? 'bg-blue-50 text-blue-700'
-                                 : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                        <x-icon :name="$item['icon']" class="w-5 h-5" />
-                        {{ $item['label'] }}
-                        @if (!empty($item['addon']))
-                            <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Add-on</span>
-                        @endif
-                    </a>
-                @endforeach
-            @endif
+        @foreach ($menuGroups as $group)
+            @php $groupActive = false; foreach ($group['items'] as $item) { if ($itemActive($item)) { $groupActive = true; break; } } @endphp
+            <details class="sidebar-group" data-menu="{{ $group['id'] }}" @if ($groupActive) open @endif>
+                <summary class="flex cursor-pointer select-none list-none items-center justify-between rounded-lg px-3 py-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-400 transition-colors hover:bg-gray-50 hover:text-gray-700 [&::-webkit-details-marker]:hidden">
+                    {{ $group['label'] }}
+                    <x-icon name="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200 [&_svg]:transition-transform" />
+                </summary>
+                <div class="mb-1 mt-0.5 space-y-0.5 border-l border-gray-100 ml-4 pl-2">
+                    @foreach ($group['items'] as $item)
+                        <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+                           class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors
+                                  {{ $itemActive($item) ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                            <x-icon :name="$item['icon']" class="w-5 h-5" />
+                            {{ $item['label'] }}
+                            @if (!empty($item['addon']))
+                                <span class="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Add-on</span>
+                            @endif
+                        </a>
+                    @endforeach
+                </div>
+            </details>
         @endforeach
 
-        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-3 mb-2 mt-6">Settings</div>
-
-        @foreach ($bottomItems as $item)
-            <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
-               class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
-                      {{ (request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])))
-                         ? 'bg-blue-50 text-blue-700'
-                         : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
-                <x-icon :name="$item['icon']" class="w-5 h-5" />
-                {{ $item['label'] }}
-            </a>
-        @endforeach
+        <div class="pt-4 mt-4 border-t border-gray-100 space-y-0.5">
+            @foreach ($bottomItems as $item)
+                <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+                   class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+                          {{ (request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])))
+                             ? 'bg-blue-50 text-blue-700'
+                             : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                    <x-icon :name="$item['icon']" class="w-5 h-5" />
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
+        </div>
     </nav>
+    <style>
+        .sidebar-group > summary svg { transition: transform .2s ease; }
+        .sidebar-group[open] > summary svg { transform: rotate(180deg); }
+        .sidebar-group > summary::-webkit-details-marker { display: none; }
+    </style>
+    <script>
+        (function () {
+            document.querySelectorAll('details[data-menu]').forEach(function (el) {
+                var key = 'l365-menu-' + el.dataset.menu;
+                var saved = localStorage.getItem(key);
+                if (saved === '1') { el.open = true; }
+                else if (saved === '0') { el.open = false; }
+                el.addEventListener('toggle', function () { localStorage.setItem(key, el.open ? '1' : '0'); });
+            });
+        })();
+    </script>
 
     <!-- Organization Info -->
     <div class="absolute bottom-0 left-0 right-0 border-t border-gray-100 p-4 bg-white">

@@ -246,9 +246,13 @@ class OrganizationController extends Controller
         $config = (array) config("leadflow.modules.{$module}", []);
         abort_unless($config !== [] && ($config['status'] ?? 'live') === 'live', 404);
 
-        $enabled = !$organization->hasModule($module);
+        if (!\App\Support\PlatformModules::isEnabled($module)) {
+            return back()->with('error', 'This module is switched off for every customer on the Modules page. Enable it there first.');
+        }
+
+        $enabled = in_array($module, $organization->disabledModules(), true);
         $organization->setModuleEnabled($module, $enabled);
-        $label = (string) ($config['name'] ?? ucfirst(str_replace('_', ' ', $module)));
+        $label = (string) ($config['label'] ?? ucfirst(str_replace('_', ' ', $module)));
 
         SystemLog::log('module_toggled', "Module '{$label}' " . ($enabled ? 'enabled' : 'disabled') . " for '{$organization->name}'", Auth::guard('super_admin')->id(), ['model_type' => 'Organization', 'model_id' => $organization->id, 'new_values' => ['module' => $module, 'enabled' => $enabled]]);
 

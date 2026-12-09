@@ -17,8 +17,8 @@
                 @foreach ($modules as $group => $items)
                     <div class="card p-0 overflow-hidden">
                         <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex items-center gap-2">
-                            <x-icon :name="['sales' => 'briefcase', 'operations' => 'layers', 'hr' => 'users'][$group] ?? 'grid'" class="h-5 w-5 text-gray-500" />
-                            <h2 class="font-semibold text-gray-800">{{ ['sales' => 'Sales', 'operations' => 'Work tools', 'hr' => 'Team & HR', 'marketing' => 'Marketing', 'automation' => 'Automation'][$group] ?? ucfirst((string) $group) }}</h2>
+                            <x-icon :name="['Sales' => 'briefcase', 'WhatsApp & Campaigns' => 'send', 'Work' => 'layers', 'Capture & Tools' => 'plug', 'Team & HR' => 'users'][$group] ?? 'grid'" class="h-5 w-5 text-gray-500" />
+                            <h2 class="font-semibold text-gray-800">{{ $group }}</h2>
                         </div>
                         <div class="overflow-x-auto">
                             <table class="min-w-full text-sm">
@@ -26,10 +26,10 @@
                                     <tr class="text-left text-xs uppercase tracking-wider text-gray-500 border-b border-gray-100">
                                         <th class="px-6 py-3 font-semibold">Person</th>
                                         @foreach ($items as $key => $module)
-                                            <th class="px-4 py-3 font-medium text-center" title="{{ $module['name'] }}">
+                                            <th class="px-4 py-3 font-medium text-center" title="{{ $module['label'] }}">
                                                 <div class="flex flex-col items-center gap-1">
                                                     <x-icon :name="$module['icon']" class="h-5 w-5 text-gray-400" />
-                                                    <span class="font-normal normal-case tracking-normal text-xs text-gray-600">{{ $module['name'] }}</span>
+                                                    <span class="font-normal normal-case tracking-normal text-xs text-gray-600">{{ $module['label'] }}</span>
                                                 </div>
                                             </th>
                                         @endforeach

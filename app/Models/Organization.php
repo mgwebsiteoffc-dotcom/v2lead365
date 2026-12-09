@@ -168,6 +168,11 @@ class Organization extends Model
             return false;
         }
 
+        // Switched off for every customer by the Super Admin → unavailable here too.
+        if (!\App\Support\PlatformModules::isEnabled($key)) {
+            return false;
+        }
+
         return !in_array($key, $this->disabledModules(), true);
     }
 

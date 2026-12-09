@@ -28,11 +28,12 @@
         <nav class="px-4 py-4 space-y-1 overflow-y-auto">
             @php
                 $items = [
-                    ['route' => 'super.dashboard', 'icon' => '📊', 'label' => 'Dashboard'],
-                    ['route' => 'super.organizations.index', 'icon' => '🏢', 'label' => 'Organizations'],
-                    ['route' => 'super.support.index', 'icon' => '🎫', 'label' => 'Support Tickets'],
-                    ['route' => 'super.announcements.index', 'icon' => '📢', 'label' => 'Announcements'],
-                    ['route' => 'super.logs.index', 'icon' => '📋', 'label' => 'System Logs'],
+                    ['route' => 'super.dashboard', 'icon' => 'dashboard', 'label' => 'Dashboard'],
+                    ['route' => 'super.organizations.index', 'icon' => 'building', 'label' => 'Organizations'],
+                    ['route' => 'super.modules.index', 'icon' => 'sliders', 'label' => 'Modules'],
+                    ['route' => 'super.support.index', 'icon' => 'inbox', 'label' => 'Support Tickets'],
+                    ['route' => 'super.announcements.index', 'icon' => 'megaphone', 'label' => 'Announcements'],
+                    ['route' => 'super.logs.index', 'icon' => 'database', 'label' => 'System Logs'],
                 ];
             @endphp
 
@@ -42,7 +43,7 @@
                           {{ request()->routeIs($item['route'] . '*')
                              ? 'bg-gray-700 text-white'
                              : 'text-gray-400 hover:bg-gray-700/50 hover:text-white' }}">
-                    <span>{{ $item['icon'] }}</span>
+                    <x-icon :name="$item['icon']" class="w-5 h-5" />
                     {{ $item['label'] }}
                 </a>
             @endforeach
