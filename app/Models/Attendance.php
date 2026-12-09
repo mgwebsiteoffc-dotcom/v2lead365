@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Attendance extends Model
 {
+    protected $table = 'attendance';
+
     protected $fillable = ['organization_id', 'user_id', 'date', 'status', 'note'];
 
     protected $casts = ['date' => 'date'];

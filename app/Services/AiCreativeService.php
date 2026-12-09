@@ -158,6 +158,79 @@ class AiCreativeService
     }
 
     /**
+     * Write a job description for a hiring role: plain English, no emojis,
+     * the same sections every time so roles look consistent.
+     *
+     * @return array{success: bool, description?: string, error?: string, prompt_tokens?: int, completion_tokens?: int}
+     */
+    public function generateJobDescription(array $brief, ?Organization $organization = null): array
+    {
+        $key = $this->resolveKey($organization);
+        if (!$key) {
+            return ['success' => false, 'error' => 'AI writing is not configured for this Lead365 workspace (no Gemini API key). You can still use the template.'];
+        }
+
+        $title = trim((string) ($brief['title'] ?? ''));
+        if ($title === '') {
+            return ['success' => false, 'error' => 'Enter a role title first.'];
+        }
+
+        $system = <<<TXT
+            You are an HR writer for small and mid-sized Indian businesses.
+            Write ONE job description in plain, simple English that a small-business owner can post as-is.
+            Reply with ONLY a JSON object, no markdown fences, in exactly this shape:
+            {"description":""}
+            Rules for description:
+            - Plain text with these headings on their own line: "About the role", "What you will do", "What we are looking for", "Pay and benefits", "How to apply".
+            - About the role: 2 short sentences. What you will do: 5 bullet lines starting with "- ". What we are looking for: 5 bullet lines starting with "- ".
+            - Pay and benefits: one or two lines using the salary given; if no salary is given, write "Salary: as per experience and market standards." Never invent numbers.
+            - How to apply: one line asking the candidate to share name, phone and a short note about their experience.
+            - No emojis, no hashtags, no exaggerated claims, no company names other than the one given. Maximum 220 words.
+            TXT;
+
+        $lines = [
+            'Role title: ' . $title,
+            'Department: ' . (trim((string) ($brief['department'] ?? '')) ?: '(not specified)'),
+            'Location: ' . (trim((string) ($brief['location'] ?? '')) ?: '(not specified)'),
+            'Employment type: ' . (trim((string) ($brief['employment_type'] ?? '')) ?: 'Full-time'),
+            'Salary: ' . (trim((string) ($brief['salary'] ?? '')) ?: '(not specified)'),
+            'Company: ' . (trim((string) ($brief['company'] ?? '')) ?: '(a small business in India)'),
+            'Notes from the employer: ' . (trim((string) ($brief['notes'] ?? '')) ?: '(none)'),
+        ];
+
+        $result = $this->request(
+            "{$this->apiUrl}/models/{$this->textModel}:generateContent",
+            [
+                'system_instruction' => ['parts' => [['text' => $system]]],
+                'contents' => [['role' => 'user', 'parts' => [['text' => implode("\n", $lines)]]]],
+                'generationConfig' => ['temperature' => 0.6, 'responseMimeType' => 'application/json', 'maxOutputTokens' => 1024],
+            ],
+            $key,
+            timeout: 45
+        );
+
+        if (!$result['success']) {
+            return ['success' => false, 'error' => $result['error']];
+        }
+
+        $text = trim($this->collectText($result['data']));
+        $parsed = $this->parseJson($text);
+        $description = trim((string) (is_array($parsed) ? ($parsed['description'] ?? '') : $text));
+        $description = Str::limit(strip_tags($description), 4000, '');
+
+        if ($description === '') {
+            return ['success' => false, 'error' => 'The AI did not return a job description. Try again or use the template.'];
+        }
+
+        return [
+            'success' => true,
+            'description' => $description,
+            'prompt_tokens' => (int) ($result['data']['usageMetadata']['promptTokenCount'] ?? 0),
+            'completion_tokens' => (int) ($result['data']['usageMetadata']['candidatesTokenCount'] ?? 0),
+        ];
+    }
+
+    /**
      * Generate a square ad image. Optionally uses an uploaded brand asset
      * (logo / product photo stored on the public disk) as a visual reference.
      *

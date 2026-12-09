@@ -72,6 +72,12 @@ Route::get('/whatsapp-automations', [App\Http\Controllers\Website\MarketingPages
 Route::get('/whatsapp-automations/{automation}', [App\Http\Controllers\Website\MarketingPagesController::class, 'whatsappAutomation'])->name('website.whatsapp-automations.show');
 Route::get('/reviews', [App\Http\Controllers\Website\MarketingPagesController::class, 'reviews'])->name('website.reviews');
 Route::get('/careers', [App\Http\Controllers\Website\MarketingPagesController::class, 'careers'])->name('website.careers');
+
+// Public job application pages shared by small businesses from Hiring (no login required)
+Route::middleware('throttle:12,1')->group(function () {
+    Route::get('/apply/{uuid}', [App\Http\Controllers\Hiring\PublicJobController::class, 'applyForm'])->name('hiring.apply');
+    Route::post('/apply/{uuid}', [App\Http\Controllers\Hiring\PublicJobController::class, 'apply'])->name('hiring.apply.submit');
+});
 Route::get('/help', [App\Http\Controllers\Website\MarketingPagesController::class, 'help'])->name('website.help');
 Route::get('/about', [App\Http\Controllers\Website\HomeController::class, 'about'])->name('website.about');
 Route::get('/contact', [App\Http\Controllers\Website\HomeController::class, 'contact'])->name('website.contact');
@@ -555,11 +561,14 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::middleware('module:hiring')->prefix('hiring')->name('hiring.')->group(function () {
         Route::get('/', [App\Http\Controllers\Modules\HiringController::class, 'index'])->name('index');
         Route::post('/jobs', [App\Http\Controllers\Modules\HiringController::class, 'storeJob'])->name('jobs.store');
+        Route::post('/jobs/ai', [App\Http\Controllers\Modules\HiringController::class, 'aiJobDescription'])->name('jobs.ai');
+        Route::get('/jobs/{job}/edit', [App\Http\Controllers\Modules\HiringController::class, 'editJob'])->name('jobs.edit');
         Route::put('/jobs/{job}', [App\Http\Controllers\Modules\HiringController::class, 'updateJob'])->name('jobs.update');
         Route::delete('/jobs/{job}', [App\Http\Controllers\Modules\HiringController::class, 'destroyJob'])->name('jobs.destroy');
         Route::post('/candidates', [App\Http\Controllers\Modules\HiringController::class, 'storeCandidate'])->name('candidates.store');
         Route::patch('/candidates/{candidate}/stage', [App\Http\Controllers\Modules\HiringController::class, 'stage'])->name('candidates.stage');
         Route::put('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'updateCandidate'])->name('candidates.update');
+        Route::get('/candidates/{candidate}/edit', [App\Http\Controllers\Modules\HiringController::class, 'editCandidate'])->name('candidates.edit');
         Route::delete('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'destroyCandidate'])->name('candidates.destroy');
     });
 
