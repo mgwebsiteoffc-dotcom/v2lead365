@@ -88,32 +88,13 @@
         <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
                 <h2 class="text-base font-semibold text-gray-800">All modules</h2>
-                <p class="mt-0.5 text-sm text-gray-500">
-                    @if ($isAdmin)
-                        Open any module. You can also switch modules on or off for your team.
-                    @else
-                        Open any module, and choose the ones you want to see here.
-                    @endif
-                </p>
+                <p class="mt-0.5 text-sm text-gray-500">Open any module.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-                @if ($isAdmin && $recommended)
-                    <form method="POST" action="{{ route('dashboard.industry') }}" class="flex flex-wrap items-center gap-2">
-                        @csrf
-                        <label for="industry" class="text-xs font-medium text-gray-500">Industry</label>
-                        <select id="industry" name="industry" class="input-field w-auto py-1.5 text-sm">
-                            @foreach ($industries as $key => $label)
-                                <option value="{{ $key }}" {{ $industry === $key ? 'selected' : '' }}>{{ $label }}</option>
-                            @endforeach
-                        </select>
-                        <button type="submit" class="btn-secondary btn-sm">Apply recommended</button>
-                    </form>
-                @endif
-                <button type="button" @click="edit = !edit" class="btn-secondary btn-sm inline-flex items-center gap-1.5" :class="edit ? 'bg-blue-600 !text-white border-blue-600' : ''">
-                    <x-icon name="sliders" class="h-4 w-4" />
-                    <span x-text="edit ? 'Done' : '{{ $isAdmin ? 'Manage modules' : 'Choose modules' }}'"></span>
-                </button>
-            </div>
+            <button type="button" @click="edit = !edit" :title="edit ? 'Done' : '{{ $isAdmin ? 'Manage modules' : 'Choose modules' }}'"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:text-gray-800"
+                    :class="edit ? 'border-blue-600 bg-blue-600 !text-white' : ''">
+                <x-icon name="sliders" class="h-4 w-4" />
+            </button>
         </div>
 
         @php
@@ -150,6 +131,20 @@
 
         {{-- Manage mode: the same modules as a plain list with their switches --}}
         <div x-show="edit" style="display:none" class="card divide-y divide-gray-100">
+            @if ($isAdmin && $recommended)
+                <div class="flex flex-wrap items-center gap-2 px-4 py-3">
+                    <p class="text-xs text-gray-500">Recommended for {{ $industries[$industry] ?? $industry }}:</p>
+                    <form method="POST" action="{{ route('dashboard.industry') }}" class="flex flex-wrap items-center gap-2">
+                        @csrf
+                        <select name="industry" class="input-field w-auto py-1 text-xs">
+                            @foreach ($industries as $key => $label)
+                                <option value="{{ $key }}" {{ $industry === $key ? 'selected' : '' }}>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <button type="submit" class="btn-secondary btn-sm">Apply recommended</button>
+                    </form>
+                </div>
+            @endif
             @foreach ($moduleTiles as $m)
                 <div class="flex flex-wrap items-center gap-3 px-4 py-3">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $m['enabled'] ? ($tones[$m['group'] ?? ''] ?? $toneDefault) : 'bg-gray-100 text-gray-400' }}">
