@@ -1,6 +1,6 @@
 
 <x-app-layout>
-    <x-slot:title>Dashboard</x-slot:title>
+    <x-slot:title>All modules</x-slot:title>
     
         <!-- Active Announcements -->
     @php $announcements = \App\Models\Announcement::getActive($currentOrganization?->plan ?? 'free'); @endphp
@@ -125,12 +125,15 @@
                             <a href="{{ $firstOpen['url'] }}" class="ml-auto shrink-0 text-xs font-semibold text-blue-600 hover:underline">Open</a>
                         @endif
                     </div>
-                    <div class="mt-4 flex flex-wrap gap-1.5">
+                    <div class="mt-4 grid grid-cols-2 gap-2">
                         @foreach ($features as $m)
                             <a href="{{ $m['enabled'] ? $m['url'] : '#' }}"
-                               class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors
-                                      {{ $m['enabled'] ? 'bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-blue-700' : 'pointer-events-none bg-gray-50 text-gray-400 line-through' }}">
-                                {{ $m['label'] }}
+                               class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-gray-50 px-2.5 py-2 transition-colors
+                                      {{ $m['enabled'] ? 'hover:border-blue-200 hover:bg-blue-50' : 'pointer-events-none opacity-50' }}">
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-gray-600 group-hover:text-blue-600">
+                                    <x-icon :name="$m['icon']" class="h-4 w-4" />
+                                </span>
+                                <span class="min-w-0 text-[11px] font-medium leading-tight text-gray-700">{{ $m['label'] }}</span>
                             </a>
                         @endforeach
                     </div>
