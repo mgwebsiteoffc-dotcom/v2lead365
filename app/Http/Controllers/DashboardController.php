@@ -70,6 +70,7 @@ class DashboardController extends Controller
                 'key' => (string) $key,
                 'label' => (string) $module['nav'][1],
                 'icon' => (string) ($module['icon'] ?? 'grid'),
+                'group' => (string) ($module['group'] ?? ''),
                 'url' => route($module['nav'][0]),
                 'stat' => $accessible ? \App\Support\ModuleStats::for($orgId, $user, (string) $key) : null,
                 'enabled' => $enabled,
