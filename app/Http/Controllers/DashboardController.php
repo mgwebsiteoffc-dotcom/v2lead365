@@ -78,6 +78,14 @@ class DashboardController extends Controller
             ];
         }
 
+        // The member's default module comes first on the dashboard.
+        $defaultKey = $user->defaultModule();
+        usort($moduleTiles, fn ($a, $b) => (($b['key'] === $defaultKey) <=> ($a['key'] === $defaultKey)) ?: 0);
+        foreach ($moduleTiles as &$tile) {
+            $tile['default'] = $tile['key'] === $defaultKey && $tile['enabled'];
+        }
+        unset($tile);
+
         $industry = (string) ($organization?->industry ?? 'other');
         $recommended = (array) config("leadflow.industry_modules.{$industry}", []);
         $industries = (array) config('leadflow.industries', []);
@@ -103,8 +111,15 @@ class DashboardController extends Controller
     /** Any member: which modules stay on their dashboard. */
     public function pinModules(Request $request): RedirectResponse
     {
-        $data = $request->validate(['modules' => ['required', 'array', 'min:1'], 'modules.*' => ['string']]);
-        $request->user()->pinModules((array) $data['modules']);
+        $data = $request->validate([
+            'modules' => ['required', 'array', 'min:1'],
+            'modules.*' => ['string'],
+            'default_module' => ['nullable', 'string', 'max:64'],
+        ]);
+        $user = $request->user();
+        $user->pinModules((array) $data['modules']);
+        $default = (string) ($data['default_module'] ?? '');
+        $user->update(['default_module' => in_array($default, $data['modules'], true) ? $default : null]);
 
         return back()->with('success', 'Your dashboard modules are saved.');
     }

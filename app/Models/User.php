@@ -26,6 +26,7 @@ class User extends Authenticatable
         'role',
         'module_access',
         'dashboard_modules',
+        'default_module',
         'is_active',
         'otp',
         'otp_expires_at',
@@ -112,6 +113,17 @@ class User extends Authenticatable
     {
         $allowed = $this->accessibleModules();
         $this->update(['dashboard_modules' => array_values(array_intersect($allowed, $keys))]);
+    }
+
+    /** The module that opens first for this member, if they can still access it. */
+    public function defaultModule(): ?string
+    {
+        $key = (string) ($this->default_module ?? '');
+        if ($key === '' || !in_array($key, $this->accessibleModules(), true)) {
+            return null;
+        }
+
+        return $this->organization && !$this->organization->hasModule($key) ? null : $key;
     }
 
     public function isAdmin(): bool

@@ -233,13 +233,17 @@
                     @endif
                     <a href="{{ $m['enabled'] ? $m['url'] : '#' }}" class="block {{ $m['enabled'] ? '' : 'pointer-events-none opacity-60' }}">
                         <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg {{ $m['enabled'] ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-400' }}"><x-icon :name="$m['icon']" class="h-5 w-5" /></span>
-                        <div class="mt-2 pr-8 text-sm font-semibold text-gray-800">{{ $m['label'] }}</div>
+                        <div class="mt-2 pr-8 text-sm font-semibold text-gray-800">{{ $m['label'] }}@if (!empty($m['default'])) <span class="ml-1 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">Opens first</span>@endif</div>
                         <div class="mt-0.5 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</div>
                     </a>
                     @if ($edit && $m['enabled'])
                         <label class="mt-2 flex items-center gap-1.5 text-xs text-gray-600">
                             <input type="checkbox" name="modules[]" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ $m['pinned'] ? 'checked' : '' }} class="h-3.5 w-3.5 rounded border-gray-300 text-blue-600">
                             On my dashboard
+                        </label>
+                        <label class="mt-1 flex items-center gap-1.5 text-xs text-gray-600">
+                            <input type="radio" name="default_module" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ !empty($m['default']) ? 'checked' : '' }} class="h-3.5 w-3.5 border-gray-300 text-blue-600">
+                            Opens first
                         </label>
                     @endif
                 </div>
@@ -249,7 +253,7 @@
         <form id="dashboard-modules-form" method="POST" action="{{ route('dashboard.modules.pin') }}" class="mt-4 flex flex-wrap items-center gap-3" x-show="edit" style="display:none">
             @csrf
             <button type="submit" class="btn-primary btn-sm">Save my dashboard</button>
-            <span class="text-xs text-gray-500">Keep at least one module ticked.</span>
+            <span class="text-xs text-gray-500">Tick the modules to keep here and pick the one that opens first.</span>
             @if ($isAdmin)
                 <a href="{{ route('settings.access') }}" class="ml-auto text-xs font-medium text-blue-600 hover:underline">Decide who can access each module: Team access</a>
             @endif
