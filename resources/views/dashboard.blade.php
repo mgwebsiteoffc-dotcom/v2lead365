@@ -102,30 +102,39 @@
             foreach ($moduleTiles as $m) {
                 $groupedTiles[$m['group'] ?: 'more'][] = $m;
             }
-            $groupTitles = ['sales' => 'Sales', 'messaging' => 'WhatsApp & Campaigns', 'work' => 'Work', 'capture' => 'Capture & Tools', 'hr' => 'Team & HR', 'more' => 'More'];
+            $groupMeta = (array) config('leadflow.menu_groups', []);
         @endphp
-        <div x-show="!edit" class="space-y-5">
-            @foreach ($groupedTiles as $groupKey => $tiles)
-                <section>
-                    <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">{{ $groupTitles[$groupKey] ?? 'More' }}</h3>
-                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-                        @foreach ($tiles as $m)
-                            @php $tone = $tones[$m['group'] ?? ''] ?? $toneDefault; @endphp
+        {{-- One card per module; each card lists every feature inside it --}}
+        <div x-show="!edit" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            @foreach ($groupedTiles as $groupKey => $features)
+                @php
+                    $meta = $groupMeta[$groupKey] ?? ['label' => 'More', 'icon' => 'grid', 'description' => ''];
+                    $tone = $tones[$groupKey] ?? $toneDefault;
+                @endphp
+                <div class="rounded-2xl border border-gray-200 bg-white p-5">
+                    <div class="flex items-start gap-3">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $tone }}">
+                            <x-icon :name="$meta['icon']" class="h-5 w-5" />
+                        </span>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-bold text-gray-800">{{ $meta['label'] }}</h3>
+                            <p class="mt-0.5 text-xs text-gray-500">{{ $meta['description'] ?? '' }}</p>
+                        </div>
+                        @php $firstOpen = collect($features)->firstWhere('enabled'); @endphp
+                        @if ($firstOpen)
+                            <a href="{{ $firstOpen['url'] }}" class="ml-auto shrink-0 text-xs font-semibold text-blue-600 hover:underline">Open</a>
+                        @endif
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                        @foreach ($features as $m)
                             <a href="{{ $m['enabled'] ? $m['url'] : '#' }}"
-                               class="group relative flex flex-col items-center rounded-2xl border px-3 pb-4 pt-5 text-center transition
-                                      {{ $m['enabled'] ? 'border-gray-200 bg-white hover:border-blue-200 hover:shadow-sm' : 'pointer-events-none border-dashed border-gray-200 bg-gray-50 opacity-60' }}">
-                                @if (!empty($m['default']))
-                                    <span class="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-blue-500" title="Opens first"></span>
-                                @endif
-                                <span class="flex h-14 w-14 items-center justify-center rounded-full {{ $m['enabled'] ? $tone : 'bg-gray-100 text-gray-400' }}">
-                                    <x-icon :name="$m['icon']" class="h-7 w-7" />
-                                </span>
-                                <span class="mt-3 text-sm font-semibold leading-tight text-gray-800">{{ $m['label'] }}</span>
-                                <span class="mt-1 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</span>
+                               class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors
+                                      {{ $m['enabled'] ? 'bg-gray-100 text-gray-700 hover:bg-blue-50 hover:text-blue-700' : 'pointer-events-none bg-gray-50 text-gray-400 line-through' }}">
+                                {{ $m['label'] }}
                             </a>
                         @endforeach
                     </div>
-                </section>
+                </div>
             @endforeach
         </div>
 
@@ -145,7 +154,9 @@
                     </form>
                 </div>
             @endif
-            @foreach ($moduleTiles as $m)
+            @foreach ($groupedTiles as $groupKey => $features)
+                <p class="bg-gray-50 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">{{ ($groupMeta[$groupKey]['label'] ?? 'More') }}</p>
+                @foreach ($features as $m)
                 <div class="flex flex-wrap items-center gap-3 px-4 py-3">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $m['enabled'] ? ($tones[$m['group'] ?? ''] ?? $toneDefault) : 'bg-gray-100 text-gray-400' }}">
                         <x-icon :name="$m['icon']" class="h-5 w-5" />
@@ -173,6 +184,7 @@
                         </label>
                     @endif
                 </div>
+                @endforeach
             @endforeach
             <div class="flex flex-wrap items-center gap-3 px-4 py-3">
                 <button type="submit" form="dashboard-modules-form" class="btn-primary btn-sm">Save my dashboard</button>
