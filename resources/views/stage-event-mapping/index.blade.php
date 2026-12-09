@@ -5,7 +5,7 @@
 
     <div class="mb-6">
         <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">🔗</div>
+            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl"><x-icon name="link" class="h-7 w-7" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Stage → Meta Event Mapping</h2>
                 <p class="text-sm text-gray-500">Map your pipeline stages to Meta events for automatic ad optimization</p>
@@ -18,7 +18,7 @@
         <div class="card p-5 mb-6 bg-yellow-50 border-yellow-200">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="font-semibold text-yellow-800">⚠️ Conversions API is not enabled</h3>
+                    <h3 class="font-semibold text-yellow-800"><x-icon name="alert-triangle" class="h-4 w-4 inline" /> Conversions API is not enabled</h3>
                     <p class="text-sm text-yellow-600 mt-0.5">Enable CAPI first to send events to Meta.</p>
                 </div>
                 <a href="{{ route('capi.index') }}" class="btn-primary btn-sm">Setup CAPI →</a>
@@ -52,7 +52,7 @@
             <!-- Visual Funnel -->
             <div class="card p-6">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-semibold text-gray-800">📊 Stage → Event Funnel</h3>
+                    <h3 class="font-semibold text-gray-800"><x-icon name="chart" class="h-4 w-4 inline" /> Stage → Event Funnel</h3>
                     <div class="text-xs text-gray-400">
                         Events fire automatically when leads move between stages
                     </div>
@@ -61,7 +61,7 @@
                 <!-- How it works -->
                 <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
                     <div class="flex items-start gap-3">
-                        <span class="text-xl mt-0.5">💡</span>
+                        <span class="text-xl mt-0.5"><x-icon name="lightbulb" class="h-7 w-7" /></span>
                         <div class="text-sm text-blue-700">
                             <p class="font-semibold mb-1">How Stage-Event Sync Works:</p>
                             <ol class="list-decimal list-inside space-y-0.5 text-blue-600 text-xs">
@@ -69,7 +69,7 @@
                                 <li>Lead365 detects "Contacted" stage is mapped to "Contact" event</li>
                                 <li>Lead365 sends "Contact" event to Meta via Conversions API</li>
                                 <li>Meta uses this signal to optimize your ads for better leads</li>
-                                <li>Your cost per lead drops as Meta learns your funnel 🎯</li>
+                                <li>Your cost per lead drops as Meta learns your funnel <x-icon name="target" class="h-4 w-4" /></li>
                             </ol>
                         </div>
                     </div>
@@ -138,9 +138,9 @@
                                     <!-- Stats -->
                                     @if($funnelData && ($funnelData['events_sent'] > 0 || $funnelData['events_failed'] > 0))
                                         <div class="flex items-center gap-2 flex-shrink-0 text-xs">
-                                            <span class="text-green-600">✅ {{ $funnelData['events_sent'] }}</span>
+                                            <span class="text-green-600"><x-icon name="check-circle" class="h-4 w-4 inline" /> {{ $funnelData['events_sent'] }}</span>
                                             @if($funnelData['events_failed'] > 0)
-                                                <span class="text-red-500">❌ {{ $funnelData['events_failed'] }}</span>
+                                                <span class="text-red-500"><x-icon name="x-circle" class="h-4 w-4 inline" /> {{ $funnelData['events_failed'] }}</span>
                                             @endif
                                         </div>
                                     @endif
@@ -151,12 +151,12 @@
                                             <button type="button"
                                                     onclick="testStageEvent({{ $stage->id }}, '{{ $stage->name }}')"
                                                     class="text-xs text-blue-500 hover:text-blue-700 px-1" title="Send test event">
-                                                🧪
+                                                <x-icon name="sliders" class="h-4 w-4" />
                                             </button>
                                             <button type="submit" form="backfill-form-{{ $stage->id }}"
                                                     onclick="return confirm('Send {{ $stage->meta_event_name }} event for all leads in {{ $stage->name }}?')"
                                                     class="text-xs text-purple-500 hover:text-purple-700 px-1" title="Backfill existing leads">
-                                                📤
+                                                <x-icon name="upload" class="h-4 w-4" />
                                             </button>
                                         </div>
                                     @endif
@@ -177,8 +177,8 @@
                     </div>
 
                     <div class="mt-6 flex gap-3">
-                        <button type="submit" class="btn-primary">💾 Save Mapping</button>
-                        <a href="{{ route('capi.index') }}" class="btn-secondary btn-sm">⚙️ CAPI Settings</a>
+                        <button type="submit" class="btn-primary"><x-icon name="database" class="h-4 w-4 inline" /> Save Mapping</button>
+                        <a href="{{ route('capi.index') }}" class="btn-secondary btn-sm"><x-icon name="settings" class="h-4 w-4 inline" /> CAPI Settings</a>
                     </div>
                 </form>
 
@@ -194,7 +194,7 @@
 
             <!-- Recommended Mapping -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-3">💡 Recommended Mapping by Industry</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="lightbulb" class="h-4 w-4 inline" /> Recommended Mapping by Industry</h3>
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
@@ -234,7 +234,7 @@
         <div class="space-y-6">
             <!-- Funnel Visual -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">📊 Event Funnel</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="chart" class="h-4 w-4 inline" /> Event Funnel</h3>
                 <div class="space-y-2">
                     @foreach($funnelStats as $funnel)
                         @if($funnel['event_enabled'] && $funnel['meta_event'])
@@ -270,7 +270,7 @@
             <!-- Recent Events -->
             <div class="card">
                 <div class="p-4 border-b border-gray-100">
-                    <h3 class="font-semibold text-gray-800 text-sm">🔔 Recent Auto-Events</h3>
+                    <h3 class="font-semibold text-gray-800 text-sm"><x-icon name="bell" class="h-4 w-4 inline" /> Recent Auto-Events</h3>
                 </div>
                 <div class="divide-y divide-gray-50 max-h-80 overflow-y-auto">
                     @forelse($recentEvents as $event)
@@ -278,7 +278,7 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-xs">{{ $event->status === 'sent' ? '✅' : '❌' }}</span>
+                                        <span class="text-xs"><x-icon :name="$event->status === 'sent' ? 'check-circle' : 'x-circle'" class="h-4 w-4 inline" /></span>
                                         <span class="text-xs font-medium text-gray-700">{{ $event->event_name }}</span>
                                     </div>
                                     @if($event->lead)
@@ -296,30 +296,30 @@
 
             <!-- Tips -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">🎯 Optimization Tips</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="target" class="h-4 w-4 inline" /> Optimization Tips</h3>
                 <div class="space-y-3 text-xs text-gray-600">
                     <div class="flex items-start gap-2">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Map at least 3 stages</strong> — gives Meta enough signals to optimize effectively.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Always map your Won stage to Purchase</strong> — this is the most valuable signal for Meta.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Use value multipliers</strong> — early stages should have lower multipliers (0.1-0.3), won stage should be 1.0.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Wait 2-3 weeks</strong> after enabling — Meta needs time to learn from the signals.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-green-500 mt-0.5">✓</span>
-                        <span><strong>Backfill existing leads</strong> — use the 📤 button to send events for leads already in each stage.</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
+                        <span><strong>Backfill existing leads</strong> — use the <x-icon name="upload" class="h-4 w-4 inline" /> button to send events for leads already in each stage.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-orange-500 mt-0.5">⚠️</span>
+                        <span class="text-orange-500 mt-0.5"><x-icon name="alert-triangle" class="h-4 w-4" /></span>
                         <span><strong>Lost stages are optional</strong> — leave them as "No Event" (recommended), or map them to the custom <code>LeadLost</code> / <code>LeadSpam</code> events to build exclusion audiences. A Lost stage can never send a positive event.</span>
                     </div>
                 </div>
@@ -330,12 +330,12 @@
     <!-- Test Result Modal -->
     <div id="test-result" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-white rounded-xl shadow-2xl border p-4">
         <div class="flex items-start gap-3">
-            <span id="test-icon" class="text-xl">⏳</span>
+            <span id="test-icon" class="text-xl"><x-icon name="clock" class="h-7 w-7" /></span>
             <div>
                 <p id="test-message" class="text-sm font-medium text-gray-800"></p>
                 <p id="test-event-id" class="text-xs text-gray-400 mt-0.5"></p>
             </div>
-            <button onclick="document.getElementById('test-result').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 ml-auto">✕</button>
+            <button onclick="document.getElementById('test-result').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 ml-auto"><x-icon name="x" class="h-4 w-4" /></button>
         </div>
     </div>
 
@@ -348,7 +348,7 @@
             const eventId = document.getElementById('test-event-id');
 
             resultDiv.classList.remove('hidden');
-            icon.textContent = '⏳';
+            icon.innerHTML = '<x-icon name="clock" class="h-7 w-7 animate-pulse" />';
             message.textContent = `Testing "${stageName}" event...`;
             eventId.textContent = '';
 
@@ -364,13 +364,13 @@
 
                 const data = await response.json();
 
-                icon.textContent = data.success ? '✅' : '❌';
+                icon.innerHTML = data.success ? '<x-icon name="check-circle" class="h-7 w-7 text-green-600" />' : '<x-icon name="x-circle" class="h-7 w-7 text-red-600" />';
                 message.textContent = data.message;
                 eventId.textContent = data.event_id ? `Event ID: ${data.event_id}` : '';
 
                 setTimeout(() => resultDiv.classList.add('hidden'), 8000);
             } catch (err) {
-                icon.textContent = '❌';
+                icon.innerHTML = '<x-icon name="x-circle" class="h-7 w-7 text-red-600" />';
                 message.textContent = 'Network error. Please try again.';
                 setTimeout(() => resultDiv.classList.add('hidden'), 5000);
             }

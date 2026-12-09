@@ -265,7 +265,7 @@ class AisensyService
         if ($projectId === '') {
             return [
                 'success' => false,
-                'message' => '❌ Add your AiSensy Project ID first (copy it from the project URL on app.aisensy.com).',
+                'message' => ' Add your AiSensy Project ID first (copy it from the project URL on app.aisensy.com).',
             ];
         }
 
@@ -274,7 +274,7 @@ class AisensyService
         if (!$result['success']) {
             return [
                 'success' => false,
-                'message' => '❌ AiSensy rejected the request: ' . ($result['message'] ?? 'unknown error'),
+                'message' => ' AiSensy rejected the request: ' . ($result['message'] ?? 'unknown error'),
             ];
         }
 
@@ -282,7 +282,7 @@ class AisensyService
 
         return [
             'success' => true,
-            'message' => "✅ Connected to AiSensy — {$live} Live API campaign(s) available.",
+            'message' => " Connected to AiSensy — {$live} Live API campaign(s) available.",
         ];
     }
 

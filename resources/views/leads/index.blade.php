@@ -4,22 +4,22 @@
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">👥 All Leads</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="users" class="h-4 w-4 inline" /> All Leads</h2>
             <p class="text-gray-500 text-sm">{{ $leads->total() }} total leads</p>
         </div>
         <div class="flex items-center gap-2">
             @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
                 <a href="{{ route('leads.export') }}" class="btn-secondary btn-sm flex items-center gap-1">
-                    📤 Export
+                    <x-icon name="upload" class="h-4 w-4 inline" /> Export
                 </a>
             @endif
             @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
                 <a href="{{ route('leads.import') }}" class="btn-secondary btn-sm flex items-center gap-1">
-                    📥 Import
+                    <x-icon name="download" class="h-4 w-4 inline" /> Import
                 </a>
             @endif
             <a href="{{ route('leads.create') }}" class="btn-primary btn-sm flex items-center gap-1">
-                ➕ Add Lead
+                <x-icon name="plus" class="h-4 w-4 inline" /> Add Lead
             </a>
         </div>
     </div>
@@ -33,12 +33,12 @@
                     <input type="text"
                            name="search"
                            value="{{ $filters['search'] ?? '' }}"
-                           placeholder="🔍 Search by name, phone, email, city..."
+                           placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search by name, phone, email, city..."
                            class="input-field pl-4 pr-10">
                 </div>
                 <button type="button" @click="showFilters = !showFilters"
                         class="btn-secondary btn-sm flex items-center gap-1">
-                    🔽 Filters
+                    <x-icon name="chevron-down" class="h-4 w-4 inline" /> Filters
                     @if(count(array_filter($filters ?? [])) > 0)
                         <span class="w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">
                             {{ count(array_filter($filters ?? [])) }}
@@ -81,10 +81,10 @@
                     <label class="block text-xs font-medium text-gray-500 mb-1">Priority</label>
                     <select name="priority" class="input-field text-sm">
                         <option value="">All Priorities</option>
-                        <option value="hot" {{ ($filters['priority'] ?? '') === 'hot' ? 'selected' : '' }}>🔴 Hot</option>
-                        <option value="warm" {{ ($filters['priority'] ?? '') === 'warm' ? 'selected' : '' }}>🟠 Warm</option>
-                        <option value="cold" {{ ($filters['priority'] ?? '') === 'cold' ? 'selected' : '' }}>🔵 Cold</option>
-                        <option value="normal" {{ ($filters['priority'] ?? '') === 'normal' ? 'selected' : '' }}>⚪ Normal</option>
+                        <option value="hot" {{ ($filters['priority'] ?? '') === 'hot' ? 'selected' : '' }}> Hot</option>
+                        <option value="warm" {{ ($filters['priority'] ?? '') === 'warm' ? 'selected' : '' }}> Warm</option>
+                        <option value="cold" {{ ($filters['priority'] ?? '') === 'cold' ? 'selected' : '' }}> Cold</option>
+                        <option value="normal" {{ ($filters['priority'] ?? '') === 'normal' ? 'selected' : '' }}> Normal</option>
                     </select>
                 </div>
 
@@ -181,7 +181,7 @@
                     <button type="submit" @click="$refs.bulkForm.querySelector('[name=action]').value = 'delete'"
                             onclick="return confirm('Are you sure you want to delete selected leads?')"
                             class="text-sm text-red-600 hover:text-red-800 font-medium ml-2">
-                        🗑️ Delete
+                        <x-icon name="trash" class="h-4 w-4 inline" /> Delete
                     </button>
                     @endif
                 </form>
@@ -282,14 +282,14 @@
                             <td class="py-3 px-4 hidden lg:table-cell">
                                 @php
                                     $priorityConfig = match($lead->priority) {
-                                        'hot' => ['🔴', 'Hot', 'badge-red'],
-                                        'warm' => ['🟠', 'Warm', 'badge-orange'],
-                                        'cold' => ['🔵', 'Cold', 'badge-blue'],
-                                        default => ['⚪', 'Normal', 'badge-gray'],
+                                        'hot' => ['circle', 'Hot', 'badge-red'],
+                                        'warm' => ['circle', 'Warm', 'badge-orange'],
+                                        'cold' => ['circle', 'Cold', 'badge-blue'],
+                                        default => ['circle', 'Normal', 'badge-gray'],
                                     };
                                 @endphp
                                 <span class="badge {{ $priorityConfig[2] }} text-xs">
-                                    {{ $priorityConfig[0] }} {{ $priorityConfig[1] }}
+                                    <x-icon :name="$priorityConfig[0]" class="h-3 w-3" /> {{ $priorityConfig[1] }}
                                 </span>
                             </td>
                             <td class="py-3 px-4 text-gray-600 hidden xl:table-cell">
@@ -313,16 +313,16 @@
                                     @if($lead->phone)
                                         <a href="https://wa.me/91{{ $lead->phone }}" target="_blank"
                                            class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-green-50 text-green-600" title="WhatsApp">
-                                            💬
+                                            <x-icon name="message-circle" class="h-4 w-4" />
                                         </a>
                                         <a href="tel:{{ $lead->phone }}"
                                            class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-blue-50 text-blue-600" title="Call">
-                                            📞
+                                            <x-icon name="phone" class="h-4 w-4" />
                                         </a>
                                     @endif
                                     <a href="{{ route('leads.show', $lead) }}"
                                        class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-gray-100 text-gray-500" title="View">
-                                        👁️
+                                        <x-icon name="eye" class="h-4 w-4 inline" />
                                     </a>
                                 </div>
                             </td>
@@ -330,7 +330,7 @@
                     @empty
                         <tr>
                             <td colspan="10" class="py-16 text-center">
-                                <div class="text-5xl mb-4">📭</div>
+                                <div class="text-5xl mb-4"><x-icon name="inbox" class="h-10 w-10" /></div>
                                 <h3 class="text-lg font-semibold text-gray-700 mb-1">No leads found</h3>
                                 <p class="text-gray-500 text-sm mb-4">
                                     @if(count(array_filter($filters ?? [])) > 0)

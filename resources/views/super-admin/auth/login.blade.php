@@ -22,7 +22,7 @@
         </div>
 
         <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700">
-            <h2 class="text-xl font-bold text-white text-center mb-6">Admin Login 🔐</h2>
+            <h2 class="text-xl font-bold text-white text-center mb-6">Admin Login <x-icon name="lock" class="h-7 w-7" /></h2>
 
             <form method="POST" action="{{ route('super.login.post') }}">
                 @csrf

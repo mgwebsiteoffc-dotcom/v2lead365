@@ -30,7 +30,7 @@
                 </a>
                 <a href="{{ route('website.partner') }}"
                    class="px-3 py-2 text-sm font-medium rounded-md {{ request()->routeIs('website.partner*') ? 'text-emerald-600 bg-emerald-50' : 'text-gray-700 hover:text-emerald-600 hover:bg-gray-50' }}">
-                    Partner 💰
+                    Partner <x-icon name="wallet" class="h-4 w-4" />
                 </a>
                 <a href="{{ route('website.blog') }}"
                    class="px-3 py-2 text-sm font-medium rounded-md {{ request()->routeIs('website.blog*') ? 'text-emerald-600 bg-emerald-50' : 'text-gray-700 hover:text-emerald-600 hover:bg-gray-50' }}">
@@ -71,7 +71,7 @@
                 <a href="{{ route('website.pricing') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Pricing</a>
                 <a href="{{ route('website.usecases') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Use Cases</a>
                 <a href="{{ route('website.industries') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Industries</a>
-                <a href="{{ route('website.partner') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Partner Program 💰</a>
+                <a href="{{ route('website.partner') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Partner Program <x-icon name="wallet" class="h-4 w-4" /></a>
                 <a href="{{ route('website.blog') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Blog</a>
                 <a href="{{ route('website.contact') }}" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md">Contact</a>
                 <div class="pt-2 border-t flex gap-2 px-3">

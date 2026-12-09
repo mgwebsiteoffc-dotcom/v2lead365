@@ -126,27 +126,27 @@
                                 <p class="text-sm font-medium text-gray-900 capitalize">
                                     @php
                                         $stepIcons = [
-                                            'send_message' => '💬',
-                                            'send_template' => '📋',
-                                            'send_media' => '📎',
-                                            'ask_question' => '❓',
-                                            'buttons' => '🔘',
-                                            'list_menu' => '📜',
-                                            'condition' => '🔀',
-                                            'delay' => '⏳',
-                                            'add_tag' => '🏷️',
-                                            'remove_tag' => '🗑️',
-                                            'assign_agent' => '👤',
-                                            'transfer_to_agent' => '🤝',
-                                            'api_call' => '🔌',
-                                            'webhook' => '🪝',
-                                            'set_variable' => '📝',
-                                            'update_contact' => '✏️',
-                                            'goto_step' => '↩️',
-                                            'end_flow' => '🛑',
+                                            'send_message' => 'message-circle',
+                                            'send_template' => 'file-text',
+                                            'send_media' => 'paperclip',
+                                            'ask_question' => 'help-circle',
+                                            'buttons' => 'circle',
+                                            'list_menu' => 'file-text',
+                                            'condition' => 'workflow',
+                                            'delay' => 'clock',
+                                            'add_tag' => 'tag',
+                                            'remove_tag' => 'trash',
+                                            'assign_agent' => 'user',
+                                            'transfer_to_agent' => 'user-check',
+                                            'api_call' => 'plug',
+                                            'webhook' => 'braces',
+                                            'set_variable' => 'edit',
+                                            'update_contact' => 'edit',
+                                            'goto_step' => 'arrow-right',
+                                            'end_flow' => 'x-circle',
                                         ];
                                     @endphp
-                                    {{ $stepIcons[$step->type] ?? '⚙️' }}
+                                    <x-icon :name="$stepIcons[$step->type] ?? 'settings'" class="h-4 w-4 inline" />
                                     {{ str_replace('_', ' ', $step->type) }}
                                 </p>
                                 @if($step->type === 'send_message' && ($step->config['message'] ?? null))

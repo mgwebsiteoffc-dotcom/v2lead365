@@ -5,7 +5,7 @@
 
     <div class="mb-6">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl">📲</div>
+            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl"><x-icon name="phone" class="h-7 w-7" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Whatify Integration</h2>
                 <p class="text-sm text-gray-500">Send approved WhatsApp template messages via Whatify</p>
@@ -18,7 +18,7 @@
             <!-- Settings -->
             <div class="lg:col-span-2 space-y-6">
                 <div class="card p-6">
-                    <h3 class="font-semibold text-gray-800 mb-4">⚙️ API Connection</h3>
+                    <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="settings" class="h-4 w-4 inline" /> API Connection</h3>
 
                     <form method="POST" action="{{ route('whatify.save-settings') }}">
                         @csrf
@@ -45,7 +45,7 @@
                                        class="input-field"
                                        placeholder="{{ $setting?->api_key ? '••••••••••••••••' : 'wfy_your_api_key_here' }}">
                                 @if($setting?->api_key)
-                                    <p class="text-xs text-green-600 mt-0.5">✓ Key saved (leave blank to keep existing)</p>
+                                    <p class="text-xs text-green-600 mt-0.5"><x-icon name="check" class="h-4 w-4 inline" /> Key saved (leave blank to keep existing)</p>
                                 @else
                                     <p class="text-xs text-gray-400 mt-0.5">Get your key from your Whatify dashboard</p>
                                 @endif
@@ -70,8 +70,8 @@
                             @if($setting?->api_key)
                                 <button type="button" @click="testConnection()" :disabled="testing"
                                         class="btn-secondary btn-sm flex items-center gap-1">
-                                    <span x-show="!testing">🧪 Test Connection</span>
-                                    <span x-show="testing">🔄 Testing...</span>
+                                    <span x-show="!testing"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Connection</span>
+                                    <span x-show="testing"><x-icon name="sync" class="h-4 w-4 inline" /> Testing...</span>
                                 </button>
                             @endif
                         </div>
@@ -86,11 +86,11 @@
                 <!-- Templates -->
                 <div class="card p-6">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-semibold text-gray-800">📋 Approved Templates</h3>
+                        <h3 class="font-semibold text-gray-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Approved Templates</h3>
                         <button type="button" @click="refreshTemplates()" :disabled="refreshing"
                                 class="text-xs text-blue-600 hover:text-blue-800 font-medium px-2 py-1 bg-blue-50 rounded-lg">
-                            <span x-show="!refreshing">🔄 Refresh</span>
-                            <span x-show="refreshing">🔄 Refreshing...</span>
+                            <span x-show="!refreshing"><x-icon name="sync" class="h-4 w-4 inline" /> Refresh</span>
+                            <span x-show="refreshing"><x-icon name="sync" class="h-4 w-4 inline" /> Refreshing...</span>
                         </button>
                     </div>
 
@@ -135,7 +135,7 @@
 
                 <!-- Test Send -->
                 <div class="card p-6" id="test-send">
-                    <h3 class="font-semibold text-gray-800 mb-1">🧪 Test Send</h3>
+                    <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Send</h3>
                     <p class="text-sm text-gray-500 mb-4">Send an approved template to any phone number to verify everything works</p>
 
                     <div class="space-y-3">
@@ -168,8 +168,8 @@
                         </div>
                         <button type="button" @click="sendTest()" :disabled="sending || !sendForm.template_name || !sendForm.phone"
                                 class="btn-primary btn-sm text-xs" :class="{ 'opacity-50 cursor-not-allowed': sending || !sendForm.template_name || !sendForm.phone }">
-                            <span x-show="!sending">📤 Send Test Message</span>
-                            <span x-show="sending">🔄 Sending...</span>
+                            <span x-show="!sending"><x-icon name="upload" class="h-4 w-4 inline" /> Send Test Message</span>
+                            <span x-show="sending"><x-icon name="sync" class="h-4 w-4 inline" /> Sending...</span>
                         </button>
 
                         <div x-show="sendResult" x-cloak
@@ -184,7 +184,7 @@
             <div class="space-y-6">
                 @if($balance !== null)
                     <div class="card p-5 text-center">
-                        <p class="text-xs text-gray-500 mb-1">💰 Wallet Balance</p>
+                        <p class="text-xs text-gray-500 mb-1"><x-icon name="wallet" class="h-4 w-4 inline" /> Wallet Balance</p>
                         <p class="text-2xl font-bold text-gray-800">{{ number_format($balance, 2) }}</p>
                         @if($balance < 10)
                             <p class="text-xs text-orange-500 mt-1">Low balance — sends may fail with insufficient balance errors</p>
@@ -193,7 +193,7 @@
                 @endif
 
                 <div class="card p-5">
-                    <h3 class="font-semibold text-gray-800 mb-3">🤖 Use in Automations</h3>
+                    <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="workflow" class="h-4 w-4 inline" /> Use in Automations</h3>
                     <p class="text-xs text-gray-500 mb-3">
                         Once connected, add a "Send Whatify Template" action to any automation to message leads automatically as they move through your pipeline.
                     </p>
@@ -203,7 +203,7 @@
                 </div>
 
                 <div class="card p-5">
-                    <h3 class="font-semibold text-gray-800 mb-3">📖 Setup Guide</h3>
+                    <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="book-open" class="h-4 w-4 inline" /> Setup Guide</h3>
                     <ol class="space-y-3 text-xs text-gray-600">
                         <li class="flex gap-2">
                             <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">1</span>
@@ -222,7 +222,7 @@
                             <span>Approved templates show up automatically below</span>
                         </li>
                         <li class="flex gap-2">
-                            <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">✓</span>
+                            <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs"><x-icon name="check" class="h-4 w-4" /></span>
                             <span>Use them in a Test Send or in an Automation action</span>
                         </li>
                     </ol>

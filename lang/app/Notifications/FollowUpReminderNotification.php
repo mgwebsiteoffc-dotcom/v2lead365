@@ -26,7 +26,7 @@ class FollowUpReminderNotification extends Notification
             'lead_name' => $this->followUp->lead?->name,
             'follow_up_type' => $this->followUp->type,
             'scheduled_at' => $this->followUp->scheduled_at->format('h:i A'),
-            'source_icon' => '⏰',
+            'source_icon' => 'clock',
             'message' => "Reminder: " . ucfirst($this->followUp->type) . " follow-up with {$this->followUp->lead?->name} at {$this->followUp->scheduled_at->format('h:i A')}",
         ];
     }

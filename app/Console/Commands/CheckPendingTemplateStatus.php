@@ -50,7 +50,7 @@ class CheckPendingTemplateStatus extends Command
             $result = $whatsappApi->getTemplates($account);
 
             if (!$result['success']) {
-                $this->error("    ✗ API call failed: " . ($result['error'] ?? 'Unknown error'));
+                $this->error("    API call failed: " . ($result['error'] ?? 'Unknown error'));
                 Log::channel('whatsapp')->error('CheckPendingTemplateStatus: API failed', [
                     'account_id' => $account->id,
                     'error'      => $result['error'] ?? 'Unknown',

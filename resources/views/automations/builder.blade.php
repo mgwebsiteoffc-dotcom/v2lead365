@@ -71,24 +71,24 @@
     <div class="bg-white rounded-lg shadow p-4">
         <p class="text-xs font-medium text-gray-500 uppercase mb-3">Click to add step</p>
         <div class="flex flex-wrap gap-2">
-            <button @click="addStep('send_message')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-green-50 text-green-700 border-green-200 hover:shadow-sm">💬 Message</button>
-            <button @click="addStep('send_template')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-blue-50 text-blue-700 border-blue-200 hover:shadow-sm">📋 Template</button>
-            <button @click="addStep('send_media')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-purple-50 text-purple-700 border-purple-200 hover:shadow-sm">📎 Media</button>
-            <button @click="addStep('send_whatsapp_flow')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 hover:shadow-sm">🧾 WhatsApp Flow</button>
-            <button @click="addStep('ask_question')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-yellow-50 text-yellow-700 border-yellow-200 hover:shadow-sm">❓ Question</button>
-            <button @click="addStep('buttons')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-indigo-50 text-indigo-700 border-indigo-200 hover:shadow-sm">🔘 Buttons</button>
-            <button @click="addStep('list_menu')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-pink-50 text-pink-700 border-pink-200 hover:shadow-sm">📜 List</button>
-            <button @click="addStep('condition')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-orange-50 text-orange-700 border-orange-200 hover:shadow-sm">🔀 Condition</button>
-            <button @click="addStep('delay')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-gray-50 text-gray-700 border-gray-200 hover:shadow-sm">⏳ Delay</button>
-            <button @click="addStep('add_tag')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-teal-50 text-teal-700 border-teal-200 hover:shadow-sm">🏷️ Add Tag</button>
-            <button @click="addStep('remove_tag')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-red-50 text-red-700 border-red-200 hover:shadow-sm">🗑️ Remove Tag</button>
-            <button @click="addStep('assign_agent')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-cyan-50 text-cyan-700 border-cyan-200 hover:shadow-sm">👤 Assign</button>
-            <button @click="addStep('transfer_to_agent')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-amber-50 text-amber-700 border-amber-200 hover:shadow-sm">🤝 Transfer</button>
-            <button @click="addStep('api_call')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-violet-50 text-violet-700 border-violet-200 hover:shadow-sm">🔌 API</button>
-            <button @click="addStep('webhook')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-lime-50 text-lime-700 border-lime-200 hover:shadow-sm">🪝 Webhook</button>
-            <button @click="addStep('set_variable')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-sky-50 text-sky-700 border-sky-200 hover:shadow-sm">📝 Variable</button>
-            <button @click="addStep('update_contact')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-rose-50 text-rose-700 border-rose-200 hover:shadow-sm">✏️ Update</button>
-            <button @click="addStep('end_flow')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-red-50 text-red-700 border-red-200 hover:shadow-sm">🛑 End</button>
+            <button @click="addStep('send_message')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-green-50 text-green-700 border-green-200 hover:shadow-sm"><x-icon name="message-circle" class="h-4 w-4 inline" /> Message</button>
+            <button @click="addStep('send_template')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-blue-50 text-blue-700 border-blue-200 hover:shadow-sm"><x-icon name="file-text" class="h-4 w-4 inline" /> Template</button>
+            <button @click="addStep('send_media')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-purple-50 text-purple-700 border-purple-200 hover:shadow-sm"><x-icon name="paperclip" class="h-4 w-4 inline" /> Media</button>
+            <button @click="addStep('send_whatsapp_flow')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 hover:shadow-sm"><x-icon name="file-text" class="h-4 w-4 inline" /> WhatsApp Flow</button>
+            <button @click="addStep('ask_question')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-yellow-50 text-yellow-700 border-yellow-200 hover:shadow-sm"><x-icon name="help-circle" class="h-4 w-4 inline" /> Question</button>
+            <button @click="addStep('buttons')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-indigo-50 text-indigo-700 border-indigo-200 hover:shadow-sm"><x-icon name="circle" class="h-4 w-4 inline" /> Buttons</button>
+            <button @click="addStep('list_menu')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-pink-50 text-pink-700 border-pink-200 hover:shadow-sm"><x-icon name="file-text" class="h-4 w-4 inline" /> List</button>
+            <button @click="addStep('condition')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-orange-50 text-orange-700 border-orange-200 hover:shadow-sm"><x-icon name="workflow" class="h-4 w-4 inline" /> Condition</button>
+            <button @click="addStep('delay')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-gray-50 text-gray-700 border-gray-200 hover:shadow-sm"><x-icon name="clock" class="h-4 w-4 inline" /> Delay</button>
+            <button @click="addStep('add_tag')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-teal-50 text-teal-700 border-teal-200 hover:shadow-sm"><x-icon name="tag" class="h-4 w-4 inline" /> Add Tag</button>
+            <button @click="addStep('remove_tag')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-red-50 text-red-700 border-red-200 hover:shadow-sm"><x-icon name="trash" class="h-4 w-4 inline" /> Remove Tag</button>
+            <button @click="addStep('assign_agent')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-cyan-50 text-cyan-700 border-cyan-200 hover:shadow-sm"><x-icon name="user" class="h-4 w-4 inline" /> Assign</button>
+            <button @click="addStep('transfer_to_agent')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-amber-50 text-amber-700 border-amber-200 hover:shadow-sm"><x-icon name="user-check" class="h-4 w-4 inline" /> Transfer</button>
+            <button @click="addStep('api_call')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-violet-50 text-violet-700 border-violet-200 hover:shadow-sm"><x-icon name="plug" class="h-4 w-4 inline" /> API</button>
+            <button @click="addStep('webhook')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-lime-50 text-lime-700 border-lime-200 hover:shadow-sm"><x-icon name="braces" class="h-4 w-4 inline" /> Webhook</button>
+            <button @click="addStep('set_variable')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-sky-50 text-sky-700 border-sky-200 hover:shadow-sm"><x-icon name="edit" class="h-4 w-4 inline" /> Variable</button>
+            <button @click="addStep('update_contact')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-rose-50 text-rose-700 border-rose-200 hover:shadow-sm"><x-icon name="edit" class="h-4 w-4 inline" /> Update</button>
+            <button @click="addStep('end_flow')" class="px-3 py-1.5 rounded-md border text-xs font-medium bg-red-50 text-red-700 border-red-200 hover:shadow-sm"><x-icon name="x-circle" class="h-4 w-4 inline" /> End</button>
         </div>
     </div>
 
@@ -759,10 +759,10 @@ function flowBuilder() {
                 });
 
                 var data = await response.json();
-                this.saveMessage = data.success ? '✓ Flow saved!' : '✗ ' + (data.message || 'Failed');
+                this.saveMessage = data.success ? 'Flow saved!' : (data.message || 'Failed');
                 this.saveError = !data.success;
             } catch (e) {
-                this.saveMessage = '✗ Error: ' + e.message;
+                this.saveMessage = 'Error: ' + e.message;
                 this.saveError = true;
             }
 

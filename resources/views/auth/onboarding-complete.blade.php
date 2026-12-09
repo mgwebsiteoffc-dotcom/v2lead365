@@ -4,9 +4,9 @@
     <div class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
         <!-- Progress -->
         <div class="flex items-center justify-center gap-2 mb-8">
-            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</div>
+            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold"><x-icon name="check" class="h-4 w-4" /></div>
             <div class="w-12 h-1 bg-green-500 rounded"></div>
-            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</div>
+            <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold"><x-icon name="check" class="h-4 w-4" /></div>
         </div>
 
         <div class="text-center mb-8">
@@ -19,19 +19,19 @@
         <div class="bg-gray-50 rounded-xl p-5 mb-6 space-y-3">
             <h3 class="font-semibold text-gray-700 text-sm">Here's what we set up for you:</h3>
             <div class="flex items-center gap-3 text-sm text-gray-600">
-                <span class="text-green-500">✓</span>
+                <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                 <span>Pipeline customized for <strong>{{ config('leadflow.industries.' . $organization->industry, 'your business') }}</strong></span>
             </div>
             <div class="flex items-center gap-3 text-sm text-gray-600">
-                <span class="text-green-500">✓</span>
+                <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                 <span>{{ $organization->pipelineStages->count() }} pipeline stages created</span>
             </div>
             <div class="flex items-center gap-3 text-sm text-gray-600">
-                <span class="text-green-500">✓</span>
+                <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                 <span>Lead forms & widgets ready to use</span>
             </div>
             <div class="flex items-center gap-3 text-sm text-gray-600">
-                <span class="text-green-500">✓</span>
+                <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                 <span>Dashboard with analytics</span>
             </div>
         </div>

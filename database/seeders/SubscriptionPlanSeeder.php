@@ -118,6 +118,6 @@ class SubscriptionPlanSeeder extends Seeder
             SubscriptionPlan::updateOrCreate(['slug' => $plan['slug']], $plan);
         }
 
-        $this->command->info('✅ Subscription plans seeded.');
+        $this->command->info(' Subscription plans seeded.');
     }
 }

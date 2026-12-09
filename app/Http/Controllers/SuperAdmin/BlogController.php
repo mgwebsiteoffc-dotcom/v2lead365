@@ -204,7 +204,7 @@ class BlogController extends Controller
         $post->update($data);
 
         return redirect()->route('super.blog.edit', $post)
-            ->with('success', '✅ Post updated successfully!');
+            ->with('success', ' Post updated successfully!');
     }
 
     /**

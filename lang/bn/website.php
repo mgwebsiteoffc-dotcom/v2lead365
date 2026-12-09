@@ -17,7 +17,7 @@ return [
         'title_3' => 'রূপান্তর শুরু করুন.',
         'cta_primary' => 'Pro ট্রায়াল — মাত্র ₹99',
         'cta_primary_sub' => 'No card needed • Free migration • Cancel anytime',
-        'cta_secondary' => '▶ See How Sync Works (63 sec)',
+        'cta_secondary' => 'See How Sync Works (63 sec)',
     ],
     'city_landing' => [
         'businesses_in' => ':city ব্যবসা',

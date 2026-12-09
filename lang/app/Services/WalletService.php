@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
  *
  * Recharges (topping the wallet up via Razorpay) are a separate lifecycle,
  * tracked as `payments` rows (type=wallet_recharge) so every attempt — not
- * just successful ones — has a permanent record: created ➜ captured/failed.
+ * just successful ones — has a permanent record: created captured/failed.
  * A successful capture is also posted to the wallet ledger as a completed
  * credit WalletTransaction.
  */

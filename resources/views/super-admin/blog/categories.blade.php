@@ -4,13 +4,13 @@
     <div class="flex items-center justify-between mb-6">
         <div>
             <a href="{{ route('super.blog.index') }}" class="text-sm text-gray-400 hover:text-gray-200 mb-2 inline-block">← Back to Blog</a>
-            <h2 class="text-xl font-bold text-white">📁 Blog Categories</h2>
+            <h2 class="text-xl font-bold text-white"><x-icon name="folder" class="h-4 w-4 inline" /> Blog Categories</h2>
         </div>
     </div>
 
     {{-- Add Category --}}
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">
-        <h3 class="text-white font-semibold mb-4">➕ Add Category</h3>
+        <h3 class="text-white font-semibold mb-4"><x-icon name="plus" class="h-4 w-4 inline" /> Add Category</h3>
         <form method="POST" action="{{ route('super.blog.store-category') }}">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -48,7 +48,7 @@
     {{-- Categories List --}}
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
         <div class="p-4 border-b border-gray-700">
-            <h3 class="text-white font-semibold">📋 All Categories ({{ $categories->count() }})</h3>
+            <h3 class="text-white font-semibold"><x-icon name="file-text" class="h-4 w-4 inline" /> All Categories ({{ $categories->count() }})</h3>
         </div>
 
         @if($categories->isNotEmpty())
@@ -91,14 +91,14 @@
                                                   onsubmit="return confirm('Delete category \'{{ $category->name }}\'?')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button class="text-xs text-red-400 hover:text-red-300 px-2 py-1">🗑️ Delete</button>
+                                                <button class="text-xs text-red-400 hover:text-red-300 px-2 py-1"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
                                             </form>
                                         @else
                                             <form method="POST" action="{{ route('super.blog.destroy-category', $category) }}"
                                                   onsubmit="return confirm('Delete \'{{ $category->name }}\'? Its {{ $category->posts_count }} posts will be uncategorized.')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button class="text-xs text-red-400 hover:text-red-300 px-2 py-1">🗑️ Delete</button>
+                                                <button class="text-xs text-red-400 hover:text-red-300 px-2 py-1"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
                                             </form>
                                         @endif
                                     </div>
@@ -110,7 +110,7 @@
             </div>
         @else
             <div class="p-12 text-center text-gray-500">
-                <div class="text-4xl mb-3">📁</div>
+                <div class="text-4xl mb-3"><x-icon name="folder" class="h-10 w-10" /></div>
                 <p>No categories yet. Create your first one above.</p>
             </div>
         @endif
@@ -118,7 +118,7 @@
 
     {{-- Suggested Categories --}}
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mt-6">
-        <h3 class="text-white font-semibold mb-3">💡 Suggested Categories for CRM Blog</h3>
+        <h3 class="text-white font-semibold mb-3"><x-icon name="lightbulb" class="h-4 w-4 inline" /> Suggested Categories for CRM Blog</h3>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             @foreach([
                 ['Lead Generation', 'Tips to capture more leads from Meta Ads and websites'],

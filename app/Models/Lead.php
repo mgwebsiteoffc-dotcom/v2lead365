@@ -132,16 +132,16 @@ class Lead extends Model
     public function getSourceIconAttribute(): string
     {
         return match($this->source) {
-            'meta_ad', 'facebook_ad', 'instagram_ad' => '📘',
-            'google_ad' => '🔍',
-            'whatsapp' => '💬',
-            'magicbricks' => '🏢',
-            'justdial' => '📒',
-            'entry_popup', 'exit_popup', 'floating_widget' => '🖼️',
-            'lead_form' => '📋',
-            'manual' => '✏️',
-            'import' => '📥',
-            default => '🔵',
+            'meta_ad', 'facebook_ad', 'instagram_ad' => 'facebook',
+            'google_ad' => 'search',
+            'whatsapp' => 'message-circle',
+            'magicbricks' => 'building',
+            'justdial' => 'book-open',
+            'entry_popup', 'exit_popup', 'floating_widget' => '',
+            'lead_form' => 'file-text',
+            'manual' => 'edit',
+            'import' => 'download',
+            default => 'circle',
         };
     }
 

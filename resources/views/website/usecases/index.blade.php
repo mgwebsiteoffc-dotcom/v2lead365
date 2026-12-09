@@ -17,7 +17,7 @@
         @foreach($useCases as $slug => $uc)
             <a href="{{ route('website.usecases.show', $slug) }}" class="bg-white rounded-2xl shadow-sm border hover:shadow-xl transition-shadow group overflow-hidden">
                 <div class="p-8">
-                    <div class="text-5xl mb-4">{{ $uc['emoji'] }}</div>
+                    <div class="text-5xl mb-4"><x-icon :name="$uc['emoji']" :size="40" /></div>
                     <h2 class="text-xl font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">{{ $uc['headline'] }}</h2>
                     <p class="mt-3 text-sm text-gray-600 leading-relaxed">{{ $uc['description'] }}</p>
                     <div class="mt-6 flex flex-wrap gap-2">

@@ -9,8 +9,8 @@ use Illuminate\Support\Str;
 class PortalIntegration extends Model
 {
     public const PORTALS = [
-        'magicbricks' => ['name' => 'MagicBricks', 'icon' => '🏢'],
-        'justdial' => ['name' => 'JustDial', 'icon' => '📒'],
+        'magicbricks' => ['name' => 'MagicBricks', 'icon' => 'building'],
+        'justdial' => ['name' => 'JustDial', 'icon' => 'book-open'],
     ];
 
     protected $fillable = [

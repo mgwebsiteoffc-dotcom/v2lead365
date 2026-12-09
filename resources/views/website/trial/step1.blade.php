@@ -152,7 +152,7 @@
                             </div>
 
                             <div style="margin-top:16px;background:var(--cream);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#22423A">
-                                <strong style="color:var(--green-950)">★★★★★ &ldquo;Closed 40% more deals first month&rdquo;</strong>
+                                <strong style="color:var(--green-950)"><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /> &ldquo;Closed 40% more deals first month&rdquo;</strong>
                                 <span style="display:block;color:var(--muted);margin-top:4px">Rajesh, Delhi NCR. Join 510+ Indian businesses using Lead365.</span>
                             </div>
 

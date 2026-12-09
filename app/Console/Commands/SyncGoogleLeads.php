@@ -35,8 +35,8 @@ class SyncGoogleLeads extends Command
             $result = $processor->syncLeads($integration, $from, $to, null, 'scheduled');
 
             $result['success']
-                ? $this->info("    ✓ {$result['message']} (took {$result['duration']}s)")
-                : $this->error("    ✗ {$result['message']}");
+                ? $this->info("    {$result['message']} (took {$result['duration']}s)")
+                : $this->error("    {$result['message']}");
         }
 
         return self::SUCCESS;

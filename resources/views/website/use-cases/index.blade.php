@@ -18,7 +18,7 @@
                 <div class="ft-card-grid ft-usecase-grid">
                     @foreach($useCases as $slug => $useCase)
                         <article class="ft-card ft-usecase-card" id="{{ $slug }}">
-                            <span class="ft-card-icon" aria-hidden="true">{{ $useCase['icon'] }}</span>
+                            <span class="ft-card-icon" aria-hidden="true"><x-icon :name="$useCase['icon']" :size="22" /></span>
                             <span class="ft-card-category">Lead workflow</span>
                             <h2>{{ $useCase['title'] }}</h2>
                             <p>{{ $useCase['summary'] }}</p>
@@ -45,7 +45,7 @@
 
         <section class="ft-note-section">
             <div class="shell ft-note-card">
-                <div class="ft-note-icon" aria-hidden="true">🧩</div>
+                <div class="ft-note-icon" aria-hidden="true"><x-icon name="puzzle" class="h-4 w-4" /></div>
                 <div><h2>Looking for an integration?</h2><p>Check the connectors in your Lead365 workspace or ask our team which setup is right for your source. We do not claim an official partnership with an ad platform.</p></div>
                 <a class="btn btn-ghost" href="{{ route('website.contact') }}">Talk to our team <span class="arrow">→</span></a>
             </div>

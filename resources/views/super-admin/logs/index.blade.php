@@ -6,7 +6,7 @@
         <form method="GET" action="{{ route('super.logs.index') }}" class="flex flex-wrap gap-3">
             <input type="text" name="search" value="{{ request('search') }}"
                    class="flex-1 min-w-[200px] px-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
-                   placeholder="🔍 Search logs...">
+                   placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search logs...">
             <select name="action" class="px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
                 <option value="">All Actions</option>
                 @foreach($actionTypes as $action)

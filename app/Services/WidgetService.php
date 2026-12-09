@@ -68,16 +68,16 @@ class WidgetService
 
         return match ($type) {
             'entry_popup' => array_merge($base, [
-                'headline' => '🎉 Welcome!',
+                'headline' => ' Welcome!',
                 'description' => 'Get 20% OFF on your first order!',
-                'submit_text' => 'Claim Offer ✨',
+                'submit_text' => 'Claim Offer ',
                 'position' => 'center',
                 'width' => '420',
                 'show_image' => false,
                 'image_url' => null,
             ]),
             'exit_popup' => array_merge($base, [
-                'headline' => '⏳ Wait!',
+                'headline' => ' Wait!',
                 'description' => 'Before you go... Get a FREE consultation worth ₹2,999!',
                 'submit_text' => 'Yes, I Want It!',
                 'position' => 'center',
@@ -86,7 +86,7 @@ class WidgetService
                 'image_url' => null,
             ]),
             'floating_button' => array_merge($base, [
-                'headline' => '💬 Need Help?',
+                'headline' => ' Need Help?',
                 'description' => 'Chat with us',
                 'submit_text' => 'Send',
                 'position' => 'bottom-right',
@@ -95,7 +95,7 @@ class WidgetService
                 'width' => '350',
             ]),
             'slide_in_bar' => array_merge($base, [
-                'headline' => '📞 Book a Free Call',
+                'headline' => ' Book a Free Call',
                 'description' => '',
                 'submit_text' => 'Book Now',
                 'position' => 'bottom',
@@ -161,22 +161,22 @@ class WidgetService
     {
         return [
             'entry_popup' => [
-                ['name' => 'Welcome Offer', 'headline' => '🎉 Welcome!', 'description' => 'Get 20% OFF on your first order!', 'submit_text' => 'Claim Offer ✨'],
-                ['name' => 'Free Ebook', 'headline' => '📚 Free Guide', 'description' => 'Download our free guide to success', 'submit_text' => 'Download Free'],
-                ['name' => 'Newsletter', 'headline' => '📧 Stay Updated', 'description' => 'Get the latest news and offers', 'submit_text' => 'Subscribe'],
+                ['name' => 'Welcome Offer', 'headline' => ' Welcome!', 'description' => 'Get 20% OFF on your first order!', 'submit_text' => 'Claim Offer '],
+                ['name' => 'Free Ebook', 'headline' => ' Free Guide', 'description' => 'Download our free guide to success', 'submit_text' => 'Download Free'],
+                ['name' => 'Newsletter', 'headline' => ' Stay Updated', 'description' => 'Get the latest news and offers', 'submit_text' => 'Subscribe'],
             ],
             'exit_popup' => [
-                ['name' => 'Dont Go', 'headline' => '⏳ Wait!', 'description' => 'Before you go... Get a FREE consultation worth ₹2,999!', 'submit_text' => 'Yes, I Want It!'],
-                ['name' => 'Last Chance', 'headline' => '🔥 Last Chance!', 'description' => 'Exclusive 30% discount - only for you!', 'submit_text' => 'Grab Deal'],
-                ['name' => 'Feedback', 'headline' => '💬 Quick Feedback', 'description' => 'Tell us why you\'re leaving', 'submit_text' => 'Submit Feedback'],
+                ['name' => 'Dont Go', 'headline' => ' Wait!', 'description' => 'Before you go... Get a FREE consultation worth ₹2,999!', 'submit_text' => 'Yes, I Want It!'],
+                ['name' => 'Last Chance', 'headline' => ' Last Chance!', 'description' => 'Exclusive 30% discount - only for you!', 'submit_text' => 'Grab Deal'],
+                ['name' => 'Feedback', 'headline' => ' Quick Feedback', 'description' => 'Tell us why you\'re leaving', 'submit_text' => 'Submit Feedback'],
             ],
             'floating_button' => [
-                ['name' => 'Chat Button', 'headline' => '💬 Need Help?', 'description' => 'Chat with our team', 'submit_text' => 'Send Message'],
-                ['name' => 'Book Call', 'headline' => '📞 Book a Call', 'description' => 'Schedule a free consultation', 'submit_text' => 'Book Now'],
+                ['name' => 'Chat Button', 'headline' => ' Need Help?', 'description' => 'Chat with our team', 'submit_text' => 'Send Message'],
+                ['name' => 'Book Call', 'headline' => ' Book a Call', 'description' => 'Schedule a free consultation', 'submit_text' => 'Book Now'],
             ],
             'slide_in_bar' => [
-                ['name' => 'CTA Bar', 'headline' => '📞 Book a Free Call', 'description' => 'Limited slots available', 'submit_text' => 'Book Now'],
-                ['name' => 'Offer Bar', 'headline' => '🎁 Special Offer!', 'description' => 'Use code SAVE20 for 20% off', 'submit_text' => 'Get Offer'],
+                ['name' => 'CTA Bar', 'headline' => ' Book a Free Call', 'description' => 'Limited slots available', 'submit_text' => 'Book Now'],
+                ['name' => 'Offer Bar', 'headline' => ' Special Offer!', 'description' => 'Use code SAVE20 for 20% off', 'submit_text' => 'Get Offer'],
             ],
         ];
     }

@@ -8,7 +8,7 @@
         </a>
 
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-6">➕ Add New Lead</h2>
+            <h2 class="text-lg font-bold text-gray-800 mb-6"><x-icon name="plus" class="h-4 w-4 inline" /> Add New Lead</h2>
 
             <form method="POST" action="{{ route('leads.store') }}">
                 @csrf
@@ -70,10 +70,10 @@
                         <div>
                             <label for="priority" class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
                             <select name="priority" id="priority" class="input-field">
-                                <option value="normal">⚪ Normal</option>
-                                <option value="hot">🔴 Hot</option>
-                                <option value="warm">🟠 Warm</option>
-                                <option value="cold">🔵 Cold</option>
+                                <option value="normal"> Normal</option>
+                                <option value="hot"> Hot</option>
+                                <option value="warm"> Warm</option>
+                                <option value="cold"> Cold</option>
                             </select>
                         </div>
                     </div>
@@ -104,10 +104,10 @@
                     <div>
                         <label for="source" class="block text-sm font-medium text-gray-700 mb-1">Source</label>
                         <select name="source" id="source" class="input-field">
-                            <option value="manual">✏️ Manual Entry</option>
-                            <option value="meta_ad">📘 Meta Ad</option>
-                            <option value="lead_form">📋 Lead Form</option>
-                            <option value="other">🔵 Other</option>
+                            <option value="manual"> Manual Entry</option>
+                            <option value="meta_ad"> Meta Ad</option>
+                            <option value="lead_form"> Lead Form</option>
+                            <option value="other"> Other</option>
                         </select>
                     </div>
 

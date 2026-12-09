@@ -10,7 +10,7 @@
             <div class="shell">
                 <a class="ft-back-link" href="{{ route('website.whatsapp-automations.index') }}">← All WhatsApp automations</a>
                 <span class="eyebrow" style="justify-content:center">WhatsApp workflow</span>
-                <h1><span aria-hidden="true">{{ $automationData['icon'] }}</span> {{ $automationData['title'] }}</h1>
+                <h1><span aria-hidden="true"><x-icon :name="$automationData['icon']" :size="28" /></span> {{ $automationData['title'] }}</h1>
                 <p class="sub">{{ $automationData['summary'] }}</p>
             </div>
         </section>
@@ -25,7 +25,7 @@
                     </div>
                     <div class="ft-feature-checklist">
                         @foreach($automationData['points'] as $point)
-                            <div><span aria-hidden="true">✓</span>{{ $point }}</div>
+                            <div><span aria-hidden="true"><x-icon name="check" class="h-4 w-4" /></span>{{ $point }}</div>
                         @endforeach
                         <a class="btn btn-primary" href="{{ route('website.free-tools.show', $automationData['tool']) }}">
                             @if($automationData['slug'] === 'auto-responder')
@@ -45,7 +45,7 @@
                     <div class="ft-related-grid">
                         @foreach($relatedAutomations as $slug => $related)
                             <a class="ft-related-card" href="{{ route('website.whatsapp-automations.show', $slug) }}">
-                                <span aria-hidden="true">{{ $related['icon'] }}</span>
+                                <span aria-hidden="true"><x-icon :name="$related['icon']" :size="16" /></span>
                                 <div><strong>{{ $related['title'] }}</strong><small>{{ $related['summary'] }}</small></div>
                                 <span aria-hidden="true">→</span>
                             </a>

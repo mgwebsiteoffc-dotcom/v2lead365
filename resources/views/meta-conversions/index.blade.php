@@ -5,7 +5,7 @@
 
     <div class="mb-6">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl">📡</div>
+            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl"><x-icon name="target" class="h-7 w-7" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Meta Conversions API (CAPI)</h2>
                 <p class="text-sm text-gray-500">Send conversion signals to Meta for better ad optimization</p>
@@ -18,15 +18,15 @@
         <div class="card p-6 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-1">
-                    <h3 class="font-bold text-blue-900 mb-2">🚀 Why Enable Conversions API?</h3>
+                    <h3 class="font-bold text-blue-900 mb-2"><x-icon name="rocket" class="h-4 w-4 inline" /> Why Enable Conversions API?</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-blue-700">
                         @foreach([
-                            ['💰', 'Lower cost per lead by 20-40%'],
-                            ['🎯', 'Better audience targeting quality'],
-                            ['📊', 'Bypass iOS14 tracking restrictions'],
-                            ['🔄', 'Auto-send signals when lead progresses'],
-                            ['📈', 'Tell Meta which leads became customers'],
-                            ['🛡️', 'Works even with ad blockers'],
+                            ['wallet', 'Lower cost per lead by 20-40%'],
+                            ['target', 'Better audience targeting quality'],
+                            ['chart', 'Bypass iOS14 tracking restrictions'],
+                            ['sync', 'Auto-send signals when lead progresses'],
+                            ['chart', 'Tell Meta which leads became customers'],
+                            ['shield-check', 'Works even with ad blockers'],
                         ] as [$icon, $benefit])
                             <div class="flex items-center gap-2">
                                 <span>{{ $icon }}</span>
@@ -69,12 +69,12 @@
         <!-- Events by type -->
         @if(!empty($stats['by_event']))
             <div class="card p-5 mb-6">
-                <h3 class="font-semibold text-gray-800 mb-3">📊 Events Sent (All Time)</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="chart" class="h-4 w-4 inline" /> Events Sent (All Time)</h3>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                     @foreach($stats['by_event'] as $eventName => $count)
                         @php $stdEvent = $standardEvents[$eventName] ?? null; @endphp
                         <div class="bg-gray-50 rounded-lg p-3 text-center">
-                            <div class="text-2xl mb-1">{{ $stdEvent['icon'] ?? '📊' }}</div>
+                            <div class="text-2xl mb-1"><x-icon :name="$stdEvent['icon'] ?? 'chart'" class="h-6 w-6" /></div>
                             <p class="text-lg font-bold text-gray-800">{{ number_format($count) }}</p>
                             <p class="text-xs text-gray-500">{{ $eventName }}</p>
                         </div>
@@ -89,7 +89,7 @@
         <div class="lg:col-span-2 space-y-6">
             <!-- Pixel Configuration -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4">⚙️ Pixel Configuration</h3>
+                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="settings" class="h-4 w-4 inline" /> Pixel Configuration</h3>
 
                 <form method="POST" action="{{ route('capi.save-settings') }}">
                     @csrf
@@ -139,7 +139,7 @@
                                    class="input-field"
                                    placeholder="{{ $pixelSetting?->access_token ? '••••••••••••••••' : 'Paste your access token here' }}">
                             @if($pixelSetting?->access_token)
-                                <p class="text-xs text-green-600 mt-0.5">✓ Token saved (leave blank to keep existing)</p>
+                                <p class="text-xs text-green-600 mt-0.5"><x-icon name="check" class="h-4 w-4 inline" /> Token saved (leave blank to keep existing)</p>
                             @else
                                 <p class="text-xs text-gray-400 mt-0.5">Generate from Meta Events Manager → Settings → Conversions API</p>
                             @endif
@@ -175,7 +175,7 @@
                         @if($pixelSetting && $pixelSetting->pixel_id)
                             <button type="button" id="test-capi-btn"
                                     class="btn-secondary btn-sm flex items-center gap-1">
-                                🧪 Test Connection
+                                <x-icon name="sliders" class="h-4 w-4 inline" /> Test Connection
                             </button>
                         @endif
                     </div>
@@ -188,7 +188,7 @@
             <!-- Per-page Pixel overrides (only when several Pages are connected) -->
             @if($pages->count() > 1)
                 <div class="card p-6">
-                    <h3 class="font-semibold text-gray-800 mb-1">📘 Pixel per Facebook Page <span class="text-xs font-normal text-gray-400">(optional)</span></h3>
+                    <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="facebook" class="h-4 w-4 inline" /> Pixel per Facebook Page <span class="text-xs font-normal text-gray-400">(optional)</span></h3>
                     <p class="text-sm text-gray-500 mb-4">
                         By default every Page uses the Pixel configured above. If a Page's ads run on a different Pixel / Dataset,
                         set it here — leads from that Page will send their conversion events to it. Leave blank to keep using the default.
@@ -233,14 +233,14 @@
                                                 <input type="text" name="test_event_code" value="{{ $override?->test_event_code }}" class="input-field" placeholder="Use default">
                                             </div>
                                         </div>
-                                        <button type="submit" class="btn-primary btn-sm mt-3">💾 Save for this Page</button>
+                                        <button type="submit" class="btn-primary btn-sm mt-3"><x-icon name="database" class="h-4 w-4 inline" /> Save for this Page</button>
                                     </form>
                                     @if($override)
                                         <form method="POST" action="{{ route('capi.page-pixel.delete', $page->id) }}" class="mt-2"
                                               onsubmit="return confirm('Use the default Pixel for this Page?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-secondary btn-sm">↩ Use default Pixel</button>
+                                            <button type="submit" class="btn-secondary btn-sm">Use default Pixel</button>
                                         </form>
                                     @endif
                                 </div>
@@ -252,7 +252,7 @@
 
             <!-- Stage → Event Mapping -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-1">🗺️ Stage → Event Mapping</h3>
+                <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="map-pin" class="h-4 w-4 inline" /> Stage → Event Mapping</h3>
                 <p class="text-sm text-gray-500 mb-4">
                     Configure which Meta event fires when a lead moves to each stage. This is the same mapping as the
                     <a href="{{ route('stage-events.index') }}" class="text-blue-600 hover:underline">Stage Events page</a>.
@@ -308,7 +308,7 @@
 
             <!-- Bulk Retargeting -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-1">📤 Bulk Send Events</h3>
+                <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="upload" class="h-4 w-4 inline" /> Bulk Send Events</h3>
                 <p class="text-sm text-gray-500 mb-4">Send conversion events in bulk for existing leads (e.g., re-upload your customer list to Meta)</p>
 
                 <form method="POST" action="{{ route('capi.bulk-send') }}">
@@ -319,7 +319,7 @@
                             <label class="block text-xs text-gray-500 mb-1">Event to Send</label>
                             <select name="event_name" class="input-field text-sm py-2" required>
                                 @foreach($standardEvents as $eventName => $eventInfo)
-                                    <option value="{{ $eventName }}">{{ $eventInfo['icon'] }} {{ $eventName }}</option>
+                                    <option value="{{ $eventName }}">{{ $eventName }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -345,7 +345,7 @@
                             <label class="block text-xs text-gray-500 mb-1">Filter: Priority</label>
                             <select name="filter_priority" class="input-field text-sm py-2">
                                 <option value="">All Priorities</option>
-                                @foreach(['hot' => '🔴 Hot', 'warm' => '🟠 Warm', 'cold' => '🔵 Cold'] as $val => $label)
+                                @foreach(['hot' => '<x-icon name="circle" class="h-4 w-4 inline" /> Hot', 'warm' => '<x-icon name="circle" class="h-4 w-4 inline" /> Warm', 'cold' => '<x-icon name="circle" class="h-4 w-4 inline" /> Cold'] as $val => $label)
                                     <option value="{{ $val }}">{{ $label }}</option>
                                 @endforeach
                             </select>
@@ -353,12 +353,12 @@
                     </div>
 
                     <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4 text-xs text-yellow-700">
-                        ⚠️ This will send events for all matching leads. Use filters to target specific groups. Events are deduplicated (same event won't be sent twice within 24h).
+                        <x-icon name="alert-triangle" class="h-4 w-4 inline" /> This will send events for all matching leads. Use filters to target specific groups. Events are deduplicated (same event won't be sent twice within 24h).
                     </div>
 
                     <button type="submit" class="btn-primary btn-sm"
                             onclick="return confirm('Send bulk events to Meta? This will fire immediately.')">
-                        📤 Send Bulk Events
+                        <x-icon name="upload" class="h-4 w-4 inline" /> Send Bulk Events
                     </button>
                 </form>
             </div>
@@ -368,18 +368,18 @@
         <div class="space-y-6">
             <!-- Quick Actions -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">⚡ Quick Actions</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="bolt" class="h-4 w-4 inline" /> Quick Actions</h3>
                 <div class="space-y-2">
                     @if($stats['failed'] > 0)
                         <form method="POST" action="{{ route('capi.retry-failed') }}">
                             @csrf
                             <button class="w-full btn-sm bg-red-50 text-red-700 border border-red-200 rounded-xl px-3 py-2 text-xs font-medium hover:bg-red-100">
-                                🔄 Retry {{ $stats['failed'] }} Failed Events
+                                <x-icon name="sync" class="h-4 w-4 inline" /> Retry {{ $stats['failed'] }} Failed Events
                             </button>
                         </form>
                     @endif
                     <button id="test-capi-btn-2" class="w-full btn-sm btn-secondary text-xs">
-                        🧪 Send Test Event
+                        <x-icon name="sliders" class="h-4 w-4 inline" /> Send Test Event
                     </button>
                 </div>
             </div>
@@ -387,7 +387,7 @@
             <!-- Recent Events -->
             <div class="card">
                 <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                    <h3 class="font-semibold text-gray-800 text-sm">📋 Recent Events</h3>
+                    <h3 class="font-semibold text-gray-800 text-sm"><x-icon name="file-text" class="h-4 w-4 inline" /> Recent Events</h3>
                 </div>
                 <div class="divide-y divide-gray-50 max-h-96 overflow-y-auto">
                     @forelse($recentEvents as $event)
@@ -395,7 +395,7 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-sm">{{ $standardEvents[$event->event_name]['icon'] ?? '📊' }}</span>
+                                        <span class="text-sm"><x-icon :name="$standardEvents[$event->event_name]['icon'] ?? 'chart'" class="h-4 w-4 inline" /></span>
                                         <span class="text-xs font-medium text-gray-700">{{ $event->event_name }}</span>
                                     </div>
                                     @if($event->lead)
@@ -418,7 +418,7 @@
 
             <!-- Setup Guide -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">📖 Setup Guide</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="book-open" class="h-4 w-4 inline" /> Setup Guide</h3>
                 <ol class="space-y-3 text-xs text-gray-600">
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">1</span>
@@ -441,7 +441,7 @@
                         <span>Enable CAPI and test with Test Event Code</span>
                     </li>
                     <li class="flex gap-2">
-                        <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">✓</span>
+                        <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs"><x-icon name="check" class="h-4 w-4" /></span>
                         <span>Events auto-fire as leads progress through pipeline!</span>
                     </li>
                 </ol>
@@ -458,7 +458,7 @@
                 <input type="hidden" name="lead_id" id="modal-lead-id">
                 <select name="event_name" class="input-field mb-3">
                     @foreach($standardEvents as $eventName => $info)
-                        <option value="{{ $eventName }}">{{ $info['icon'] }} {{ $eventName }}</option>
+                        <option value="{{ $eventName }}">{{ $eventName }}</option>
                     @endforeach
                 </select>
                 <input type="number" name="value" class="input-field mb-3" placeholder="Deal value (optional)">
@@ -478,7 +478,7 @@
             const btn = document.getElementById(id);
             if (btn) {
                 btn.addEventListener('click', async function() {
-                    btn.textContent = '🔄 Testing...';
+                    btn.textContent = 'Testing...';
                     btn.disabled = true;
 
                     try {
@@ -504,7 +504,7 @@
                     } catch (err) {
                         alert('Network error. Please try again.');
                     } finally {
-                        btn.textContent = '🧪 Test Connection';
+                        btn.textContent = 'Test Connection';
                         btn.disabled = false;
                     }
                 });

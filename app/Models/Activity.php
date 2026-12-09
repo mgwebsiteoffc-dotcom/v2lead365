@@ -33,21 +33,21 @@ class Activity extends Model
     public function getTypeIconAttribute(): string
     {
         return match($this->type) {
-            'note' => '📝',
-            'call' => '📞',
-            'whatsapp' => '💬',
-            'email' => '📧',
-            'meeting' => '🤝',
-            'status_change' => '🔄',
-            'assignment' => '👤',
-            'auto_notification' => '🔔',
-            'meta_lead_captured' => '📘',
-            'form_captured' => '📋',
-            'widget_captured' => '🖼️',
-            'follow_up_scheduled' => '📅',
-            'follow_up_done' => '✅',
-            'file_uploaded' => '📎',
-            default => '⚡',
+            'note' => 'edit',
+            'call' => 'phone',
+            'whatsapp' => 'message-circle',
+            'email' => 'mail',
+            'meeting' => 'user-check',
+            'status_change' => 'sync',
+            'assignment' => 'user',
+            'auto_notification' => 'bell',
+            'meta_lead_captured' => 'facebook',
+            'form_captured' => 'file-text',
+            'widget_captured' => '',
+            'follow_up_scheduled' => 'calendar',
+            'follow_up_done' => 'check-circle',
+            'file_uploaded' => 'paperclip',
+            default => 'bolt',
         };
     }
 

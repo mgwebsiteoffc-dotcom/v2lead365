@@ -1,6 +1,6 @@
 @if(session('impersonating_from'))
     <div class="bg-yellow-500 text-yellow-900 text-sm py-2 px-4 flex items-center justify-between">
-        <span>🎭 You are impersonating this organization. <strong>Be careful with changes.</strong></span>
+        <span><x-icon name="users" class="h-4 w-4 inline" /> You are impersonating this organization. <strong>Be careful with changes.</strong></span>
         <a href="{{ route('super.stop-impersonate') }}" class="font-bold underline hover:text-yellow-800">
             ← Return to Admin Panel
         </a>
@@ -64,7 +64,7 @@
                         <a href="{{ $notifUrl }}"
                            class="block px-3 py-2.5 hover:bg-gray-50 border-b border-gray-50 {{ $notification->read_at ? '' : 'bg-blue-50' }}">
                             <div class="flex items-start gap-2">
-                                <span class="text-lg">{{ $notification->data['source_icon'] ?? '🔔' }}</span>
+                                <span class="text-lg"><x-icon :name="\Illuminate\Support\Str::isAscii($notification->data['source_icon'] ?: 'bell') ? $notification->data['source_icon'] ?? 'bell' : 'bell'" class="h-5 w-5" /></span>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-sm text-gray-800 truncate">{{ $notification->data['message'] ?? 'New notification' }}</p>
                                     <p class="text-xs text-gray-400 mt-0.5">{{ $notification->created_at->diffForHumans() }}</p>

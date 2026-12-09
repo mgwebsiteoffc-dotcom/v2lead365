@@ -2,7 +2,7 @@
     <x-slot:title>Integrations</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800">🔌 Integrations & API</h2>
+        <h2 class="text-xl font-bold text-gray-800"><x-icon name="plug" class="h-4 w-4 inline" /> Integrations & API</h2>
         <p class="text-gray-500 text-sm">Connect LeadFlow with Zapier, Pabbly, and other tools via REST API</p>
     </div>
 
@@ -16,7 +16,7 @@
     @if(session('new_token'))
         <div class="card p-4 mb-6 bg-green-50 border-green-200">
             <div class="flex items-start gap-3">
-                <span class="text-green-500 text-xl">🔑</span>
+                <span class="text-green-500 text-xl"><x-icon name="key" class="h-7 w-7" /></span>
                 <div class="flex-1">
                     <p class="font-semibold text-green-800 mb-1">API Token Created! Copy it now — it won't be shown again.</p>
                     <div class="flex gap-2" x-data="{ copied: false }">
@@ -25,8 +25,8 @@
                         </code>
                         <button @click="navigator.clipboard.writeText(document.getElementById('new-token').textContent.trim()); copied = true; setTimeout(() => copied = false, 3000)"
                                 class="btn-primary btn-sm whitespace-nowrap">
-                            <span x-show="!copied">📋 Copy</span>
-                            <span x-show="copied">✅ Copied!</span>
+                            <span x-show="!copied"><x-icon name="file-text" class="h-4 w-4 inline" /> Copy</span>
+                            <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
                         </button>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
     <!-- Integration Cards -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">📲</div>
+            <div class="text-4xl mb-2"><x-icon name="phone" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">Whatify</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Send WhatsApp template messages & use them in automations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -48,13 +48,13 @@
                 Connect Whatify →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">🟢</div>
+            <div class="text-4xl mb-2"><x-icon name="circle" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">AiSensy</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Send WhatsApp campaign templates & use them in automations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -65,13 +65,13 @@
                 Connect AiSensy →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">📘</div>
+            <div class="text-4xl mb-2"><x-icon name="facebook" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">Meta (Facebook)</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Capture Facebook &amp; Instagram lead forms, send conversions via CAPI and map stage events</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -82,13 +82,13 @@
                 Connect Meta →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">⭐</div>
+            <div class="text-4xl mb-2"><x-icon name="star" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">WhatsApp Business number</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Your own WhatsApp API number for click-to-WhatsApp ads, tracked links and chats — linked in the same step as your Facebook Page</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -100,7 +100,7 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">🔍</div>
+            <div class="text-4xl mb-2"><x-icon name="search" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">Google Ads</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Capture Google lead form leads and send offline conversions back to Google Ads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -111,13 +111,13 @@
                 Connect Google Ads →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">🏢</div>
+            <div class="text-4xl mb-2"><x-icon name="building" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">MagicBricks</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Receive MagicBricks property enquiries directly as leads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -128,13 +128,13 @@
                 Connect MagicBricks →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">📒</div>
+            <div class="text-4xl mb-2"><x-icon name="book-open" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">JustDial</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Receive JustDial enquiries directly as leads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -145,13 +145,13 @@
                 Connect JustDial →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @if($upgradeUrl)<a href="{{ $upgradeUrl }}" class="block text-xs text-blue-600 hover:underline mt-2">Upgrade plan →</a>@endif
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">⚡</div>
+            <div class="text-4xl mb-2"><x-icon name="bolt" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">Zapier</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Connect with 5,000+ apps via Zapier</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -162,12 +162,12 @@
                 Open Zapier →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">🔗</div>
+            <div class="text-4xl mb-2"><x-icon name="link" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">Pabbly Connect</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Auto-send leads from any source to LeadFlow</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -178,12 +178,12 @@
                 Open Pabbly →
             </a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @endif
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2">📡</div>
+            <div class="text-4xl mb-2"><x-icon name="target" class="h-10 w-10" /></div>
             <h3 class="font-semibold text-gray-800">REST API</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Full CRUD API for custom integrations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
@@ -192,7 +192,7 @@
             @if($has('api'))
             <a href="#api-docs" class="btn-secondary btn-sm text-xs">View Docs</a>
             @else
-            <span class="badge badge-gray text-xs">🔒 Not in your plan</span>
+            <span class="badge badge-gray text-xs"><x-icon name="lock" class="h-4 w-4 inline" /> Not in your plan</span>
             @endif
         </div>
     </div>
@@ -202,7 +202,7 @@
         <!-- API Tokens -->
         <div class="card">
             <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                <h3 class="font-semibold text-gray-800">🔑 API Tokens</h3>
+                <h3 class="font-semibold text-gray-800"><x-icon name="key" class="h-4 w-4 inline" /> API Tokens</h3>
                 <button onclick="document.getElementById('create-token-form').classList.toggle('hidden')"
                         class="btn-primary btn-sm text-xs">+ New Token</button>
             </div>
@@ -251,7 +251,7 @@
         <!-- Webhooks -->
         <div class="card">
             <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                <h3 class="font-semibold text-gray-800">📡 Outgoing Webhooks</h3>
+                <h3 class="font-semibold text-gray-800"><x-icon name="target" class="h-4 w-4 inline" /> Outgoing Webhooks</h3>
                 <button onclick="document.getElementById('create-webhook-form').classList.toggle('hidden')"
                         class="btn-primary btn-sm text-xs">+ Add Webhook</button>
             </div>
@@ -300,8 +300,8 @@
                                     @endforeach
                                 </div>
                                 <div class="flex items-center gap-3 text-xs text-gray-400 mt-1">
-                                    <span>✅ {{ $webhook->success_count }}</span>
-                                    <span>❌ {{ $webhook->failure_count }}</span>
+                                    <span><x-icon name="check-circle" class="h-4 w-4 inline" /> {{ $webhook->success_count }}</span>
+                                    <span><x-icon name="x-circle" class="h-4 w-4 inline" /> {{ $webhook->failure_count }}</span>
                                     <span>{{ $webhook->success_rate }}% success</span>
                                     @if($webhook->last_triggered_at)
                                         <span>Last: {{ $webhook->last_triggered_at->diffForHumans() }}</span>
@@ -316,13 +316,13 @@
                                 <form method="POST" action="{{ route('api-tokens.toggle-webhook', $webhook) }}">
                                     @csrf @method('PATCH')
                                     <button class="text-xs {{ $webhook->is_active ? 'text-orange-500' : 'text-green-500' }} px-1">
-                                        {{ $webhook->is_active ? '⏸️' : '▶️' }}
+                                        <x-icon :name=\"$webhook->is_active ? 'toggle-on' : 'toggle-off'\" class="h-5 w-5" />
                                     </button>
                                 </form>
                                 <form method="POST" action="{{ route('api-tokens.destroy-webhook', $webhook) }}"
                                       onsubmit="return confirm('Delete webhook?')">
                                     @csrf @method('DELETE')
-                                    <button class="text-xs text-red-400 px-1">🗑️</button>
+                                    <button class="text-xs text-red-400 px-1"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                                 </form>
                             </div>
                         </div>
@@ -338,7 +338,7 @@
 
     <!-- API Docs -->
     <div class="card p-6 mt-6" id="api-docs">
-        <h3 class="font-semibold text-gray-800 mb-4">📖 API Quick Reference</h3>
+        <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="book-open" class="h-4 w-4 inline" /> API Quick Reference</h3>
 
         <div class="space-y-4">
             @php
@@ -406,7 +406,7 @@
             </div>
 
             <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm">
-                <h4 class="font-semibold text-blue-800 mb-2">🔗 Zapier Setup Guide</h4>
+                <h4 class="font-semibold text-blue-800 mb-2"><x-icon name="link" class="h-4 w-4 inline" /> Zapier Setup Guide</h4>
                 <ol class="list-decimal list-inside space-y-1 text-blue-700 text-xs">
                     <li>Create a new Zap in Zapier</li>
                     <li>Choose "Webhooks by Zapier" as trigger OR use LeadFlow as a custom app</li>
@@ -418,7 +418,7 @@
             </div>
 
             <div class="bg-purple-50 border border-purple-100 rounded-xl p-4 text-sm">
-                <h4 class="font-semibold text-purple-800 mb-2">🔗 Pabbly Connect Setup Guide</h4>
+                <h4 class="font-semibold text-purple-800 mb-2"><x-icon name="link" class="h-4 w-4 inline" /> Pabbly Connect Setup Guide</h4>
                 <ol class="list-decimal list-inside space-y-1 text-purple-700 text-xs">
                     <li>Create a new workflow in Pabbly Connect</li>
                     <li>Select your trigger app (e.g., Facebook Lead Ads, Google Sheets, etc.)</li>
@@ -432,7 +432,7 @@
     </div>
     @else
         <div class="card p-6 text-center text-sm text-gray-500">
-            🔒 API tokens, outgoing webhooks and the REST API are not included in your current plan.
+            <x-icon name="lock" class="h-4 w-4 inline" /> API tokens, outgoing webhooks and the REST API are not included in your current plan.
             @if($upgradeUrl) <a href="{{ $upgradeUrl }}" class="text-blue-600 hover:underline">Upgrade plan →</a> @endif
         </div>
     @endif

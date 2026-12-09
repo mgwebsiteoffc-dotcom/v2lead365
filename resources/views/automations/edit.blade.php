@@ -7,7 +7,7 @@
 
     <div x-data="automationEditor(@js($automation->actions), @js($automation->trigger_conditions), '{{ $automation->trigger_type }}', @js($whatifyTemplates ?? []), @js($aisensyCampaigns ?? []), @js($whatsappPlatformTemplates ?? []), @js($whatsappPricePerMessage ?? 0), @js($whatsappAutomationActive ?? false), @js($walletBalance ?? 0))" x-cloak>
         <div class="card p-6">
-            <h3 class="font-semibold text-gray-800 mb-4">✏️ Edit: {{ $automation->name }}</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit: {{ $automation->name }}</h3>
 
             <form method="POST" action="{{ route('automations.update', $automation) }}">
                 @csrf @method('PUT')
@@ -25,7 +25,7 @@
 
                 <!-- Trigger (read-only — can't change trigger type after creation) -->
                 <div class="mb-6 p-5 bg-blue-50 border border-blue-100 rounded-xl">
-                    <h4 class="font-semibold text-blue-800 mb-2">⚡ Trigger</h4>
+                    <h4 class="font-semibold text-blue-800 mb-2"><x-icon name="bolt" class="h-4 w-4 inline" /> Trigger</h4>
                     <input type="hidden" name="trigger_type" value="{{ $automation->trigger_type }}">
                     <p class="text-sm text-blue-700 font-medium">{{ $automation->trigger_label }}</p>
                     <p class="text-xs text-blue-500 mt-0.5">Trigger type cannot be changed. Create a new automation for different triggers.</p>
@@ -44,9 +44,9 @@
                             <div>
                                 <label class="text-xs text-blue-700 font-medium block mb-1">When to send:</label>
                                 <select x-model="reminderOffset" class="input-field text-sm py-1.5">
-                                    <option value="before">📆 The day before the meeting</option>
-                                    <option value="same_day">📅 On the day of the meeting</option>
-                                    <option value="after">📮 The day after the meeting</option>
+                                    <option value="before"> The day before the meeting</option>
+                                    <option value="same_day"> On the day of the meeting</option>
+                                    <option value="after"> The day after the meeting</option>
                                 </select>
                             </div>
                             <div>
@@ -65,7 +65,7 @@
                 <!-- Conditions -->
                 <div class="mb-6 p-5 bg-gray-50 border border-gray-100 rounded-xl">
                     <div class="flex items-center justify-between mb-3">
-                        <h4 class="font-semibold text-gray-700">🔍 Conditions</h4>
+                        <h4 class="font-semibold text-gray-700"><x-icon name="search" class="h-4 w-4 inline" /> Conditions</h4>
                         <button type="button" @click="conditions.push({field:'',operator:'equals',value:''})"
                                 class="text-xs text-blue-600 hover:text-blue-800 font-medium px-2 py-1 bg-blue-50 rounded-lg">
                             + Add
@@ -98,7 +98,7 @@
                                 </template>
                                 <input type="text" x-model="c.value" x-show="c.field !== 'page' && !['not_empty','is_empty'].includes(c.operator)"
                                        class="input-field text-sm py-1.5 flex-1" placeholder="Value">
-                                <button type="button" @click="conditions.splice(i,1)" class="text-red-400 p-1">✕</button>
+                                <button type="button" @click="conditions.splice(i,1)" class="text-red-400 p-1"><x-icon name="x" class="h-4 w-4" /></button>
                             </div>
                         </template>
                         <p x-show="conditions.length===0" class="text-sm text-gray-400 text-center py-2">No conditions</p>
@@ -109,7 +109,7 @@
                 <!-- Staff meeting digest isn't lead-based, so it has no actions builder — its
                      WhatsApp/notification settings live in the trigger section above instead. -->
                 <div class="mb-6 p-5 bg-green-50 border border-green-100 rounded-xl">
-                    <h4 class="font-semibold text-green-800 mb-3">✅ Actions</h4>
+                    <h4 class="font-semibold text-green-800 mb-3"><x-icon name="check-circle" class="h-4 w-4 inline" /> Actions</h4>
 
                     <div class="space-y-3 mb-4">
                         <template x-for="(action, index) in actions" :key="index">
@@ -120,51 +120,51 @@
                                         <select x-model="action.type" class="input-field text-sm py-1.5">
                                             <option value="">Select...</option>
                                             @foreach([
-                                                'send_whatsapp' => '💬 Send WhatsApp',
-                                                'send_whatify_template' => '📲 Send Whatify Template',
-                                                'send_aisensy_campaign' => '🟢 Send AiSensy Campaign',
-                                                'send_email' => '📧 Send Email',
-                                                'add_note' => '📝 Add Note',
-                                                'change_stage' => '🔄 Change Stage',
-                                                'change_priority' => '🎯 Change Priority',
-                                                'assign_lead' => '👤 Assign Lead',
-                                                'add_tag' => '🏷️ Add Tag',
-                                                'create_follow_up' => '📅 Create Follow-up',
-                                                'send_notification' => '🔔 Notify Team',
-                                                'webhook' => '🔌 Webhook',
+                                                'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> Send WhatsApp',
+                                                'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Send Whatify Template',
+                                                'send_aisensy_campaign' => '<x-icon name="circle" class="h-4 w-4 inline" /> Send AiSensy Campaign',
+                                                'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Send Email',
+                                                'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Add Note',
+                                                'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Change Stage',
+                                                'change_priority' => '<x-icon name="target" class="h-4 w-4 inline" /> Change Priority',
+                                                'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign Lead',
+                                                'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Add Tag',
+                                                'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Create Follow-up',
+                                                'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify Team',
+                                                'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
                                             ] as $k => $v)
                                                 <option value="{{ $k }}">{{ $v }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <button type="button" @click="actions.splice(index,1)" class="text-red-400 text-xs">🗑️</button>
+                                    <button type="button" @click="actions.splice(index,1)" class="text-red-400 text-xs"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                                 </div>
 
                                 <!-- WhatsApp (billed template, via platform Whatify account) -->
                                 <div x-show="action.type==='send_whatsapp'" class="space-y-2">
                                     <div class="flex items-center justify-between p-2 bg-amber-50 border border-amber-100 rounded-lg text-xs">
-                                        <span class="text-amber-700">💰 Wallet balance: <strong>₹<span x-text="walletBalance.toFixed(2)"></span></strong></span>
+                                        <span class="text-amber-700"><x-icon name="wallet" class="h-4 w-4 inline" /> Wallet balance: <strong>₹<span x-text="walletBalance.toFixed(2)"></span></strong></span>
                                         <span class="text-amber-700">Cost: <strong>₹<span x-text="whatsappPricePerMessage.toFixed(2)"></span></strong> / delivered message</span>
                                     </div>
-                                    <p x-show="!whatsappAutomationActive" class="text-xs text-red-500">⚠️ WhatsApp automation billing is currently disabled by the platform admin.</p>
+                                    <p x-show="!whatsappAutomationActive" class="text-xs text-red-500"><x-icon name="alert-triangle" class="h-4 w-4 inline" /> WhatsApp automation billing is currently disabled by the platform admin.</p>
 
                                     <select x-model="action.recipient_type" class="input-field text-sm py-1.5">
-                                        <option value="lead">👤 Send to the lead</option>
-                                        <option value="team">🧑‍💼 Send to a team member</option>
+                                        <option value="lead"> Send to the lead</option>
+                                        <option value="team"> Send to a team member</option>
                                     </select>
 
                                     <template x-if="action.recipient_type === 'team'">
                                         <div>
                                             <select x-model="action.recipient_user_id" class="input-field text-sm py-1.5">
                                                 <option value="">Select who...</option>
-                                                <option value="assigned">🔄 Whoever the lead is assigned to</option>
+                                                <option value="assigned"> Whoever the lead is assigned to</option>
                                                 @foreach($teamMembers as $m)
                                                     <option value="{{ $m->id }}">{{ $m->name }}</option>
                                                 @endforeach
-                                                <option value="role:agent">📢 Broadcast — all agents</option>
-                                                <option value="role:manager">📢 Broadcast — all managers</option>
-                                                <option value="role:admin_manager">📢 Broadcast — all admins & managers</option>
-                                                <option value="role:all">📢 Broadcast — everyone on the team</option>
+                                                <option value="role:agent"> Broadcast — all agents</option>
+                                                <option value="role:manager"> Broadcast — all managers</option>
+                                                <option value="role:admin_manager"> Broadcast — all admins & managers</option>
+                                                <option value="role:all"> Broadcast — everyone on the team</option>
                                             </select>
                                             <p class="text-xs text-gray-400 mt-1">"Whoever the lead is assigned to" is resolved at send time. A "Broadcast" option sends (and bills) one message to every active, matching team member.</p>
                                         </div>
@@ -200,7 +200,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -248,7 +248,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -330,7 +330,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -371,17 +371,17 @@
                                 <!-- Priority -->
                                 <div x-show="action.type==='change_priority'">
                                     <select x-model="action.priority" class="input-field text-sm py-1.5">
-                                        <option value="hot">🔴 Hot</option>
-                                        <option value="warm">🟠 Warm</option>
-                                        <option value="cold">🔵 Cold</option>
-                                        <option value="normal">⚪ Normal</option>
+                                        <option value="hot"> Hot</option>
+                                        <option value="warm"> Warm</option>
+                                        <option value="cold"> Cold</option>
+                                        <option value="normal"> Normal</option>
                                     </select>
                                 </div>
                                 <!-- Assign -->
                                 <div x-show="action.type==='assign_lead'" class="space-y-2">
                                     <select x-model="action.assign_type" class="input-field text-sm py-1.5">
-                                        <option value="round_robin">🔄 Round Robin</option>
-                                        <option value="specific">👤 Specific Person</option>
+                                        <option value="round_robin"> Round Robin</option>
+                                        <option value="specific"> Specific Person</option>
                                     </select>
                                     <select x-show="action.assign_type==='specific'" x-model="action.user_id" class="input-field text-sm py-1.5">
                                         <option value="">Select...</option>
@@ -410,9 +410,9 @@
                                 <div x-show="action.type==='create_follow_up'" class="space-y-2">
                                     <div class="grid grid-cols-2 gap-2">
                                         <select x-model="action.follow_up_type" class="input-field text-sm py-1.5">
-                                            <option value="call">📞 Call</option>
-                                            <option value="whatsapp">💬 WhatsApp</option>
-                                            <option value="email">📧 Email</option>
+                                            <option value="call"> Call</option>
+                                            <option value="whatsapp"> WhatsApp</option>
+                                            <option value="email"> Email</option>
                                         </select>
                                         <input type="number" x-model="action.delay_hours" class="input-field text-sm py-1.5" placeholder="Hours">
                                     </div>
@@ -439,17 +439,17 @@
                     <!-- Add buttons -->
                     <div class="flex flex-wrap gap-2">
                         @foreach([
-                            'send_whatsapp' => '💬 WhatsApp',
-                            'send_whatify_template' => '📲 Whatify Template',
-                            'send_aisensy_campaign' => '🟢 AiSensy Campaign',
-                            'send_email' => '📧 Email',
-                            'add_note' => '📝 Note',
-                            'change_stage' => '🔄 Stage',
-                            'assign_lead' => '👤 Assign',
-                            'add_tag' => '🏷️ Tag',
-                            'create_follow_up' => '📅 Follow-up',
-                            'send_notification' => '🔔 Notify',
-                            'webhook' => '🔌 Webhook',
+                            'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp',
+                            'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Whatify Template',
+                            'send_aisensy_campaign' => '<x-icon name="circle" class="h-4 w-4 inline" /> AiSensy Campaign',
+                            'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email',
+                            'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note',
+                            'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Stage',
+                            'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign',
+                            'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Tag',
+                            'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Follow-up',
+                            'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify',
+                            'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
                         ] as $k => $v)
                             <button type="button"
                                     @click="actions.push({type:'{{ $k }}'{{ $k === 'send_whatsapp' ? ", mode:'whatify_template', recipient_type:'lead', recipient_user_id:'', template_name:'', body_params:[]" : '' }}})"
@@ -465,11 +465,11 @@
 
                 <div class="flex items-center justify-between">
                     <div class="flex gap-3">
-                        <button type="submit" class="btn-primary">💾 Save Changes</button>
+                        <button type="submit" class="btn-primary"><x-icon name="database" class="h-4 w-4 inline" /> Save Changes</button>
                         <a href="{{ route('automations.index') }}" class="btn-secondary">Cancel</a>
                     </div>
                     <button type="submit" form="delete-automation-form"
-                            class="text-sm text-red-500 hover:text-red-700">🗑️ Delete</button>
+                            class="text-sm text-red-500 hover:text-red-700"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
                 </div>
             </form>
 

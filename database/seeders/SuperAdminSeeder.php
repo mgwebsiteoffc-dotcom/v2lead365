@@ -22,7 +22,7 @@ class SuperAdminSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✅ Super Admin created:');
+        $this->command->info(' Super Admin created:');
         $this->command->info('   EmaiIlluminate\Contracts\Container\BindingResolutionException
 vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
 Target class [plan.integration] does not exist.

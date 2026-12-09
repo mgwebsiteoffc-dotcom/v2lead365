@@ -18,7 +18,7 @@ return [
         'subtitle' => 'Meta లీడ్‌లను ఆటో-సింక్ చేసే, పాపప్‌లు & ఫారమ్‌లతో విజిటర్లను క్యాప్చర్ చేసే భారతదేశపు సరళమైన CRM.',
         'cta_primary' => 'Pro ట్రయల్ — కేవలం ₹99',
         'cta_primary_sub' => 'No card needed • Free migration • Cancel anytime',
-        'cta_secondary' => '▶ See How Sync Works (63 sec)',
+        'cta_secondary' => 'See How Sync Works (63 sec)',
     ],
     'city_landing' => [
         'businesses_in' => ':city వ్యాపారాలు',

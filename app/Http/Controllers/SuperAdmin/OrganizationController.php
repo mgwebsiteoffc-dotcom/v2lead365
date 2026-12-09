@@ -286,7 +286,7 @@ class OrganizationController extends Controller
         Auth::guard('web')->login($admin);
 
         return redirect()->route('dashboard')
-            ->with('success', '🎭 You are now viewing as ' . $organization->name);
+            ->with('success', ' You are now viewing as ' . $organization->name);
     }
 
     /**
@@ -304,7 +304,7 @@ class OrganizationController extends Controller
         session()->forget('impersonating_from');
 
         return redirect()->route('super.dashboard')
-            ->with('success', '✅ Returned to Super Admin panel.');
+            ->with('success', ' Returned to Super Admin panel.');
     }
 
     /**

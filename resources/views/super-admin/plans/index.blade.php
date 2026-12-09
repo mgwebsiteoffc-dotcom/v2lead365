@@ -3,7 +3,7 @@
 
     <div class="flex items-center justify-between mb-6">
         <div>
-            <h2 class="text-xl font-bold text-white">📦 Plans</h2>
+            <h2 class="text-xl font-bold text-white"><x-icon name="package" class="h-4 w-4 inline" /> Plans</h2>
             <p class="text-sm text-gray-400">Pricing, usage limits and which integrations each plan unlocks</p>
         </div>
         <a href="{{ route('super.plans.create') }}" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium">+ New Plan</a>
@@ -41,7 +41,7 @@
                             @else
                                 <div class="flex flex-wrap gap-1">
                                     @foreach($plan->integrations as $key)
-                                        <span class="px-2 py-0.5 text-xs rounded-full bg-gray-700 text-gray-300" title="{{ $catalog[$key]['label'] ?? $key }}">{{ $catalog[$key]['icon'] ?? '🔌' }} {{ \Illuminate\Support\Str::headline($key) }}</span>
+                                        <span class="px-2 py-0.5 text-xs rounded-full bg-gray-700 text-gray-300" title="{{ $catalog[$key]['label'] ?? $key }}"><x-icon :name="$catalog[$key]['icon'] ?? 'plug'" class="h-4 w-4 inline" /> {{ \Illuminate\Support\Str::headline($key) }}</span>
                                     @endforeach
                                 </div>
                             @endif
@@ -59,18 +59,18 @@
                         </td>
                         <td class="p-4">
                             <div class="flex items-center gap-2 justify-end">
-                                <a href="{{ route('super.plans.edit', $plan) }}" class="text-xs text-blue-400 hover:text-blue-300 px-2">✏️ Edit</a>
+                                <a href="{{ route('super.plans.edit', $plan) }}" class="text-xs text-blue-400 hover:text-blue-300 px-2"><x-icon name="edit" class="h-4 w-4 inline" /> Edit</a>
                                 <form method="POST" action="{{ route('super.plans.toggle-trial', $plan) }}">
                                     @csrf @method('PATCH')
-                                    <button class="text-xs {{ $plan->trial_enabled ? 'text-orange-400' : 'text-purple-400' }} px-2">{{ $plan->trial_enabled ? '🎟️ Trial off' : '🎟️ Trial on' }}</button>
+                                    <button class="text-xs {{ $plan->trial_enabled ? 'text-orange-400' : 'text-purple-400' }} px-2"><x-icon name="ticket" class="h-4 w-4 inline" /> {{ $plan->trial_enabled ? 'Trial off': 'Trial on' }}</button>
                                 </form>
                                 <form method="POST" action="{{ route('super.plans.toggle', $plan) }}">
                                     @csrf @method('PATCH')
-                                    <button class="text-xs {{ $plan->is_active ? 'text-orange-400' : 'text-green-400' }} px-2">{{ $plan->is_active ? '⏸️ Hide' : '▶️ Show' }}</button>
+                                    <button class="text-xs {{ $plan->is_active ? 'text-orange-400' : 'text-green-400' }} px-2">{{ $plan->is_active ? 'Hide': 'Show' }}</button>
                                 </form>
                                 <form method="POST" action="{{ route('super.plans.destroy', $plan) }}" onsubmit="return confirm('Delete plan {{ $plan->name }}?')">
                                     @csrf @method('DELETE')
-                                    <button class="text-xs text-red-400 hover:text-red-300 px-2">🗑️</button>
+                                    <button class="text-xs text-red-400 hover:text-red-300 px-2"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                                 </form>
                             </div>
                         </td>

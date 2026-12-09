@@ -37,7 +37,7 @@
 <div class="container">
     <div class="header">
         <div>
-            <div class="logo">⚡ Lead365</div>
+            <div class="logo"><x-icon name="bolt" class="h-4 w-4 inline" /> Lead365</div>
             <div class="logo-sub">
                 Akestech Infotech Pvt. Ltd.<br>
                 Noida, UP, India<br>

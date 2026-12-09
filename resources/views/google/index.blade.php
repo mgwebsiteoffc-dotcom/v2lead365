@@ -4,14 +4,14 @@
     <div class="max-w-4xl mx-auto">
         <x-integration-tabs group="google" />
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">🔍 Google Ads Integration</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="search" class="h-4 w-4 inline" /> Google Ads Integration</h2>
             <p class="text-gray-500 text-sm">Connect your Google Ads account, pick your lead forms and capture leads in real time</p>
         </div>
 
         @if(!$integration)
             <!-- ============= NOT CONNECTED ============= -->
             <div class="card p-8 text-center mb-6">
-                <div class="text-5xl mb-3">🔍</div>
+                <div class="text-5xl mb-3"><x-icon name="search" class="h-10 w-10" /></div>
                 <h3 class="font-semibold text-gray-800 text-lg mb-1">Connect Google Ads</h3>
                 <p class="text-sm text-gray-500 max-w-md mx-auto mb-5">
                     Sign in with the Google account that has access to your Google Ads account. We'll sync your
@@ -33,7 +33,7 @@
             <div class="card p-6 mb-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-xl">🔍</div>
+                        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-xl"><x-icon name="search" class="h-7 w-7" /></div>
                         <div>
                             <h3 class="font-semibold text-gray-800">{{ $integration->customer_name ?? 'No account selected' }}</h3>
                             <p class="text-sm text-gray-500">
@@ -43,9 +43,9 @@
                         </div>
                     </div>
                     @if($integration->needsReauth())
-                        <span class="badge badge-red">⚠️ Reconnect needed</span>
+                        <span class="badge badge-red"><x-icon name="alert-triangle" class="h-4 w-4 inline" /> Reconnect needed</span>
                     @else
-                        <span class="badge badge-green">✅ Connected</span>
+                        <span class="badge badge-green"><x-icon name="check-circle" class="h-4 w-4 inline" /> Connected</span>
                     @endif
                 </div>
 
@@ -77,29 +77,29 @@
 
                 @if($integration->hasAccountSelected() && !$integration->needsReauth())
                     <div class="mt-4 bg-green-50 border border-green-100 rounded-lg p-3 text-sm text-green-700">
-                        🟢 Syncing automatically every 15 minutes. New leads from your Google Ads forms appear in your CRM with no further setup.
+                        <x-icon name="circle" class="h-4 w-4 inline" /> Syncing automatically every 15 minutes. New leads from your Google Ads forms appear in your CRM with no further setup.
                     </div>
                 @endif
 
                 <div class="flex flex-wrap gap-2 mt-4">
                     @if($integration->hasAccountSelected())
                         <form method="POST" action="{{ route('google-ads.quick-sync') }}">@csrf
-                            <button type="submit" class="btn-primary btn-sm">🔄 Quick Sync (Last 24h)</button>
+                            <button type="submit" class="btn-primary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Quick Sync (Last 24h)</button>
                         </form>
                     @endif
                     <form method="POST" action="{{ route('google-ads.refresh') }}">@csrf
-                        <button type="submit" class="btn-secondary btn-sm">🔃 Refresh Accounts &amp; Forms</button>
+                        <button type="submit" class="btn-secondary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Refresh Accounts &amp; Forms</button>
                     </form>
-                    <a href="{{ route('google-ads.connect') }}" class="btn-secondary btn-sm">🔑 Reconnect Google</a>
+                    <a href="{{ route('google-ads.connect') }}" class="btn-secondary btn-sm"><x-icon name="key" class="h-4 w-4 inline" /> Reconnect Google</a>
                     <form method="POST" action="{{ route('google-ads.disconnect') }}" onsubmit="return confirm('Disconnect Google Ads?')">@csrf
-                        <button type="submit" class="btn-sm text-red-600 border border-red-200 rounded-xl px-3 py-1.5 hover:bg-red-50 font-medium">⚡ Disconnect</button>
+                        <button type="submit" class="btn-sm text-red-600 border border-red-200 rounded-xl px-3 py-1.5 hover:bg-red-50 font-medium"><x-icon name="bolt" class="h-4 w-4 inline" /> Disconnect</button>
                     </form>
                 </div>
             </div>
 
             <!-- ============= ACCOUNT SELECTION ============= -->
             <div class="card p-6 mb-6">
-                <h3 class="font-semibold text-gray-800 mb-1">🏢 Google Ads Account</h3>
+                <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="building" class="h-4 w-4 inline" /> Google Ads Account</h3>
                 <p class="text-sm text-gray-500 mb-4">Choose the account whose lead forms and conversions this CRM should use.</p>
 
                 <form method="POST" action="{{ route('google-ads.select-account') }}">
@@ -124,7 +124,7 @@
                         @endforelse
                     </div>
                     @if(count($accounts))
-                        <button type="submit" class="btn-primary btn-sm">💾 Use This Account</button>
+                        <button type="submit" class="btn-primary btn-sm"><x-icon name="database" class="h-4 w-4 inline" /> Use This Account</button>
                     @endif
                 </form>
             </div>
@@ -133,14 +133,14 @@
                 <!-- ============= LEAD CAPTURE: WEBHOOK ============= -->
                 <details class="card p-6 mb-6" {{ $integration->webhook_verified_at ? 'open' : '' }}>
                     <summary class="cursor-pointer list-none flex items-center justify-between">
-                        <span class="font-semibold text-gray-800">⚡ Advanced: instant delivery (optional)</span>
+                        <span class="font-semibold text-gray-800"><x-icon name="bolt" class="h-4 w-4 inline" /> Advanced: instant delivery (optional)</span>
                         <span class="text-xs text-gray-400">Leads normally arrive within 15 minutes without this</span>
                     </summary>
                     <div class="mt-4" x-data="{ show: false }">
                     <div class="flex items-center justify-between mb-1">
                         <h3 class="font-medium text-gray-700 text-sm">Lead Form Webhook</h3>
                         @if($integration->webhook_verified_at)
-                            <span class="badge badge-green">✅ Receiving data</span>
+                            <span class="badge badge-green"><x-icon name="check-circle" class="h-4 w-4 inline" /> Receiving data</span>
                         @else
                             <span class="badge badge-gray">Waiting for first test</span>
                         @endif
@@ -174,14 +174,14 @@
                 <!-- ============= FORM SELECTION ============= -->
                 <div class="card p-6 mb-6">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-semibold text-gray-800">📋 Lead Form Assets</h3>
+                        <h3 class="font-semibold text-gray-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Lead Form Assets</h3>
                         <span class="text-xs text-gray-400">{{ count($forms) }} forms found</span>
                     </div>
 
                     <form method="POST" action="{{ route('google-ads.update-forms') }}">
                         @csrf
                         <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 mb-4">
-                            <p class="text-xs text-blue-700">💡 Leave all unchecked to accept leads from ALL forms. Check forms to only accept leads from those.</p>
+                            <p class="text-xs text-blue-700"><x-icon name="lightbulb" class="h-4 w-4 inline" /> Leave all unchecked to accept leads from ALL forms. Check forms to only accept leads from those.</p>
                         </div>
 
                         <div class="space-y-2 mb-4">
@@ -205,14 +205,14 @@
                             @endforelse
                         </div>
                         @if(count($forms))
-                            <button type="submit" class="btn-primary btn-sm">💾 Update Form Selection</button>
+                            <button type="submit" class="btn-primary btn-sm"><x-icon name="database" class="h-4 w-4 inline" /> Update Form Selection</button>
                         @endif
                     </form>
                 </div>
 
                 <!-- ============= DATE RANGE SYNC ============= -->
                 <div class="card p-6 mb-6">
-                    <h3 class="font-semibold text-gray-800 mb-1">📅 Import Leads by Date Range</h3>
+                    <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="calendar" class="h-4 w-4 inline" /> Import Leads by Date Range</h3>
                     <p class="text-sm text-gray-500 mb-4">Pull past submissions from Google Ads (e.g. leads received before the webhook was set up). Duplicates are skipped.</p>
 
                     <form method="POST" action="{{ route('google-ads.sync') }}">
@@ -227,14 +227,14 @@
                                 <input type="date" name="date_to" class="input-field" max="{{ now()->format('Y-m-d') }}" value="{{ now()->format('Y-m-d') }}">
                             </div>
                         </div>
-                        <button type="submit" class="btn-primary">📥 Fetch &amp; Import Leads</button>
+                        <button type="submit" class="btn-primary"><x-icon name="download" class="h-4 w-4 inline" /> Fetch &amp; Import Leads</button>
                     </form>
                 </div>
 
                 <!-- ============= OCI shortcut ============= -->
                 <div class="card p-5 mb-6 flex items-center justify-between">
                     <div>
-                        <h3 class="font-semibold text-gray-800">📡 Server-side optimization</h3>
+                        <h3 class="font-semibold text-gray-800"><x-icon name="target" class="h-4 w-4 inline" /> Server-side optimization</h3>
                         <p class="text-sm text-gray-500">Send qualified / won leads back to Google Ads (Offline Conversion Import).</p>
                     </div>
                     <a href="{{ route('google-conversions.index') }}" class="btn-secondary btn-sm">Set up conversions →</a>
@@ -244,13 +244,13 @@
             <!-- ============= SYNC HISTORY ============= -->
             @if($syncLogs->isNotEmpty())
                 <div class="card mb-6">
-                    <div class="p-4 border-b border-gray-100"><h3 class="font-semibold text-gray-800">📊 Sync History</h3></div>
+                    <div class="p-4 border-b border-gray-100"><h3 class="font-semibold text-gray-800"><x-icon name="chart" class="h-4 w-4 inline" /> Sync History</h3></div>
                     <div class="divide-y divide-gray-50">
                         @foreach($syncLogs as $log)
                             <div class="p-4 flex items-center justify-between">
                                 <div>
                                     <span class="text-sm font-medium text-gray-800">
-                                        {{ match($log->status) { 'completed' => '✅', 'failed' => '❌', 'running' => '🔄', default => '⏳' } }}
+                                        <x-icon :name="match($log->status) { 'completed' => 'check-circle', 'failed' => 'x-circle', 'running' => 'sync', default => 'clock' }" class="h-4 w-4 inline" />
                                         {{ ucfirst(str_replace('_', ' ', $log->type)) }}
                                     </span>
                                     <div class="text-xs text-gray-400 mt-0.5">{{ $log->created_at->format('d M Y, h:i A') }}</div>

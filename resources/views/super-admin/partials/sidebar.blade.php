@@ -22,17 +22,17 @@
     <nav class="px-4 py-4 space-y-1 overflow-y-auto h-[calc(100vh-8rem)]">
         @php
            $items = [
-    ['route' => 'super.dashboard', 'icon' => '📊', 'label' => 'Dashboard'],
-    ['route' => 'super.organizations.index', 'icon' => '🏢', 'label' => 'Organizations'],
-    ['route' => 'super.plans.index', 'icon' => '📦', 'label' => 'Plans'],
-    ['route' => 'super.invoices.index', 'icon' => '🧾', 'label' => 'Invoices'],
-    ['route' => 'super.signup-automations.index', 'icon' => '📲', 'label' => 'Signup WhatsApp'],
-    ['route' => 'super.whatsapp-automation.index', 'icon' => '💰', 'label' => 'WhatsApp & Wallets'],
-    ['route' => 'super.website-stories.index', 'icon' => '✦', 'label' => 'Clients & stories'],
-    ['route' => 'super.blog.index', 'icon' => '📝', 'label' => 'Blog'],
-    ['route' => 'super.support.index', 'icon' => '🎫', 'label' => 'Support'],
-    ['route' => 'super.announcements.index', 'icon' => '📢', 'label' => 'Announcements'],
-    ['route' => 'super.logs.index', 'icon' => '📋', 'label' => 'Logs'],
+    ['route' => 'super.dashboard', 'icon' => 'chart', 'label' => 'Dashboard'],
+    ['route' => 'super.organizations.index', 'icon' => 'building', 'label' => 'Organizations'],
+    ['route' => 'super.plans.index', 'icon' => 'package', 'label' => 'Plans'],
+    ['route' => 'super.invoices.index', 'icon' => 'file-text', 'label' => 'Invoices'],
+    ['route' => 'super.signup-automations.index', 'icon' => 'phone', 'label' => 'Signup WhatsApp'],
+    ['route' => 'super.whatsapp-automation.index', 'icon' => 'wallet', 'label' => 'WhatsApp & Wallets'],
+    ['route' => 'super.website-stories.index', 'icon' => 'star', 'label' => 'Clients & stories'],
+    ['route' => 'super.blog.index', 'icon' => 'edit', 'label' => 'Blog'],
+    ['route' => 'super.support.index', 'icon' => 'ticket', 'label' => 'Support'],
+    ['route' => 'super.announcements.index', 'icon' => 'megaphone', 'label' => 'Announcements'],
+    ['route' => 'super.logs.index', 'icon' => 'file-text', 'label' => 'Logs'],
 ];
         @endphp
 
@@ -42,7 +42,7 @@
                       {{ request()->routeIs($item['route'] . '*')
                          ? 'bg-gray-700 text-white'
                          : 'text-gray-400 hover:bg-gray-700/50 hover:text-white' }}">
-                <span>{{ $item['icon'] }}</span>
+                <x-icon :name="$item['icon']" class="h-5 w-5" />
                 {{ $item['label'] }}
             </a>
         @endforeach
@@ -59,7 +59,7 @@
             </a>
             <form method="POST" action="{{ route('super.logout') }}">
                 @csrf
-                <button class="text-gray-500 hover:text-red-400" title="Logout">🚪</button>
+                <button class="text-gray-500 hover:text-red-400" title="Logout"><x-icon name="arrow-right" class="h-4 w-4" /></button>
             </form>
         </div>
     </div>

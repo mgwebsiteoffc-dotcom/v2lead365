@@ -22,7 +22,7 @@
                 </a>
             </div>
             <div class="hero-meta">
-                <span><span class="stars">★★★★★</span></span>
+                <span><span class="stars"><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4" /></span></span>
                 <span>{{ __('website.hero.trust_card') }}</span>
                 <span>{{ __('website.hero.trust_setup') }}</span>
             </div>
@@ -118,7 +118,7 @@
                     <div class="info-grid">
                         @foreach($testimonials as $t)
                             <div class="info-card reveal">
-                                <div class="stars" style="margin-bottom:12px">★★★★★</div>
+                                <div class="stars" style="margin-bottom:12px"><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4 inline" /><x-icon name="star" class="h-4 w-4" /></div>
                                 <p style="color:#33453F;font-size:14.5px">"{{ $t['text'] }}"</p>
                                 <div class="who" style="display:flex;align-items:center;gap:10px;margin-top:16px">
                                     <span class="avatar" style="background:#E3EDFF;width:34px;height:34px">{{ strtoupper(substr($t['name'], 0, 1)) }}</span>

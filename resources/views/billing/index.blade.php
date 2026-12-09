@@ -141,7 +141,7 @@
                 <div class="card p-5 flex flex-col {{ $plan->slug === 'pro' ? 'ring-2 ring-blue-500' : '' }}">
                     @if($plan->slug === 'pro')
                         <div class="text-center mb-2">
-                            <span class="badge badge-blue text-xs">⭐ Most Popular</span>
+                            <span class="badge badge-blue text-xs"><x-icon name="star" class="h-4 w-4 inline" /> Most Popular</span>
                         </div>
                     @endif
 
@@ -166,26 +166,26 @@
                     <!-- Features -->
                     <ul class="space-y-2 text-sm flex-1 mb-4">
                         <li class="flex items-center gap-2 text-gray-600">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan->leads_limit === -1 ? 'Unlimited' : number_format($plan->leads_limit) }} leads
                         </li>
                         <li class="flex items-center gap-2 text-gray-600">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan->users_limit === -1 ? 'Unlimited' : $plan->users_limit }} users
                         </li>
                         <li class="flex items-center gap-2 text-gray-600">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan->forms_limit === -1 ? 'Unlimited' : $plan->forms_limit }} forms
                         </li>
                         <li class="flex items-center gap-2 text-gray-600">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan->widgets_limit === -1 ? 'Unlimited' : $plan->widgets_limit }} widgets
                         </li>
 
                         @foreach($plan->features ?? [] as $feature => $value)
                             @if(is_bool($value))
                                 <li class="flex items-center gap-2 {{ $value ? 'text-gray-600' : 'text-gray-300 line-through' }}">
-                                    <span class="{{ $value ? 'text-green-500' : 'text-gray-300' }}">{{ $value ? '✓' : '✕' }}</span>
+                                    <span class="{{ $value ? 'text-green-500' : 'text-gray-300' }}"><x-icon :name="$value ? 'check' : 'x'" class="h-4 w-4 inline" /></span>
                                     {{ ucwords(str_replace('_', ' ', $feature)) }}
                                 </li>
                             @endif
@@ -200,7 +200,7 @@
                             </a>
                         @else
                             <button class="w-full py-2.5 bg-gray-100 text-gray-500 rounded-xl text-sm font-medium cursor-default">
-                                ✓ Current Plan
+                                <x-icon name="check" class="h-4 w-4 inline" /> Current Plan
                             </button>
                         @endif
                     @elseif($plan->monthly_price == 0)
@@ -324,7 +324,7 @@
                             <a href="{{ route('billing.invoice', $invoice) }}"
                                class="text-blue-600 hover:text-blue-800 text-xs">View</a>
                             <a href="{{ route('billing.download-invoice', $invoice) }}"
-                               class="text-gray-500 hover:text-gray-700 text-xs">📥 PDF</a>
+                               class="text-gray-500 hover:text-gray-700 text-xs"><x-icon name="download" class="h-4 w-4 inline" /> PDF</a>
                         </div>
                     </div>
                 @endforeach

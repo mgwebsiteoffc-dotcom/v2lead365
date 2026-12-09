@@ -73,6 +73,6 @@ class OnboardingController extends Controller
     public function finish(): RedirectResponse
     {
         return redirect()->route('dashboard')
-            ->with('success', '🎉 Welcome to Lead365! Your CRM is ready.');
+            ->with('success', ' Welcome to Lead365! Your CRM is ready.');
     }
 }

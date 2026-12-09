@@ -3,7 +3,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">📅 Follow-ups</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-ups</h2>
             <p class="text-gray-500 text-sm">Manage your scheduled follow-ups</p>
         </div>
     </div>
@@ -11,11 +11,11 @@
     <!-- Filter Tabs -->
     <div class="flex flex-col md:flex-row md:items-center gap-3 mb-6">
         <div class="flex gap-2 overflow-x-auto">
-            @foreach(['today' => '📅 Today', 'upcoming' => '⏰ Upcoming', 'overdue' => '⚠️ Overdue', 'completed' => '✅ Completed'] as $key => $label)
+            @foreach(['today' => ['calendar', 'Today'], 'upcoming' => ['clock', 'Upcoming'], 'overdue' => ['alert-triangle', 'Overdue'], 'completed' => ['check-circle', 'Completed']] as $key => [$tabIcon, $label])
                 <a href="{{ route('follow-ups.index', ['filter' => $key]) }}"
                    class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
                           {{ $filter === $key ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                    {{ $label }}
+                    <x-icon :name="$tabIcon" class="h-4 w-4 inline" /> <x-icon :name="$tabIcon" class="h-4 w-4 inline" /> {{ $label }}
                 </a>
             @endforeach
         </div>
@@ -52,7 +52,7 @@
                         {{ $followUp->isOverdue() ? 'border-red-200 bg-red-50' : '' }}">
                 <div class="flex items-center gap-4">
                     <span class="text-2xl">
-                        {{ match($followUp->type) { 'call' => '📞', 'whatsapp' => '💬', 'email' => '📧', 'meeting' => '🤝', default => '📋' } }}
+                        <x-icon :name="match($followUp->type) { 'call' => 'phone', 'whatsapp' => 'message-circle', 'email' => 'mail', 'meeting' => 'user-check', default => 'file-text' }" class="h-6 w-6" />
                     </span>
                     <div>
                         <a href="{{ route('leads.show', $followUp->lead_id) }}" class="font-medium text-gray-800 hover:text-blue-600">
@@ -76,13 +76,13 @@
                         <form method="POST" action="{{ route('follow-ups.mark-done', $followUp) }}" class="inline">
                             @csrf @method('PATCH')
                             <button type="submit" class="btn-sm bg-green-100 text-green-700 hover:bg-green-200 rounded-lg px-3 py-1.5 text-xs font-medium">
-                                ✅ Done
+                                <x-icon name="check-circle" class="h-4 w-4 inline" /> Done
                             </button>
                         </form>
 
                         <div x-data="{ open: false }" class="relative">
                             <button @click="open = !open" class="btn-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg px-3 py-1.5 text-xs font-medium">
-                                🔄 Reschedule
+                                <x-icon name="sync" class="h-4 w-4 inline" /> Reschedule
                             </button>
                             <div x-show="open" @click.away="open = false" class="absolute right-0 mt-1 bg-white rounded-lg shadow-lg border p-3 z-10 w-64">
                                 <form method="POST" action="{{ route('follow-ups.reschedule', $followUp) }}">
@@ -98,15 +98,15 @@
                     @endif
 
                     @if($followUp->lead?->phone)
-                        <a href="tel:{{ $followUp->lead->phone }}" class="text-blue-500 hover:text-blue-700" title="Call">📞</a>
-                        <a href="https://wa.me/91{{ $followUp->lead->phone }}" target="_blank" class="text-green-500 hover:text-green-700" title="WhatsApp">💬</a>
+                        <a href="tel:{{ $followUp->lead->phone }}" class="text-blue-500 hover:text-blue-700" title="Call"><x-icon name="phone" class="h-4 w-4" /></a>
+                        <a href="https://wa.me/91{{ $followUp->lead->phone }}" target="_blank" class="text-green-500 hover:text-green-700" title="WhatsApp"><x-icon name="message-circle" class="h-4 w-4" /></a>
                     @endif
                 </div>
             </div>
         @empty
             <div class="card p-12 text-center">
                 <div class="text-5xl mb-4">
-                    {{ match($filter) { 'overdue' => '🎉', 'completed' => '📭', default => '📅' } }}
+                    <x-icon :name="match($filter) { 'overdue' => 'sparkles', 'completed' => 'inbox', default => 'calendar' }" class="h-10 w-10" />
                 </div>
                 <h3 class="text-lg font-semibold text-gray-700 mb-1">
                     {{ match($filter) {

@@ -862,7 +862,7 @@ class WhatsappWebhookController extends Controller
             return;
         }
 
-        Log::channel('whatsapp')->info('📞 CALL PERMISSION RESPONSE — raw message captured', [
+        Log::channel('whatsapp')->info(' CALL PERMISSION RESPONSE — raw message captured', [
             'trace_id' => $traceId,
             'call_permission_id' => $permission->id,
             'contact_id' => $contact->id,

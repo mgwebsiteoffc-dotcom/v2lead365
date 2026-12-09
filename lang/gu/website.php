@@ -17,7 +17,7 @@ return [
         'title_3' => 'કન્વર્ટ કરવાનું શરૂ કરો.',
         'cta_primary' => 'Pro ટ્રાયલ — માત્ર ₹99',
         'cta_primary_sub' => 'No card needed • Free migration • Cancel anytime',
-        'cta_secondary' => '▶ See How Sync Works (63 sec)',
+        'cta_secondary' => 'See How Sync Works (63 sec)',
     ],
     'city_landing' => [
         'businesses_in' => ':city વ્યવસાયો',

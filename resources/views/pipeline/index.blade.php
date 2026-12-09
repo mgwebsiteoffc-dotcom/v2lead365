@@ -4,14 +4,14 @@
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">🔀 Pipeline View</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="workflow" class="h-4 w-4 inline" /> Pipeline View</h2>
             <p class="text-gray-500 text-sm">Drag and drop leads between stages</p>
         </div>
         <div class="flex items-center gap-2">
             @if(auth()->user()->role !== 'agent')
-                <a href="{{ route('pipeline.stages') }}" class="btn-secondary btn-sm">⚙️ Manage Stages</a>
+                <a href="{{ route('pipeline.stages') }}" class="btn-secondary btn-sm"><x-icon name="settings" class="h-4 w-4 inline" /> Manage Stages</a>
             @endif
-            <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">➕ Add Lead</a>
+            <a href="{{ route('leads.create') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Add Lead</a>
         </div>
     </div>
 
@@ -20,15 +20,15 @@
         <form method="GET" action="{{ route('pipeline.index') }}" class="flex flex-wrap gap-2 items-center">
             <div class="flex-1 min-w-[200px]">
                 <input type="text" name="search" value="{{ $filters['search'] ?? '' }}"
-                       placeholder="🔍 Search leads..." class="input-field text-sm py-2">
+                       placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search leads..." class="input-field text-sm py-2">
             </div>
 
             <button type="button" @click="showFilters = !showFilters" class="btn-secondary btn-sm text-xs">
-                🔽 Filters
+                <x-icon name="chevron-down" class="h-4 w-4 inline" /> Filters
             </button>
             <button type="submit" class="btn-primary btn-sm text-xs">Apply</button>
             @if(count(array_filter($filters)) > 0)
-                <a href="{{ route('pipeline.index') }}" class="text-xs text-gray-500 hover:text-gray-700">✕ Clear</a>
+                <a href="{{ route('pipeline.index') }}" class="text-xs text-gray-500 hover:text-gray-700"><x-icon name="x" class="h-4 w-4 inline" /> Clear</a>
             @endif
 
             <div x-show="showFilters" x-transition class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 mt-3 pt-3 border-t border-gray-100">
@@ -40,9 +40,9 @@
                 </select>
                 <select name="priority" class="input-field text-xs py-2">
                     <option value="">All Priorities</option>
-                    <option value="hot" {{ ($filters['priority'] ?? '') === 'hot' ? 'selected' : '' }}>🔴 Hot</option>
-                    <option value="warm" {{ ($filters['priority'] ?? '') === 'warm' ? 'selected' : '' }}>🟠 Warm</option>
-                    <option value="cold" {{ ($filters['priority'] ?? '') === 'cold' ? 'selected' : '' }}>🔵 Cold</option>
+                    <option value="hot" {{ ($filters['priority'] ?? '') === 'hot' ? 'selected' : '' }}> Hot</option>
+                    <option value="warm" {{ ($filters['priority'] ?? '') === 'warm' ? 'selected' : '' }}> Warm</option>
+                    <option value="cold" {{ ($filters['priority'] ?? '') === 'cold' ? 'selected' : '' }}> Cold</option>
                 </select>
                 <select name="assigned_to" class="input-field text-xs py-2">
                     <option value="">{{ !empty($restrictToSelf) ? 'My + Unassigned' : 'All Team' }}</option>
@@ -92,9 +92,9 @@
                             </span>
                         </div>
                         @if($stage->is_won)
-                            <span class="text-xs text-green-600 font-medium">✅ Won</span>
+                            <span class="text-xs text-green-600 font-medium"><x-icon name="check-circle" class="h-4 w-4 inline" /> Won</span>
                         @elseif($stage->is_lost)
-                            <span class="text-xs text-red-600 font-medium">❌ Lost</span>
+                            <span class="text-xs text-red-600 font-medium"><x-icon name="x-circle" class="h-4 w-4 inline" /> Lost</span>
                         @endif
                     </div>
                     <div class="stage-value text-xs text-gray-400 mt-1" id="value-{{ $stage->id }}">
@@ -350,7 +350,7 @@
                             const data = await response.json();
 
                             if (data.success) {
-                                showToast('✅ ' + data.message);
+                                showToast(' ' + data.message);
 
                                 // Update stage counts
                                 if (data.stage_counts) {
@@ -378,13 +378,13 @@
                                 // Show/hide empty states
                                 updateEmptyStates();
                             } else {
-                                showToast('❌ Failed to move lead');
+                                showToast(' Failed to move lead');
                                 // Revert the drag
                                 evt.from.appendChild(evt.item);
                             }
                         } catch (error) {
                             console.error('Error moving lead:', error);
-                            showToast('❌ Network error. Please try again.');
+                            showToast(' Network error. Please try again.');
                             evt.from.appendChild(evt.item);
                         }
                     }

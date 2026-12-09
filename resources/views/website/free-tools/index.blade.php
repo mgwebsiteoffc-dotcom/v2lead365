@@ -26,7 +26,7 @@
                 <div class="ft-card-grid">
                     @foreach($tools as $slug => $tool)
                         <a class="ft-card" href="{{ route('website.free-tools.show', $slug) }}">
-                            <span class="ft-card-icon" aria-hidden="true">{{ $tool['icon'] }}</span>
+                            <span class="ft-card-icon" aria-hidden="true"><x-icon :name="$tool['icon']" :size="22" /></span>
                             <span class="ft-card-category">{{ $tool['category'] }}</span>
                             <h3>{{ $tool['short_title'] }}</h3>
                             <p>{{ $tool['description'] }}</p>
@@ -39,7 +39,7 @@
 
         <section class="ft-note-section">
             <div class="shell ft-note-card">
-                <div class="ft-note-icon" aria-hidden="true">🔒</div>
+                <div class="ft-note-icon" aria-hidden="true"><x-icon name="lock" class="h-4 w-4" /></div>
                 <div>
                     <h2>Made to keep your working data local</h2>
                     <p>CSV tools process files in your browser. WhatsApp utilities open an official chat for you to review and send manually. The policy and form builders create drafts—not legal advice or a hosted lead inbox.</p>

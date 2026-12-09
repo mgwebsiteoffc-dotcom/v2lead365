@@ -7,14 +7,14 @@
         </a>
 
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-2">📥 Import Leads from CSV</h2>
+            <h2 class="text-lg font-bold text-gray-800 mb-2"><x-icon name="download" class="h-4 w-4 inline" /> Import Leads from CSV</h2>
             <p class="text-sm text-gray-500 mb-6">Upload a CSV file with your leads. We'll auto-detect columns.</p>
 
             <!-- Download Template -->
             <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-sm font-medium text-blue-800">📄 Download CSV Template</p>
+                        <p class="text-sm font-medium text-blue-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Download CSV Template</p>
                         <p class="text-xs text-blue-600 mt-0.5">Use our template for best results</p>
                     </div>
                     <a href="{{ route('leads.import.template') }}" class="btn-sm bg-blue-600 text-white rounded-lg px-3 py-1.5 font-medium hover:bg-blue-700">
@@ -39,13 +39,13 @@
                            @change="fileName = $refs.fileInput.files[0]?.name || ''; hasFile = ($refs.fileInput.files.length > 0)">
 
                     <div x-show="!fileName">
-                        <div class="text-4xl mb-3">📄</div>
+                        <div class="text-4xl mb-3"><x-icon name="file-text" class="h-10 w-10" /></div>
                         <p class="text-sm font-medium text-gray-700">Click to upload or drag & drop</p>
                         <p class="text-xs text-gray-400 mt-1">CSV files only, max 5MB</p>
                     </div>
 
                     <div x-show="fileName">
-                        <div class="text-4xl mb-3">✅</div>
+                        <div class="text-4xl mb-3"><x-icon name="check-circle" class="h-10 w-10" /></div>
                         <p class="text-sm font-medium text-gray-700" x-text="fileName"></p>
                         <p class="text-xs text-blue-600 mt-1 hover:underline" @click.stop="$refs.fileInput.click()">Change file</p>
                     </div>
@@ -59,7 +59,7 @@
                     :disabled="!hasFile || uploading"
                         class="btn-primary w-full mt-4 flex items-center justify-center gap-2"
                     :class="{ 'opacity-50 cursor-not-allowed': !hasFile }">
-                    <span x-show="!uploading">📥 Import Leads</span>
+                    <span x-show="!uploading"><x-icon name="download" class="h-4 w-4 inline" /> Import Leads</span>
                     <span x-show="uploading" class="flex items-center gap-2">
                         <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -72,7 +72,7 @@
 
             <!-- Column Mapping Info -->
             <div class="mt-6 pt-6 border-t border-gray-100">
-                <h3 class="text-sm font-semibold text-gray-700 mb-3">📋 Supported Column Names</h3>
+                <h3 class="text-sm font-semibold text-gray-700 mb-3"><x-icon name="file-text" class="h-4 w-4 inline" /> Supported Column Names</h3>
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     @foreach([
                         'Name' => 'name, full_name, contact_name',

@@ -108,17 +108,17 @@ class FormService
     public function getFieldTypes(): array
     {
         return [
-            'text' => ['label' => 'Text', 'icon' => '📝'],
-            'phone' => ['label' => 'Phone', 'icon' => '📱'],
-            'email' => ['label' => 'Email', 'icon' => '📧'],
-            'number' => ['label' => 'Number', 'icon' => '🔢'],
-            'textarea' => ['label' => 'Text Area', 'icon' => '📄'],
-            'select' => ['label' => 'Dropdown', 'icon' => '📋'],
-            'radio' => ['label' => 'Radio Buttons', 'icon' => '🔘'],
-            'checkbox' => ['label' => 'Checkbox', 'icon' => '☑️'],
-            'date' => ['label' => 'Date', 'icon' => '📅'],
-            'city' => ['label' => 'City', 'icon' => '📍'],
-            'hidden' => ['label' => 'Hidden Field', 'icon' => '👁️‍🗨️'],
+            'text' => ['label' => 'Text', 'icon' => 'edit'],
+            'phone' => ['label' => 'Phone', 'icon' => 'smartphone'],
+            'email' => ['label' => 'Email', 'icon' => 'mail'],
+            'number' => ['label' => 'Number', 'icon' => 'hash'],
+            'textarea' => ['label' => 'Text Area', 'icon' => 'file-text'],
+            'select' => ['label' => 'Dropdown', 'icon' => 'file-text'],
+            'radio' => ['label' => 'Radio Buttons', 'icon' => 'circle'],
+            'checkbox' => ['label' => 'Checkbox', 'icon' => 'check-square'],
+            'date' => ['label' => 'Date', 'icon' => 'calendar'],
+            'city' => ['label' => 'City', 'icon' => 'map-pin'],
+            'hidden' => ['label' => 'Hidden Field', 'icon' => ''],
         ];
     }
 

@@ -4,7 +4,7 @@
     <div class="max-w-5xl mx-auto">
         <x-integration-tabs group="google" />
         <div class="mb-6 flex items-center gap-3">
-            <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-xl">📡</div>
+            <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-xl"><x-icon name="target" class="h-7 w-7" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Google Ads Offline Conversions</h2>
                 <p class="text-sm text-gray-500">Tell Google which leads became qualified or won, so Smart Bidding finds more of them</p>
@@ -28,9 +28,9 @@
             <!-- Conversion actions -->
             <div class="card p-6 mb-6">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-semibold text-gray-800">🎯 Conversion Actions in {{ $integration->customer_name }}</h3>
+                    <h3 class="font-semibold text-gray-800"><x-icon name="target" class="h-4 w-4 inline" /> Conversion Actions in {{ $integration->customer_name }}</h3>
                     <form method="POST" action="{{ route('google-conversions.refresh') }}">@csrf
-                        <button class="btn-secondary btn-sm">🔃 Refresh</button>
+                        <button class="btn-secondary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Refresh</button>
                     </form>
                 </div>
 
@@ -59,7 +59,7 @@
                             <option value="SUBMIT_LEAD_FORM">Submit lead form</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn-primary btn-sm">➕ Create in Google Ads</button>
+                    <button type="submit" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Create in Google Ads</button>
                 </form>
             </div>
 
@@ -67,7 +67,7 @@
             <form method="POST" action="{{ route('google-conversions.save') }}" class="card mb-6">
                 @csrf
                 <div class="p-4 border-b border-gray-100">
-                    <h3 class="font-semibold text-gray-800">🔗 Stage → Conversion Mapping</h3>
+                    <h3 class="font-semibold text-gray-800"><x-icon name="link" class="h-4 w-4 inline" /> Stage → Conversion Mapping</h3>
                     <p class="text-xs text-gray-500">When a lead that came from a Google ad (has a click ID) moves into a stage, the mapped conversion is uploaded once.</p>
                 </div>
                 <div class="divide-y divide-gray-50">
@@ -94,16 +94,16 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="p-4 border-t border-gray-100"><button type="submit" class="btn-primary btn-sm">💾 Save Mapping</button></div>
+                <div class="p-4 border-t border-gray-100"><button type="submit" class="btn-primary btn-sm"><x-icon name="database" class="h-4 w-4 inline" /> Save Mapping</button></div>
             </form>
 
             <!-- Recent uploads -->
             <div class="card mb-6">
                 <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                    <h3 class="font-semibold text-gray-800">🕒 Recent Uploads</h3>
+                    <h3 class="font-semibold text-gray-800"><x-icon name="clock" class="h-4 w-4 inline" /> Recent Uploads</h3>
                     @if($stats['failed'])
                         <form method="POST" action="{{ route('google-conversions.retry-failed') }}">@csrf
-                            <button class="btn-secondary btn-sm">🔁 Retry failed</button>
+                            <button class="btn-secondary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Retry failed</button>
                         </form>
                     @endif
                 </div>

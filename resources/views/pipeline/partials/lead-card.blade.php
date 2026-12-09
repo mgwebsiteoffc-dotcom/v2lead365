@@ -14,10 +14,10 @@
         </div>
         <span class="flex-shrink-0 text-xs">
             @switch($lead->priority)
-                @case('hot') 🔴 @break
-                @case('warm') 🟠 @break
-                @case('cold') 🔵 @break
-                @default ⚪
+                @case('hot') <x-icon name="circle" class="h-4 w-4 inline" /> @break
+                @case('warm') <x-icon name="circle" class="h-4 w-4 inline" /> @break
+                @case('cold') <x-icon name="circle" class="h-4 w-4 inline" /> @break
+                @default <x-icon name="circle" class="h-4 w-4 inline" />
             @endswitch
         </span>
     </div>
@@ -26,17 +26,17 @@
     <div class="space-y-0.5 mb-2">
         @if($lead->phone)
             <p class="text-xs text-gray-500 flex items-center gap-1">
-                📱 {{ $lead->phone }}
+                <x-icon name="smartphone" class="h-4 w-4 inline" /> {{ $lead->phone }}
             </p>
         @endif
         @if($lead->email)
             <p class="text-xs text-gray-400 truncate flex items-center gap-1">
-                📧 {{ $lead->email }}
+                <x-icon name="mail" class="h-4 w-4 inline" /> {{ $lead->email }}
             </p>
         @endif
         @if($lead->city)
             <p class="text-xs text-gray-400 flex items-center gap-1">
-                📍 {{ $lead->city }}
+                <x-icon name="map-pin" class="h-4 w-4 inline" /> {{ $lead->city }}
             </p>
         @endif
     </div>
@@ -71,12 +71,12 @@
         <div class="flex items-center gap-1" @click.stop>
             @if($lead->phone)
                 <a href="https://wa.me/91{{ $lead->phone }}" target="_blank"
-                   class="w-6 h-6 flex items-center justify-center rounded hover:bg-green-50 text-xs" title="WhatsApp">💬</a>
+                   class="w-6 h-6 flex items-center justify-center rounded hover:bg-green-50 text-xs" title="WhatsApp"><x-icon name="message-circle" class="h-4 w-4" /></a>
                 <a href="tel:{{ $lead->phone }}"
-                   class="w-6 h-6 flex items-center justify-center rounded hover:bg-blue-50 text-xs" title="Call">📞</a>
+                   class="w-6 h-6 flex items-center justify-center rounded hover:bg-blue-50 text-xs" title="Call"><x-icon name="phone" class="h-4 w-4" /></a>
             @endif
             <a href="{{ route('leads.show', $lead) }}"
-               class="w-6 h-6 flex items-center justify-center rounded hover:bg-gray-100 text-xs" title="View">👁️</a>
+               class="w-6 h-6 flex items-center justify-center rounded hover:bg-gray-100 text-xs" title="View"><x-icon name="eye" class="h-4 w-4 inline" /></a>
         </div>
     </div>
 

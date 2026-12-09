@@ -38,9 +38,9 @@ class SyncMetaLeads extends Command
             );
 
             if ($result['success']) {
-                $this->info("    ✓ {$result['message']} (took {$result['duration']}s)");
+                $this->info("    {$result['message']} (took {$result['duration']}s)");
             } else {
-                $this->error("    ✗ {$result['message']}");
+                $this->error("    {$result['message']}");
             }
         }
 

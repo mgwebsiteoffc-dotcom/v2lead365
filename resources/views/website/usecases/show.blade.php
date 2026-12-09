@@ -29,7 +29,7 @@
     <div class="max-w-7xl mx-auto px-4">
         <div class="max-w-3xl">
             <a href="{{ route('website.usecases') }}" class="text-sm text-emerald-600 hover:underline"><i class="fas fa-arrow-left mr-1"></i> All Use Cases</a>
-            <div class="text-6xl mt-4">{{ $useCase['emoji'] }}</div>
+            <div class="text-6xl mt-4"><x-icon :name="$useCase['emoji']" :size="48" /></div>
             <h1 class="mt-4 text-4xl lg:text-5xl font-extrabold text-gray-900">{{ $useCase['headline'] }}</h1>
             <p class="mt-6 text-lg text-gray-600 leading-relaxed">{{ $useCase['description'] }}</p>
             <a href="{{ route('register') }}" class="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-emerald-600 text-white text-lg font-semibold rounded-xl hover:bg-emerald-700 shadow-lg">
@@ -89,7 +89,7 @@
         <div class="grid md:grid-cols-3 gap-6">
             @foreach($otherUseCases as $slug => $other)
                 <a href="{{ route('website.usecases.show', $slug) }}" class="bg-white rounded-xl p-6 border hover:shadow-lg transition-shadow group">
-                    <div class="text-3xl mb-3">{{ $other['emoji'] }}</div>
+                    <div class="text-3xl mb-3"><x-icon :name="$other['emoji']" :size="28" /></div>
                     <h3 class="font-semibold text-gray-900 group-hover:text-emerald-600">{{ $other['headline'] }}</h3>
                     <p class="text-sm text-gray-500 mt-2 line-clamp-2">{{ $other['description'] }}</p>
                 </a>

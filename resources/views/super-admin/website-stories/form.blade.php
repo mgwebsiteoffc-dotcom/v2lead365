@@ -93,7 +93,7 @@
                         <select id="rating" name="rating" class="w-full rounded-xl border border-gray-600 bg-gray-900 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none">
                             <option value="" {{ filled($selectedRating) ? '' : 'selected' }}>No public rating</option>
                             @for($rating = 5; $rating >= 1; $rating--)
-                                <option value="{{ $rating }}" {{ (int) $selectedRating === $rating ? 'selected' : '' }}>{{ str_repeat('★', $rating) }}{{ str_repeat('☆', 5 - $rating) }} — {{ $rating }}</option>
+                                <option value="{{ $rating }}" {{ (int) $selectedRating === $rating ? 'selected' : '' }}>{{ $rating }} star{{ $rating === 1 ? '' : 's' }}</option>
                             @endfor
                         </select>
                     </div>

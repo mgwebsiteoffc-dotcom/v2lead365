@@ -8,7 +8,7 @@
 
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h2 class="text-xl font-bold text-gray-800">⚙️ Manage Pipeline Stages</h2>
+                <h2 class="text-xl font-bold text-gray-800"><x-icon name="settings" class="h-4 w-4 inline" /> Manage Pipeline Stages</h2>
                 <p class="text-gray-500 text-sm">Add, edit, reorder, or remove stages</p>
             </div>
         </div>
@@ -83,7 +83,7 @@
 
         <!-- Add New Stage -->
         <div class="card p-6">
-            <h3 class="font-semibold text-gray-800 mb-4">➕ Add New Stage</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="plus" class="h-4 w-4 inline" /> Add New Stage</h3>
             <form method="POST" action="{{ route('pipeline.stages.add') }}" class="flex flex-wrap items-end gap-3">
                 @csrf
                 <div>

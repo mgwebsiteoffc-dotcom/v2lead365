@@ -9,7 +9,7 @@
         <!-- Templates Section -->
         <div class="card p-6 mb-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                <h3 class="font-semibold text-gray-800">🚀 Start from a Template</h3>
+                <h3 class="font-semibold text-gray-800"><x-icon name="rocket" class="h-4 w-4 inline" /> Start from a Template</h3>
                 <div class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5" role="group" aria-label="Template category">
                     <template x-for="option in templateFilters" :key="option.key">
                         <button type="button" @click="templateFilter = option.key"
@@ -31,16 +31,16 @@
                             class="border-2 rounded-xl p-4 text-left transition-all cursor-pointer">
                         <div class="flex items-center justify-between mb-2 gap-2">
                             <h4 class="font-medium text-gray-800 text-sm" x-text="template.name"></h4>
-                            <span x-show="selectedTemplate === template.name" class="text-blue-600 text-xs font-bold flex-shrink-0">✓ Selected</span>
+                            <span x-show="selectedTemplate === template.name" class="text-blue-600 text-xs font-bold flex-shrink-0"><x-icon name="check" class="h-4 w-4 inline" /> Selected</span>
                         </div>
                         <p class="text-xs text-gray-500 mb-2" x-text="template.description"></p>
                         <div class="flex flex-wrap gap-1">
-                            <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg" x-text="getTriggerIcon(template.trigger_type) + ' ' + getTriggerLabel(template.trigger_type)"></span>
+                            <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg" x-text=\"getTriggerLabel(template.trigger_type)\"></span>
                             <span class="text-gray-300 text-xs">→</span>
                             <template x-for="(action, i) in template.actions" :key="action.type + '-' + i">
                                 <span class="text-xs px-2 py-0.5 rounded-lg"
                                       :class="template.category === 'whatsapp' ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-50 text-gray-600'"
-                                      x-text="getActionIcon(action.type) + ' ' + getActionLabel(action.type)"></span>
+                                      x-text=\"getActionLabel(action.type)\"></span>
                             </template>
                         </div>
                     </button>
@@ -56,7 +56,7 @@
 
         <!-- Builder Form -->
         <div class="card p-6">
-            <h3 class="font-semibold text-gray-800 mb-4">🔧 Build Automation</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="wrench" class="h-4 w-4 inline" /> Build Automation</h3>
 
             <form method="POST" action="{{ route('automations.store') }}" @submit="prepareSubmit()">
                 @csrf
@@ -78,13 +78,13 @@
                 <!-- ===== TRIGGER ===== -->
                 <div class="mb-6 p-5 bg-blue-50 border border-blue-100 rounded-xl">
                     <h4 class="font-semibold text-blue-800 mb-3 flex items-center gap-2">
-                        ⚡ When this happens (Trigger)
+                        <x-icon name="bolt" class="h-4 w-4 inline" /> When this happens (Trigger)
                     </h4>
 
                     <select name="trigger_type" x-model="form.trigger_type" class="input-field" required>
                         <option value="">Select a trigger...</option>
                         <template x-for="(trigger, key) in triggerTypes" :key="key">
-                            <option :value="key" x-text="trigger.icon + ' ' + trigger.label" :selected="form.trigger_type === key"></option>
+                            <option :value="key" x-text="trigger.label" :selected="form.trigger_type === key"></option>
                         </template>
                     </select>
 
@@ -104,7 +104,7 @@
                         <select x-model="form.triggerStageId" class="input-field text-sm py-1.5">
                             <option value="">Any stage</option>
                             @foreach($stages as $stage)
-                                <option value="{{ $stage->id }}">{{ $stage->name }}{{ $stage->is_won ? ' ✅' : '' }}{{ $stage->is_lost ? ' ❌' : '' }}</option>
+                                <option value="{{ $stage->id }}">{{ $stage->name }}{{ $stage->is_won ? ' (Won)' : '' }}{{ $stage->is_lost ? ' (Lost)' : '' }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -114,9 +114,9 @@
                         <div>
                             <label class="text-xs text-blue-700 font-medium block mb-1">When to send:</label>
                             <select x-model="form.reminderOffset" class="input-field text-sm py-1.5">
-                                <option value="before">📆 The day before the meeting</option>
-                                <option value="same_day">📅 On the day of the meeting</option>
-                                <option value="after">📮 The day after the meeting</option>
+                                <option value="before"> The day before the meeting</option>
+                                <option value="same_day"> On the day of the meeting</option>
+                                <option value="after"> The day after the meeting</option>
                             </select>
                         </div>
                         <div>
@@ -136,7 +136,7 @@
                 <div class="mb-6 p-5 bg-gray-50 border border-gray-100 rounded-xl">
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="font-semibold text-gray-700 flex items-center gap-2">
-                            🔍 Only if (Conditions)
+                            <x-icon name="search" class="h-4 w-4 inline" /> Only if (Conditions)
                             <span class="text-xs text-gray-400 font-normal">optional</span>
                         </h4>
                         <button type="button" @click="addCondition()"
@@ -178,7 +178,7 @@
                                        x-show="condition.field !== 'page' && !['not_empty', 'is_empty'].includes(condition.operator)"
                                        class="input-field text-sm py-1.5 flex-1" placeholder="Value">
                                 <button type="button" @click="form.conditions.splice(index, 1)"
-                                        class="text-red-400 hover:text-red-600 p-1">✕</button>
+                                        class="text-red-400 hover:text-red-600 p-1"><x-icon name="x" class="h-4 w-4" /></button>
                             </div>
                         </template>
 
@@ -191,7 +191,7 @@
                 <!-- ===== ACTIONS ===== -->
                 <div class="mb-6 p-5 bg-green-50 border border-green-100 rounded-xl">
                     <h4 class="font-semibold text-green-800 mb-3 flex items-center gap-2">
-                        ✅ Then do this (Actions)
+                        <x-icon name="check-circle" class="h-4 w-4 inline" /> Then do this (Actions)
                         <span class="text-xs text-green-600 font-normal" x-show="form.actions.length > 0" x-text="form.actions.length + ' action(s)'"></span>
                     </h4>
 
@@ -207,13 +207,13 @@
                                                 class="input-field text-sm py-1.5 font-medium">
                                             <option value="">Select action...</option>
                                             <template x-for="(aInfo, aKey) in actionTypes" :key="aKey">
-                                                <option :value="aKey" x-text="aInfo.icon + ' ' + aInfo.label" :selected="action.type === aKey"></option>
+                                                <option :value="aKey" x-text="aInfo.label" :selected="action.type === aKey"></option>
                                             </template>
                                         </select>
                                     </div>
                                     <button type="button" @click="form.actions.splice(index, 1)"
                                             class="text-red-400 hover:text-red-600 text-xs px-2 py-1 rounded hover:bg-red-50">
-                                        🗑️ Remove
+                                        <x-icon name="trash" class="h-4 w-4 inline" /> Remove
                                     </button>
                                 </div>
 
@@ -223,17 +223,17 @@
                                 <!-- ── WhatsApp (billed template, via platform Whatify account) ── -->
                                 <div x-show="action.type === 'send_whatsapp'" class="space-y-2">
                                     <div class="flex items-center justify-between p-2 bg-amber-50 border border-amber-100 rounded-lg text-xs">
-                                        <span class="text-amber-700">💰 Wallet balance: <strong>₹<span x-text="walletBalance.toFixed(2)"></span></strong></span>
+                                        <span class="text-amber-700"><x-icon name="wallet" class="h-4 w-4 inline" /> Wallet balance: <strong>₹<span x-text="walletBalance.toFixed(2)"></span></strong></span>
                                         <span class="text-amber-700">Cost: <strong>₹<span x-text="whatsappPricePerMessage.toFixed(2)"></span></strong> / delivered message</span>
                                     </div>
-                                    <p x-show="!whatsappAutomationActive" class="text-xs text-red-500">⚠️ WhatsApp automation billing is currently disabled by the platform admin.</p>
+                                    <p x-show="!whatsappAutomationActive" class="text-xs text-red-500"><x-icon name="alert-triangle" class="h-4 w-4 inline" /> WhatsApp automation billing is currently disabled by the platform admin.</p>
 
                                     <!-- Recipient -->
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium block mb-1">Send to</label>
                                         <select x-model="action.recipient_type" class="input-field text-sm py-1.5">
-                                            <option value="lead">👤 The lead</option>
-                                            <option value="team">🧑‍💼 A team member</option>
+                                            <option value="lead"> The lead</option>
+                                            <option value="team"> A team member</option>
                                         </select>
                                     </div>
 
@@ -241,14 +241,14 @@
                                         <label class="text-xs text-gray-500 font-medium block mb-1">Which team member</label>
                                         <select x-model="action.recipient_user_id" class="input-field text-sm py-1.5">
                                             <option value="">Select...</option>
-                                            <option value="assigned">🔄 Whoever the lead is assigned to</option>
+                                            <option value="assigned"> Whoever the lead is assigned to</option>
                                             @foreach($teamMembers as $member)
                                                 <option value="{{ $member->id }}">{{ $member->name }} ({{ ucfirst($member->role) }})</option>
                                             @endforeach
-                                            <option value="role:agent">📢 Broadcast — all agents</option>
-                                            <option value="role:manager">📢 Broadcast — all managers</option>
-                                            <option value="role:admin_manager">📢 Broadcast — all admins & managers</option>
-                                            <option value="role:all">📢 Broadcast — everyone on the team</option>
+                                            <option value="role:agent"> Broadcast — all agents</option>
+                                            <option value="role:manager"> Broadcast — all managers</option>
+                                            <option value="role:admin_manager"> Broadcast — all admins & managers</option>
+                                            <option value="role:all"> Broadcast — everyone on the team</option>
                                         </select>
                                         <p class="text-xs text-gray-400 mt-1">"Whoever the lead is assigned to" is resolved at send time — use it for reminders when you don't know in advance who'll own the lead. A "Broadcast" option sends (and bills) one message to every active, matching team member.</p>
                                     </div>
@@ -289,7 +289,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -345,7 +345,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -450,7 +450,7 @@
                                                             <template x-for="p in leadPlaceholders" :key="p.key">
                                                                 <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                                             </template>
-                                                            <option value="__custom__">✏️ Type custom text...</option>
+                                                            <option value="__custom__"> Type custom text...</option>
                                                         </select>
                                                     </div>
                                                 </template>
@@ -510,7 +510,7 @@
                                     <select x-model="action.stage_id" class="input-field text-sm py-1.5">
                                         <option value="">Select stage...</option>
                                         @foreach($stages as $stage)
-                                            <option value="{{ $stage->id }}">{{ $stage->name }}{{ $stage->is_won ? ' ✅' : '' }}{{ $stage->is_lost ? ' ❌' : '' }}</option>
+                                            <option value="{{ $stage->id }}">{{ $stage->name }}{{ $stage->is_won ? ' (Won)' : '' }}{{ $stage->is_lost ? ' (Lost)' : '' }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -519,10 +519,10 @@
                                 <div x-show="action.type === 'change_priority'">
                                     <label class="text-xs text-gray-500 font-medium">Set Priority To</label>
                                     <select x-model="action.priority" class="input-field text-sm py-1.5">
-                                        <option value="hot">🔴 Hot</option>
-                                        <option value="warm">🟠 Warm</option>
-                                        <option value="cold">🔵 Cold</option>
-                                        <option value="normal">⚪ Normal</option>
+                                        <option value="hot"> Hot</option>
+                                        <option value="warm"> Warm</option>
+                                        <option value="cold"> Cold</option>
+                                        <option value="normal"> Normal</option>
                                     </select>
                                 </div>
 
@@ -531,8 +531,8 @@
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium">Assignment Type</label>
                                         <select x-model="action.assign_type" class="input-field text-sm py-1.5">
-                                            <option value="round_robin">🔄 Round Robin (rotate one by one across agents)</option>
-                                            <option value="specific">👤 Specific Person</option>
+                                            <option value="round_robin"> Round Robin (rotate one by one across agents)</option>
+                                            <option value="specific"> Specific Person</option>
                                         </select>
                                     </div>
                                     <div x-show="action.assign_type === 'specific'" x-transition>
@@ -574,10 +574,10 @@
                                         <div>
                                             <label class="text-xs text-gray-500 font-medium">Follow-up Type</label>
                                             <select x-model="action.follow_up_type" class="input-field text-sm py-1.5">
-                                                <option value="call">📞 Call</option>
-                                                <option value="whatsapp">💬 WhatsApp</option>
-                                                <option value="email">📧 Email</option>
-                                                <option value="meeting">🤝 Meeting</option>
+                                                <option value="call"> Call</option>
+                                                <option value="whatsapp"> WhatsApp</option>
+                                                <option value="email"> Email</option>
+                                                <option value="meeting"> Meeting</option>
                                             </select>
                                         </div>
                                         <div>
@@ -598,15 +598,15 @@
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium">Notification Message</label>
                                         <input type="text" x-model="action.message" class="input-field text-sm py-1.5"
-                                               placeholder="🔔 New lead: @{{name}} from @{{source}}">
+                                               placeholder="<x-icon name="bell" class="h-4 w-4 inline" /> New lead: @{{name}} from @{{source}}">
                                     </div>
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium">Notify Who</label>
                                         <select x-model="action.notify_role" class="input-field text-sm py-1.5">
-                                            <option value="admin">👑 Admins only</option>
-                                            <option value="manager">📊 Managers & Admins</option>
-                                            <option value="assigned">👤 Assigned agent only</option>
-                                            <option value="all">👥 Everyone</option>
+                                            <option value="admin"> Admins only</option>
+                                            <option value="manager"> Managers & Admins</option>
+                                            <option value="assigned"> Assigned agent only</option>
+                                            <option value="all"> Everyone</option>
                                         </select>
                                     </div>
                                 </div>
@@ -633,7 +633,7 @@
                         <template x-for="(aInfo, aKey) in actionTypes" :key="aKey">
                             <button type="button" @click="addAction(aKey)"
                                     class="text-xs px-3 py-2 bg-white border border-green-200 text-green-700 rounded-lg hover:bg-green-50 transition-colors flex items-center gap-1"
-                                    x-text="aInfo.icon + ' ' + aInfo.label">
+                                    x-text="aInfo.label">
                             </button>
                         </template>
                     </div>
@@ -646,16 +646,16 @@
                 <!-- Summary Preview -->
                 <div x-show="form.trigger_type && form.actions.length > 0"
                      class="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-xl">
-                    <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">📋 Automation Summary</h4>
+                    <h4 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2"><x-icon name="file-text" class="h-4 w-4 inline" /> Automation Summary</h4>
                     <div class="flex flex-wrap items-center gap-2 text-sm">
                         <span class="font-medium text-gray-700">When</span>
                         <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-lg text-xs font-medium"
-                              x-text="getTriggerIcon(form.trigger_type) + ' ' + getTriggerLabel(form.trigger_type)"></span>
+                              x-text=\"getTriggerLabel(form.trigger_type)\"></span>
                         <span class="text-gray-400">→</span>
                         <template x-for="(action, i) in form.actions" :key="i">
                             <span>
                                 <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-lg text-xs font-medium"
-                                      x-text="getActionIcon(action.type) + ' ' + getActionLabel(action.type)"></span>
+                                      x-text=\"getActionLabel(action.type)\"></span>
                                 <span x-show="i < form.actions.length - 1" class="text-gray-300 mx-1">+</span>
                             </span>
                         </template>
@@ -667,7 +667,7 @@
                     <button type="submit" class="btn-primary flex items-center gap-2"
                             :disabled="!form.trigger_type || form.actions.length === 0"
                             :class="{ 'opacity-50 cursor-not-allowed': !form.trigger_type || form.actions.length === 0 }">
-                        🤖 Create Automation
+                        <x-icon name="workflow" class="h-4 w-4 inline" /> Create Automation
                     </button>
                     <a href="{{ route('automations.index') }}" class="btn-secondary">Cancel</a>
 
@@ -701,29 +701,29 @@
 
                 // Trigger types
                 triggerTypes: {
-                    lead_created: { label: 'New Lead Created', description: 'Fires when any new lead is added (manual, form, popup, Meta, API)', icon: '📥' },
-                    lead_stage_changed: { label: 'Lead Stage Changed', description: 'Fires when a lead moves to a different pipeline stage', icon: '🔄' },
-                    lead_assigned: { label: 'Lead Assigned', description: 'Fires when a lead is assigned to a team member', icon: '👤' },
-                    meta_lead_received: { label: 'Meta Lead Received', description: 'Fires specifically when a lead comes from Facebook/Instagram ads', icon: '📘' },
-                    form_submitted: { label: 'Form Submitted', description: 'Fires when any lead form or popup widget is submitted', icon: '📋' },
-                    no_contact_x_hours: { label: 'No Contact for X Hours', description: 'Fires when a lead has not been contacted within the specified hours', icon: '⏰' },
-                    meeting_reminder: { label: 'Meeting Reminder', description: 'Fires once per meeting, before/on/after the day it is scheduled — add a Send WhatsApp action and pick who receives it (client, staff, or a role broadcast)', icon: '📅' },
+                    lead_created: { label: 'New Lead Created', description: 'Fires when any new lead is added (manual, form, popup, Meta, API)', icon: '' },
+                    lead_stage_changed: { label: 'Lead Stage Changed', description: 'Fires when a lead moves to a different pipeline stage', icon: '' },
+                    lead_assigned: { label: 'Lead Assigned', description: 'Fires when a lead is assigned to a team member', icon: '' },
+                    meta_lead_received: { label: 'Meta Lead Received', description: 'Fires specifically when a lead comes from Facebook/Instagram ads', icon: '' },
+                    form_submitted: { label: 'Form Submitted', description: 'Fires when any lead form or popup widget is submitted', icon: '' },
+                    no_contact_x_hours: { label: 'No Contact for X Hours', description: 'Fires when a lead has not been contacted within the specified hours', icon: '' },
+                    meeting_reminder: { label: 'Meeting Reminder', description: 'Fires once per meeting, before/on/after the day it is scheduled — add a Send WhatsApp action and pick who receives it (client, staff, or a role broadcast)', icon: '' },
                 },
 
                 // Action types
                 actionTypes: {
-                    send_whatsapp: { label: 'Send WhatsApp', description: 'Send a billed WhatsApp template to the lead or a team member', icon: '💬' },
-                    send_whatify_template: { label: 'Send Whatify Template', description: 'Send an approved WhatsApp template via Whatify', icon: '📲' },
-                    send_aisensy_campaign: { label: 'Send AiSensy Campaign', description: 'Send an approved WhatsApp template via an AiSensy API Campaign', icon: '🟢' },
-                    send_email: { label: 'Send Email', description: 'Send an automated email to the lead', icon: '📧' },
-                    add_note: { label: 'Add Note', description: 'Add an automated note to the lead timeline', icon: '📝' },
-                    change_stage: { label: 'Change Stage', description: 'Move the lead to a different pipeline stage', icon: '🔄' },
-                    change_priority: { label: 'Change Priority', description: 'Update the lead priority (hot/warm/cold)', icon: '🎯' },
-                    assign_lead: { label: 'Assign Lead', description: 'Assign the lead to a team member (specific or round-robin)', icon: '👤' },
-                    add_tag: { label: 'Add Tag', description: 'Add a tag/label to the lead', icon: '🏷️' },
-                    create_follow_up: { label: 'Create Follow-up', description: 'Schedule a follow-up task for the lead', icon: '📅' },
-                    send_notification: { label: 'Notify Team', description: 'Send an in-app notification to team members', icon: '🔔' },
-                    webhook: { label: 'Send Webhook', description: 'POST lead data to an external URL (Zapier, etc.)', icon: '🔌' },
+                    send_whatsapp: { label: 'Send WhatsApp', description: 'Send a billed WhatsApp template to the lead or a team member', icon: '' },
+                    send_whatify_template: { label: 'Send Whatify Template', description: 'Send an approved WhatsApp template via Whatify', icon: '' },
+                    send_aisensy_campaign: { label: 'Send AiSensy Campaign', description: 'Send an approved WhatsApp template via an AiSensy API Campaign', icon: '' },
+                    send_email: { label: 'Send Email', description: 'Send an automated email to the lead', icon: '' },
+                    add_note: { label: 'Add Note', description: 'Add an automated note to the lead timeline', icon: '' },
+                    change_stage: { label: 'Change Stage', description: 'Move the lead to a different pipeline stage', icon: '' },
+                    change_priority: { label: 'Change Priority', description: 'Update the lead priority (hot/warm/cold)', icon: '' },
+                    assign_lead: { label: 'Assign Lead', description: 'Assign the lead to a team member (specific or round-robin)', icon: '' },
+                    add_tag: { label: 'Add Tag', description: 'Add a tag/label to the lead', icon: '' },
+                    create_follow_up: { label: 'Create Follow-up', description: 'Schedule a follow-up task for the lead', icon: '' },
+                    send_notification: { label: 'Notify Team', description: 'Send an in-app notification to team members', icon: '' },
+                    webhook: { label: 'Send Webhook', description: 'POST lead data to an external URL (Zapier, etc.)', icon: '' },
                 },
 
                 // Approved Whatify templates available to this org
@@ -764,7 +764,7 @@
                         actions: [
                             {
                                 type: 'send_notification',
-                                message: '🔔 New lead: @{{name}} from @{{source}}',
+                                message: 'New lead: @{{name}} from @{{source}}',
                                 notify_role: 'admin'
                             }
                         ]
@@ -783,7 +783,7 @@
                             },
                             {
                                 type: 'send_notification',
-                                message: '👤 Lead @{{name}} has been assigned to you',
+                                message: 'Lead @{{name}} has been assigned to you',
                                 notify_role: 'assigned'
                             }
                         ]
@@ -817,7 +817,7 @@
                         actions: [
                             {
                                 type: 'send_notification',
-                                message: '⚠️ URGENT: Lead @{{name}} has NOT been contacted for 2+ hours! Respond now to avoid losing them.',
+                                message: 'URGENT: Lead @{{name}} has NOT been contacted for 2+ hours! Respond now to avoid losing them.',
                                 notify_role: 'admin'
                             },
                             {
@@ -833,7 +833,7 @@
                     {
                         name: 'Won Deal Celebration',
                         category: 'general',
-                        description: 'Notify the whole team when a deal is won 🎉',
+                        description: 'Notify the whole team when a deal is won ',
                         trigger_type: 'lead_stage_changed',
                         conditions: [
                             { field: 'new_stage_is_won', operator: 'equals', value: 'true' }
@@ -841,7 +841,7 @@
                         actions: [
                             {
                                 type: 'send_notification',
-                                message: '🎉🎉 DEAL WON! @{{name}} — @{{deal_value}} 🏆 Congratulations team!',
+                                message: 'DEAL WON! @{{name}} — @{{deal_value}} Congratulations team!',
                                 notify_role: 'all'
                             },
                             {
@@ -892,7 +892,7 @@
                             },
                             {
                                 type: 'send_notification',
-                                message: '💬 New WhatsApp lead @{{name}} (@{{phone}}) — reply within 5 minutes for the best conversion.',
+                                message: 'New WhatsApp lead @{{name}} (@{{phone}}) — reply within 5 minutes for the best conversion.',
                                 notify_role: 'assigned'
                             }
                         ]
@@ -1162,9 +1162,9 @@
                 },
 
                 // Helper functions
-                getTriggerIcon(type) { return this.triggerTypes[type]?.icon || '⚡'; },
+                getTriggerIcon(type) { return this.triggerTypes[type]?.icon || ''; },
                 getTriggerLabel(type) { return this.triggerTypes[type]?.label || type; },
-                getActionIcon(type) { return this.actionTypes[type]?.icon || '⚡'; },
+                getActionIcon(type) { return this.actionTypes[type]?.icon || ''; },
                 getActionLabel(type) { return this.actionTypes[type]?.label || type; },
                 countPlaceholders(text) {
                     if (!text) return 0;

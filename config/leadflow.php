@@ -65,22 +65,22 @@ return [
             'signup_completed' => [
                 'label' => 'Signup completed',
                 'description' => 'Payment verified and the organization + admin account were created.',
-                'icon' => '🎉',
+                'icon' => 'sparkles',
             ],
             'signup_abandoned' => [
                 'label' => 'Signup abandoned',
                 'description' => 'Step 1 was submitted but the trial was never paid for.',
-                'icon' => '🕗',
+                'icon' => 'clock',
             ],
             'trial_ending' => [
                 'label' => 'Trial ending soon',
                 'description' => 'The trial expires within the configured number of days.',
-                'icon' => '⏳',
+                'icon' => 'clock',
             ],
             'trial_expired' => [
                 'label' => 'Trial expired',
                 'description' => 'The trial ended without an upgrade.',
-                'icon' => '⛔',
+                'icon' => 'ban',
             ],
         ],
     ],
@@ -92,15 +92,15 @@ return [
     | A plan with no explicit selection (NULL) keeps access to every integration.
     */
     'plan_integrations' => [
-        'meta' => ['label' => 'Meta (Facebook & Instagram) + Conversions API', 'icon' => '📘'],
-        'google_ads' => ['label' => 'Google Ads + Offline Conversions', 'icon' => '🔍'],
-        'magicbricks' => ['label' => 'MagicBricks', 'icon' => '🏢'],
-        'justdial' => ['label' => 'JustDial', 'icon' => '📒'],
-        'whatify' => ['label' => 'Whatify (WhatsApp)', 'icon' => '📲'],
-        'aisensy' => ['label' => 'AiSensy (WhatsApp)', 'icon' => '🟢'],
-        'api' => ['label' => 'REST API, API tokens & outgoing webhooks (Zapier / Pabbly)', 'icon' => '📡'],
+        'meta' => ['label' => 'Meta (Facebook & Instagram) + Conversions API', 'icon' => 'facebook'],
+        'google_ads' => ['label' => 'Google Ads + Offline Conversions', 'icon' => 'search'],
+        'magicbricks' => ['label' => 'MagicBricks', 'icon' => 'building'],
+        'justdial' => ['label' => 'JustDial', 'icon' => 'book-open'],
+        'whatify' => ['label' => 'Whatify (WhatsApp)', 'icon' => 'phone'],
+        'aisensy' => ['label' => 'AiSensy (WhatsApp)', 'icon' => 'circle'],
+        'api' => ['label' => 'REST API, API tokens & outgoing webhooks (Zapier / Pabbly)', 'icon' => 'target'],
         // Paid add-on: also granted per organisation (Super Admin > Organizations > Add-ons)
-        'whatsapp_ads' => ['label' => 'WhatsApp Ads add-on (click-to-WhatsApp campaign builder)', 'icon' => '📣'],
+        'whatsapp_ads' => ['label' => 'WhatsApp Ads add-on (click-to-WhatsApp campaign builder)', 'icon' => 'megaphone'],
     ],
 
     /*

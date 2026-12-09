@@ -7,13 +7,13 @@
 
     <div class="max-w-3xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">🔢 Call Tracking Numbers</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="hash" class="h-4 w-4 inline" /> Call Tracking Numbers</h2>
             <p class="text-gray-500 text-sm">Assign different phone numbers to different marketing channels to track which campaigns generate calls</p>
         </div>
 
         <!-- How it works -->
         <div class="card p-5 mb-6 bg-blue-50 border-blue-100">
-            <h3 class="font-semibold text-blue-800 mb-2">💡 How Call Tracking Works</h3>
+            <h3 class="font-semibold text-blue-800 mb-2"><x-icon name="lightbulb" class="h-4 w-4 inline" /> How Call Tracking Works</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-blue-700">
                 <div class="bg-white rounded-lg p-3">
                     <p class="font-medium mb-1">1. Get Tracking Numbers</p>
@@ -32,7 +32,7 @@
 
         <!-- Add Tracking Number -->
         <div class="card p-6 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-4">➕ Add Tracking Number</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="plus" class="h-4 w-4 inline" /> Add Tracking Number</h3>
             <form method="POST" action="{{ route('calls.add-tracking-number') }}">
                 @csrf
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -64,7 +64,7 @@
         <!-- List -->
         <div class="card overflow-hidden">
             <div class="p-4 border-b border-gray-100">
-                <h3 class="font-semibold text-gray-800">📱 Tracking Numbers ({{ $numbers->count() }})</h3>
+                <h3 class="font-semibold text-gray-800"><x-icon name="smartphone" class="h-4 w-4 inline" /> Tracking Numbers ({{ $numbers->count() }})</h3>
             </div>
 
             @if($numbers->isNotEmpty())
@@ -83,13 +83,13 @@
                                 </div>
                                 <p class="text-xs text-gray-400 mt-0.5">
                                     → Forwards to: {{ $number->forward_to_number }}
-                                    • 📞 {{ number_format($number->total_calls) }} calls
+                                    • <x-icon name="phone" class="h-4 w-4 inline" /> {{ number_format($number->total_calls) }} calls
                                 </p>
                             </div>
                             <form method="POST" action="{{ route('calls.delete-tracking-number', $number) }}"
                                   onsubmit="return confirm('Delete this tracking number?')">
                                 @csrf @method('DELETE')
-                                <button class="text-red-400 hover:text-red-600 text-sm">🗑️</button>
+                                <button class="text-red-400 hover:text-red-600 text-sm"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                             </form>
                         </div>
                     @endforeach

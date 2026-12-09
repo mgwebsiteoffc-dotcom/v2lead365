@@ -60,14 +60,14 @@ class CallLog extends Model
     public function getStatusIconAttribute(): string
     {
         return match ($this->status) {
-            'completed' => '✅',
-            'failed' => '❌',
-            'busy' => '🔴',
-            'no_answer' => '📵',
-            'canceled' => '🚫',
-            'in_progress' => '📞',
-            'ringing' => '📳',
-            default => '📞',
+            'completed' => 'check-circle',
+            'failed' => 'x-circle',
+            'busy' => 'circle',
+            'no_answer' => 'phone-off',
+            'canceled' => 'ban',
+            'in_progress' => 'phone',
+            'ringing' => 'phone-call',
+            default => 'phone',
         };
     }
 
@@ -84,6 +84,6 @@ class CallLog extends Model
 
     public function getDirectionIconAttribute(): string
     {
-        return $this->direction === 'inbound' ? '📲' : '📤';
+        return $this->direction === 'inbound' ? 'phone' : 'upload';
     }
 }

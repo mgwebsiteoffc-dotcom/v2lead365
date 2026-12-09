@@ -3,10 +3,10 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">📋 Lead Forms</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Lead Forms</h2>
             <p class="text-gray-500 text-sm">Create forms to capture leads from anywhere</p>
         </div>
-        <a href="{{ route('forms.create') }}" class="btn-primary btn-sm">➕ Create Form</a>
+        <a href="{{ route('forms.create') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Create Form</a>
     </div>
 
     @if($forms->isNotEmpty())
@@ -28,8 +28,8 @@
                     @endif
 
                     <div class="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                        <span>📥 {{ $form->leads_count }} leads</span>
-                        <span>📅 {{ $form->created_at->format('d M Y') }}</span>
+                        <span><x-icon name="download" class="h-4 w-4 inline" /> {{ $form->leads_count }} leads</span>
+                        <span><x-icon name="calendar" class="h-4 w-4 inline" /> {{ $form->created_at->format('d M Y') }}</span>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -38,7 +38,7 @@
                         <form method="POST" action="{{ route('forms.toggle', $form) }}" class="inline">
                             @csrf @method('PATCH')
                             <button type="submit" class="btn-sm text-xs {{ $form->is_active ? 'text-red-500' : 'text-green-500' }} hover:bg-gray-50 border border-gray-200 rounded-xl px-2 py-1.5">
-                                {{ $form->is_active ? '⏸️' : '▶️' }}
+                                <x-icon :name=\"$form->is_active ? 'toggle-on' : 'toggle-off'\" class="h-5 w-5" />
                             </button>
                         </form>
                     </div>
@@ -49,10 +49,10 @@
         <div class="mt-6">{{ $forms->links() }}</div>
     @else
         <div class="card p-12 text-center">
-            <div class="text-5xl mb-4">📋</div>
+            <div class="text-5xl mb-4"><x-icon name="file-text" class="h-10 w-10" /></div>
             <h3 class="text-lg font-semibold text-gray-800 mb-2">No Forms Yet</h3>
             <p class="text-gray-500 text-sm mb-6">Create your first lead form and start capturing leads</p>
-            <a href="{{ route('forms.create') }}" class="btn-primary">➕ Create Your First Form</a>
+            <a href="{{ route('forms.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4 inline" /> Create Your First Form</a>
         </div>
     @endif
 </x-app-layout>

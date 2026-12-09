@@ -36,7 +36,7 @@
                     <select name="trigger_event" x-model="triggerEvent"
                             class="w-full px-3 py-2.5 bg-gray-700 border border-gray-600 rounded-xl text-gray-200">
                         @foreach($events as $key => $meta)
-                            <option value="{{ $key }}">{{ $meta['icon'] }} {{ $meta['label'] }}</option>
+                            <option value="{{ $key }}">{{ $meta['label'] }}</option>
                         @endforeach
                     </select>
                     <p class="text-xs text-gray-500 mt-1" x-text="eventDescription()"></p>
@@ -130,7 +130,7 @@
                                     <template x-for="p in placeholders" :key="p.key">
                                         <option :value="'@{{' + p.key + '}}'" x-text="p.label"></option>
                                     </template>
-                                    <option value="__custom__">✏️ Custom text…</option>
+                                    <option value="__custom__"> Custom text…</option>
                                 </select>
                             </div>
                             <input type="text" x-show="isCustom(i - 1)"
@@ -154,7 +154,7 @@
                             <input type="text" x-model="bodyParams[i]"
                                    class="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm"
                                    placeholder="Static text or a placeholder like @{{first_name}}">
-                            <button type="button" @click="bodyParams.splice(i, 1)" class="text-red-400 text-xs">✕</button>
+                            <button type="button" @click="bodyParams.splice(i, 1)" class="text-red-400 text-xs"><x-icon name="x" class="h-4 w-4" /></button>
                         </div>
                     </template>
                     <button type="button" @click="bodyParams.push('')"
@@ -188,7 +188,7 @@
                         <input type="text" x-model="c.value"
                                class="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm"
                                placeholder="value (e.g. real_estate)">
-                        <button type="button" @click="conditions.splice(i, 1)" class="text-red-400 text-xs">✕</button>
+                        <button type="button" @click="conditions.splice(i, 1)" class="text-red-400 text-xs"><x-icon name="x" class="h-4 w-4" /></button>
                     </div>
                 </template>
             </div>

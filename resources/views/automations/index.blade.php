@@ -3,10 +3,10 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">🤖 Automations</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="workflow" class="h-4 w-4 inline" /> Automations</h2>
             <p class="text-gray-500 text-sm">Set up automatic actions when leads meet conditions</p>
         </div>
-        <a href="{{ route('automations.create') }}" class="btn-primary btn-sm">➕ Create Automation</a>
+        <a href="{{ route('automations.create') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Create Automation</a>
     </div>
 
     @if($automations->isNotEmpty())
@@ -31,34 +31,34 @@
                                 @endif
                                 <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-gray-400">
                                     <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-lg">
-                                        ⚡ {{ $automation->trigger_label }}
+                                        <x-icon name="bolt" class="h-4 w-4 inline" /> {{ $automation->trigger_label }}
                                     </span>
                                     <span>→</span>
                                     @foreach($automation->actions as $action)
                                         <span class="bg-gray-50 text-gray-600 px-2 py-0.5 rounded-lg">
                                             {{ match($action['type']) {
-                                                'send_whatsapp' => '💬 WhatsApp',
-                                                'send_whatify_template' => '📲 Whatify Template',
-                                                'send_email' => '📧 Email',
-                                                'add_note' => '📝 Note',
-                                                'change_stage' => '🔄 Change Stage',
-                                                'change_priority' => '🎯 Priority',
-                                                'assign_lead' => '👤 Assign',
-                                                'add_tag' => '🏷️ Tag',
-                                                'create_follow_up' => '📅 Follow-up',
-                                                'send_notification' => '🔔 Notify',
-                                                'webhook' => '🔌 Webhook',
+                                                'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp',
+                                                'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Whatify Template',
+                                                'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email',
+                                                'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note',
+                                                'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Change Stage',
+                                                'change_priority' => '<x-icon name="target" class="h-4 w-4 inline" /> Priority',
+                                                'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign',
+                                                'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Tag',
+                                                'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Follow-up',
+                                                'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify',
+                                                'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
                                                 default => ucfirst($action['type']),
                                             } }}
                                         </span>
                                     @endforeach
                                 </div>
                                 <div class="flex items-center gap-3 mt-1 text-xs text-gray-400">
-                                    <span>🔢 {{ number_format($automation->executions_count) }} runs</span>
+                                    <span><x-icon name="hash" class="h-4 w-4 inline" /> {{ number_format($automation->executions_count) }} runs</span>
                                     @if($automation->last_executed_at)
-                                        <span>🕐 Last: {{ $automation->last_executed_at->diffForHumans() }}</span>
+                                        <span><x-icon name="clock" class="h-4 w-4 inline" /> Last: {{ $automation->last_executed_at->diffForHumans() }}</span>
                                     @endif
-                                    <a href="{{ route('automations.logs', $automation) }}" class="text-blue-500 hover:underline">📋 Logs</a>
+                                    <a href="{{ route('automations.logs', $automation) }}" class="text-blue-500 hover:underline"><x-icon name="file-text" class="h-4 w-4 inline" /> Logs</a>
                                 </div>
                             </div>
                         </div>
@@ -69,14 +69,14 @@
                             <form method="POST" action="{{ route('automations.toggle', $automation) }}">
                                 @csrf @method('PATCH')
                                 <button class="btn-sm text-xs {{ $automation->is_active ? 'text-orange-600 bg-orange-50 border-orange-200' : 'text-green-600 bg-green-50 border-green-200' }} border rounded-xl px-3 py-1.5 font-medium">
-                                    {{ $automation->is_active ? '⏸️ Pause' : '▶️ Activate' }}
+                                    {{ $automation->is_active ? 'Pause': 'Activate' }}
                                 </button>
                             </form>
 
                             <form method="POST" action="{{ route('automations.destroy', $automation) }}"
                                   onsubmit="return confirm('Delete this automation?')">
                                 @csrf @method('DELETE')
-                                <button class="text-red-400 hover:text-red-600 p-1.5">🗑️</button>
+                                <button class="text-red-400 hover:text-red-600 p-1.5"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                             </form>
                         </div>
                     </div>
@@ -85,31 +85,31 @@
         </div>
     @else
         <div class="card p-12 text-center">
-            <div class="text-5xl mb-4">🤖</div>
+            <div class="text-5xl mb-4"><x-icon name="workflow" class="h-10 w-10" /></div>
             <h3 class="text-lg font-semibold text-gray-800 mb-2">No Automations Yet</h3>
             <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
                 Create automations to save time — auto-reply to leads, assign agents, send follow-ups, and more!
             </p>
-            <a href="{{ route('automations.create') }}" class="btn-primary">➕ Create First Automation</a>
+            <a href="{{ route('automations.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4 inline" /> Create First Automation</a>
         </div>
     @endif
 
     <!-- How It Works -->
     <div class="card p-6 mt-6">
-        <h3 class="font-semibold text-gray-800 mb-3">💡 How Automations Work</h3>
+        <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="lightbulb" class="h-4 w-4 inline" /> How Automations Work</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div class="bg-blue-50 rounded-xl p-4">
-                <div class="text-2xl mb-2">⚡</div>
+                <div class="text-2xl mb-2"><x-icon name="bolt" class="h-7 w-7" /></div>
                 <h4 class="font-semibold text-blue-800 mb-1">1. Choose Trigger</h4>
                 <p class="text-blue-600 text-xs">When something happens (new lead, stage change, no contact, etc.)</p>
             </div>
             <div class="bg-purple-50 rounded-xl p-4">
-                <div class="text-2xl mb-2">🔍</div>
+                <div class="text-2xl mb-2"><x-icon name="search" class="h-7 w-7" /></div>
                 <h4 class="font-semibold text-purple-800 mb-1">2. Set Conditions</h4>
                 <p class="text-purple-600 text-xs">Only run if lead matches certain criteria (optional)</p>
             </div>
             <div class="bg-green-50 rounded-xl p-4">
-                <div class="text-2xl mb-2">✅</div>
+                <div class="text-2xl mb-2"><x-icon name="check-circle" class="h-7 w-7" /></div>
                 <h4 class="font-semibold text-green-800 mb-1">3. Execute Actions</h4>
                 <p class="text-green-600 text-xs">Automatically send WhatsApp, assign agent, change stage, etc.</p>
             </div>

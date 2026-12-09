@@ -4,7 +4,7 @@
     <div class="max-w-4xl mx-auto">
         <x-integration-tabs group="meta" />
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">📘 Meta (Facebook) Integration</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="facebook" class="h-4 w-4 inline" /> Meta (Facebook) Integration</h2>
             <p class="text-gray-500 text-sm">Connect one or more Facebook Pages, select forms for each, and sync leads from all your campaigns into this account</p>
         </div>
 
@@ -27,19 +27,19 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         @if($canAddMore)
-                            <a href="{{ route('meta.connect') }}" class="btn-primary btn-sm">➕ Add more Pages</a>
+                            <a href="{{ route('meta.connect') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Add more Pages</a>
                         @endif
-                        <a href="{{ route('meta.connect') }}" class="btn-secondary btn-sm" title="Re-authorise Facebook to refresh Page access or change a Page's forms">🔑 Reconnect / refresh access</a>
+                        <a href="{{ route('meta.connect') }}" class="btn-secondary btn-sm" title="Re-authorise Facebook to refresh Page access or change a Page's forms"><x-icon name="key" class="h-4 w-4 inline" /> Reconnect / refresh access</a>
                         @if($integrations->count() > 1)
                             <form method="POST" action="{{ route('meta.quick-sync') }}">
                                 @csrf
-                                <button type="submit" class="btn-secondary btn-sm">🔄 Quick Sync all Pages</button>
+                                <button type="submit" class="btn-secondary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Quick Sync all Pages</button>
                             </form>
                             <form method="POST" action="{{ route('meta.disconnect') }}"
                                   onsubmit="return confirm('Disconnect ALL Facebook Pages?')">
                                 @csrf
                                 <input type="hidden" name="all" value="1">
-                                <button type="submit" class="btn-sm text-red-600 border border-red-200 rounded-xl px-3 py-1.5 hover:bg-red-50 font-medium">⚡ Disconnect all</button>
+                                <button type="submit" class="btn-sm text-red-600 border border-red-200 rounded-xl px-3 py-1.5 hover:bg-red-50 font-medium"><x-icon name="bolt" class="h-4 w-4 inline" /> Disconnect all</button>
                             </form>
                         @endif
                     </div>
@@ -100,7 +100,7 @@
                                 <p class="text-sm text-gray-500">Page ID: {{ $integration->page_id }}</p>
                             </div>
                         </div>
-                        <span class="badge badge-green">✅ Connected</span>
+                        <span class="badge badge-green"><x-icon name="check-circle" class="h-4 w-4 inline" /> Connected</span>
                     </div>
 
                     <!-- Stats -->
@@ -128,27 +128,27 @@
                         <form method="POST" action="{{ route('meta.quick-sync') }}">
                             @csrf
                             <input type="hidden" name="integration_id" value="{{ $integration->id }}">
-                            <button type="submit" class="btn-primary btn-sm">🔄 Quick Sync (Last 24h)</button>
+                            <button type="submit" class="btn-primary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Quick Sync (Last 24h)</button>
                         </form>
                         <form method="POST" action="{{ route('meta.refresh-forms') }}">
                             @csrf
                             <input type="hidden" name="integration_id" value="{{ $integration->id }}">
-                            <button type="submit" class="btn-secondary btn-sm">🔃 Refresh Forms</button>
+                            <button type="submit" class="btn-secondary btn-sm"><x-icon name="sync" class="h-4 w-4 inline" /> Refresh Forms</button>
                         </form>
                         <form method="POST" action="{{ route('meta.resubscribe') }}">
                             @csrf
                             <input type="hidden" name="integration_id" value="{{ $integration->id }}">
-                            <button type="submit" class="btn-secondary btn-sm">📡 Enable real-time sync</button>
+                            <button type="submit" class="btn-secondary btn-sm"><x-icon name="target" class="h-4 w-4 inline" /> Enable real-time sync</button>
                         </form>
                         <button type="button" @click="formsOpen = !formsOpen" class="btn-secondary btn-sm">
-                            📋 <span x-text="formsOpen ? 'Hide forms' : 'Choose forms'"></span>
+                            <x-icon name="file-text" class="h-4 w-4 inline" /> <span x-text="formsOpen ? 'Hide forms' : 'Choose forms'"></span>
                         </button>
                         <form method="POST" action="{{ route('meta.disconnect') }}"
                               onsubmit="return confirm('Disconnect {{ addslashes($integration->page_name) }}? Leads already imported stay in your CRM.')">
                             @csrf
                             <input type="hidden" name="integration_id" value="{{ $integration->id }}">
                             <button type="submit" class="btn-sm text-red-600 border border-red-200 rounded-xl px-3 py-1.5 hover:bg-red-50 font-medium">
-                                ⚡ Disconnect this Page
+                                <x-icon name="bolt" class="h-4 w-4 inline" /> Disconnect this Page
                             </button>
                         </form>
                     </div>
@@ -156,7 +156,7 @@
                     <!-- Form selection for this Page -->
                     <div x-show="formsOpen" x-cloak class="mt-5 pt-5 border-t border-gray-100">
                         <div class="flex items-center justify-between mb-3">
-                            <h4 class="font-semibold text-gray-800 text-sm">📋 Lead Forms</h4>
+                            <h4 class="font-semibold text-gray-800 text-sm"><x-icon name="file-text" class="h-4 w-4 inline" /> Lead Forms</h4>
                             <span class="text-xs text-gray-400">{{ count($leadForms) }} forms found</span>
                         </div>
 
@@ -166,7 +166,7 @@
 
                             <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 mb-4">
                                 <p class="text-xs text-blue-700">
-                                    💡 Select which forms of this Page to sync. Leave all unchecked to sync from ALL of its forms.
+                                    <x-icon name="lightbulb" class="h-4 w-4 inline" /> Select which forms of this Page to sync. Leave all unchecked to sync from ALL of its forms.
                                 </p>
                             </div>
 
@@ -186,10 +186,10 @@
                                                         {{ ucfirst(strtolower($form['status'] ?? 'unknown')) }}
                                                     </span>
                                                     @if(isset($form['leads_count']))
-                                                        <span>📥 {{ number_format($form['leads_count']) }} leads</span>
+                                                        <span><x-icon name="download" class="h-4 w-4 inline" /> {{ number_format($form['leads_count']) }} leads</span>
                                                     @endif
                                                     @if(isset($form['created_time']))
-                                                        <span>📅 {{ \Carbon\Carbon::parse($form['created_time'])->format('d M Y') }}</span>
+                                                        <span><x-icon name="calendar" class="h-4 w-4 inline" /> {{ \Carbon\Carbon::parse($form['created_time'])->format('d M Y') }}</span>
                                                     @endif
                                                     <span class="font-mono">{{ $form['id'] ?? '' }}</span>
                                                 </div>
@@ -203,7 +203,7 @@
                                 @endforelse
                             </div>
 
-                            <button type="submit" class="btn-primary btn-sm">💾 Update Form Selection</button>
+                            <button type="submit" class="btn-primary btn-sm"><x-icon name="database" class="h-4 w-4 inline" /> Update Form Selection</button>
                         </form>
                     </div>
                 </div>
@@ -211,7 +211,7 @@
 
             <!-- ============= DATE RANGE SYNC ============= -->
             <div class="card p-6 mb-6" x-data="dateRangeSync()">
-                <h3 class="font-semibold text-gray-800 mb-1">📅 Sync Leads by Date Range</h3>
+                <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="calendar" class="h-4 w-4 inline" /> Sync Leads by Date Range</h3>
                 <p class="text-sm text-gray-500 mb-4">Pull leads from Meta for a specific date range. Great for importing historical leads.</p>
 
                 <form method="POST" action="{{ route('meta.sync') }}">
@@ -293,7 +293,7 @@
 
                     <div class="flex items-center gap-3">
                         <button type="submit" class="btn-primary flex items-center gap-2">
-                            📥 Fetch & Sync Leads
+                            <x-icon name="download" class="h-4 w-4 inline" /> Fetch & Sync Leads
                         </button>
                         <p class="text-xs text-gray-400">
                             Duplicates will be automatically skipped
@@ -306,7 +306,7 @@
             @if($syncLogs->isNotEmpty())
                 <div class="card mb-6">
                     <div class="p-4 border-b border-gray-100">
-                        <h3 class="font-semibold text-gray-800">📊 Sync History</h3>
+                        <h3 class="font-semibold text-gray-800"><x-icon name="chart" class="h-4 w-4 inline" /> Sync History</h3>
                     </div>
                     <div class="divide-y divide-gray-50">
                         @foreach($syncLogs as $log)
@@ -314,7 +314,7 @@
                                 <div>
                                     <div class="flex items-center gap-2">
                                         <span class="{{ match($log->status) { 'completed' => 'text-green-500', 'failed' => 'text-red-500', 'running' => 'text-blue-500', default => 'text-gray-400' } }}">
-                                            {{ match($log->status) { 'completed' => '✅', 'failed' => '❌', 'running' => '🔄', default => '⏳' } }}
+                                            <x-icon :name="match($log->status) { 'completed' => 'check-circle', 'failed' => 'x-circle', 'running' => 'sync', default => 'clock' }" class="h-4 w-4 inline" />
                                         </span>
                                         <span class="text-sm font-medium text-gray-800">
                                             {{ ucfirst($log->type) }} sync
@@ -357,30 +357,30 @@
 
             <!-- ============= HOW IT WORKS ============= -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-3">ℹ️ How Lead Sync Works</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="info" class="h-4 w-4 inline" /> How Lead Sync Works</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Real-time:</strong> New leads from selected forms are automatically synced via webhook within seconds</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Date range:</strong> Pull historical leads from any date range using the sync tool above</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Form filtering:</strong> Only sync leads from forms you've selected — ignore test forms</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Deduplication:</strong> Duplicate leads (same Meta Lead ID) are automatically skipped</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Campaign tracking:</strong> Campaign name, ad set, ad name are captured automatically</span>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-green-500 mt-0.5">✓</span>
+                        <span class="text-green-500 mt-0.5"><x-icon name="check" class="h-4 w-4" /></span>
                         <span><strong>Quick sync:</strong> One-click sync for last 24 hours of leads</span>
                     </div>
                 </div>
@@ -403,13 +403,13 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8 max-w-lg mx-auto text-left">
                     @foreach([
-                        ['✅', 'Select which ad forms to sync'],
-                        ['✅', 'Import leads by date range'],
-                        ['✅', 'Real-time webhook sync'],
-                        ['✅', 'Automatic deduplication'],
-                        ['✅', 'Campaign & ad tracking'],
-                        ['✅', 'Links your WhatsApp Business number too'],
-                        ['✅', '2-minute setup'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Select which ad forms to sync'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Import leads by date range'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Real-time webhook sync'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Automatic deduplication'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Campaign & ad tracking'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Links your WhatsApp Business number too'],
+                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', '2-minute setup'],
                     ] as $benefit)
                         <div class="flex items-center gap-2 text-sm text-gray-600">
                             <span>{{ $benefit[0] }}</span>

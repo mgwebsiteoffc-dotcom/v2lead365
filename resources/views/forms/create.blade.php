@@ -10,7 +10,7 @@
         <!-- Left: Builder -->
         <div class="space-y-6">
             <div class="card p-6">
-                <h2 class="text-lg font-bold text-gray-800 mb-4">📋 Create Lead Form</h2>
+                <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="file-text" class="h-4 w-4 inline" /> Create Lead Form</h2>
 
                 <!-- Template Selection -->
                 <div class="mb-6">
@@ -57,14 +57,14 @@
                                     <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
                                         <div class="flex items-center justify-between mb-2">
                                             <div class="flex items-center gap-2">
-                                                <span class="cursor-grab text-gray-300">☰</span>
-                                                <span class="text-xs text-gray-400" x-text="fieldTypes[field.type]?.icon || '📝'"></span>
+                                                <span class="cursor-grab text-gray-300"><x-icon name="menu" class="h-4 w-4" /></span>
+                                                <span class="text-xs text-gray-400" x-text="fieldTypes[field.type]?.icon || ''"></span>
                                                 <span class="text-sm font-medium text-gray-700" x-text="field.label"></span>
                                                 <span x-show="field.required" class="text-red-500 text-xs">*</span>
                                             </div>
                                             <div class="flex items-center gap-1">
                                                 <button type="button" @click="editField(index)" class="text-xs text-blue-600 hover:text-blue-800">Edit</button>
-                                                <button type="button" @click="removeField(index)" class="text-xs text-red-500 hover:text-red-700">✕</button>
+                                                <button type="button" @click="removeField(index)" class="text-xs text-red-500 hover:text-red-700"><x-icon name="x" class="h-4 w-4" /></button>
                                             </div>
                                         </div>
 
@@ -79,7 +79,7 @@
                                                     <label class="text-xs text-gray-500">Type</label>
                                                     <select x-model="field.type" class="input-field text-sm py-1.5">
                                                         <template x-for="(info, typeKey) in fieldTypes" :key="typeKey">
-                                                            <option :value="typeKey" x-text="info.icon + ' ' + info.label"></option>
+                                                            <option :value="typeKey" x-text="info.label"></option>
                                                         </template>
                                                     </select>
                                                 </div>
@@ -125,7 +125,7 @@
                                 <template x-for="(info, typeKey) in fieldTypes" :key="typeKey">
                                     <button type="button" @click="addField(typeKey)"
                                             class="px-2 py-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg transition-colors"
-                                            x-text="info.icon + ' ' + info.label">
+                                            x-text="info.label">
                                     </button>
                                 </template>
                             </div>
@@ -181,7 +181,7 @@
         <!-- Right: Live Preview -->
         <div class="lg:sticky lg:top-24 lg:self-start">
             <div class="card p-6">
-                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">📱 Live Preview</h3>
+                <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4"><x-icon name="smartphone" class="h-4 w-4 inline" /> Live Preview</h3>
                 <div class="bg-gray-50 rounded-xl p-6 border border-gray-200 min-h-[400px]">
                     @include('forms.partials.preview')
                 </div>

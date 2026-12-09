@@ -107,7 +107,7 @@
                     @empty
                         <tr>
                             <td colspan="6" class="px-6 py-14 text-center">
-                                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-700 text-2xl">✦</div>
+                                <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-700 text-2xl"><x-icon name="star" class="h-7 w-7" /></div>
                                 <p class="font-semibold text-white">No client stories yet</p>
                                 <p class="mt-1 text-sm text-gray-500">Add a client logo, a written quote, a video, or all three.</p>
                                 <a href="{{ route('super.website-stories.create') }}" class="mt-4 inline-flex text-sm font-semibold text-emerald-300 hover:text-emerald-200">Add your first story →</a>

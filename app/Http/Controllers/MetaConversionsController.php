@@ -204,8 +204,8 @@ class MetaConversionsController extends Controller
         return response()->json([
             'success' => $success,
             'message' => $success
-                ? '✅ Test event sent successfully! Check Events Manager in Meta Business Suite.'
-                : '❌ Test failed: ' . ($event->fresh()->error_message ?? 'Unknown error'),
+                ? ' Test event sent successfully! Check Events Manager in Meta Business Suite.'
+                : ' Test failed: ' . ($event->fresh()->error_message ?? 'Unknown error'),
             'event_id' => $event->event_id,
             'fbtrace_id' => $event->fresh()->meta_response['fbtrace_id'] ?? null,
         ]);
@@ -246,7 +246,7 @@ class MetaConversionsController extends Controller
 
         return back()->with(
             $event ? 'success' : 'error',
-            $event ? "✅ '{$request->event_name}' event sent to Meta!" : '❌ Failed to send event.'
+            $event ? " '{$request->event_name}' event sent to Meta!" : ' Failed to send event.'
         );
     }
 
@@ -291,7 +291,7 @@ class MetaConversionsController extends Controller
 
         return back()->with(
             'success',
-            "✅ Bulk send complete: {$results['sent']} sent, {$results['failed']} failed out of " . count($leadIds) . " leads."
+            " Bulk send complete: {$results['sent']} sent, {$results['failed']} failed out of " . count($leadIds) . " leads."
         );
     }
 
@@ -302,7 +302,7 @@ class MetaConversionsController extends Controller
     {
         $retried = $this->capiService->retryFailed($this->organizationId());
 
-        return back()->with('success', "🔄 Retried {$retried} failed events.");
+        return back()->with('success', " Retried {$retried} failed events.");
     }
 
     /**

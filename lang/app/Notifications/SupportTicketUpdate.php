@@ -32,7 +32,7 @@ class SupportTicketUpdate extends Notification
             'ticket_number' => $this->ticket->ticket_number,
             'subject' => $this->ticket->subject,
             'audience' => $this->audience,
-            'source_icon' => '🎫',
+            'source_icon' => 'ticket',
             'message' => $this->summary,
         ];
     }

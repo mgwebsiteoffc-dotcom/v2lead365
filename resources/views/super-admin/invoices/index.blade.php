@@ -8,7 +8,7 @@
             @endif
             <input type="text" name="search" value="{{ request('search') }}"
                    class="flex-1 min-w-[200px] px-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
-                   placeholder="🔍 Invoice number or organization...">
+                   placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Invoice number or organization...">
             <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium">Filter</button>
             <a href="{{ route('super.invoices.index') }}" class="px-4 py-2 bg-gray-700 text-gray-300 rounded-xl text-sm">Clear</a>
             <span class="text-sm text-gray-400 ml-auto">Total: <strong class="text-white">₹{{ number_format($totalRevenue, 2) }}</strong></span>
@@ -42,7 +42,7 @@
                             <td class="py-3 px-4 text-right text-gray-200">₹{{ number_format($invoice->total, 2) }}</td>
                             <td class="py-3 px-4 text-xs {{ $invoice->status === 'paid' ? 'text-green-400' : 'text-yellow-400' }}">{{ ucfirst($invoice->status) }}</td>
                             <td class="py-3 px-4 text-gray-500 text-xs whitespace-nowrap">{{ $invoice->issued_at?->format('d M Y') }}</td>
-                            <td class="py-3 px-4 text-right"><a href="{{ route('super.invoices.download', $invoice) }}" class="text-xs text-gray-400 hover:text-white">📥 PDF</a></td>
+                            <td class="py-3 px-4 text-right"><a href="{{ route('super.invoices.download', $invoice) }}" class="text-xs text-gray-400 hover:text-white"><x-icon name="download" class="h-4 w-4 inline" /> PDF</a></td>
                         </tr>
                     @empty
                         <tr><td colspan="7" class="py-8 text-center text-gray-500">No invoices found.</td></tr>

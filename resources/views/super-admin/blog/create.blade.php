@@ -11,7 +11,7 @@
             {{-- Main Content --}}
             <div class="lg:col-span-2 space-y-4">
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
-                    <h3 class="text-white font-semibold mb-4">📝 Content</h3>
+                    <h3 class="text-white font-semibold mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Content</h3>
 
                     <div class="space-y-4">
                         <div>
@@ -53,7 +53,7 @@
 
                 {{-- SEO Section --}}
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
-                    <h3 class="text-white font-semibold mb-4">🔍 SEO Settings</h3>
+                    <h3 class="text-white font-semibold mb-4"><x-icon name="search" class="h-4 w-4 inline" /> SEO Settings</h3>
                     <div class="space-y-4">
                         <div>
                             <label class="block text-sm text-gray-300 mb-1">
@@ -102,7 +102,7 @@
 
                 {{-- FAQ Schema (AEO) --}}
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-6" x-data="faqBuilder()">
-                    <h3 class="text-white font-semibold mb-2">❓ FAQ Schema (AEO)</h3>
+                    <h3 class="text-white font-semibold mb-2"><x-icon name="help-circle" class="h-4 w-4 inline" /> FAQ Schema (AEO)</h3>
                     <p class="text-xs text-gray-500 mb-4">Add FAQs to appear in Google's "People Also Ask" and AI answers</p>
 
                     <div class="space-y-3 mb-3">
@@ -118,7 +118,7 @@
                                                   class="w-full px-3 py-1.5 bg-gray-700 border border-gray-600 rounded-lg text-white text-sm"
                                                   placeholder="Answer..."></textarea>
                                     </div>
-                                    <button type="button" @click="faqs.splice(i, 1)" class="text-red-400 text-xs mt-2">✕</button>
+                                    <button type="button" @click="faqs.splice(i, 1)" class="text-red-400 text-xs mt-2"><x-icon name="x" class="h-4 w-4" /></button>
                                 </div>
                             </div>
                         </template>
@@ -135,14 +135,14 @@
             <div class="space-y-4">
                 {{-- Publish Settings --}}
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
-                    <h3 class="text-white font-semibold mb-4">📤 Publish</h3>
+                    <h3 class="text-white font-semibold mb-4"><x-icon name="upload" class="h-4 w-4 inline" /> Publish</h3>
                     <div class="space-y-3">
                         <div>
                             <label class="block text-sm text-gray-300 mb-1">Status</label>
                             <select name="status" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
-                                <option value="draft">📄 Draft</option>
-                                <option value="published">✅ Published</option>
-                                <option value="scheduled">📅 Scheduled</option>
+                                <option value="draft"> Draft</option>
+                                <option value="published"> Published</option>
+                                <option value="scheduled"> Scheduled</option>
                             </select>
                         </div>
                         <div>
@@ -185,7 +185,7 @@
 
                 {{-- Image --}}
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
-                    <h3 class="text-white font-semibold mb-3">🖼️ Featured Image</h3>
+                    <h3 class="text-white font-semibold mb-3"><x-icon name="image" class="h-4 w-4 inline" /> Featured Image</h3>
                     <input type="file" name="featured_image" accept="image/*"
                            class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-gray-700 file:text-gray-300 hover:file:bg-gray-600">
                     <div class="mt-2">
@@ -198,18 +198,18 @@
 
                 {{-- SEO Checklist --}}
                 <div class="bg-gray-800 border border-gray-700 rounded-xl p-5" id="seo-checklist">
-                    <h3 class="text-white font-semibold mb-3">✅ SEO/AEO Checklist</h3>
+                    <h3 class="text-white font-semibold mb-3"><x-icon name="check-circle" class="h-4 w-4 inline" /> SEO/AEO Checklist</h3>
                     <div class="space-y-1.5 text-xs text-gray-400">
-                        <p id="check-title">☐ Title under 60 characters</p>
-                        <p id="check-meta-desc">☐ Meta description under 160 chars</p>
-                        <p id="check-image">☐ Featured image with alt text</p>
-                        <p id="check-faq">☐ At least 1 FAQ added</p>
-                        <p>☐ Internal links in body</p>
-                        <p>☐ Target keyword in H1</p>
-                        <p id="check-words">☐ Content > 800 words</p>
-                        <p>☐ Short paragraphs (2-3 sentences)</p>
-                        <p>☐ Question-based headings (AEO)</p>
-                        <p>☐ Schema markup auto-generated ✅</p>
+                        <p id="check-title"><x-icon name="square" class="h-4 w-4 inline" /> Title under 60 characters</p>
+                        <p id="check-meta-desc"><x-icon name="square" class="h-4 w-4 inline" /> Meta description under 160 chars</p>
+                        <p id="check-image"><x-icon name="square" class="h-4 w-4 inline" /> Featured image with alt text</p>
+                        <p id="check-faq"><x-icon name="square" class="h-4 w-4 inline" /> At least 1 FAQ added</p>
+                        <p><x-icon name="square" class="h-4 w-4 inline" /> Internal links in body</p>
+                        <p><x-icon name="square" class="h-4 w-4 inline" /> Target keyword in H1</p>
+                        <p id="check-words"><x-icon name="square" class="h-4 w-4 inline" /> Content > 800 words</p>
+                        <p><x-icon name="square" class="h-4 w-4 inline" /> Short paragraphs (2-3 sentences)</p>
+                        <p><x-icon name="square" class="h-4 w-4 inline" /> Question-based headings (AEO)</p>
+                        <p><x-icon name="square" class="h-4 w-4 inline" /> Schema markup auto-generated <x-icon name="check-circle" class="h-4 w-4" /></p>
                     </div>
                 </div>
             </div>
@@ -270,7 +270,7 @@
                 setup: function(editor) {
                     editor.on('init', function() {
                         editorReady = true;
-                        console.log('TinyMCE ready ✅');
+                        console.log('TinyMCE ready ');
                     });
                 },
             });
@@ -291,7 +291,7 @@
             // Step 3: Validate body is not empty
             if (!content || content === '<p><br></p>' || content === '<p>&nbsp;</p>' || content.replace(/<[^>]*>/g, '').trim() === '') {
                 errorEl.classList.remove('hidden');
-                errorEl.textContent = '⚠️ Body content is required';
+                errorEl.textContent = 'Body content is required';
 
                 // Scroll to editor
                 textarea.closest('.space-y-4')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -309,7 +309,7 @@
 
             // Step 5: Disable button to prevent double submit
             const btn = document.getElementById('submit-btn');
-            btn.textContent = '⏳ Publishing...';
+            btn.textContent = 'Publishing...';
             btn.disabled = true;
 
             return true; // Allow submit

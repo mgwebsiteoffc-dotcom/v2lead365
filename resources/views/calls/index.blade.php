@@ -4,11 +4,11 @@
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">📞 Call Tracking</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="phone" class="h-4 w-4 inline" /> Call Tracking</h2>
             <p class="text-gray-500 text-sm">Track and log all your calls in one place</p>
         </div>
         <div class="flex items-center gap-2">
-            <a href="{{ route('calls.tracking-numbers') }}" class="btn-secondary btn-sm text-xs">🔢 Tracking Numbers</a>
+            <a href="{{ route('calls.tracking-numbers') }}" class="btn-secondary btn-sm text-xs"><x-icon name="hash" class="h-4 w-4 inline" /> Tracking Numbers</a>
         </div>
     </div>
 
@@ -18,8 +18,8 @@
             <p class="text-2xl font-bold text-gray-800">{{ $stats['total'] }}</p>
             <p class="text-sm text-gray-500">Total Calls</p>
             <div class="flex items-center gap-2 mt-1 text-xs text-gray-400">
-                <span>📤 {{ $stats['outbound'] }} out</span>
-                <span>📲 {{ $stats['inbound'] }} in</span>
+                <span><x-icon name="upload" class="h-4 w-4 inline" /> {{ $stats['outbound'] }} out</span>
+                <span><x-icon name="phone" class="h-4 w-4 inline" /> {{ $stats['inbound'] }} in</span>
             </div>
         </div>
         <div class="card p-4">
@@ -41,7 +41,7 @@
     <!-- Provider Setup Info -->
     @if($callLogs->isEmpty())
         <div class="card p-6 mb-6 bg-blue-50 border-blue-100">
-            <h3 class="font-semibold text-blue-800 mb-3">📞 Setup Call Tracking</h3>
+            <h3 class="font-semibold text-blue-800 mb-3"><x-icon name="phone" class="h-4 w-4 inline" /> Setup Call Tracking</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                 <div class="bg-white rounded-xl p-4">
                     <h4 class="font-semibold text-gray-800 mb-2">Manual Call Logging</h4>
@@ -65,7 +65,7 @@
     <!-- Agent Stats -->
     @if(!empty($stats['agent_stats']))
         <div class="card p-5 mb-6">
-            <h3 class="font-semibold text-gray-800 mb-3">👥 Agent Performance (This Month)</h3>
+            <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="users" class="h-4 w-4 inline" /> Agent Performance (This Month)</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
@@ -98,17 +98,17 @@
     <!-- Filters -->
     <div class="card p-4 mb-4">
         <form method="GET" action="{{ route('calls.index') }}" class="flex flex-wrap gap-2">
-            <input type="text" name="search" value="{{ request('search') }}" class="input-field flex-1 min-w-[200px] text-sm py-2" placeholder="🔍 Search by name or number...">
+            <input type="text" name="search" value="{{ request('search') }}" class="input-field flex-1 min-w-[200px] text-sm py-2" placeholder=" Search by name or number...">
             <select name="status" class="input-field text-sm py-2 w-36">
                 <option value="">All Status</option>
-                @foreach(['completed' => '✅ Connected', 'no_answer' => '📵 No Answer', 'busy' => '🔴 Busy', 'failed' => '❌ Failed', 'canceled' => '🚫 Canceled'] as $val => $label)
+                @foreach(['completed' => '<x-icon name="check-circle" class="h-4 w-4 inline" /> Connected', 'no_answer' => '<x-icon name="phone-off" class="h-4 w-4 inline" /> No Answer', 'busy' => '<x-icon name="circle" class="h-4 w-4 inline" /> Busy', 'failed' => '<x-icon name="x-circle" class="h-4 w-4 inline" /> Failed', 'canceled' => '<x-icon name="ban" class="h-4 w-4 inline" /> Canceled'] as $val => $label)
                     <option value="{{ $val }}" {{ request('status') === $val ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
             </select>
             <select name="direction" class="input-field text-sm py-2 w-32">
                 <option value="">All</option>
-                <option value="outbound" {{ request('direction') === 'outbound' ? 'selected' : '' }}>📤 Outbound</option>
-                <option value="inbound" {{ request('direction') === 'inbound' ? 'selected' : '' }}>📲 Inbound</option>
+                <option value="outbound" {{ request('direction') === 'outbound' ? 'selected' : '' }}> Outbound</option>
+                <option value="inbound" {{ request('direction') === 'inbound' ? 'selected' : '' }}> Inbound</option>
             </select>
             <select name="user_id" class="input-field text-sm py-2 w-36">
                 <option value="">All Agents</option>
@@ -156,7 +156,7 @@
                             <td class="py-3 px-4">
                                 @php $color = $log->status_color; @endphp
                                 <span class="badge badge-{{ $color }} text-xs">
-                                    {{ $log->status_icon }} {{ ucfirst(str_replace('_', ' ', $log->status)) }}
+                                    <x-icon :name="$log->status_icon" class="h-4 w-4 inline" /> {{ ucfirst(str_replace('_', ' ', $log->status)) }}
                                 </span>
                             </td>
                             <td class="py-3 px-4 text-gray-600 hidden lg:table-cell">
@@ -176,7 +176,7 @@
                                 <span class="badge badge-gray text-xs capitalize">{{ $log->provider }}</span>
                                 @if($log->recording_url)
                                     <a href="{{ $log->recording_url }}" target="_blank" class="ml-1 text-blue-500 hover:text-blue-700 text-xs">
-                                        🎙️
+                                        <x-icon name="mic" class="h-4 w-4 inline" />
                                     </a>
                                 @endif
                             </td>
@@ -194,7 +194,7 @@
                     @empty
                         <tr>
                             <td colspan="8" class="py-16 text-center">
-                                <div class="text-4xl mb-3">📞</div>
+                                <div class="text-4xl mb-3"><x-icon name="phone" class="h-10 w-10" /></div>
                                 <p class="text-gray-500 font-medium">No call logs yet</p>
                                 <p class="text-gray-400 text-sm mt-1">Log calls manually from lead detail pages or set up a call provider webhook</p>
                             </td>
@@ -213,7 +213,7 @@
 
     <!-- Webhook URLs Info -->
     <div class="card p-6 mt-6">
-        <h3 class="font-semibold text-gray-800 mb-4">🔗 Webhook Endpoints</h3>
+        <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="link" class="h-4 w-4 inline" /> Webhook Endpoints</h3>
         <div class="space-y-3">
             @foreach([
                 ['Exotel', route('calls.webhook.exotel'), 'Popular in India (₹1-3/min)'],
@@ -230,7 +230,7 @@
                     <button @click="navigator.clipboard.writeText('{{ $url }}'); copied = true; setTimeout(() => copied = false, 2000)"
                             class="btn-secondary btn-sm text-xs whitespace-nowrap">
                         <span x-show="!copied">Copy URL</span>
-                        <span x-show="copied">✅ Copied</span>
+                        <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied</span>
                     </button>
                 </div>
             @endforeach

@@ -94,8 +94,8 @@
                     <div class="flex gap-3">
                         <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm">𝕏</a>
                         <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm">in</a>
-                        <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm">📸</a>
-                        <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm">▶️</a>
+                        <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm"><x-icon name="instagram" class="h-4 w-4" /></a>
+                        <a href="#" class="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 text-sm"><x-icon name="youtube" class="h-4 w-4" /></a>
                     </div>
                 </div>
 
@@ -136,7 +136,7 @@
 
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-sm text-gray-500">&copy; {{ date('Y') }} Lead365 All rights reserved.</p>
-                <p class="text-sm text-gray-600">Made with ❤️ in India 🇮🇳</p>
+                <p class="text-sm text-gray-600">Made with <x-icon name="heart" class="h-4 w-4 inline" /> in India <x-icon name="flag" class="h-4 w-4 inline" /></p>
             </div>
         </div>
     </footer>

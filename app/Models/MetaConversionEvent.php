@@ -52,47 +52,47 @@ class MetaConversionEvent extends Model
             'Lead' => [
                 'description' => 'Lead captured (form/ad/popup)',
                 'crm_trigger' => 'lead_created',
-                'icon' => '📥',
+                'icon' => 'download',
             ],
             'Contact' => [
                 'description' => 'Lead contacted (call/WhatsApp)',
                 'crm_trigger' => 'lead_contacted',
-                'icon' => '📞',
+                'icon' => 'phone',
             ],
             'ViewContent' => [
                 'description' => 'Lead viewed a property/product',
                 'crm_trigger' => 'lead_interested',
-                'icon' => '👁️',
+                'icon' => '',
             ],
             'Schedule' => [
                 'description' => 'Meeting/demo scheduled',
                 'crm_trigger' => 'demo_scheduled',
-                'icon' => '📅',
+                'icon' => 'calendar',
             ],
             'SubmitApplication' => [
                 'description' => 'Proposal/quote submitted',
                 'crm_trigger' => 'proposal_sent',
-                'icon' => '📋',
+                'icon' => 'file-text',
             ],
             'Purchase' => [
                 'description' => 'Deal closed / Won',
                 'crm_trigger' => 'lead_won',
-                'icon' => '🎉',
+                'icon' => 'sparkles',
             ],
             'StartTrial' => [
                 'description' => 'Trial started',
                 'crm_trigger' => 'trial_started',
-                'icon' => '🚀',
+                'icon' => 'rocket',
             ],
             'CompleteRegistration' => [
                 'description' => 'Customer fully onboarded',
                 'crm_trigger' => 'registration_complete',
-                'icon' => '✅',
+                'icon' => 'check-circle',
             ],
             'InitiateCheckout' => [
                 'description' => 'Checkout started',
                 'crm_trigger' => 'checkout_initiated',
-                'icon' => '🛒',
+                'icon' => 'shopping-cart',
             ],
         ];
     }

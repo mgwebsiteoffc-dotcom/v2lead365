@@ -608,7 +608,7 @@ class AutomationService
             'organization_id' => $lead->organization_id,
             'user_id' => null,
             'type' => 'note',
-            'content' => "🤖 Auto: {$note}",
+            'content' => " Auto: {$note}",
             'meta' => ['automated' => true],
         ]);
 
@@ -640,7 +640,7 @@ class AutomationService
             'organization_id' => $lead->organization_id,
             'user_id' => null,
             'type' => 'status_change',
-            'content' => "🤖 Auto stage change: {$oldStage} → {$stage->name}",
+            'content' => " Auto stage change: {$oldStage} → {$stage->name}",
             'meta' => ['automated' => true],
         ]);
 
@@ -664,7 +664,7 @@ class AutomationService
             'organization_id' => $lead->organization_id,
             'user_id' => null,
             'type' => 'note',
-            'content' => "🤖 Auto priority change: {$old} → {$priority}",
+            'content' => " Auto priority change: {$old} → {$priority}",
             'meta' => ['automated' => true],
         ]);
 
@@ -712,7 +712,7 @@ class AutomationService
                 'organization_id' => $lead->organization_id,
                 'user_id' => null,
                 'type' => 'assignment',
-                'content' => "🤖 Auto-assigned to {$agent->name} (round-robin)",
+                'content' => " Auto-assigned to {$agent->name} (round-robin)",
                 'meta' => ['automated' => true],
             ]);
 
@@ -735,7 +735,7 @@ class AutomationService
                 'organization_id' => $lead->organization_id,
                 'user_id' => null,
                 'type' => 'assignment',
-                'content' => "🤖 Auto-assigned to {$user->name}",
+                'content' => " Auto-assigned to {$user->name}",
                 'meta' => ['automated' => true],
             ]);
 
@@ -795,7 +795,7 @@ class AutomationService
             'organization_id' => $lead->organization_id,
             'user_id' => null,
             'type' => 'follow_up_scheduled',
-            'content' => "🤖 Auto follow-up scheduled: {$type} in {$delayHours} hours",
+            'content' => " Auto follow-up scheduled: {$type} in {$delayHours} hours",
             'meta' => ['automated' => true],
         ]);
 
@@ -829,7 +829,7 @@ class AutomationService
                 'data' => json_encode([
                     'lead_id' => $lead->id,
                     'lead_name' => $lead->name,
-                    'source_icon' => '🤖',
+                    'source_icon' => 'workflow',
                     'message' => $message,
                 ]),
                 'created_at' => now(),
@@ -912,37 +912,37 @@ class AutomationService
             'lead_created' => [
                 'label' => 'New Lead Created',
                 'description' => 'Triggered when any new lead is added',
-                'icon' => '📥',
+                'icon' => 'download',
             ],
             'lead_stage_changed' => [
                 'label' => 'Lead Stage Changed',
                 'description' => 'Triggered when lead moves to a different stage',
-                'icon' => '🔄',
+                'icon' => 'sync',
             ],
             'lead_assigned' => [
                 'label' => 'Lead Assigned',
                 'description' => 'Triggered when a lead is assigned to a team member',
-                'icon' => '👤',
+                'icon' => 'user',
             ],
             'meta_lead_received' => [
                 'label' => 'Meta Lead Received',
                 'description' => 'Triggered when a lead comes from Facebook/Instagram',
-                'icon' => '📘',
+                'icon' => 'facebook',
             ],
             'form_submitted' => [
                 'label' => 'Form Submitted',
                 'description' => 'Triggered when a lead form is submitted',
-                'icon' => '📋',
+                'icon' => 'file-text',
             ],
             'no_contact_x_hours' => [
                 'label' => 'No Contact for X Hours',
                 'description' => 'Triggered when a lead has not been contacted',
-                'icon' => '⏰',
+                'icon' => 'clock',
             ],
             'meeting_reminder' => [
                 'label' => 'Meeting Reminder',
                 'description' => 'Fires once per meeting, before/on/after the day it is scheduled, at a time you choose — add a Send WhatsApp action and pick the client, the assigned staff, a specific person, or broadcast to a role',
-                'icon' => '📅',
+                'icon' => 'calendar',
             ],
         ];
     }
@@ -956,73 +956,73 @@ class AutomationService
             'send_whatsapp' => [
                 'label' => 'Send WhatsApp',
                 'description' => 'Send a billed WhatsApp template via the platform Whatify account, to the lead or a team member',
-                'icon' => '💬',
+                'icon' => 'message-circle',
                 'fields' => ['template_name', 'body_params', 'recipient_type', 'recipient_user_id'],
             ],
             'send_whatify_template' => [
                 'label' => 'Send Whatify Template',
                 'description' => 'Send an approved WhatsApp template via Whatify',
-                'icon' => '📲',
+                'icon' => 'phone',
                 'fields' => ['template_name', 'body_params'],
             ],
             'send_aisensy_campaign' => [
                 'label' => 'Send AiSensy Campaign',
                 'description' => 'Send an approved WhatsApp template via an AiSensy API Campaign',
-                'icon' => '🟢',
+                'icon' => 'circle',
                 'fields' => ['campaign_name', 'template_params', 'media_url', 'media_filename'],
             ],
             'send_email' => [
                 'label' => 'Send Email',
                 'description' => 'Send email to lead',
-                'icon' => '📧',
+                'icon' => 'mail',
                 'fields' => ['subject', 'body'],
             ],
             'add_note' => [
                 'label' => 'Add Note',
                 'description' => 'Add a note to the lead',
-                'icon' => '📝',
+                'icon' => 'edit',
                 'fields' => ['note'],
             ],
             'change_stage' => [
                 'label' => 'Change Stage',
                 'description' => 'Move lead to a different stage',
-                'icon' => '🔄',
+                'icon' => 'sync',
                 'fields' => ['stage_id'],
             ],
             'change_priority' => [
                 'label' => 'Change Priority',
                 'description' => 'Update lead priority',
-                'icon' => '🎯',
+                'icon' => 'target',
                 'fields' => ['priority'],
             ],
             'assign_lead' => [
                 'label' => 'Assign Lead',
                 'description' => 'Assign lead to a team member',
-                'icon' => '👤',
+                'icon' => 'user',
                 'fields' => ['assign_type', 'user_id'],
             ],
             'add_tag' => [
                 'label' => 'Add Tag',
                 'description' => 'Add a tag to the lead',
-                'icon' => '🏷️',
+                'icon' => '',
                 'fields' => ['tag'],
             ],
             'create_follow_up' => [
                 'label' => 'Create Follow-up',
                 'description' => 'Schedule a follow-up task',
-                'icon' => '📅',
+                'icon' => 'calendar',
                 'fields' => ['follow_up_type', 'delay_hours', 'notes'],
             ],
             'send_notification' => [
                 'label' => 'Notify Team',
                 'description' => 'Send notification to team members',
-                'icon' => '🔔',
+                'icon' => 'bell',
                 'fields' => ['message', 'notify_role'],
             ],
             'webhook' => [
                 'label' => 'Send Webhook',
                 'description' => 'POST lead data to an external URL',
-                'icon' => '🔌',
+                'icon' => 'plug',
                 'fields' => ['url'],
             ],
         ];

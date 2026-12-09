@@ -107,7 +107,7 @@
             @foreach($catalog as $key => $item)
                 <label class="flex items-start gap-3 p-3 bg-gray-700/40 border border-gray-700 rounded-xl cursor-pointer hover:bg-gray-700/70">
                     <input type="checkbox" name="integrations[]" value="{{ $key }}" class="mt-0.5 rounded" {{ in_array($key, $selected, true) ? 'checked' : '' }}>
-                    <span class="text-sm text-gray-200"><span class="mr-1">{{ $item['icon'] }}</span>{{ $item['label'] }}</span>
+                    <span class="text-sm text-gray-200"><span class="mr-1 inline-flex align-middle"><x-icon :name="$item['icon']" class="h-4 w-4" /></span>{{ $item['label'] }}</span>
                 </label>
             @endforeach
         </div>

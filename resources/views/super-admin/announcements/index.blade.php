@@ -3,7 +3,7 @@
 
     <!-- Create Announcement -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">
-        <h3 class="font-semibold text-white mb-4">📢 Create Announcement</h3>
+        <h3 class="font-semibold text-white mb-4"><x-icon name="megaphone" class="h-4 w-4 inline" /> Create Announcement</h3>
         <form method="POST" action="{{ route('super.announcements.store') }}">
             @csrf
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -15,10 +15,10 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-300 mb-1">Type</label>
                         <select name="type" class="w-full px-3 py-2.5 bg-gray-700 border border-gray-600 rounded-xl text-gray-300">
-                            <option value="info">ℹ️ Info</option>
-                            <option value="success">✅ Success</option>
-                            <option value="warning">⚠️ Warning</option>
-                            <option value="danger">🚨 Danger</option>
+                            <option value="info"> Info</option>
+                            <option value="success"> Success</option>
+                            <option value="warning"> Warning</option>
+                            <option value="danger"> Danger</option>
                         </select>
                     </div>
                     <div>
@@ -60,7 +60,7 @@
     <!-- Announcements List -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
         <div class="p-4 border-b border-gray-700">
-            <h3 class="font-semibold text-white">📋 All Announcements ({{ $announcements->total() }})</h3>
+            <h3 class="font-semibold text-white"><x-icon name="file-text" class="h-4 w-4 inline" /> All Announcements ({{ $announcements->total() }})</h3>
         </div>
 
         <div class="divide-y divide-gray-700/50">
@@ -68,7 +68,7 @@
                 <div class="p-4 flex items-start justify-between hover:bg-gray-700/30">
                     <div class="flex-1">
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="text-sm">{{ match($ann->type) { 'info' => 'ℹ️', 'success' => '✅', 'warning' => '⚠️', 'danger' => '🚨', default => '📢' } }}</span>
+                            <span class="text-sm"><x-icon :name="match($ann->type) { 'info' => 'info', 'success' => 'check-circle', 'warning' => 'alert-triangle', 'danger' => 'bell', default => 'megaphone' }" class="h-4 w-4 inline" /></span>
                             <h4 class="font-medium text-gray-200">{{ $ann->title }}</h4>
                             <span class="px-2 py-0.5 text-xs rounded-full {{ $ann->is_active ? 'bg-green-900/50 text-green-400' : 'bg-gray-700 text-gray-400' }}">
                                 {{ $ann->is_active ? 'Active' : 'Inactive' }}
@@ -88,12 +88,12 @@
                         <form method="POST" action="{{ route('super.announcements.toggle', $ann) }}">
                             @csrf @method('PATCH')
                             <button class="text-xs {{ $ann->is_active ? 'text-orange-400' : 'text-green-400' }} hover:opacity-80 px-2">
-                                {{ $ann->is_active ? '⏸️ Pause' : '▶️ Activate' }}
+                                {{ $ann->is_active ? 'Pause': 'Activate' }}
                             </button>
                         </form>
                         <form method="POST" action="{{ route('super.announcements.destroy', $ann) }}" onsubmit="return confirm('Delete?')">
                             @csrf @method('DELETE')
-                            <button class="text-xs text-red-400 hover:text-red-300 px-2">🗑️</button>
+                            <button class="text-xs text-red-400 hover:text-red-300 px-2"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                         </form>
                     </div>
                 </div>

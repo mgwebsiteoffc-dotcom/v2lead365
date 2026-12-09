@@ -632,7 +632,7 @@ html.ld-js .ld-site .reveal:not(.in){opacity:0;transform:translateY(34px);}
 .ld-prose p{margin-bottom:14px;}
 .ld-prose ul{list-style:none;display:grid;gap:10px;margin:14px 0;}
 .ld-prose ul li{display:flex;gap:10px;align-items:flex-start;}
-.ld-prose ul li::before{content:'✓';color:var(--green-700);font-weight:800;flex:none;}
+.ld-prose ul li::before{color:var(--green-700);margin-top:.35em;width:14px;height:14px;flex:none;content:'';background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;}
 .ld-prose ol{list-style:none;counter-reset:ld-ol;display:grid;gap:10px;margin:14px 0;}
 .ld-prose ol li{display:flex;gap:12px;align-items:flex-start;counter-increment:ld-ol;}
 .ld-prose ol li::before{content:counter(ld-ol);flex:none;width:22px;height:22px;border-radius:999px;background:var(--green-950);color:var(--lime);font-size:11.5px;font-weight:800;display:grid;place-items:center;}
@@ -1112,7 +1112,7 @@ html.ld-js .ld-site .reveal:not(.in){opacity:0;transform:translateY(34px);}
 .ld-site .ft-usecase-details{margin-top:12px;padding-top:12px;border-top:1px solid #edf0ea;}
 .ld-site .ft-usecase-details ul{display:grid;gap:5px;margin-top:9px;list-style:none;}
 .ld-site .ft-usecase-details li{position:relative;padding-left:16px;color:#56695e;font-size:11px;line-height:1.45;}
-.ld-site .ft-usecase-details li::before{position:absolute;left:0;content:'✓';color:var(--green-700);font-weight:800;}
+.ld-site .ft-usecase-details li::before{position:absolute;left:0;top:.3em;color:var(--green-700);width:14px;height:14px;flex:none;content:'';background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat;}
 .ld-site .ft-usecase-card .ft-card-link{padding-top:14px;}
 .ld-site .ft-automation-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
 .ld-site .ft-feature-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;border:1px solid rgba(4,35,28,.08);border-radius:20px;background:#fff;padding:34px;box-shadow:0 20px 55px -45px rgba(4,35,28,.32);}
@@ -1772,7 +1772,7 @@ body.ld-home-body .ld-site.ld-nav-shell .ld-nav-link::after{background:#b69cff;}
 .l365-home .l365-feature-copy>p{margin-top:14px;color:#706a78;font-size:13px;line-height:1.8;}
 .l365-home .l365-feature-copy ul{display:grid;gap:9px;margin-top:20px;padding:0;list-style:none;}
 .l365-home .l365-feature-copy li{position:relative;padding-left:21px;color:#514a5c;font-size:11.5px;line-height:1.5;}
-.l365-home .l365-feature-copy li::before{position:absolute;top:1px;left:0;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#eee9fa;color:#7558c7;content:"✓";font-size:8px;font-weight:850;}
+.l365-home .l365-feature-copy li::before{position:absolute;top:1px;left:0;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#eee9fa;color:#7558c7;content:"check";font-size:8px;font-weight:850;}
 .l365-home .l365-text-link,.l365-home .l365-inline-cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#7254c4;font-size:11.5px;font-weight:800;}
 .l365-home .l365-text-link span,.l365-home .l365-inline-cta span{font-size:16px;transition:transform .2s ease;}
 .l365-home .l365-text-link:hover span,.l365-home .l365-inline-cta:hover span{transform:translateX(4px);}

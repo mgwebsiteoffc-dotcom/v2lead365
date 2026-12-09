@@ -397,7 +397,7 @@ function initWhatsAppBulk(root) {
             info.append(name, phone);
             const open = document.createElement('a');
             open.className = 'ft-btn ft-btn-primary';
-            open.textContent = 'Open WhatsApp ↗';
+            open.textContent = 'Open WhatsApp';
             open.href = `https://wa.me/${contact.digits}?text=${encodeURIComponent(message)}`;
             open.target = '_blank';
             open.rel = 'noopener noreferrer';

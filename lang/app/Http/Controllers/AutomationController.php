@@ -301,11 +301,11 @@ class AutomationController extends Controller
                 'actions' => [
                     [
                         'type' => 'send_whatsapp',
-                        'message' => "Hi {{name}}! 👋\n\nThank you for your interest. Our team will contact you shortly.\n\nMeanwhile, feel free to reply to this message with your query.",
+                        'message' => "Hi {{name}}! \n\nThank you for your interest. Our team will contact you shortly.\n\nMeanwhile, feel free to reply to this message with your query.",
                     ],
                     [
                         'type' => 'send_notification',
-                        'message' => '🔔 New lead: {{name}} from {{source}}',
+                        'message' => ' New lead: {{name}} from {{source}}',
                         'notify_role' => 'admin',
                     ],
                 ],
@@ -328,7 +328,7 @@ class AutomationController extends Controller
                 'actions' => [
                     [
                         'type' => 'send_whatsapp',
-                        'message' => "Hi {{name}}! 🙏\n\nWe received your enquiry from our ad. Our team will call you within 30 minutes.\n\n- Team {{organization}}",
+                        'message' => "Hi {{name}}! \n\nWe received your enquiry from our ad. Our team will call you within 30 minutes.\n\n- Team {{organization}}",
                     ],
                     [
                         'type' => 'create_follow_up',
@@ -346,7 +346,7 @@ class AutomationController extends Controller
                 'actions' => [
                     [
                         'type' => 'send_notification',
-                        'message' => '⚠️ Lead {{name}} has not been contacted for 2+ hours!',
+                        'message' => ' Lead {{name}} has not been contacted for 2+ hours!',
                         'notify_role' => 'admin',
                     ],
                     [
@@ -365,7 +365,7 @@ class AutomationController extends Controller
                 'actions' => [
                     [
                         'type' => 'send_notification',
-                        'message' => '🎉 Deal Won! {{name}} - {{deal_value}}',
+                        'message' => ' Deal Won! {{name}} - {{deal_value}}',
                         'notify_role' => 'all',
                     ],
                     [

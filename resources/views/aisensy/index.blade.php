@@ -5,7 +5,7 @@
 
     <div class="mb-6">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl">🟢</div>
+            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-xl"><x-icon name="circle" class="h-7 w-7" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">AiSensy Integration</h2>
                 <p class="text-sm text-gray-500">Send approved WhatsApp templates through AiSensy API Campaigns</p>
@@ -22,7 +22,7 @@
             <!-- Settings -->
             <div class="lg:col-span-2 space-y-6">
                 <div class="card p-6">
-                    <h3 class="font-semibold text-gray-800 mb-4">⚙️ API Connection</h3>
+                    <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="settings" class="h-4 w-4 inline" /> API Connection</h3>
 
                     <form method="POST" action="{{ route('aisensy.save-settings') }}">
                         @csrf
@@ -48,7 +48,7 @@
                                 <input type="password" name="api_key" class="input-field"
                                        placeholder="{{ $setting?->api_key ? '••••••••••••••••' : 'Paste your AiSensy API key' }}">
                                 @if($setting?->api_key)
-                                    <p class="text-xs text-green-600 mt-0.5">✓ Key saved (leave blank to keep existing)</p>
+                                    <p class="text-xs text-green-600 mt-0.5"><x-icon name="check" class="h-4 w-4 inline" /> Key saved (leave blank to keep existing)</p>
                                 @else
                                     <p class="text-xs text-gray-400 mt-0.5">Open your project on AiSensy → Manage → API Key</p>
                                 @endif
@@ -74,7 +74,7 @@
                                     </label>
                                     <button type="button" @click="refreshCampaigns()" :disabled="loadingCampaigns || !hasCredentials"
                                             class="text-xs text-blue-600 hover:underline disabled:text-gray-300 disabled:no-underline flex items-center gap-1">
-                                        <span x-show="!loadingCampaigns">🔄 Refresh campaigns</span>
+                                        <span x-show="!loadingCampaigns"><x-icon name="sync" class="h-4 w-4 inline" /> Refresh campaigns</span>
                                         <span x-show="loadingCampaigns">Loading…</span>
                                     </button>
                                 </div>
@@ -103,8 +103,8 @@
                             @if($setting?->api_key)
                                 <button type="button" @click="testConnection()" :disabled="testing"
                                         class="btn-secondary btn-sm flex items-center gap-1">
-                                    <span x-show="!testing">🧪 Test Connection</span>
-                                    <span x-show="testing">🔄 Testing...</span>
+                                    <span x-show="!testing"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Connection</span>
+                                    <span x-show="testing"><x-icon name="sync" class="h-4 w-4 inline" /> Testing...</span>
                                 </button>
                             @endif
                         </div>
@@ -118,7 +118,7 @@
 
                 <!-- Test Send -->
                 <div class="card p-6" id="test-send">
-                    <h3 class="font-semibold text-gray-800 mb-1">🧪 Test Send</h3>
+                    <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Send</h3>
                     <p class="text-sm text-gray-500 mb-4">Send a campaign template to any phone number to verify everything works</p>
 
                     <div class="space-y-3">
@@ -153,8 +153,8 @@
                         </div>
                         <button type="button" @click="sendTest()" :disabled="sending || !sendForm.campaign_name || !sendForm.phone_number"
                                 class="btn-primary btn-sm text-xs" :class="{ 'opacity-50 cursor-not-allowed': sending || !sendForm.campaign_name || !sendForm.phone_number }">
-                            <span x-show="!sending">📤 Send Test Message</span>
-                            <span x-show="sending">🔄 Sending...</span>
+                            <span x-show="!sending"><x-icon name="upload" class="h-4 w-4 inline" /> Send Test Message</span>
+                            <span x-show="sending"><x-icon name="sync" class="h-4 w-4 inline" /> Sending...</span>
                         </button>
 
                         <div x-show="sendResult" x-cloak
@@ -168,7 +168,7 @@
             <!-- Sidebar -->
             <div class="space-y-6">
                 <div class="card p-5">
-                    <h3 class="font-semibold text-gray-800 mb-3">🤖 Use in Automations</h3>
+                    <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="workflow" class="h-4 w-4 inline" /> Use in Automations</h3>
                     <p class="text-xs text-gray-500 mb-3">
                         Once connected, add a "Send AiSensy Campaign" action to any automation to message leads automatically as they move through your pipeline.
                     </p>
@@ -178,7 +178,7 @@
                 </div>
 
                 <div class="card p-5">
-                    <h3 class="font-semibold text-gray-800 mb-3">📖 Setup Guide</h3>
+                    <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="book-open" class="h-4 w-4 inline" /> Setup Guide</h3>
                     <ol class="space-y-3 text-xs text-gray-600">
                         <li class="flex gap-2">
                             <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">1</span>
@@ -197,7 +197,7 @@
                             <span>Paste both above and Save — campaigns load automatically</span>
                         </li>
                         <li class="flex gap-2">
-                            <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">✓</span>
+                            <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs"><x-icon name="check" class="h-4 w-4" /></span>
                             <span>Run a Test Send, then use the campaign in an Automation action</span>
                         </li>
                     </ol>

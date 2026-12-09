@@ -7,7 +7,7 @@
         </a>
 
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-6">✏️ Edit Lead — {{ $lead->name }}</h2>
+            <h2 class="text-lg font-bold text-gray-800 mb-6"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Lead — {{ $lead->name }}</h2>
 
             <form method="POST" action="{{ route('leads.update', $lead) }}">
                 @csrf
@@ -61,7 +61,7 @@
                         <div>
                             <label for="priority" class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
                             <select name="priority" id="priority" class="input-field">
-                                @foreach(['normal' => '⚪ Normal', 'hot' => '🔴 Hot', 'warm' => '🟠 Warm', 'cold' => '🔵 Cold'] as $val => $label)
+                                @foreach(['normal' => '<x-icon name="circle" class="h-4 w-4 inline" /> Normal', 'hot' => '<x-icon name="circle" class="h-4 w-4 inline" /> Hot', 'warm' => '<x-icon name="circle" class="h-4 w-4 inline" /> Warm', 'cold' => '<x-icon name="circle" class="h-4 w-4 inline" /> Cold'] as $val => $label)
                                     <option value="{{ $val }}" {{ $lead->priority === $val ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
@@ -130,7 +130,7 @@
                         <a href="{{ route('leads.show', $lead) }}" class="btn-secondary">Cancel</a>
                     </div>
                     @if(auth()->user()->role !== 'agent')
-                    <button type="submit" form="delete-lead-form" class="text-sm text-red-500 hover:text-red-700">🗑️ Delete</button>
+                    <button type="submit" form="delete-lead-form" class="text-sm text-red-500 hover:text-red-700"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
                     @endif
                 </div>
             </form>

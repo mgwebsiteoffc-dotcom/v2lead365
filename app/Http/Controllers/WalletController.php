@@ -79,7 +79,7 @@ class WalletController extends Controller
             return redirect()->route('wallet.index')->withErrors(['error' => 'Payment verification failed. If money was deducted, it will be reconciled automatically — contact support if your balance is not updated shortly.']);
         }
 
-        return redirect()->route('wallet.index')->with('success', '🎉 Wallet recharged with ₹' . number_format($payment->amount, 2) . '.');
+        return redirect()->route('wallet.index')->with('success', ' Wallet recharged with ₹' . number_format($payment->amount, 2) . '.');
     }
 
     /**

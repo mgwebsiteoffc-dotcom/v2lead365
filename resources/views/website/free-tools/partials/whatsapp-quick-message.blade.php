@@ -14,6 +14,6 @@
 </div>
 <div class="ft-tool-actions">
     <span class="ft-status" data-quick-wa-status aria-live="polite">WhatsApp will open for you to review and send.</span>
-    <a class="ft-btn ft-btn-primary ft-disabled-link" href="#" target="_blank" rel="noopener noreferrer" data-quick-wa-open aria-disabled="true">Open WhatsApp <span aria-hidden="true">↗</span></a>
+    <a class="ft-btn ft-btn-primary ft-disabled-link" href="#" target="_blank" rel="noopener noreferrer" data-quick-wa-open aria-disabled="true">Open WhatsApp <span aria-hidden="true"></span></a>
 </div>
 <p class="ft-inline-note">This tool does not send the message or save the number. Only contact people who have agreed to hear from you.</p>

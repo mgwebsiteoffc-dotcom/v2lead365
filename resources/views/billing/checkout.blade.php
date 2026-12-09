@@ -9,7 +9,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Order Summary -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4">📋 Order Summary</h3>
+                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="file-text" class="h-4 w-4 inline" /> Order Summary</h3>
 
                 <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-4">
                     <h4 class="font-bold text-blue-800">{{ $plan->name }} Plan</h4>
@@ -40,7 +40,7 @@
                         '14-day money-back guarantee',
                     ] as $feature)
                         <div class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             <span>{{ $feature }}</span>
                         </div>
                     @endforeach
@@ -49,7 +49,7 @@
 
             <!-- Payment Form -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4">💳 Payment</h3>
+                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="credit-card" class="h-4 w-4 inline" /> Payment</h3>
 
                 @if($price == 0)
                     <!-- Free plan -->
@@ -68,7 +68,7 @@
                     <!-- Payment Options -->
                     <div class="space-y-3 mb-4">
                         <div class="bg-gray-50 rounded-xl p-3 text-xs text-gray-500">
-                            <p class="font-medium text-gray-700 mb-1">💡 Accepted Payment Methods</p>
+                            <p class="font-medium text-gray-700 mb-1"><x-icon name="lightbulb" class="h-4 w-4 inline" /> Accepted Payment Methods</p>
                             <div class="flex flex-wrap gap-2">
                                 @foreach(['UPI', 'Net Banking', 'Credit Card', 'Debit Card', 'Wallets', 'EMI'] as $method)
                                     <span class="bg-white border border-gray-200 px-2 py-0.5 rounded font-medium">{{ $method }}</span>
@@ -106,7 +106,7 @@
                     @endif
 
                     <p class="text-center text-xs text-gray-400 mt-3">
-                        🔒 Secured by Razorpay. Your payment info is never stored on our servers.
+                        <x-icon name="lock" class="h-4 w-4 inline" /> Secured by Razorpay. Your payment info is never stored on our servers.
                     </p>
                 @endif
             </div>

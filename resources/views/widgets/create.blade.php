@@ -8,14 +8,14 @@
     <div class="max-w-2xl mx-auto" x-data="widgetBuilder('{{ $type }}')">
         <div class="card p-6">
             <h2 class="text-lg font-bold text-gray-800 mb-4">
-                🖼️ Create {{ str_replace('_', ' ', ucfirst($type)) }}
+                <x-icon name="image" class="h-4 w-4 inline" /> Create {{ str_replace('_', ' ', ucfirst($type)) }}
             </h2>
 
             <!-- Type Selection -->
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Widget Type</label>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    @foreach(['entry_popup' => '🎉 Entry Popup', 'exit_popup' => '🚪 Exit Popup', 'floating_button' => '💬 Floating', 'slide_in_bar' => '📢 Slide Bar'] as $t => $label)
+                    @foreach(['entry_popup' => '<x-icon name="sparkles" class="h-4 w-4 inline" /> Entry Popup', 'exit_popup' => '<x-icon name="arrow-right" class="h-4 w-4 inline" /> Exit Popup', 'floating_button' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> Floating', 'slide_in_bar' => '<x-icon name="megaphone" class="h-4 w-4 inline" /> Slide Bar'] as $t => $label)
                         <a href="{{ route('widgets.create', ['type' => $t]) }}"
                            class="p-3 border-2 rounded-xl text-center text-sm transition-colors
                                   {{ $type === $t ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 hover:border-gray-300' }}">
@@ -39,7 +39,7 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Headline</label>
                         <input type="text" x-model="config.headline" class="input-field"
-                               placeholder="🎉 Welcome!">
+                               placeholder="<x-icon name="sparkles" class="h-4 w-4 inline" /> Welcome!">
                     </div>
 
                     <div>
@@ -74,7 +74,7 @@
                                         <input type="checkbox" x-model="field.required" class="rounded text-blue-600">
                                         Req
                                     </label>
-                                    <button type="button" @click="config.fields.splice(index, 1)" class="text-red-400 hover:text-red-600">✕</button>
+                                    <button type="button" @click="config.fields.splice(index, 1)" class="text-red-400 hover:text-red-600"><x-icon name="x" class="h-4 w-4" /></button>
                                 </div>
                             </template>
                         </div>
@@ -104,7 +104,7 @@
 
                     <!-- Trigger Settings -->
                     <div class="bg-gray-50 rounded-xl p-4">
-                        <h4 class="text-sm font-semibold text-gray-700 mb-3">⚡ Trigger Settings</h4>
+                        <h4 class="text-sm font-semibold text-gray-700 mb-3"><x-icon name="bolt" class="h-4 w-4 inline" /> Trigger Settings</h4>
 
                         @if($type === 'entry_popup')
                             <div class="mb-3">
@@ -147,8 +147,8 @@
         function widgetBuilder(type) {
             const defaultConfigs = {
                 entry_popup: {
-                    headline: '🎉 Welcome!', description: 'Get 20% OFF on your first order!',
-                    submit_text: 'Claim Offer ✨', thank_you_message: 'Thank you! We\'ll contact you soon.',
+                    headline: 'Welcome!', description: 'Get 20% OFF on your first order!',
+                    submit_text: 'Claim Offer ', thank_you_message: 'Thank you! We\'ll contact you soon.',
                     background_color: '#FFFFFF', text_color: '#1F2937',
                     button_color: '#3B82F6', button_text_color: '#FFFFFF',
                     fields: [
@@ -157,7 +157,7 @@
                     ]
                 },
                 exit_popup: {
-                    headline: '⏳ Wait!', description: 'Before you go... Get a FREE consultation worth ₹2,999!',
+                    headline: 'Wait!', description: 'Before you go... Get a FREE consultation worth ₹2,999!',
                     submit_text: 'Yes, I Want It!', thank_you_message: 'Great! We\'ll call you soon.',
                     background_color: '#FFFFFF', text_color: '#1F2937',
                     button_color: '#EF4444', button_text_color: '#FFFFFF',
@@ -167,7 +167,7 @@
                     ]
                 },
                 floating_button: {
-                    headline: '💬 Need Help?', description: 'Chat with our team',
+                    headline: 'Need Help?', description: 'Chat with our team',
                     submit_text: 'Send', thank_you_message: 'We\'ll get back to you!',
                     background_color: '#FFFFFF', text_color: '#1F2937',
                     button_color: '#10B981', button_text_color: '#FFFFFF',
@@ -178,7 +178,7 @@
                     ]
                 },
                 slide_in_bar: {
-                    headline: '📞 Book a Free Call', description: '',
+                    headline: 'Book a Free Call', description: '',
                     submit_text: 'Book Now', thank_you_message: 'We\'ll call you!',
                     background_color: '#1F2937', text_color: '#FFFFFF',
                     button_color: '#3B82F6', button_text_color: '#FFFFFF',

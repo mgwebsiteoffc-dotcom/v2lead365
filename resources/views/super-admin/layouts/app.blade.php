@@ -58,7 +58,7 @@
                 </div>
                 <form method="POST" action="{{ route('super.logout') }}">
                     @csrf
-                    <button class="text-gray-500 hover:text-red-400" title="Logout">🚪</button>
+                    <button class="text-gray-500 hover:text-red-400" title="Logout"><x-icon name="arrow-right" class="h-4 w-4" /></button>
                 </form>
             </div>
         </div>

@@ -18,19 +18,19 @@
                         <span class="badge {{ $widget->is_active ? 'badge-green' : 'badge-red' }}">
                             {{ $widget->is_active ? 'Active' : 'Inactive' }}
                         </span>
-                        <a href="{{ route('widgets.edit', $widget) }}" class="btn-secondary btn-sm">✏️ Edit</a>
+                        <a href="{{ route('widgets.edit', $widget) }}" class="btn-secondary btn-sm"><x-icon name="edit" class="h-4 w-4 inline" /> Edit</a>
                     </div>
                 </div>
                 <div class="flex items-center gap-4 mt-4 text-sm text-gray-500">
-                    <span>👁️ {{ number_format($widget->impressions) }} impressions</span>
-                    <span>📥 {{ number_format($widget->conversions) }} conversions</span>
-                    <span>📊 {{ $widget->conversion_rate }}% rate</span>
+                    <span><x-icon name="eye" class="h-4 w-4 inline" /> {{ number_format($widget->impressions) }} impressions</span>
+                    <span><x-icon name="download" class="h-4 w-4 inline" /> {{ number_format($widget->conversions) }} conversions</span>
+                    <span><x-icon name="chart" class="h-4 w-4 inline" /> {{ $widget->conversion_rate }}% rate</span>
                 </div>
             </div>
 
             <!-- Embed Code -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4">📦 Embed Code</h3>
+                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="package" class="h-4 w-4 inline" /> Embed Code</h3>
                 <p class="text-sm text-gray-500 mb-3">Copy this code and paste it before <code class="bg-gray-100 px-1 rounded">&lt;/body&gt;</code> in your website's HTML.</p>
 
                 <div class="relative" x-data="{ copied: false }">
@@ -38,23 +38,23 @@
 &lt;script src="{{ route('public.widget.script', $widget->embed_key) }}"&gt;&lt;/script&gt;</pre>
                     <button @click="navigator.clipboard.writeText(document.getElementById('embed-code').textContent); copied = true; setTimeout(() => copied = false, 2000)"
                             class="absolute top-3 right-3 px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded-lg">
-                        <span x-show="!copied">📋 Copy</span>
-                        <span x-show="copied">✅ Copied!</span>
+                        <span x-show="!copied"><x-icon name="file-text" class="h-4 w-4 inline" /> Copy</span>
+                        <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
                     </button>
                 </div>
 
                 <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-xl p-3">
                     <p class="text-sm text-yellow-700">
-                        💡 <strong>Tip:</strong> Add this to your website builder (WordPress, Shopify, Wix) in the custom HTML/scripts section.
+                        <x-icon name="lightbulb" class="h-4 w-4 inline" /> <strong>Tip:</strong> Add this to your website builder (WordPress, Shopify, Wix) in the custom HTML/scripts section.
                     </p>
                 </div>
             </div>
 
             <!-- Testing -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-3">🧪 Test Your Widget</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Your Widget</h3>
                 <p class="text-sm text-gray-500 mb-3">Click below to preview how your widget looks:</p>
-                <button onclick="testWidget()" class="btn-primary btn-sm">▶️ Preview Widget</button>
+                <button onclick="testWidget()" class="btn-primary btn-sm">Preview Widget</button>
             </div>
         </div>
 
@@ -84,12 +84,12 @@
                     <form method="POST" action="{{ route('widgets.toggle', $widget) }}" class="flex-1">
                         @csrf @method('PATCH')
                         <button class="w-full btn-sm {{ $widget->is_active ? 'btn-danger' : 'bg-green-500 text-white rounded-xl px-3 py-1.5 font-medium' }} text-xs">
-                            {{ $widget->is_active ? '⏸️ Deactivate' : '▶️ Activate' }}
+                            {{ $widget->is_active ? 'Deactivate': 'Activate' }}
                         </button>
                     </form>
                     <form method="POST" action="{{ route('widgets.destroy', $widget) }}" onsubmit="return confirm('Delete widget?')">
                         @csrf @method('DELETE')
-                        <button class="btn-sm text-red-500 border border-red-200 rounded-xl px-3 py-1.5 text-xs hover:bg-red-50">🗑️</button>
+                        <button class="btn-sm text-red-500 border border-red-200 rounded-xl px-3 py-1.5 text-xs hover:bg-red-50"><x-icon name="trash" class="h-4 w-4 inline" /></button>
                     </form>
                 </div>
             </div>
@@ -116,7 +116,7 @@
             });
 
             popup.innerHTML = `
-                <button onclick="this.closest('[style]').parentElement.remove()" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;color:#999;">✕</button>
+                <button onclick="this.closest('[style]').parentElement.remove()" style="position:absolute;top:12px;right:12px;background:none;border:none;font-size:20px;cursor:pointer;color:#999;"></button>
                 <h3 style="font-size:20px;font-weight:700;margin-bottom:4px;color:${config.text_color || '#1F2937'}">${config.headline || ''}</h3>
                 <p style="font-size:14px;color:${config.text_color || '#1F2937'}80;margin-bottom:16px;">${config.description || ''}</p>
                 ${fieldsHtml}

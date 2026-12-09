@@ -368,7 +368,7 @@ class MetaController extends Controller
                 ->withErrors(['error' => 'Could not connect the selected Pages. ' . implode(' | ', $failures)]);
         }
 
-        $success = '✅ Connected ' . count($connectedNames) . ' Facebook Page(s): ' . implode(', ', $connectedNames) . '.';
+        $success = ' Connected ' . count($connectedNames) . ' Facebook Page(s): ' . implode(', ', $connectedNames) . '.';
         if (($whatsappNote['type'] ?? null) === 'success') {
             $success .= ' ' . $whatsappNote['text'];
         }
@@ -380,13 +380,13 @@ class MetaController extends Controller
             $warnings[] = $whatsappNote['text'];
         }
         if (!empty($webhookWarnings)) {
-            $warnings[] = '⚠️ Real-time lead sync could not be enabled for: ' . implode('; ', $webhookWarnings)
+            $warnings[] = ' Real-time lead sync could not be enabled for: ' . implode('; ', $webhookWarnings)
                 . ' — Manual and scheduled sync still work. Fix the Page permission (enable Two-Factor '
                 . 'Auth on your Facebook account and get "Full control" of the Page), then click '
                 . '"Enable real-time sync" on that Page.';
         }
         if (!empty($failures)) {
-            $warnings[] = '⚠️ Not connected: ' . implode(' | ', $failures);
+            $warnings[] = ' Not connected: ' . implode(' | ', $failures);
         }
         if ($warnings) {
             $redirect->with('warning', implode("\n", $warnings));
@@ -404,21 +404,21 @@ class MetaController extends Controller
     protected function describeWhatsappSync(array $summary): array
     {
         if (!empty($summary['error'])) {
-            return ['type' => 'warning', 'text' => '⚠️ WhatsApp number: could not be read from Meta (' . $summary['error'] . '). Open Integrations → WhatsApp → Your number (WABA) to connect it.'];
+            return ['type' => 'warning', 'text' => ' WhatsApp number: could not be read from Meta (' . $summary['error'] . '). Open Integrations → WhatsApp → Your number (WABA) to connect it.'];
         }
 
         if ($summary['found'] === 0) {
             if (!empty($summary['missing_scopes'])) {
-                return ['type' => 'warning', 'text' => '⚠️ WhatsApp number: your Facebook login did not include the WhatsApp permissions (' . implode(', ', $summary['missing_scopes']) . '). Open Integrations → WhatsApp → Your number (WABA) to connect it for click-to-WhatsApp ads and inbound chats.'];
+                return ['type' => 'warning', 'text' => ' WhatsApp number: your Facebook login did not include the WhatsApp permissions (' . implode(', ', $summary['missing_scopes']) . '). Open Integrations → WhatsApp → Your number (WABA) to connect it for click-to-WhatsApp ads and inbound chats.'];
             }
 
-            return ['type' => 'warning', 'text' => '⚠️ No WhatsApp Business number is linked to this Facebook account yet. Open Integrations → WhatsApp → Your number (WABA) to connect one — it is required for click-to-WhatsApp ads.'];
+            return ['type' => 'warning', 'text' => ' No WhatsApp Business number is linked to this Facebook account yet. Open Integrations → WhatsApp → Your number (WABA) to connect one — it is required for click-to-WhatsApp ads.'];
         }
 
         $text = 'WhatsApp number ' . implode(', ', $summary['connected']) . ' linked for click-to-WhatsApp ads and chats.';
 
         if (!empty($summary['pending'])) {
-            return ['type' => 'warning', 'text' => '⚠️ WhatsApp number ' . implode(', ', $summary['pending']) . ' added, but Meta has not confirmed registration/webhook yet — open Integrations → WhatsApp → Your number (WABA) and press "Retry setup" in a minute.'];
+            return ['type' => 'warning', 'text' => ' WhatsApp number ' . implode(', ', $summary['pending']) . ' added, but Meta has not confirmed registration/webhook yet — open Integrations → WhatsApp → Your number (WABA) and press "Retry setup" in a minute.'];
         }
 
         return ['type' => 'success', 'text' => $text];
@@ -481,10 +481,10 @@ class MetaController extends Controller
 
         $redirect = back();
         if ($ok) {
-            $redirect->with('success', '✅ Real-time lead sync is active for: ' . implode(', ', $ok) . '.');
+            $redirect->with('success', ' Real-time lead sync is active for: ' . implode(', ', $ok) . '.');
         }
         if ($bad) {
-            $redirect->with('warning', '⚠️ Could not enable real-time sync for: ' . implode('; ', $bad));
+            $redirect->with('warning', ' Could not enable real-time sync for: ' . implode('; ', $bad));
         }
 
         return $redirect;
@@ -513,8 +513,8 @@ class MetaController extends Controller
 
         $formCount = count($request->selected_forms ?? []);
         return back()->with('success', $formCount > 0
-            ? "✅ {$integration->page_name}: {$formCount} forms selected for sync."
-            : "✅ {$integration->page_name}: all forms will be synced.");
+            ? " {$integration->page_name}: {$formCount} forms selected for sync."
+            : " {$integration->page_name}: all forms will be synced.");
     }
 
     /**
@@ -591,7 +591,7 @@ class MetaController extends Controller
 
         $redirect = back();
         if ($lines) {
-            $redirect->with('success', '✅ ' . implode(' · ', $lines));
+            $redirect->with('success', ' ' . implode(' · ', $lines));
         }
         if ($errors) {
             $redirect->withErrors(['error' => implode(' | ', $errors)]);
@@ -710,10 +710,10 @@ class MetaController extends Controller
 
         $redirect = back();
         if ($messages) {
-            $redirect->with('success', '✅ Forms refreshed — ' . implode(' · ', $messages));
+            $redirect->with('success', ' Forms refreshed — ' . implode(' · ', $messages));
         }
         if ($warnings) {
-            $redirect->with('warning', '⚠️ ' . implode(' | ', $warnings));
+            $redirect->with('warning', ' ' . implode(' | ', $warnings));
         }
 
         return $redirect;

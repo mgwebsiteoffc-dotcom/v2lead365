@@ -12,7 +12,7 @@
                 <p class="text-{{ $announcement->type_color }}-600 text-sm mt-0.5">{{ $announcement->content }}</p>
             </div>
             @if($announcement->is_dismissible)
-                <button @click="show = false" class="text-{{ $announcement->type_color }}-400 hover:text-{{ $announcement->type_color }}-600 text-lg">✕</button>
+                <button @click="show = false" class="text-{{ $announcement->type_color }}-400 hover:text-{{ $announcement->type_color }}-600 text-lg"><x-icon name="x" class="h-5 w-5" /></button>
             @endif
         </div>
     @endforeach
@@ -38,7 +38,7 @@
         @endphp
         <div class="mb-4 p-4 {{ $boxCls }} border rounded-lg flex flex-row items-center justify-between gap-3">
             <p class="flex items-center gap-2 min-w-0 text-sm {{ $titleCls }}">
-                <span class="text-lg">{{ $expired ? '⛔' : '⏳' }}</span>
+                <span class="text-lg"><x-icon :name="$expired ? 'ban' : 'clock'" class="h-5 w-5" /></span>
                 <span>
                     <span class="font-semibold">{{ $planName }} plan {{ $expired ? 'expired on ' . $planExpiry->format('d M Y') : ($daysLeft <= 0 ? 'expires today' : 'expires on ' . $planExpiry->format('d M Y')) }}</span>
                     <span class="{{ $textCls }}">
@@ -53,7 +53,7 @@
     @if($showMetaConnect ?? false)
         <div class="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg flex flex-row items-center justify-between gap-3">
             <p class="flex items-center gap-2 min-w-0 text-sm text-blue-800">
-                <span class="text-lg">📘</span>
+                <span class="text-lg"><x-icon name="facebook" class="h-5 w-5" /></span>
                 <span>
                     <span class="font-semibold">Connect your Facebook Pages</span>
                     <span class="text-blue-700">— auto-sync leads from your Facebook &amp; Instagram lead ads.</span>
@@ -66,10 +66,10 @@
     <div class="mb-6">
         <h2 class="text-xl font-bold text-gray-800">
             Good {{ now()->hour < 12 ? 'Morning' : (now()->hour < 17 ? 'Afternoon' : 'Evening') }},
-            {{ auth()->user()->name }}! 👋
+            {{ auth()->user()->name }}! 
         </h2>
         <p class="text-gray-500 text-sm mt-1">
-            📅 {{ now()->format('l, d M Y') }}
+            <x-icon name="calendar" class="h-4 w-4 inline" /> {{ now()->format('l, d M Y') }}
         </p>
     </div>
 
@@ -77,7 +77,7 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="card p-5">
             <div class="flex items-center justify-between mb-2">
-                <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-xl">📥</div>
+                <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-xl"><x-icon name="download" class="h-7 w-7" /></div>
                 @if($stats['today_leads'] > 0)
                     <span class="badge badge-green text-xs">+{{ $stats['today_leads'] }}</span>
                 @endif
@@ -88,7 +88,7 @@
 
         <div class="card p-5">
             <div class="flex items-center justify-between mb-2">
-                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-xl">📊</div>
+                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center text-xl"><x-icon name="chart" class="h-7 w-7" /></div>
             </div>
             <p class="text-2xl font-bold text-gray-800">{{ $stats['week_leads'] }}</p>
             <p class="text-sm text-gray-500">This Week</p>
@@ -96,7 +96,7 @@
 
         <div class="card p-5">
             <div class="flex items-center justify-between mb-2">
-                <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-xl">👥</div>
+                <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center text-xl"><x-icon name="users" class="h-7 w-7" /></div>
             </div>
             <p class="text-2xl font-bold text-gray-800">{{ $stats['total_active'] }}</p>
             <p class="text-sm text-gray-500">Total Active</p>
@@ -104,7 +104,7 @@
 
         <div class="card p-5">
             <div class="flex items-center justify-between mb-2">
-                <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center text-xl">🎯</div>
+                <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center text-xl"><x-icon name="target" class="h-7 w-7" /></div>
             </div>
             <p class="text-2xl font-bold text-gray-800">{{ $stats['conversion_rate'] }}%</p>
             <p class="text-sm text-gray-500">Conversion Rate</p>
@@ -114,7 +114,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <!-- Pipeline Summary -->
         <div class="card p-5 lg:col-span-2">
-            <h3 class="font-semibold text-gray-800 mb-4">📊 Pipeline Summary</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="chart" class="h-4 w-4 inline" /> Pipeline Summary</h3>
             @if(count($stats['stage_breakdown']) > 0)
                 <div class="space-y-3">
                     @foreach($stats['stage_breakdown'] as $stage)
@@ -144,29 +144,29 @@
 
         <!-- Source Breakdown -->
         <div class="card p-5">
-            <h3 class="font-semibold text-gray-800 mb-4">📡 Lead Sources</h3>
+            <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="target" class="h-4 w-4 inline" /> Lead Sources</h3>
             @if(count($stats['source_breakdown']) > 0)
                 <div class="space-y-3">
                     @php
                         $sourceLabels = [
-                            'meta_ad' => ['label' => 'Meta Ads', 'icon' => '📘', 'color' => 'blue'],
-                            'google_ad' => ['label' => 'Google Ads', 'icon' => '🔍', 'color' => 'red'],
-                            'magicbricks' => ['label' => 'MagicBricks', 'icon' => '🏢', 'color' => 'orange'],
-                            'justdial' => ['label' => 'JustDial', 'icon' => '📒', 'color' => 'blue'],
-                            'facebook_ad' => ['label' => 'Facebook', 'icon' => '📘', 'color' => 'blue'],
-                            'instagram_ad' => ['label' => 'Instagram', 'icon' => '📸', 'color' => 'purple'],
-                            'entry_popup' => ['label' => 'Entry Popup', 'icon' => '🖼️', 'color' => 'green'],
-                            'exit_popup' => ['label' => 'Exit Popup', 'icon' => '🚪', 'color' => 'orange'],
-                            'lead_form' => ['label' => 'Lead Forms', 'icon' => '📋', 'color' => 'teal'],
-                            'manual' => ['label' => 'Manual', 'icon' => '✏️', 'color' => 'gray'],
-                            'import' => ['label' => 'Imported', 'icon' => '📥', 'color' => 'gray'],
+                            'meta_ad' => ['label' => 'Meta Ads', 'icon' => 'facebook', 'color' => 'blue'],
+                            'google_ad' => ['label' => 'Google Ads', 'icon' => 'search', 'color' => 'red'],
+                            'magicbricks' => ['label' => 'MagicBricks', 'icon' => 'building', 'color' => 'orange'],
+                            'justdial' => ['label' => 'JustDial', 'icon' => 'book-open', 'color' => 'blue'],
+                            'facebook_ad' => ['label' => 'Facebook', 'icon' => 'facebook', 'color' => 'blue'],
+                            'instagram_ad' => ['label' => 'Instagram', 'icon' => 'camera', 'color' => 'purple'],
+                            'entry_popup' => ['label' => 'Entry Popup', 'icon' => 'image', 'color' => 'green'],
+                            'exit_popup' => ['label' => 'Exit Popup', 'icon' => 'arrow-right', 'color' => 'orange'],
+                            'lead_form' => ['label' => 'Lead Forms', 'icon' => 'file-text', 'color' => 'teal'],
+                            'manual' => ['label' => 'Manual', 'icon' => 'edit', 'color' => 'gray'],
+                            'import' => ['label' => 'Imported', 'icon' => 'download', 'color' => 'gray'],
                         ];
                     @endphp
                     @foreach($stats['source_breakdown'] as $source => $count)
-                        @php $info = $sourceLabels[$source] ?? ['label' => ucfirst($source), 'icon' => '🔵', 'color' => 'gray']; @endphp
+                        @php $info = $sourceLabels[$source] ?? ['label' => ucfirst($source), 'icon' => 'circle', 'color' => 'gray']; @endphp
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span>{{ $info['icon'] }}</span>
+                                <span><x-icon :name="$info['icon']" class="h-4 w-4 inline" /></span>
                                 <span class="text-sm text-gray-700">{{ $info['label'] }}</span>
                             </div>
                             <span class="text-sm font-semibold text-gray-800">{{ $count }}</span>
@@ -264,7 +264,7 @@
         <!-- Today's Follow-ups -->
         <div class="card p-5">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-semibold text-gray-800">📅 Today's Follow-ups</h3>
+                <h3 class="font-semibold text-gray-800"><x-icon name="calendar" class="h-4 w-4 inline" /> Today's Follow-ups</h3>
                 <a href="{{ route('follow-ups.index') }}" class="text-sm text-blue-600 hover:underline">View All</a>
             </div>
             @if($todayFollowUps->isNotEmpty())
@@ -273,7 +273,7 @@
                         <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                             <div class="flex items-center gap-3">
                                 <span class="text-lg">
-                                    {{ match($followUp->type) { 'call' => '📞', 'whatsapp' => '💬', 'email' => '📧', 'meeting' => '🤝', default => '📋' } }}
+                                    <x-icon :name="match($followUp->type) { 'call' => 'phone', 'whatsapp' => 'message-circle', 'email' => 'mail', 'meeting' => 'user-check', default => 'file-text' }" class="h-5 w-5" />
                                 </span>
                                 <div>
                                     <p class="text-sm font-medium text-gray-800">{{ $followUp->lead?->name }}</p>
@@ -286,21 +286,21 @@
                     @endforeach
                 </div>
             @else
-                <p class="text-gray-400 text-sm text-center py-6">No follow-ups for today 🎉</p>
+                <p class="text-gray-400 text-sm text-center py-6">No follow-ups for today <x-icon name="sparkles" class="h-4 w-4" /></p>
             @endif
         </div>
 
         <!-- Overdue Follow-ups -->
         <div class="card p-5">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-semibold text-red-600">⚠️ Overdue Follow-ups</h3>
+                <h3 class="font-semibold text-red-600"><x-icon name="alert-triangle" class="h-4 w-4 inline" /> Overdue Follow-ups</h3>
             </div>
             @if($overdueFollowUps->isNotEmpty())
                 <div class="space-y-3">
                     @foreach($overdueFollowUps as $followUp)
                         <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-100">
                             <div class="flex items-center gap-3">
-                                <span class="text-lg">⏰</span>
+                                <span class="text-lg"><x-icon name="clock" class="h-5 w-5" /></span>
                                 <div>
                                     <p class="text-sm font-medium text-gray-800">{{ $followUp->lead?->name }}</p>
                                     <p class="text-xs text-red-500">Due: {{ $followUp->scheduled_at->diffForHumans() }}</p>
@@ -312,7 +312,7 @@
                     @endforeach
                 </div>
             @else
-                <p class="text-gray-400 text-sm text-center py-6">All caught up! ✅</p>
+                <p class="text-gray-400 text-sm text-center py-6">All caught up! <x-icon name="check-circle" class="h-4 w-4" /></p>
             @endif
         </div>
     </div>
@@ -322,7 +322,7 @@
     <!-- Recent Leads -->
     <div class="card p-5">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-gray-800">🔥 Recent Leads</h3>
+            <h3 class="font-semibold text-gray-800"><x-icon name="bolt" class="h-4 w-4 inline" /> Recent Leads</h3>
             <a href="{{ route('leads.index') }}" class="text-sm text-blue-600 hover:underline">View All</a>
         </div>
         @if($stats['recent_leads']->isNotEmpty())
@@ -371,7 +371,7 @@
             </div>
         @else
             <div class="text-center py-12">
-                <div class="text-5xl mb-4">🚀</div>
+                <div class="text-5xl mb-4"><x-icon name="rocket" class="h-10 w-10" /></div>
                 <h3 class="text-lg font-semibold text-gray-800 mb-2">Start Capturing Leads!</h3>
                 <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
                     Add your first lead, create a form, or set up a popup widget.
@@ -379,7 +379,7 @@
                 <div class="flex flex-wrap justify-center gap-3">
                     <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">+ Add First Lead</a>
                     @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
-                        <a href="{{ route('leads.import') }}" class="btn-secondary btn-sm">📥 Import from Excel</a>
+                        <a href="{{ route('leads.import') }}" class="btn-secondary btn-sm"><x-icon name="download" class="h-4 w-4 inline" /> Import from Excel</a>
                     @endif
                 </div>
             </div>
@@ -390,33 +390,33 @@
 
     <!-- Quick Actions (only the modules this member can use) -->
     <div class="card p-6 mt-6">
-        <h3 class="font-semibold text-gray-800 mb-4">⚡ Quick Actions</h3>
+        <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="bolt" class="h-4 w-4 inline" /> Quick Actions</h3>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             @if (in_array('leads', $modules, true))
             <a href="{{ route('leads.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors">
-                <span class="text-2xl">➕</span>
+                <span class="text-2xl"><x-icon name="plus" class="h-7 w-7" /></span>
                 <span class="text-sm font-medium text-blue-700">Add Lead</span>
             </a>
             @endif
             @if(in_array('leads', $modules, true) && auth()->user()->isManager())
                 <a href="{{ route('leads.import') }}"
                    class="flex flex-col items-center gap-2 p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
-                    <span class="text-2xl">📥</span>
+                    <span class="text-2xl"><x-icon name="download" class="h-7 w-7" /></span>
                     <span class="text-sm font-medium text-green-700">Import Leads</span>
                 </a>
             @endif
             @if (in_array('forms', $modules, true) && auth()->user()->isManager())
             <a href="{{ route('forms.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors">
-                <span class="text-2xl">📋</span>
+                <span class="text-2xl"><x-icon name="file-text" class="h-7 w-7" /></span>
                 <span class="text-sm font-medium text-purple-700">Create Form</span>
             </a>
             @endif
             @if (in_array('widgets', $modules, true) && auth()->user()->isManager())
             <a href="{{ route('widgets.create') }}"
                class="flex flex-col items-center gap-2 p-4 bg-orange-50 rounded-xl hover:bg-orange-100 transition-colors">
-                <span class="text-2xl">🖼️</span>
+                <span class="text-2xl"><x-icon name="image" class="h-4 w-4 inline" /></span>
                 <span class="text-sm font-medium text-orange-700">Create Popup</span>
             </a>
             @endif

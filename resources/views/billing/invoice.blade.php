@@ -8,7 +8,7 @@
             </a>
             <a href="{{ route('billing.download-invoice', $invoice) }}"
                class="btn-primary btn-sm flex items-center gap-1">
-                📥 Download PDF
+                <x-icon name="download" class="h-4 w-4 inline" /> Download PDF
             </a>
         </div>
 
@@ -103,7 +103,7 @@
 
             <!-- Footer -->
             <div class="mt-8 pt-6 border-t border-gray-100 text-center text-xs text-gray-400">
-                <p>Thank you for your business! 🙏</p>
+                <p>Thank you for your business! <x-icon name="heart" class="h-4 w-4" /></p>
                 <p class="mt-1">For any queries, contact us at billing@leadflow.in | +91 98765 43210</p>
                 <p class="mt-1">This is a computer-generated invoice and does not require a signature.</p>
             </div>

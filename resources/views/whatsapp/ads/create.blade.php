@@ -84,10 +84,10 @@
                         <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm">
                             <p class="font-semibold text-amber-900">Some requirements are still open</p>
                             <ul class="mt-2 space-y-1.5 text-amber-800">
-                                <li class="flex items-start gap-2"><span x-text="readiness.page ? '✓' : '○'" class="font-bold"></span> Facebook Page connected @unless($readiness['page'])<a class="ml-1 font-semibold underline" href="{{ route('meta.index') }}">Connect</a>@endunless</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.token ? '✓' : '○'" class="font-bold"></span> Ads permission granted @unless($readiness['token'])<a class="ml-1 font-semibold underline" href="{{ route('meta.connect') }}">Reconnect Facebook</a>@endunless</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.ad_account ? '✓' : '○'" class="font-bold"></span> Usable ad account found</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.whatsapp ? '✓' : '○'" class="font-bold"></span> WhatsApp Business number linked to the Page @unless($readiness['whatsapp'])<a class="ml-1 font-semibold underline" href="{{ route('whatsapp-business.index') }}">Connect number</a>@endunless</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.page ? '' : '○'" class="font-bold"></span> Facebook Page connected @unless($readiness['page'])<a class="ml-1 font-semibold underline" href="{{ route('meta.index') }}">Connect</a>@endunless</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.token ? '' : '○'" class="font-bold"></span> Ads permission granted @unless($readiness['token'])<a class="ml-1 font-semibold underline" href="{{ route('meta.connect') }}">Reconnect Facebook</a>@endunless</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.ad_account ? '' : '○'" class="font-bold"></span> Usable ad account found</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.whatsapp ? '' : '○'" class="font-bold"></span> WhatsApp Business number linked to the Page @unless($readiness['whatsapp'])<a class="ml-1 font-semibold underline" href="{{ route('whatsapp-business.index') }}">Connect number</a>@endunless</li>
                             </ul>
                             <p class="mt-2 text-xs text-amber-700">You can build and save the campaign now; publishing unlocks once these are done.</p>
                         </div>
@@ -291,7 +291,7 @@
                                             <p class="mt-1 text-sm font-semibold text-gray-900" x-text="variation.headline"></p>
                                             <p class="mt-1 text-xs leading-5 text-gray-600" x-text="variation.primary_text"></p>
                                             <p class="mt-2 text-xs text-gray-500"><span class="font-medium text-gray-700">WhatsApp:</span> <span x-text="variation.welcome_message || '—'"></span></p>
-                                            <span class="mt-2 inline-block text-xs font-semibold text-violet-700" x-text="ai.selected === index ? '✓ Applied to the ad' : 'Use this one'"></span>
+                                            <span class="mt-2 inline-block text-xs font-semibold text-violet-700" x-text="ai.selected === index ? ' Applied to the ad' : 'Use this one'"></span>
                                         </button>
                                     </template>
                                 </div>
@@ -564,7 +564,7 @@
                                         class="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
                                         :class="form.countries.includes(country.code) ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'"
                                         :aria-pressed="form.countries.includes(country.code) ? 'true' : 'false'"
-                                        x-text="country.name + (form.countries.includes(country.code) ? ' ✓' : '')"></button>
+                                        x-text="country.name + (form.countries.includes(country.code) ? ' <x-icon name="check" class="h-4 w-4 inline" />' : '')"></button>
                             </template>
                         </div>
                         <template x-for="code in form.countries" :key="'c-' + code">
@@ -663,7 +663,7 @@
                                 <button type="button" @click="togglePlatform(platform[0])"
                                         class="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
                                         :class="form.platforms.includes(platform[0]) ? 'border-blue-600 bg-blue-600 text-white' : 'border-gray-200 bg-white text-gray-600 hover:border-blue-300'"
-                                        x-text="platform[1] + (form.platforms.includes(platform[0]) ? ' ✓' : '')"></button>
+                                        x-text="platform[1] + (form.platforms.includes(platform[0]) ? ' <x-icon name="check" class="h-4 w-4 inline" />' : '')"></button>
                             </template>
                         </div>
                         <template x-for="platform in form.platforms" :key="'p-' + platform"><input type="hidden" name="platforms[]" :value="platform"></template>

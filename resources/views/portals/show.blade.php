@@ -4,7 +4,7 @@
     <div class="max-w-4xl mx-auto">
         <div class="mb-6 flex items-start justify-between">
             <div>
-                <h2 class="text-xl font-bold text-gray-800">{{ $meta['icon'] }} {{ $meta['name'] }}</h2>
+                <h2 class="text-xl font-bold text-gray-800"><x-icon :name="$meta['icon']" class="h-5 w-5 inline" /> {{ $meta['name'] }}</h2>
                 <p class="text-gray-500 text-sm">Webhook Configuration — receive {{ $meta['name'] }} enquiries straight into your CRM</p>
             </div>
             @if($integration->is_active)
@@ -38,7 +38,7 @@
 
             <div class="flex gap-3">
                 <form method="POST" action="{{ route('portal.toggle', $portal) }}">@csrf
-                    <button class="btn-secondary btn-sm">{{ $integration->is_active ? '⏸ Pause' : '▶️ Enable' }}</button>
+                    <button class="btn-secondary btn-sm">{{ $integration->is_active ? 'Pause': 'Enable' }}</button>
                 </form>
                 <form method="POST" action="{{ route('portal.regenerate', $portal) }}"
                       onsubmit="return confirm('The current URL and secret will stop working. Continue?')">@csrf

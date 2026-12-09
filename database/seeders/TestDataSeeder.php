@@ -175,9 +175,9 @@ class TestDataSeeder extends Seeder
             'type' => 'entry_popup',
             'embed_key' => \Illuminate\Support\Str::random(32),
             'config' => [
-                'headline' => '🏠 Find Your Dream Home!',
+                'headline' => ' Find Your Dream Home!',
                 'description' => 'Get personalized property recommendations. Free consultation!',
-                'submit_text' => 'Get Started ✨',
+                'submit_text' => 'Get Started ',
                 'thank_you_message' => 'Thank you! We\'ll call you shortly.',
                 'background_color' => '#FFFFFF',
                 'text_color' => '#1F2937',
@@ -198,7 +198,7 @@ class TestDataSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        $this->command->info("✅ Test data created with forms and widgets!");
+        $this->command->info(" Test data created with forms and widgets!");
 
         $this->command->info("   Organization: {$org->name}");
         $this->command->info("   Admin Phone: {$admin->phone} (use this to login)");

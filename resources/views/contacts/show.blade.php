@@ -254,15 +254,15 @@
                                     @if($msg->direction === 'outbound')
                                         <span class="text-[10px]">
                                             @if($msg->status === 'read')
-                                                <span class="text-blue-500">✓✓</span>
+                                                <span class="text-blue-500"><x-icon name="check" class="h-4 w-4 inline" /><x-icon name="check" class="h-4 w-4" /></span>
                                             @elseif($msg->status === 'delivered')
-                                                <span class="opacity-50">✓✓</span>
+                                                <span class="opacity-50"><x-icon name="check" class="h-4 w-4 inline" /><x-icon name="check" class="h-4 w-4" /></span>
                                             @elseif($msg->status === 'sent')
-                                                <span class="opacity-50">✓</span>
+                                                <span class="opacity-50"><x-icon name="check" class="h-4 w-4" /></span>
                                             @elseif($msg->status === 'failed')
-                                                <span class="text-red-500">✗</span>
+                                                <span class="text-red-500"><x-icon name="x" class="h-4 w-4" /></span>
                                             @else
-                                                <span class="opacity-50">⏳</span>
+                                                <span class="opacity-50"><x-icon name="clock" class="h-4 w-4" /></span>
                                             @endif
                                         </span>
                                     @endif

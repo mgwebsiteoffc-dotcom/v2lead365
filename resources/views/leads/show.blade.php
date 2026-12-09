@@ -21,22 +21,22 @@
                             <div class="flex flex-wrap items-center gap-3 mt-1 text-sm text-gray-500">
                                 @if($lead->phone)
                                     <a href="tel:{{ $lead->phone }}" class="flex items-center gap-1 hover:text-blue-600">
-                                        📱 +91 {{ $lead->phone }}
+                                        <x-icon name="smartphone" class="h-4 w-4 inline" /> +91 {{ $lead->phone }}
                                     </a>
                                 @endif
                                 @if($lead->email)
                                     <a href="mailto:{{ $lead->email }}" class="flex items-center gap-1 hover:text-blue-600">
-                                        📧 {{ $lead->email }}
+                                        <x-icon name="mail" class="h-4 w-4 inline" /> {{ $lead->email }}
                                     </a>
                                 @endif
                                 @if($lead->city)
-                                    <span class="flex items-center gap-1">📍 {{ $lead->city }}{{ $lead->state ? ', ' . $lead->state : '' }}</span>
+                                    <span class="flex items-center gap-1"><x-icon name="map-pin" class="h-4 w-4 inline" /> {{ $lead->city }}{{ $lead->state ? ', ' . $lead->state : '' }}</span>
                                 @endif
                             </div>
                             <div class="flex flex-wrap items-center gap-2 mt-2">
                                 <span class="badge badge-gray text-xs">{{ $lead->source_icon }} {{ $lead->source_label }}</span>
                                 @if($lead->source_campaign)
-                                    <span class="badge badge-blue text-xs">🎯 {{ $lead->source_campaign }}</span>
+                                    <span class="badge badge-blue text-xs"><x-icon name="target" class="h-4 w-4 inline" /> {{ $lead->source_campaign }}</span>
                                 @endif
                                 @if($lead->tags)
                                     @foreach($lead->tags as $tag)
@@ -47,10 +47,10 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <a href="{{ route('leads.edit', $lead) }}" class="btn-secondary btn-sm">✏️ Edit</a>
+                        <a href="{{ route('leads.edit', $lead) }}" class="btn-secondary btn-sm"><x-icon name="edit" class="h-4 w-4 inline" /> Edit</a>
                         @if($lead->phone)
-                            <a href="https://wa.me/91{{ $lead->phone }}" target="_blank" class="btn-sm bg-green-500 hover:bg-green-600 text-white rounded-xl px-3 py-1.5 font-medium">💬 WhatsApp</a>
-                            <a href="tel:{{ $lead->phone }}" class="btn-sm bg-blue-500 hover:bg-blue-600 text-white rounded-xl px-3 py-1.5 font-medium">📞 Call</a>
+                            <a href="https://wa.me/91{{ $lead->phone }}" target="_blank" class="btn-sm bg-green-500 hover:bg-green-600 text-white rounded-xl px-3 py-1.5 font-medium"><x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp</a>
+                            <a href="tel:{{ $lead->phone }}" class="btn-sm bg-blue-500 hover:bg-blue-600 text-white rounded-xl px-3 py-1.5 font-medium"><x-icon name="phone" class="h-4 w-4 inline" /> Call</a>
                         @endif
                     </div>
                 </div>
@@ -58,11 +58,11 @@
 
             <!-- Add Activity -->
             <div class="card p-6" x-data="{ activityType: 'note' }">
-                <h3 class="font-semibold text-gray-800 mb-3">📝 Add Activity</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="edit" class="h-4 w-4 inline" /> Add Activity</h3>
                 <form method="POST" action="{{ route('leads.add-note', $lead) }}">
                     @csrf
                     <div class="flex gap-2 mb-3">
-                        @foreach(['note' => '📝 Note', 'call' => '📞 Call', 'whatsapp' => '💬 WhatsApp', 'email' => '📧 Email', 'meeting' => '🤝 Meeting'] as $type => $label)
+                        @foreach(['note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note', 'call' => '<x-icon name="phone" class="h-4 w-4 inline" /> Call', 'whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp', 'email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email', 'meeting' => '<x-icon name="user-check" class="h-4 w-4 inline" /> Meeting'] as $type => $label)
                             <label class="cursor-pointer">
                                 <input type="radio" name="type" value="{{ $type }}" class="hidden peer"
                                        x-model="activityType" {{ $type === 'note' ? 'checked' : '' }}>
@@ -81,17 +81,17 @@
               <!-- Quick Call Log (inside left column, after "Add Activity" card) -->
     <div class="card p-6" x-data="{ showCallLog: false, callProvider: 'manual' }">
         <div class="flex items-center justify-between mb-3">
-            <h3 class="font-semibold text-gray-800">📞 Log a Call</h3>
+            <h3 class="font-semibold text-gray-800"><x-icon name="phone" class="h-4 w-4 inline" /> Log a Call</h3>
             @if($lead->phone)
                 <div class="flex items-center gap-2">
                     <!-- Click-to-Call -->
                     <div x-data="{ open: false }" class="relative">
                         <button @click="open = !open" class="btn-primary btn-sm text-xs flex items-center gap-1">
-                            📞 Call Now ▼
+                            <x-icon name="phone" class="h-4 w-4 inline" /> Call Now ▼
                         </button>
                         <div x-show="open" @click.away="open = false"
                              class="absolute right-0 mt-1 bg-white border rounded-lg shadow-lg z-20 w-44">
-                            @foreach(['manual' => '📱 Manual Dial', 'exotel' => '⚡ Exotel', 'knowlarity' => '🔷 Knowlarity', 'mcube' => '🟢 Mcube'] as $provider => $label)
+                            @foreach(['manual' => '<x-icon name="smartphone" class="h-4 w-4 inline" /> Manual Dial', 'exotel' => '<x-icon name="bolt" class="h-4 w-4 inline" /> Exotel', 'knowlarity' => '<x-icon name="square" class="h-4 w-4 inline" /> Knowlarity', 'mcube' => '<x-icon name="circle" class="h-4 w-4 inline" /> Mcube'] as $provider => $label)
                                 <button @click="initiateCall('{{ $provider }}', {{ $lead->id }}); open = false"
                                         class="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 text-gray-700">
                                     {{ $label }}
@@ -100,7 +100,7 @@
                         </div>
                     </div>
                     <a href="https://wa.me/91{{ $lead->phone }}" target="_blank" class="btn-sm bg-green-500 text-white rounded-xl px-3 py-1.5 font-medium text-xs">
-                        💬 WhatsApp
+                        <x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp
                     </a>
                 </div>
             @endif
@@ -114,11 +114,11 @@
                 <div>
                     <label class="block text-xs text-gray-500 mb-1">Call Status</label>
                     <select name="status" class="input-field text-sm py-1.5">
-                        <option value="completed">✅ Connected</option>
-                        <option value="no_answer">📵 No Answer</option>
-                        <option value="busy">🔴 Busy</option>
-                        <option value="canceled">🚫 Canceled</option>
-                        <option value="failed">❌ Failed</option>
+                        <option value="completed"> Connected</option>
+                        <option value="no_answer"> No Answer</option>
+                        <option value="busy"> Busy</option>
+                        <option value="canceled"> Canceled</option>
+                        <option value="failed"> Failed</option>
                     </select>
                 </div>
                 <div>
@@ -146,7 +146,7 @@
                     @foreach($recentCalls as $call)
                         <div class="flex items-center justify-between text-xs">
                             <div class="flex items-center gap-2">
-                                <span>{{ $call->status_icon }}</span>
+                                <span><x-icon :name="$call->status_icon" class="h-4 w-4" /></span>
                                 <span class="text-gray-600">{{ ucfirst(str_replace('_', ' ', $call->status)) }}</span>
                                 @if($call->duration > 0)
                                     <span class="text-gray-400">({{ $call->formatted_duration }})</span>
@@ -165,7 +165,7 @@
 
             <!-- Activity Timeline -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4">📋 Activity Timeline</h3>
+                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="file-text" class="h-4 w-4 inline" /> Activity Timeline</h3>
 
                 @if($lead->activities->isNotEmpty())
                     <div class="relative">
@@ -179,7 +179,7 @@
                                     <div class="flex-1 bg-gray-50 rounded-lg p-3">
                                         <div class="flex items-center justify-between mb-1">
                                             <div class="flex items-center gap-2">
-                                                <span class="text-sm">{{ $activity->type_icon }}</span>
+                                                <span class="text-sm"><x-icon :name="$activity->type_icon" class="h-4 w-4" /></span>
                                                 <span class="text-sm font-medium text-gray-700">{{ $activity->type_label }}</span>
                                                 @if($activity->user)
                                                     <span class="text-xs text-gray-400">by {{ $activity->user->name }}</span>
@@ -203,7 +203,7 @@
             <!-- Form / Meta Data -->
             @if($lead->custom_fields || $lead->meta_data)
                 <div class="card p-6">
-                    <h3 class="font-semibold text-gray-800 mb-3">📊 Captured Data</h3>
+                    <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="chart" class="h-4 w-4 inline" /> Captured Data</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         @if($lead->custom_fields)
                             @foreach($lead->custom_fields as $key => $value)
@@ -230,7 +230,7 @@
         <div class="space-y-6">
             <!-- Status Card -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">🔄 Status</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="sync" class="h-4 w-4 inline" /> Status</h3>
                 <form method="POST" action="{{ route('leads.update-stage', $lead) }}">
                     @csrf @method('PATCH')
                     <select name="pipeline_stage_id" onchange="this.form.submit()" class="input-field mb-2">
@@ -252,30 +252,30 @@
 
             <!-- Priority -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">🎯 Priority</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="target" class="h-4 w-4 inline" /> Priority</h3>
                 @php
                     $pc = match($lead->priority) {
-                        'hot' => ['🔴', 'Hot', 'bg-red-100 text-red-700'],
-                        'warm' => ['🟠', 'Warm', 'bg-orange-100 text-orange-700'],
-                        'cold' => ['🔵', 'Cold', 'bg-blue-100 text-blue-700'],
-                        default => ['⚪', 'Normal', 'bg-gray-100 text-gray-700'],
+                        'hot' => ['circle', 'Hot', 'bg-red-100 text-red-700'],
+                        'warm' => ['circle', 'Warm', 'bg-orange-100 text-orange-700'],
+                        'cold' => ['circle', 'Cold', 'bg-blue-100 text-blue-700'],
+                        default => ['circle', 'Normal', 'bg-gray-100 text-gray-700'],
                     };
                 @endphp
                 <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg {{ $pc[2] }} font-medium">
-                    {{ $pc[0] }} {{ $pc[1] }}
+                    <x-icon :name="$pc[0]" class="h-4 w-4" /> {{ $pc[1] }}
                 </span>
             </div>
 
             <!-- Deal Value -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-2">💰 Deal Value</h3>
+                <h3 class="font-semibold text-gray-800 mb-2"><x-icon name="wallet" class="h-4 w-4 inline" /> Deal Value</h3>
                 <p class="text-2xl font-bold text-gray-800">{{ $lead->formatted_deal_value }}</p>
             </div>
 
             @if(auth()->user()->role !== 'agent')
             <!-- Assigned To -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">👤 Assigned To</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="user" class="h-4 w-4 inline" /> Assigned To</h3>
                 <form method="POST" action="{{ route('leads.assign', $lead) }}">
                     @csrf @method('PATCH')
                     <select name="assigned_to" onchange="this.form.submit()" class="input-field">
@@ -290,19 +290,19 @@
             </div>
             @else
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-2">👤 Assigned To</h3>
+                <h3 class="font-semibold text-gray-800 mb-2"><x-icon name="user" class="h-4 w-4 inline" /> Assigned To</h3>
                 <p class="text-sm text-gray-600">{{ $lead->assignedUser?->name ?? 'Unassigned' }}</p>
             </div>
             @endif
 
             <!-- Schedule Follow-up -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">📅 Follow-up</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-up</h3>
                 @if($lead->pendingFollowUp())
                     @php $fu = $lead->pendingFollowUp(); @endphp
                     <div class="bg-yellow-50 border border-yellow-100 rounded-lg p-3 mb-3">
                         <div class="flex items-center gap-2">
-                            <span>{{ match($fu->type) { 'call' => '📞', 'whatsapp' => '💬', 'email' => '📧', default => '📋' } }}</span>
+                            <span><x-icon :name="match($fu->type) { 'call' => 'phone', 'whatsapp' => 'message-circle', 'email' => 'mail', default => 'file-text' }" class="h-4 w-4 inline" /></span>
                             <div>
                                 <p class="text-sm font-medium text-gray-800">{{ $fu->scheduled_at->format('d M Y, h:i A') }}</p>
                                 <p class="text-xs text-gray-500">{{ $fu->scheduled_at->diffForHumans() }}</p>
@@ -317,10 +317,10 @@
                     @csrf
                     <input type="hidden" name="lead_id" value="{{ $lead->id }}">
                     <select name="type" class="input-field mb-2 text-sm">
-                        <option value="call">📞 Call</option>
-                        <option value="whatsapp">💬 WhatsApp</option>
-                        <option value="email">📧 Email</option>
-                        <option value="meeting">🤝 Meeting</option>
+                        <option value="call"> Call</option>
+                        <option value="whatsapp"> WhatsApp</option>
+                        <option value="email"> Email</option>
+                        <option value="meeting"> Meeting</option>
                     </select>
                     <input type="datetime-local" name="scheduled_at" class="input-field mb-2 text-sm" required
                            min="{{ now()->format('Y-m-d\TH:i') }}">
@@ -331,7 +331,7 @@
 
             <!-- Meta Details -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3">ℹ️ Details</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="info" class="h-4 w-4 inline" /> Details</h3>
                 <div class="space-y-2 text-sm">
                     <div class="flex justify-between">
                         <span class="text-gray-500">Source</span>
@@ -395,21 +395,21 @@
                 <!-- Send CAPI Event -->
     @if(Route::has('capi.index'))
         <div class="card p-5">
-            <h3 class="font-semibold text-gray-800 mb-3">📡 Send to Meta</h3>
+            <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="target" class="h-4 w-4 inline" /> Send to Meta</h3>
             <p class="text-xs text-gray-400 mb-3">Manually fire a conversion event to help Meta optimize your ads</p>
             <form method="POST" action="{{ route('capi.send-event') }}">
                 @csrf
                 <input type="hidden" name="lead_id" value="{{ $lead->id }}">
                 <select name="event_name" class="input-field text-sm py-1.5 mb-2">
                     @foreach(\App\Models\MetaConversionEvent::getStandardEvents() as $eventName => $info)
-                        <option value="{{ $eventName }}">{{ $info['icon'] }} {{ $eventName }}</option>
+                        <option value="{{ $eventName }}">{{ $eventName }}</option>
                     @endforeach
                 </select>
                 @if($lead->deal_value)
                     <p class="text-xs text-gray-400 mb-2">Deal value: {{ $lead->formatted_deal_value }} will be included</p>
                 @endif
                 <button type="submit" class="w-full btn-sm bg-blue-50 text-blue-700 border border-blue-200 rounded-xl py-2 font-medium hover:bg-blue-100 text-xs">
-                    📡 Send to Meta
+                    <x-icon name="target" class="h-4 w-4 inline" /> Send to Meta
                 </button>
             </form>
         </div>
@@ -418,7 +418,7 @@
             <!-- Notes -->
             @if($lead->notes)
                 <div class="card p-5">
-                    <h3 class="font-semibold text-gray-800 mb-2">📝 Notes</h3>
+                    <h3 class="font-semibold text-gray-800 mb-2"><x-icon name="edit" class="h-4 w-4 inline" /> Notes</h3>
                     <p class="text-sm text-gray-600 whitespace-pre-wrap">{{ $lead->notes }}</p>
                 </div>
             @endif
@@ -430,7 +430,7 @@
                       onsubmit="return confirm('Are you sure you want to delete this lead? This action cannot be undone.')">
                     @csrf @method('DELETE')
                     <button type="submit" class="w-full btn-sm text-red-600 hover:bg-red-50 border border-red-200 rounded-xl py-2 font-medium">
-                        🗑️ Delete Lead
+                        <x-icon name="trash" class="h-4 w-4 inline" /> Delete Lead
                     </button>
                 </form>
             </div>
@@ -461,9 +461,9 @@
             const data = await response.json();
 
             if (data.success) {
-                alert('✅ ' + data.message);
+                alert(' ' + data.message);
             } else {
-                alert('❌ ' + data.message);
+                alert(' ' + data.message);
             }
         } catch (error) {
             alert('Network error. Please try again.');

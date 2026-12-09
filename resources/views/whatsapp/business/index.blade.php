@@ -209,11 +209,11 @@
                                     <td class="px-3 py-3.5 text-xs">
                                         <ul class="space-y-1">
                                             <li class="flex items-center gap-1.5 {{ !empty($settings['cloud_api_registered']) ? 'text-emerald-700' : 'text-gray-400' }}">
-                                                <span class="flex h-4 w-4 items-center justify-center rounded-full {{ !empty($settings['cloud_api_registered']) ? 'bg-emerald-100' : 'bg-gray-100' }}">{{ !empty($settings['cloud_api_registered']) ? '✓' : '○' }}</span>
+                                                <span class="flex h-4 w-4 items-center justify-center rounded-full {{ !empty($settings['cloud_api_registered']) ? 'bg-emerald-100' : 'bg-gray-100' }}"><x-icon :name="!empty($settings['cloud_api_registered']) ? 'check' : 'circle'" class="h-4 w-4 inline" /></span>
                                                 Cloud API registered (can send)
                                             </li>
                                             <li class="flex items-center gap-1.5 {{ !empty($settings['webhook_subscribed']) ? 'text-emerald-700' : 'text-gray-400' }}">
-                                                <span class="flex h-4 w-4 items-center justify-center rounded-full {{ !empty($settings['webhook_subscribed']) ? 'bg-emerald-100' : 'bg-gray-100' }}">{{ !empty($settings['webhook_subscribed']) ? '✓' : '○' }}</span>
+                                                <span class="flex h-4 w-4 items-center justify-center rounded-full {{ !empty($settings['webhook_subscribed']) ? 'bg-emerald-100' : 'bg-gray-100' }}"><x-icon :name="!empty($settings['webhook_subscribed']) ? 'check' : 'circle'" class="h-4 w-4 inline" /></span>
                                                 App subscribed to webhooks (can receive)
                                             </li>
                                         </ul>

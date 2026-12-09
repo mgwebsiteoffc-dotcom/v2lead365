@@ -152,7 +152,7 @@ class ApiTokenController extends Controller
 
         return back()->with(
             $success ? 'success' : 'error',
-            $success ? '✅ Test webhook delivered successfully!' : '❌ Test webhook failed. Check logs.'
+            $success ? ' Test webhook delivered successfully!' : ' Test webhook failed. Check logs.'
         );
     }
 }

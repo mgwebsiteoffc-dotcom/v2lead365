@@ -10,7 +10,7 @@
             <div class="shell">
                 <a class="ft-back-link" href="{{ route('website.free-tools.index') }}">← All free tools</a>
                 <span class="eyebrow" style="justify-content:center">{{ $toolData['category'] }} · Free tool</span>
-                <h1><span aria-hidden="true">{{ $toolData['icon'] }}</span> {{ $toolData['short_title'] }}</h1>
+                <h1><span aria-hidden="true"><x-icon :name="$toolData['icon']" :size="28" /></span> {{ $toolData['short_title'] }}</h1>
                 <p class="sub">{{ $toolData['detail'] }}</p>
             </div>
         </section>
@@ -39,9 +39,9 @@
                             @endif
                         </div>
                         <div class="ft-trust-points">
-                            <span>✓ No account needed</span>
-                            <span>✓ No automatic messaging</span>
-                            <span>✓ Your choice to export</span>
+                            <span><x-icon name="check" class="h-4 w-4 inline" /> No account needed</span>
+                            <span><x-icon name="check" class="h-4 w-4 inline" /> No automatic messaging</span>
+                            <span><x-icon name="check" class="h-4 w-4 inline" /> Your choice to export</span>
                         </div>
                     </aside>
 
@@ -64,7 +64,7 @@
                 <div class="ft-related-grid">
                     @foreach($relatedTools as $slug => $related)
                         <a class="ft-related-card" href="{{ route('website.free-tools.show', $slug) }}">
-                            <span aria-hidden="true">{{ $related['icon'] }}</span>
+                            <span aria-hidden="true"><x-icon :name="$related['icon']" :size="16" /></span>
                             <div><strong>{{ $related['short_title'] }}</strong><small>{{ $related['description'] }}</small></div>
                             <span aria-hidden="true">→</span>
                         </a>

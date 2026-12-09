@@ -4,7 +4,7 @@
     <div class="max-w-2xl">
         <div class="flex items-center justify-between mb-4">
             <a href="{{ route('super.invoices.index') }}" class="text-sm text-gray-400 hover:text-gray-200">← Back</a>
-            <a href="{{ route('super.invoices.download', $invoice) }}" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700">📥 Download PDF</a>
+            <a href="{{ route('super.invoices.download', $invoice) }}" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700"><x-icon name="download" class="h-4 w-4 inline" /> Download PDF</a>
         </div>
 
         <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 space-y-6">

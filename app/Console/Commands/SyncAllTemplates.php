@@ -36,10 +36,10 @@ class SyncAllTemplates extends Command
                 $job->handle($whatsappApi);
 
                 $count = $account->templates()->count();
-                $this->info("    ✓ {$count} templates synced");
+                $this->info("    {$count} templates synced");
 
             } catch (\Exception $e) {
-                $this->error("    ✗ Failed: {$e->getMessage()}");
+                $this->error("    Failed: {$e->getMessage()}");
             }
         }
 

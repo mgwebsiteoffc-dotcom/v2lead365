@@ -23,7 +23,7 @@
                     <span>{{ $lang['flag'] }}</span>
                     <span>{{ $lang['native'] }}</span>
                     @if($current === $code)
-                        <span class="ml-auto text-blue-500 text-xs">✓</span>
+                        <span class="ml-auto text-blue-500 text-xs"><x-icon name="check" class="h-4 w-4" /></span>
                     @endif
                 </a>
             @endforeach

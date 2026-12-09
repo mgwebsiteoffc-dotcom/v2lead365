@@ -7,7 +7,7 @@
 
     <div class="max-w-2xl mx-auto">
         <div class="card p-6" x-data="formBuilder(@js($form->fields), @js($fieldTypes))">
-            <h2 class="text-lg font-bold text-gray-800 mb-4">✏️ Edit Form — {{ $form->name }}</h2>
+            <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Form — {{ $form->name }}</h2>
 
             <form method="POST" action="{{ route('forms.update', $form) }}">
                 @csrf @method('PUT')
@@ -40,7 +40,7 @@
                                         </div>
                                         <div class="flex gap-1">
                                             <button type="button" @click="editField(index)" class="text-xs text-blue-600">Edit</button>
-                                            <button type="button" @click="removeField(index)" class="text-xs text-red-500">✕</button>
+                                            <button type="button" @click="removeField(index)" class="text-xs text-red-500"><x-icon name="x" class="h-4 w-4" /></button>
                                         </div>
                                     </div>
                                     <div x-show="editingIndex === index" x-transition class="mt-2 pt-2 border-t space-y-2">
@@ -67,7 +67,7 @@
                         </div>
                         <div class="flex flex-wrap gap-1">
                             <template x-for="(info, tk) in fieldTypes" :key="tk">
-                                <button type="button" @click="addField(tk)" class="px-2 py-1 text-xs bg-gray-100 hover:bg-gray-200 rounded-lg" x-text="info.icon + ' ' + info.label"></button>
+                                <button type="button" @click="addField(tk)" class="px-2 py-1 text-xs bg-gray-100 hover:bg-gray-200 rounded-lg" x-text="info.label"></button>
                             </template>
                         </div>
                     </div>
@@ -112,7 +112,7 @@
 
             <form method="POST" action="{{ route('forms.destroy', $form) }}" class="text-right mt-3" onsubmit="return confirm('Delete this form?')">
                 @csrf @method('DELETE')
-                <button type="submit" class="text-sm text-red-500 hover:text-red-700">🗑️ Delete</button>
+                <button type="submit" class="text-sm text-red-500 hover:text-red-700"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
             </form>
         </div>
     </div>

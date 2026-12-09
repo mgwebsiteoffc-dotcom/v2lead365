@@ -236,7 +236,7 @@
                     <div class="bg-yellow-50 rounded-xl p-6 text-center border border-yellow-200">
                         <p class="text-sm text-gray-600 mb-2">Your Yearly Earnings</p>
                         <p class="text-4xl font-extrabold text-yellow-700">₹<span x-text="Math.round(yearly).toLocaleString('en-IN')"></span></p>
-                        <p class="text-xs text-gray-500 mt-2">That's passive income 🎉</p>
+                        <p class="text-xs text-gray-500 mt-2">That's passive income <x-icon name="sparkles" class="h-4 w-4" /></p>
                     </div>
                 </div>
             </div>
@@ -390,7 +390,7 @@
                                 <div class="h-20 w-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                                     <i class="fas fa-check text-green-600 text-3xl"></i>
                                 </div>
-                                <h3 class="text-2xl font-bold text-gray-900">You're Already a Partner! 🎉</h3>
+                                <h3 class="text-2xl font-bold text-gray-900">You're Already a Partner! <x-icon name="sparkles" class="h-7 w-7" /></h3>
                                 <p class="text-gray-600 mt-2">Go to your dashboard to get your referral link and start earning.</p>
                                 <a href="{{ route('partner.dashboard') }}" class="mt-6 inline-flex items-center px-8 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 shadow-lg">
                                     Open Partner Dashboard <i class="fas fa-arrow-right ml-2"></i>

@@ -4,24 +4,24 @@
         'google' => [
             'title' => 'Google Ads',
             'tabs' => [
-                ['route' => 'google-ads.index', 'label' => '🔍 Lead Capture'],
-                ['route' => 'google-conversions.index', 'label' => '📡 Conversions'],
+                ['route' => 'google-ads.index', 'icon' => 'search', 'label' => 'Lead Capture'],
+                ['route' => 'google-conversions.index', 'icon' => 'target', 'label' => 'Conversions'],
             ],
         ],
         'whatsapp' => [
             'title' => 'WhatsApp',
             'tabs' => [
-                ['route' => 'whatify.index', 'label' => '📲 Whatify'],
-                ['route' => 'aisensy.index', 'label' => '🟢 AiSensy'],
-                ['route' => 'whatsapp-business.index', 'label' => '⭐ Your number (WABA)'],
+                ['route' => 'whatify.index', 'icon' => 'phone', 'label' => 'Whatify'],
+                ['route' => 'aisensy.index', 'icon' => 'message-circle', 'label' => 'AiSensy'],
+                ['route' => 'whatsapp-business.index', 'icon' => 'star', 'label' => 'Your number (WABA)'],
             ],
         ],
         'meta' => [
             'title' => 'Meta',
             'tabs' => [
-                ['route' => 'meta.index', 'label' => '📘 Lead Capture'],
-                ['route' => 'capi.index', 'label' => '📡 Conversions API'],
-                ['route' => 'stage-events.index', 'label' => '🔗 Stage Events'],
+                ['route' => 'meta.index', 'icon' => 'facebook', 'label' => 'Lead Capture'],
+                ['route' => 'capi.index', 'icon' => 'target', 'label' => 'Conversions API'],
+                ['route' => 'stage-events.index', 'icon' => 'link', 'label' => 'Stage Events'],
             ],
         ],
     ];
@@ -33,7 +33,7 @@
         @foreach($g['tabs'] as $tab)
             <a href="{{ route($tab['route']) }}"
                class="px-4 py-2 text-sm font-medium -mb-px border-b-2 {{ request()->routeIs($tab['route'] . '*') ? 'border-blue-600 text-blue-700' : 'border-transparent text-gray-500 hover:text-gray-800' }}">
-                {{ $tab['label'] }}
+                <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> {{ $tab['label'] }}
             </a>
         @endforeach
     </div>

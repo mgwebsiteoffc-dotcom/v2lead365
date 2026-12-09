@@ -317,15 +317,15 @@
                                 @if($msg->direction === 'outbound')
                                     <span class="text-[10px]">
                                         @if($msg->status === 'read')
-                                            <span class="text-blue-500">✓✓</span>
+                                            <span class="text-blue-500"><x-icon name="check" class="h-4 w-4 inline" /><x-icon name="check" class="h-4 w-4" /></span>
                                         @elseif($msg->status === 'delivered')
-                                            ✓✓
+                                            <x-icon name="check" class="h-4 w-4 inline" /><x-icon name="check" class="h-4 w-4 inline" />
                                         @elseif($msg->status === 'sent')
-                                            ✓
+                                            <x-icon name="check" class="h-4 w-4 inline" />
                                         @elseif($msg->status === 'failed')
-                                            <span class="text-red-500">✕</span>
+                                            <span class="text-red-500"><x-icon name="x" class="h-4 w-4" /></span>
                                         @else
-                                            <span class="text-gray-300">⌛</span>
+                                            <span class="text-gray-300"><x-icon name="clock" class="h-4 w-4" /></span>
                                         @endif
                                     </span>
                                 @endif
@@ -923,11 +923,11 @@ function inboxManager() {
         },
 
         renderStatusTick(status) {
-            if (status === 'read') return '<span class="text-blue-500">✓✓</span>';
-            if (status === 'delivered') return '✓✓';
-            if (status === 'sent') return '✓';
-            if (status === 'failed') return '<span class="text-red-500">✕</span>';
-            return '<span class="text-gray-300">⌛</span>';
+            if (status === 'read') return '<span class="text-blue-500"></span>';
+            if (status === 'delivered') return '';
+            if (status === 'sent') return '';
+            if (status === 'failed') return '<span class="text-red-500"></span>';
+            return '<span class="text-gray-300"></span>';
         },
 
         // ── WhatsApp calling ──

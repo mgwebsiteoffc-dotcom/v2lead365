@@ -2,7 +2,7 @@
     <x-slot:title>WhatsApp Wallet</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800">💰 WhatsApp Wallet</h2>
+        <h2 class="text-xl font-bold text-gray-800"><x-icon name="wallet" class="h-4 w-4 inline" /> WhatsApp Wallet</h2>
         <p class="text-sm text-gray-500">Balance used to bill the "Send WhatsApp" automation action. Recharge any time via Razorpay, or ask your Lead365 account manager for a manual top-up.</p>
     </div>
 
@@ -37,7 +37,7 @@
                 </button>
             </div>
             <p x-show="error" x-text="error" class="text-xs text-red-500 mt-2"></p>
-            <p class="text-xs text-gray-400 mt-2">🔒 Secured by Razorpay. Minimum ₹10.</p>
+            <p class="text-xs text-gray-400 mt-2"><x-icon name="lock" class="h-4 w-4 inline" /> Secured by Razorpay. Minimum ₹10.</p>
         </div>
     </div>
 

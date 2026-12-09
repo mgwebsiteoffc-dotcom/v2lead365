@@ -42,7 +42,7 @@
 
                 <div class="bg-blue-50 border border-blue-100 rounded-lg p-3 mb-4">
                     <p class="text-xs text-blue-700">
-                        💡 For each ticked Page, choose specific forms — or leave all of that Page's forms unticked to sync from ALL of its forms.
+                        <x-icon name="lightbulb" class="h-4 w-4 inline" /> For each ticked Page, choose specific forms — or leave all of that Page's forms unticked to sync from ALL of its forms.
                         Already connected Pages are pre-ticked; submitting refreshes their access and saves the form choice.
                     </p>
                 </div>
@@ -68,7 +68,7 @@
                                 <div class="flex-1 min-w-0">
                                     <p class="font-medium text-gray-800 truncate">{{ $page['name'] }}</p>
                                     <p class="text-xs text-gray-400 truncate">
-                                        @if(!empty($page['business_name']))🏢 {{ $page['business_name'] }} • @endif
+                                        @if(!empty($page['business_name']))<x-icon name="building" class="h-4 w-4 inline" /> {{ $page['business_name'] }} • @endif
                                         {{ $page['category'] ?? '' }} • ID: {{ $pid }}
                                     </p>
                                 </div>
@@ -101,10 +101,10 @@
                                                             {{ ucfirst(strtolower($form['status'] ?? 'unknown')) }}
                                                         </span>
                                                         @if(isset($form['leads_count']))
-                                                            <span>📥 {{ number_format($form['leads_count']) }} total leads</span>
+                                                            <span><x-icon name="download" class="h-4 w-4 inline" /> {{ number_format($form['leads_count']) }} total leads</span>
                                                         @endif
                                                         @if(isset($form['created_time']))
-                                                            <span>📅 {{ \Carbon\Carbon::parse($form['created_time'])->format('d M Y') }}</span>
+                                                            <span><x-icon name="calendar" class="h-4 w-4 inline" /> {{ \Carbon\Carbon::parse($form['created_time'])->format('d M Y') }}</span>
                                                         @endif
                                                     </div>
                                                 </div>

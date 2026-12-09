@@ -29,7 +29,7 @@
                                     <div><strong>{{ $story->company }}</strong><small>{{ collect([$story->role, $story->city])->filter()->join(' · ') }}</small></div>
                                 </div>
                                 @if($story->rating)
-                                    <div class="ft-review-rating" aria-label="{{ $story->rating }} out of 5 stars">@for($star = 0; $star < min(5, max(0, $story->rating)); $star++)★@endfor</div>
+                                    <div class="ft-review-rating" aria-label="{{ $story->rating }} out of 5 stars">@for($star = 0; $star < min(5, max(0, $story->rating)); $star++)<x-icon name="star" class="h-4 w-4 inline" />@endfor</div>
                                 @endif
                                 @if($story->quote)
                                     <blockquote>“{{ $story->quote }}”</blockquote>
@@ -39,14 +39,14 @@
                                 @endif
                                 <p class="ft-review-byline">{{ $story->client_name }}@if($story->industry) · {{ $story->industry }}@endif</p>
                                 @if($story->video_embed_url)
-                                    <a class="ft-card-link" href="{{ $story->video_url }}" target="_blank" rel="noopener noreferrer">Watch customer story <span aria-hidden="true">↗</span></a>
+                                    <a class="ft-card-link" href="{{ $story->video_url }}" target="_blank" rel="noopener noreferrer">Watch customer story <span aria-hidden="true"></span></a>
                                 @endif
                             </article>
                         @endforeach
                     </div>
                 @else
                     <div class="ft-empty-page">
-                        <span aria-hidden="true">💬</span>
+                        <span aria-hidden="true"><x-icon name="message-circle" class="h-4 w-4" /></span>
                         <h2>Customer stories are being prepared</h2>
                         <p>Published reviews and testimonials will appear here when the Lead365 team approves them.</p>
                         <a class="btn btn-ghost" href="{{ route('website.contact') }}">Contact Lead365 <span class="arrow">→</span></a>

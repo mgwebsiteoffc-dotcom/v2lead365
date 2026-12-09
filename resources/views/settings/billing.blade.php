@@ -82,31 +82,31 @@
 
                     <ul class="space-y-2 text-sm text-gray-600 mb-4">
                         <li class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan['leads_limit'] === -1 ? 'Unlimited' : number_format($plan['leads_limit']) }} leads
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan['users_limit'] === -1 ? 'Unlimited' : $plan['users_limit'] }} team members
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan['forms_limit'] === -1 ? 'Unlimited' : $plan['forms_limit'] }} forms
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             {{ $plan['widgets_limit'] === -1 ? 'Unlimited' : $plan['widgets_limit'] }} widgets
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="{{ $plan['whatsapp'] ? 'text-green-500' : 'text-gray-300' }}">{{ $plan['whatsapp'] ? '✓' : '✕' }}</span>
+                            <span class="{{ $plan['whatsapp'] ? 'text-green-500' : 'text-gray-300' }}"><x-icon :name="$plan['whatsapp'] ? 'check' : 'x'" class="h-4 w-4 inline" /></span>
                             WhatsApp integration
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="{{ $plan['reports'] ? 'text-green-500' : 'text-gray-300' }}">{{ $plan['reports'] ? '✓' : '✕' }}</span>
+                            <span class="{{ $plan['reports'] ? 'text-green-500' : 'text-gray-300' }}"><x-icon :name="$plan['reports'] ? 'check' : 'x'" class="h-4 w-4 inline" /></span>
                             Reports & analytics
                         </li>
                         <li class="flex items-center gap-2">
-                            <span class="text-green-500">✓</span>
+                            <span class="text-green-500"><x-icon name="check" class="h-4 w-4" /></span>
                             Meta sync: {{ $plan['meta_sync'] }}
                         </li>
                     </ul>

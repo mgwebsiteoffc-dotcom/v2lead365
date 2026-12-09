@@ -5,7 +5,7 @@
 
     <div class="max-w-2xl mx-auto" x-data="widgetEditor(@js($widget->config), @js($widget->trigger_settings))">
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-4">✏️ Edit Widget — {{ $widget->name }}</h2>
+            <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Widget — {{ $widget->name }}</h2>
             <form method="POST" action="{{ route('widgets.update', $widget) }}">
                 @csrf @method('PUT')
 
@@ -43,7 +43,7 @@
                                         <option value="email">Email</option>
                                     </select>
                                     <label class="flex items-center gap-1 text-xs"><input type="checkbox" x-model="field.required" class="rounded"> Req</label>
-                                    <button type="button" @click="config.fields.splice(i, 1)" class="text-red-400">✕</button>
+                                    <button type="button" @click="config.fields.splice(i, 1)" class="text-red-400"><x-icon name="x" class="h-4 w-4" /></button>
                                 </div>
                             </template>
                         </div>
@@ -91,7 +91,7 @@
 
             <form method="POST" action="{{ route('widgets.destroy', $widget) }}" onsubmit="return confirm('Delete?')" class="mt-3 text-right">
                 @csrf @method('DELETE')
-                <button type="submit" class="text-sm text-red-500">🗑️ Delete</button>
+                <button type="submit" class="text-sm text-red-500"><x-icon name="trash" class="h-4 w-4 inline" /> Delete</button>
             </form>
         </div>
     </div>

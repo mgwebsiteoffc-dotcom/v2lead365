@@ -11,7 +11,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for E-Commerce',
             'headline' => 'Boost E-Commerce Sales with WhatsApp',
             'description' => 'Automate order confirmations, shipping updates, abandoned cart recovery and promotional campaigns for your online store.',
-            'emoji' => '🛒',
+            'emoji' => 'shopping-cart',
             'features' => [
                 ['Order Confirmation', 'Automatically send order details and thank you messages when customers place orders.'],
                 ['Shipping Updates', 'Send real-time tracking information when orders are shipped and delivered.'],
@@ -27,7 +27,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for Education',
             'headline' => 'Transform Education Communication with WhatsApp',
             'description' => 'Automate admission inquiries, course updates, fee reminders and student engagement for educational institutions.',
-            'emoji' => '🎓',
+            'emoji' => 'graduation-cap',
             'features' => [
                 ['Admission Inquiry Bot', 'Automatically handle admission queries with course details, eligibility and fee information.'],
                 ['Fee Reminders', 'Send automated fee due reminders and payment confirmations.'],
@@ -43,7 +43,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for Healthcare',
             'headline' => 'Modernize Healthcare Communication',
             'description' => 'Streamline appointment booking, prescription reminders, lab reports and patient engagement via WhatsApp.',
-            'emoji' => '🏥',
+            'emoji' => 'heart-pulse',
             'features' => [
                 ['Appointment Booking', 'Let patients book, reschedule and cancel appointments via WhatsApp chatbot.'],
                 ['Appointment Reminders', 'Reduce no-shows with automated appointment reminders 24 hours before.'],
@@ -59,7 +59,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for Real Estate',
             'headline' => 'Close More Deals with WhatsApp',
             'description' => 'Capture property inquiries, schedule site visits, share virtual tours and nurture leads automatically.',
-            'emoji' => '🏠',
+            'emoji' => 'home',
             'features' => [
                 ['Lead Capture Bot', 'Automatically collect buyer preferences, budget and location requirements.'],
                 ['Property Catalog', 'Share property listings with images, details and pricing via interactive messages.'],
@@ -75,7 +75,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for Restaurants',
             'headline' => 'Serve Customers Better with WhatsApp',
             'description' => 'Take orders, share menus, manage reservations and collect feedback — all through WhatsApp.',
-            'emoji' => '🍽️',
+            'emoji' => '',
             'features' => [
                 ['Digital Menu', 'Share your interactive menu with images and prices via WhatsApp.'],
                 ['Order Taking', 'Accept orders directly through WhatsApp chatbot with customization options.'],
@@ -91,7 +91,7 @@ class UseCaseController extends Controller
             'title' => 'WhatsApp Automation for Travel & Tourism',
             'headline' => 'Elevate Travel Experiences with WhatsApp',
             'description' => 'Handle package inquiries, booking confirmations, travel updates and customer support on WhatsApp.',
-            'emoji' => '✈️',
+            'emoji' => 'send',
             'features' => [
                 ['Package Inquiry Bot', 'Automatically handle destination, budget and travel date inquiries.'],
                 ['Booking Confirmation', 'Send detailed booking confirmations with itinerary and documents.'],

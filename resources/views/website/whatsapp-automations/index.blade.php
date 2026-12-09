@@ -18,7 +18,7 @@
                 <div class="ft-card-grid ft-automation-grid">
                     @foreach($automations as $slug => $automation)
                         <a class="ft-card" href="{{ route('website.whatsapp-automations.show', $slug) }}">
-                            <span class="ft-card-icon" aria-hidden="true">{{ $automation['icon'] }}</span>
+                            <span class="ft-card-icon" aria-hidden="true"><x-icon :name="$automation['icon']" :size="22" /></span>
                             <span class="ft-card-category">WhatsApp workflow</span>
                             <h2>{{ $automation['title'] }}</h2>
                             <p>{{ $automation['summary'] }}</p>
@@ -31,7 +31,7 @@
 
         <section class="ft-note-section">
             <div class="shell ft-note-card">
-                <div class="ft-note-icon" aria-hidden="true">✅</div>
+                <div class="ft-note-icon" aria-hidden="true"><x-icon name="check-circle" class="h-4 w-4" /></div>
                 <div><h2>Use approved channels and respect opt-in</h2><p>Connect only numbers and messaging workflows you are authorised to use. Review WhatsApp Business platform rules and local consent requirements before sending campaigns or automated replies.</p></div>
                 <a class="btn btn-ghost" href="{{ route('website.free-tools.show', 'whatsapp-auto-responder') }}">Draft a reply rule <span class="arrow">→</span></a>
             </div>

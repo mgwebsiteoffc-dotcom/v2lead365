@@ -147,20 +147,20 @@ class WhatifyService
             if (!$response->successful()) {
                 return [
                     'success' => false,
-                    'message' => '❌ Connection failed: ' . $this->errorMessage($response),
+                    'message' => ' Connection failed: ' . $this->errorMessage($response),
                 ];
             }
 
             return [
                 'success' => true,
-                'message' => '✅ Connected successfully! Your Whatify API key is valid.',
+                'message' => ' Connected successfully! Your Whatify API key is valid.',
             ];
         } catch (Throwable $e) {
             Log::error('Whatify testConnection exception', ['message' => $e->getMessage()]);
 
             return [
                 'success' => false,
-                'message' => '❌ Connection failed: ' . $e->getMessage(),
+                'message' => ' Connection failed: ' . $e->getMessage(),
             ];
         }
     }

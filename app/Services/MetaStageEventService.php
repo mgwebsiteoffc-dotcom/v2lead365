@@ -216,7 +216,7 @@ class MetaStageEventService
                     'error_message' => null,
                 ]);
 
-                Log::info("CAPI stage event sent ✅", [
+                Log::info("CAPI stage event sent ", [
                     'event_name' => $event->event_name,
                     'lead_id' => $event->lead_id,
                     'events_received' => $responseData['events_received'] ?? 0,
@@ -233,7 +233,7 @@ class MetaStageEventService
                 'error_message' => $errorMsg,
             ]);
 
-            Log::error("CAPI stage event failed ❌", [
+            Log::error("CAPI stage event failed ", [
                 'event_name' => $event->event_name,
                 'error' => $errorMsg,
             ]);

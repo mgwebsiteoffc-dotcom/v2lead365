@@ -3,7 +3,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800">🎫 Support</h2>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="ticket" class="h-4 w-4 inline" /> Support</h2>
             <p class="text-gray-500 text-sm">Raise a ticket and track replies from our team</p>
         </div>
         <a href="{{ route('support.create') }}" class="btn-primary btn-sm inline-flex items-center gap-1.5 self-start">

@@ -43,7 +43,7 @@
 
             <!-- Reply Form -->
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
-                <h3 class="font-semibold text-white mb-3">💬 Reply</h3>
+                <h3 class="font-semibold text-white mb-3"><x-icon name="message-circle" class="h-4 w-4 inline" /> Reply</h3>
                 <form method="POST" action="{{ route('super.support.reply', $ticket) }}">
                     @csrf
                     <textarea name="message" rows="4" class="w-full px-4 py-2.5 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 mb-3" placeholder="Type your reply..." required></textarea>

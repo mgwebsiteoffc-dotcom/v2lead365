@@ -104,7 +104,7 @@ class CallTrackingService
                 'organization_id' => $callLog->organization_id,
                 'user_id' => null,
                 'type' => 'call',
-                'content' => "📲 Inbound call from {$fromNumber} — {$callLog->formatted_duration} — " . ucfirst($status),
+                'content' => " Inbound call from {$fromNumber} — {$callLog->formatted_duration} — " . ucfirst($status),
                 'meta' => ['call_log_id' => $callLog->id, 'provider' => 'exotel'],
             ]);
         } else {
@@ -161,7 +161,7 @@ class CallTrackingService
                     'organization_id' => $orgId,
                     'user_id' => null,
                     'type' => 'call',
-                    'content' => "📲 Inbound call — {$callLog->formatted_duration} — " . ucfirst($status),
+                    'content' => " Inbound call — {$callLog->formatted_duration} — " . ucfirst($status),
                     'meta' => ['call_log_id' => $callLog->id, 'provider' => 'knowlarity'],
                 ]);
             } else {
@@ -218,7 +218,7 @@ class CallTrackingService
                     'organization_id' => $orgId,
                     'user_id' => null,
                     'type' => 'call',
-                    'content' => "📲 Inbound call — {$callLog->formatted_duration} — " . ucfirst($status),
+                    'content' => " Inbound call — {$callLog->formatted_duration} — " . ucfirst($status),
                     'meta' => ['call_log_id' => $callLog->id, 'provider' => 'mcube'],
                 ]);
             } else {
@@ -353,7 +353,7 @@ class CallTrackingService
      */
     protected function buildCallActivityContent(CallLog $callLog, array $data): string
     {
-        $icon = $callLog->status === 'completed' ? '✅' : '📞';
+        $icon = $callLog->status === 'completed' ? 'check-circle' : 'phone';
         $status = ucfirst($callLog->status);
         $duration = $callLog->formatted_duration;
 
@@ -364,7 +364,7 @@ class CallTrackingService
         }
 
         if (!empty($data['notes'])) {
-            $content .= "\n📝 " . $data['notes'];
+            $content .= "\n " . $data['notes'];
         }
 
         return $content;

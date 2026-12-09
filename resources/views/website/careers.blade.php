@@ -14,7 +14,7 @@
         <section class="ft-section">
             <div class="shell">
                 <div class="ft-empty-page ft-careers-card">
-                    <span aria-hidden="true">🌱</span>
+                    <span aria-hidden="true"><x-icon name="heart" class="h-4 w-4" /></span>
                     <h2>No open roles are listed right now</h2>
                     <p>We don’t have a public vacancies board at the moment. If you’d like to be considered for future opportunities, send our team a note with your area of interest and a link to your work.</p>
                     <a class="btn btn-primary" href="{{ route('website.contact') }}">Contact the team <span class="arrow">→</span></a>

@@ -104,7 +104,7 @@ class StageEventMappingController extends Controller
             $stage->update($update);
         }
 
-        return back()->with('success', '✅ Stage-event mapping saved! Events will now fire automatically when leads move.');
+        return back()->with('success', ' Stage-event mapping saved! Events will now fire automatically when leads move.');
     }
 
     /**
@@ -121,7 +121,7 @@ class StageEventMappingController extends Controller
         $results = $this->stageEventService->backfillStageEvents($stage, $limit);
 
         return back()->with('success',
-            "📤 Backfill complete for '{$stage->name}': {$results['sent']} sent, {$results['skipped']} skipped, {$results['failed']} failed."
+            " Backfill complete for '{$stage->name}': {$results['sent']} sent, {$results['skipped']} skipped, {$results['failed']} failed."
         );
     }
 
@@ -154,9 +154,9 @@ class StageEventMappingController extends Controller
             'success' => $event && $event->status === 'sent',
             'message' => $event
                 ? ($event->status === 'sent'
-                    ? "✅ Test event '{$stage->meta_event_name}' sent for {$lead->name}! Check Meta Events Manager."
-                    : "❌ Event failed: " . ($event->error_message ?? 'Unknown error'))
-                : '❌ Event not sent — check CAPI settings.',
+                    ? " Test event '{$stage->meta_event_name}' sent for {$lead->name}! Check Meta Events Manager."
+                    : " Event failed: " . ($event->error_message ?? 'Unknown error'))
+                : ' Event not sent — check CAPI settings.',
             'event_id' => $event?->event_id,
         ]);
     }

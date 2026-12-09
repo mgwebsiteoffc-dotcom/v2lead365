@@ -286,10 +286,10 @@ class MetaController extends Controller
         $formMsg = $formCount > 0 ? " with {$formCount} selected forms" : ' (all forms)';
 
         $redirect = redirect()->route('meta.index')
-            ->with('success', '✅ Facebook Page "' . $selectedPage['name'] . '" connected' . $formMsg . '!');
+            ->with('success', ' Facebook Page "' . $selectedPage['name'] . '" connected' . $formMsg . '!');
 
         if (!$subscribed) {
-            $redirect->with('warning', '⚠️ Real-time lead sync could not be enabled: '
+            $redirect->with('warning', ' Real-time lead sync could not be enabled: '
                 . ($webhookError ?: 'unknown error')
                 . ' — Manual and scheduled sync still work. Fix the Page permission (enable Two-Factor '
                 . 'Auth on your Facebook account and get "Full control" of the Page), then click '
@@ -326,10 +326,10 @@ class MetaController extends Controller
         ]);
 
         if ($subscribed) {
-            return back()->with('success', '✅ Real-time lead sync is now active for this Page.');
+            return back()->with('success', ' Real-time lead sync is now active for this Page.');
         }
 
-        return back()->with('warning', '⚠️ Still could not enable real-time sync: '
+        return back()->with('warning', ' Still could not enable real-time sync: '
             . ($this->metaService->lastError ?: 'unknown error'));
     }
 
@@ -355,8 +355,8 @@ class MetaController extends Controller
 
         $formCount = count($request->selected_forms ?? []);
         return back()->with('success', $formCount > 0
-            ? "✅ {$formCount} forms selected for sync."
-            : '✅ All forms will be synced.');
+            ? " {$formCount} forms selected for sync."
+            : ' All forms will be synced.');
     }
 
     /**
@@ -387,7 +387,7 @@ class MetaController extends Controller
         );
 
         if ($result['success']) {
-            return back()->with('success', "✅ {$result['message']} (took {$result['duration']}s)");
+            return back()->with('success', " {$result['message']} (took {$result['duration']}s)");
         }
 
         return back()->withErrors(['error' => $result['message']]);
@@ -411,7 +411,7 @@ class MetaController extends Controller
         );
 
         if ($result['success']) {
-            return back()->with('success', "✅ Quick sync: {$result['message']}");
+            return back()->with('success', " Quick sync: {$result['message']}");
         }
 
         return back()->withErrors(['error' => $result['message']]);
@@ -494,13 +494,13 @@ class MetaController extends Controller
         );
 
         if (empty($forms)) {
-            return back()->with('warning', '⚠️ Could not fetch forms from Meta right now '
+            return back()->with('warning', ' Could not fetch forms from Meta right now '
                 . '(' . ($this->metaService->lastError ?: 'the request may be rate-limited') . '). '
                 . 'Your existing form list is unchanged — try again in a minute.');
         }
 
         $integration->update(['available_forms' => $forms]);
 
-        return back()->with('success', '✅ Forms refreshed! Found ' . count($forms) . ' forms.');
+        return back()->with('success', ' Forms refreshed! Found ' . count($forms) . ' forms.');
     }
 }

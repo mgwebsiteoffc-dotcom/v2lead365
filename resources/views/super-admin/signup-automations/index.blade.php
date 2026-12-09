@@ -3,7 +3,7 @@
 
     <div class="flex items-center justify-between mb-6">
         <div>
-            <h2 class="text-xl font-bold text-white">📲 Signup WhatsApp Automations</h2>
+            <h2 class="text-xl font-bold text-white"><x-icon name="phone" class="h-4 w-4 inline" /> Signup WhatsApp Automations</h2>
             <p class="text-sm text-gray-400">Send templates via the platform Whatify account at points in the trial signup journey.</p>
         </div>
         <a href="{{ route('super.signup-automations.create') }}"
@@ -13,10 +13,10 @@
     <!-- Funnel (last 30 days) -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         @foreach([
-            ['Started', $funnel['started'], '🚀'],
-            ['Payment pending', $funnel['payment_pending'], '💳'],
-            ['Completed', $funnel['completed'], '🎉'],
-            ['Abandoned', $funnel['abandoned'], '🕗'],
+            ['Started', $funnel['started'], '<x-icon name="rocket" class="h-4 w-4 inline" />'],
+            ['Payment pending', $funnel['payment_pending'], '<x-icon name="credit-card" class="h-4 w-4 inline" />'],
+            ['Completed', $funnel['completed'], '<x-icon name="sparkles" class="h-4 w-4 inline" />'],
+            ['Abandoned', $funnel['abandoned'], '<x-icon name="clock" class="h-4 w-4 inline" />'],
         ] as [$label, $value, $icon])
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
                 <p class="text-xs text-gray-400">{{ $icon }} {{ $label }}</p>
@@ -28,14 +28,14 @@
 
     @if(!config('leadflow.whatsapp.whatify_api_key'))
         <div class="mb-6 p-4 bg-yellow-900/30 border border-yellow-800 rounded-lg text-yellow-300 text-sm">
-            ⚠️ <strong>WHATIFY_API_KEY</strong> is not set — automations will not send until the platform Whatify key is configured in the environment.
+            <x-icon name="alert-triangle" class="h-4 w-4 inline" /> <strong>WHATIFY_API_KEY</strong> is not set — automations will not send until the platform Whatify key is configured in the environment.
         </div>
     @endif
 
     <!-- Automations grouped by event -->
     @forelse($events as $key => $meta)
         <div class="mb-6">
-            <h3 class="text-sm font-semibold text-gray-300 mb-2">{{ $meta['icon'] }} {{ $meta['label'] }}
+            <h3 class="text-sm font-semibold text-gray-300 mb-2"><x-icon :name="$meta['icon']" class="h-4 w-4 inline" /> {{ $meta['label'] }}
                 <span class="text-gray-500 font-normal">— {{ $meta['description'] }}</span>
             </h3>
 

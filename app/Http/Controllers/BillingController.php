@@ -121,7 +121,7 @@ class BillingController extends Controller
             $planName = $payment->subscription?->plan?->name ?? 'new';
 
             return redirect()->route('billing.index')
-                ->with('success', '🎉 Payment successful! You are now on the ' . $planName . ' plan.');
+                ->with('success', ' Payment successful! You are now on the ' . $planName . ' plan.');
         } catch (\Exception $e) {
             Log::error('Payment verification failed', ['error' => $e->getMessage(), 'org_id' => $org->id]);
 
@@ -186,7 +186,7 @@ class BillingController extends Controller
             $this->razorpayService->processSuccessfulPayment($org, $subscription, $rzpPayment);
 
             return redirect()->route('billing.index')
-                ->with('success', '🎉 Subscription activated! Welcome to ' . $plan->name . '!');
+                ->with('success', ' Subscription activated! Welcome to ' . $plan->name . '!');
         } catch (\Exception $e) {
             Log::error('Subscription verification failed', ['error' => $e->getMessage()]);
             return redirect()->route('billing.index')

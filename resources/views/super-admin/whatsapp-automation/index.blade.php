@@ -4,7 +4,7 @@
     <div x-data="{ adjustModal: false, adjustOrgId: null, adjustOrgName: '' }">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
             <div class="min-w-0">
-                <h2 class="text-xl font-bold text-white">💰 WhatsApp Automation & Wallets</h2>
+                <h2 class="text-xl font-bold text-white"><x-icon name="wallet" class="h-4 w-4 inline" /> WhatsApp Automation & Wallets</h2>
                 <p class="text-sm text-gray-400">Curate the templates orgs can send from "Send WhatsApp" automations, set the per-message price, and manage org wallet balances.</p>
             </div>
         </div>
@@ -15,7 +15,7 @@
 
         @if(!config('leadflow.whatsapp.whatify_api_key'))
             <div class="mb-6 p-4 bg-yellow-900/30 border border-yellow-800 rounded-lg text-yellow-300 text-sm">
-                ⚠️ <strong>WHATIFY_API_KEY</strong> is not set — the "Send WhatsApp" automation action will not send until the platform Whatify key is configured in the environment.
+                <x-icon name="alert-triangle" class="h-4 w-4 inline" /> <strong>WHATIFY_API_KEY</strong> is not set — the "Send WhatsApp" automation action will not send until the platform Whatify key is configured in the environment.
             </div>
         @endif
 
@@ -61,7 +61,7 @@
                 </div>
                 <form method="POST" action="{{ route('super.whatsapp-automation.sync-templates') }}" class="flex-shrink-0">
                     @csrf
-                    <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium rounded-lg whitespace-nowrap">🔄 Sync from Whatify</button>
+                    <button class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-xs font-medium rounded-lg whitespace-nowrap"><x-icon name="sync" class="h-4 w-4 inline" /> Sync from Whatify</button>
                 </form>
             </div>
 
@@ -146,7 +146,7 @@
                                 @csrf @method('PATCH')
                                 <button class="text-xs whitespace-nowrap {{ $org->is_active ? 'text-red-400 hover:text-red-300' : 'text-green-400 hover:text-green-300' }}"
                                         title="{{ $org->is_active ? 'Deactivate this organization' : 'Activate this organization' }}">
-                                    {{ $org->is_active ? '⏸️ Deactivate' : '▶️ Activate' }}
+                                    {{ $org->is_active ? 'Deactivate': 'Activate' }}
                                 </button>
                             </form>
                         </div>

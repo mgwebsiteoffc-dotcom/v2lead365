@@ -157,7 +157,7 @@
                         <p class="text-xs text-gray-400 mt-2">{{ $template->footer }}</p>
                     @endif
 
-                    <p class="text-[10px] text-gray-400 text-right mt-1">{{ now()->format('h:i A') }} ✓✓</p>
+                    <p class="text-[10px] text-gray-400 text-right mt-1">{{ now()->format('h:i A') }} <x-icon name="check" class="h-4 w-4 inline" /><x-icon name="check" class="h-4 w-4" /></p>
                 </div>
 
                 @if($template->buttons)
