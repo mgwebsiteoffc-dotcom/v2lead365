@@ -345,7 +345,7 @@
                             <label class="block text-xs text-gray-500 mb-1">Filter: Priority</label>
                             <select name="filter_priority" class="input-field text-sm py-2">
                                 <option value="">All Priorities</option>
-                                @foreach(['hot' => '<x-icon name="circle" class="h-4 w-4 inline" /> Hot', 'warm' => '<x-icon name="circle" class="h-4 w-4 inline" /> Warm', 'cold' => '<x-icon name="circle" class="h-4 w-4 inline" /> Cold'] as $val => $label)
+                                @foreach(['hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold'] as $val => $label)
                                     <option value="{{ $val }}">{{ $label }}</option>
                                 @endforeach
                             </select>

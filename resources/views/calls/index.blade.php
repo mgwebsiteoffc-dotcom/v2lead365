@@ -101,7 +101,7 @@
             <input type="text" name="search" value="{{ request('search') }}" class="input-field flex-1 min-w-[200px] text-sm py-2" placeholder=" Search by name or number...">
             <select name="status" class="input-field text-sm py-2 w-36">
                 <option value="">All Status</option>
-                @foreach(['completed' => '<x-icon name="check-circle" class="h-4 w-4 inline" /> Connected', 'no_answer' => '<x-icon name="phone-off" class="h-4 w-4 inline" /> No Answer', 'busy' => '<x-icon name="circle" class="h-4 w-4 inline" /> Busy', 'failed' => '<x-icon name="x-circle" class="h-4 w-4 inline" /> Failed', 'canceled' => '<x-icon name="ban" class="h-4 w-4 inline" /> Canceled'] as $val => $label)
+                @foreach(['completed' => 'Connected', 'no_answer' => 'No Answer', 'busy' => 'Busy', 'failed' => 'Failed', 'canceled' => 'Canceled'] as $val => $label)
                     <option value="{{ $val }}" {{ request('status') === $val ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
             </select>

@@ -61,7 +61,7 @@
                         <div>
                             <label for="priority" class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
                             <select name="priority" id="priority" class="input-field">
-                                @foreach(['normal' => '<x-icon name="circle" class="h-4 w-4 inline" /> Normal', 'hot' => '<x-icon name="circle" class="h-4 w-4 inline" /> Hot', 'warm' => '<x-icon name="circle" class="h-4 w-4 inline" /> Warm', 'cold' => '<x-icon name="circle" class="h-4 w-4 inline" /> Cold'] as $val => $label)
+                                @foreach(['normal' => 'Normal', 'hot' => 'Hot', 'warm' => 'Warm', 'cold' => 'Cold'] as $val => $label)
                                     <option value="{{ $val }}" {{ $lead->priority === $val ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>

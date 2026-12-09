@@ -14,12 +14,12 @@
     <label class="block text-sm font-medium text-gray-700 mb-2">Partner Type *</label>
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
         @foreach([
-            'agency' => '<x-icon name="building" class="h-4 w-4 inline" /> Agency',
-            'reseller' => '<x-icon name="sync" class="h-4 w-4 inline" /> Reseller',
-            'influencer' => '<x-icon name="smartphone" class="h-4 w-4 inline" /> Influencer',
-            'freelancer' => '<x-icon name="monitor" class="h-4 w-4 inline" /> Freelancer',
-            'technology' => '<x-icon name="settings" class="h-4 w-4 inline" /> Technology',
-            'consultant' => '<x-icon name="chart" class="h-4 w-4 inline" /> Consultant',
+            'agency' => 'Agency',
+            'reseller' => 'Reseller',
+            'influencer' => 'Influencer',
+            'freelancer' => 'Freelancer',
+            'technology' => 'Technology',
+            'consultant' => 'Consultant',
         ] as $val => $label)
             <label class="flex items-center gap-2 p-2.5 border rounded-lg cursor-pointer hover:bg-emerald-50 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 text-sm">
                 <input type="radio" name="type" value="{{ $val }}" {{ old('type') === $val ? 'checked' : '' }} required class="text-emerald-600 focus:ring-emerald-500">

@@ -403,13 +403,13 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8 max-w-lg mx-auto text-left">
                     @foreach([
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Select which ad forms to sync'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Import leads by date range'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Real-time webhook sync'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Automatic deduplication'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Campaign & ad tracking'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', 'Links your WhatsApp Business number too'],
-                        ['<x-icon name="check-circle" class="h-4 w-4 inline" />', '2-minute setup'],
+                        ['', 'Select which ad forms to sync'],
+                        ['', 'Import leads by date range'],
+                        ['', 'Real-time webhook sync'],
+                        ['', 'Automatic deduplication'],
+                        ['', 'Campaign & ad tracking'],
+                        ['', 'Links your WhatsApp Business number too'],
+                        ['', '2-minute setup'],
                     ] as $benefit)
                         <div class="flex items-center gap-2 text-sm text-gray-600">
                             <span>{{ $benefit[0] }}</span>

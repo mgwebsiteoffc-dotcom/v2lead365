@@ -223,8 +223,8 @@
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             @foreach ($moduleTiles as $m)
                 <div class="relative rounded-xl border p-3 transition-colors {{ $m['enabled'] ? 'border-gray-200 bg-white hover:border-blue-300' : 'border-dashed border-gray-200 bg-gray-50' }}">
-                    @if ($isAdmin && $edit)
-                        <form method="POST" action="{{ route('dashboard.modules.toggle', $m['key']) }}" class="absolute right-2 top-2">
+                    @if ($isAdmin)
+                        <form method="POST" action="{{ route('dashboard.modules.toggle', $m['key']) }}" x-show="edit" style="display:none" class="absolute right-2 top-2">
                             @csrf @method('PATCH')
                             <button type="submit" class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ $m['enabled'] ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600' }}">
                                 {{ $m['enabled'] ? 'On' : 'Off' }}
@@ -236,7 +236,8 @@
                         <div class="mt-2 pr-8 text-sm font-semibold text-gray-800">{{ $m['label'] }}@if (!empty($m['default'])) <span class="ml-1 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">Opens first</span>@endif</div>
                         <div class="mt-0.5 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</div>
                     </a>
-                    @if ($edit && $m['enabled'])
+                    @if ($m['enabled'])
+                        <div x-show="edit" style="display:none">
                         <label class="mt-2 flex items-center gap-1.5 text-xs text-gray-600">
                             <input type="checkbox" name="modules[]" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ $m['pinned'] ? 'checked' : '' }} class="h-3.5 w-3.5 rounded border-gray-300 text-blue-600">
                             On my dashboard
@@ -245,6 +246,7 @@
                             <input type="radio" name="default_module" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ !empty($m['default']) ? 'checked' : '' }} class="h-3.5 w-3.5 border-gray-300 text-blue-600">
                             Opens first
                         </label>
+                        </div>
                     @endif
                 </div>
             @endforeach

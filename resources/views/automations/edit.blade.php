@@ -120,18 +120,18 @@
                                         <select x-model="action.type" class="input-field text-sm py-1.5">
                                             <option value="">Select...</option>
                                             @foreach([
-                                                'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> Send WhatsApp',
-                                                'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Send Whatify Template',
-                                                'send_aisensy_campaign' => '<x-icon name="circle" class="h-4 w-4 inline" /> Send AiSensy Campaign',
-                                                'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Send Email',
-                                                'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Add Note',
-                                                'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Change Stage',
-                                                'change_priority' => '<x-icon name="target" class="h-4 w-4 inline" /> Change Priority',
-                                                'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign Lead',
-                                                'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Add Tag',
-                                                'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Create Follow-up',
-                                                'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify Team',
-                                                'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
+                                                'send_whatsapp' => 'Send WhatsApp',
+                                                'send_whatify_template' => 'Send Whatify Template',
+                                                'send_aisensy_campaign' => 'Send AiSensy Campaign',
+                                                'send_email' => 'Send Email',
+                                                'add_note' => 'Add Note',
+                                                'change_stage' => 'Change Stage',
+                                                'change_priority' => 'Change Priority',
+                                                'assign_lead' => 'Assign Lead',
+                                                'add_tag' => 'Add Tag',
+                                                'create_follow_up' => 'Create Follow-up',
+                                                'send_notification' => 'Notify Team',
+                                                'webhook' => 'Webhook',
                                             ] as $k => $v)
                                                 <option value="{{ $k }}">{{ $v }}</option>
                                             @endforeach
@@ -439,17 +439,17 @@
                     <!-- Add buttons -->
                     <div class="flex flex-wrap gap-2">
                         @foreach([
-                            'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp',
-                            'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Whatify Template',
-                            'send_aisensy_campaign' => '<x-icon name="circle" class="h-4 w-4 inline" /> AiSensy Campaign',
-                            'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email',
-                            'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note',
-                            'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Stage',
-                            'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign',
-                            'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Tag',
-                            'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Follow-up',
-                            'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify',
-                            'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
+                            'send_whatsapp' => 'WhatsApp',
+                            'send_whatify_template' => 'Whatify Template',
+                            'send_aisensy_campaign' => 'AiSensy Campaign',
+                            'send_email' => 'Email',
+                            'add_note' => 'Note',
+                            'change_stage' => 'Stage',
+                            'assign_lead' => 'Assign',
+                            'add_tag' => 'Tag',
+                            'create_follow_up' => 'Follow-up',
+                            'send_notification' => 'Notify',
+                            'webhook' => 'Webhook',
                         ] as $k => $v)
                             <button type="button"
                                     @click="actions.push({type:'{{ $k }}'{{ $k === 'send_whatsapp' ? ", mode:'whatify_template', recipient_type:'lead', recipient_user_id:'', template_name:'', body_params:[]" : '' }}})"

@@ -15,7 +15,7 @@
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Widget Type</label>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    @foreach(['entry_popup' => '<x-icon name="sparkles" class="h-4 w-4 inline" /> Entry Popup', 'exit_popup' => '<x-icon name="arrow-right" class="h-4 w-4 inline" /> Exit Popup', 'floating_button' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> Floating', 'slide_in_bar' => '<x-icon name="megaphone" class="h-4 w-4 inline" /> Slide Bar'] as $t => $label)
+                    @foreach(['entry_popup' => 'Entry Popup', 'exit_popup' => 'Exit Popup', 'floating_button' => 'Floating', 'slide_in_bar' => 'Slide Bar'] as $t => $label)
                         <a href="{{ route('widgets.create', ['type' => $t]) }}"
                            class="p-3 border-2 rounded-xl text-center text-sm transition-colors
                                   {{ $type === $t ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-gray-200 hover:border-gray-300' }}">

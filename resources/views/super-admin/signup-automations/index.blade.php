@@ -13,10 +13,10 @@
     <!-- Funnel (last 30 days) -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         @foreach([
-            ['Started', $funnel['started'], '<x-icon name="rocket" class="h-4 w-4 inline" />'],
-            ['Payment pending', $funnel['payment_pending'], '<x-icon name="credit-card" class="h-4 w-4 inline" />'],
-            ['Completed', $funnel['completed'], '<x-icon name="sparkles" class="h-4 w-4 inline" />'],
-            ['Abandoned', $funnel['abandoned'], '<x-icon name="clock" class="h-4 w-4 inline" />'],
+            ['Started', $funnel['started'], ''],
+            ['Payment pending', $funnel['payment_pending'], ''],
+            ['Completed', $funnel['completed'], ''],
+            ['Abandoned', $funnel['abandoned'], ''],
         ] as [$label, $value, $icon])
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
                 <p class="text-xs text-gray-400">{{ $icon }} {{ $label }}</p>

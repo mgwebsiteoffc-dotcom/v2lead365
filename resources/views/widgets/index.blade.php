@@ -50,7 +50,7 @@
             <p class="text-gray-500 text-sm mb-6">Create popups to capture leads from your website visitors</p>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto mb-6">
-                @foreach(['entry_popup' => '<x-icon name="sparkles" class="h-4 w-4 inline" /> Entry Popup', 'exit_popup' => '<x-icon name="arrow-right" class="h-4 w-4 inline" /> Exit Popup', 'floating_button' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> Floating Button', 'slide_in_bar' => '<x-icon name="megaphone" class="h-4 w-4 inline" /> Slide-in Bar'] as $type => $label)
+                @foreach(['entry_popup' => 'Entry Popup', 'exit_popup' => 'Exit Popup', 'floating_button' => 'Floating Button', 'slide_in_bar' => 'Slide-in Bar'] as $type => $label)
                     <a href="{{ route('widgets.create', ['type' => $type]) }}"
                        class="p-4 bg-gray-50 rounded-xl hover:bg-blue-50 hover:border-blue-200 border-2 border-transparent transition-colors text-center">
                         <div class="text-2xl mb-1">{{ explode(' ', $label)[0] }}</div>

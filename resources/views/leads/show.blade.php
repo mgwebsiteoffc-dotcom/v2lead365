@@ -62,7 +62,7 @@
                 <form method="POST" action="{{ route('leads.add-note', $lead) }}">
                     @csrf
                     <div class="flex gap-2 mb-3">
-                        @foreach(['note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note', 'call' => '<x-icon name="phone" class="h-4 w-4 inline" /> Call', 'whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp', 'email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email', 'meeting' => '<x-icon name="user-check" class="h-4 w-4 inline" /> Meeting'] as $type => $label)
+                        @foreach(['note' => 'Note', 'call' => 'Call', 'whatsapp' => 'WhatsApp', 'email' => 'Email', 'meeting' => 'Meeting'] as $type => $label)
                             <label class="cursor-pointer">
                                 <input type="radio" name="type" value="{{ $type }}" class="hidden peer"
                                        x-model="activityType" {{ $type === 'note' ? 'checked' : '' }}>
@@ -91,7 +91,7 @@
                         </button>
                         <div x-show="open" @click.away="open = false"
                              class="absolute right-0 mt-1 bg-white border rounded-lg shadow-lg z-20 w-44">
-                            @foreach(['manual' => '<x-icon name="smartphone" class="h-4 w-4 inline" /> Manual Dial', 'exotel' => '<x-icon name="bolt" class="h-4 w-4 inline" /> Exotel', 'knowlarity' => '<x-icon name="square" class="h-4 w-4 inline" /> Knowlarity', 'mcube' => '<x-icon name="circle" class="h-4 w-4 inline" /> Mcube'] as $provider => $label)
+                            @foreach(['manual' => 'Manual Dial', 'exotel' => 'Exotel', 'knowlarity' => 'Knowlarity', 'mcube' => 'Mcube'] as $provider => $label)
                                 <button @click="initiateCall('{{ $provider }}', {{ $lead->id }}); open = false"
                                         class="w-full text-left px-3 py-2 text-sm hover:bg-gray-50 text-gray-700">
                                     {{ $label }}

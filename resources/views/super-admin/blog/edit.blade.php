@@ -132,7 +132,7 @@
                         <div>
                             <label class="block text-sm text-gray-300 mb-1">Status</label>
                             <select name="status" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
-                                @foreach(['draft' => '<x-icon name="file-text" class="h-4 w-4 inline" /> Draft', 'published' => '<x-icon name="check-circle" class="h-4 w-4 inline" /> Published', 'scheduled' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Scheduled', 'archived' => '<x-icon name="package" class="h-4 w-4 inline" /> Archived'] as $val => $label)
+                                @foreach(['draft' => 'Draft', 'published' => 'Published', 'scheduled' => 'Scheduled', 'archived' => 'Archived'] as $val => $label)
                                     <option value="{{ $val }}" {{ $post->status === $val ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>

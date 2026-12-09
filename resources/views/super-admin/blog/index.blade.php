@@ -15,10 +15,10 @@
     {{-- Stats --}}
     <div class="grid grid-cols-4 gap-4 mb-6">
         @foreach([
-            ['<x-icon name="edit" class="h-4 w-4 inline" />', $stats['total'], 'Total Posts'],
-            ['<x-icon name="check-circle" class="h-4 w-4 inline" />', $stats['published'], 'Published'],
-            ['<x-icon name="file-text" class="h-4 w-4 inline" />', $stats['draft'], 'Drafts'],
-            ['<x-icon name="eye" class="h-4 w-4 inline" />', number_format($stats['total_views']), 'Total Views'],
+            ['', $stats['total'], 'Total Posts'],
+            ['', $stats['published'], 'Published'],
+            ['', $stats['draft'], 'Drafts'],
+            ['', number_format($stats['total_views']), 'Total Views'],
         ] as [$icon, $value, $label])
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
                 <p class="text-2xl font-bold text-white">{{ $value }}</p>
