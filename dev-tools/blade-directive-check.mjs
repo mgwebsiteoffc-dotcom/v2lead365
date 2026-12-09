@@ -1,6 +1,8 @@
-// Checks that Blade directive arguments (@foreach(...), @if(...), ...) contain no <x-icon> tags and that @foreach/@forelse
+// Checks Blade directive arguments for <x-icon> tags (they break compilation) and that every
+// @foreach/@forelse matches Blade's compile regex. Usage: node dev-tools/blade-directive-check.mjs
+import fs from 'fs';
+import path from 'path';
 // statements match Blade's compile regex. Usage: node dev-tools/blade-directive-check.mjs
-// Usage: node dev-tools/blade-directive-check.mjs  (also reports <x-icon> tags inside directive arguments)
 const files=[]; (function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())w(p);else if(p.endsWith('.blade.php')&&!/copy|\(1\)/.test(p))files.push(p);}})('resources/views');
 let bad=0;
 for(const f of files){
@@ -31,3 +33,4 @@ for(const f of files){
   }
 }
 console.log('problems', bad);
+
