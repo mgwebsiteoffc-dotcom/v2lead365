@@ -55,6 +55,14 @@ class DashboardController extends Controller
         $isAdmin = $user->isAdmin() && $organization;
         $pinned = $user->pinnedModules();
 
+        // Colour the tiles by the menu area they belong to (sales, messaging, work, capture, hr).
+        $menuGroupOf = [];
+        foreach ((array) config('leadflow.menu_groups', []) as $groupId => $group) {
+            foreach ((array) ($group['modules'] ?? []) as $moduleKey) {
+                $menuGroupOf[(string) $moduleKey] = (string) $groupId;
+            }
+        }
+
         $moduleTiles = [];
         foreach ((array) config('leadflow.modules', []) as $key => $module) {
             if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !\App\Support\PlatformModules::isEnabled((string) $key)) {
@@ -70,7 +78,7 @@ class DashboardController extends Controller
                 'key' => (string) $key,
                 'label' => (string) $module['nav'][1],
                 'icon' => (string) ($module['icon'] ?? 'grid'),
-                'group' => (string) ($module['group'] ?? ''),
+                'group' => $menuGroupOf[(string) $key] ?? '',
                 'url' => route($module['nav'][0]),
                 'stat' => $accessible ? \App\Support\ModuleStats::for($orgId, $user, (string) $key) : null,
                 'enabled' => $enabled,

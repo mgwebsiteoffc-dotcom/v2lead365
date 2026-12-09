@@ -10,11 +10,13 @@
     <div class="flex items-center justify-between px-4 lg:px-6 py-3">
         <!-- Left: Hamburger + Title -->
         <div class="flex items-center gap-3">
+            @unless($launcher ?? false)
             <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-gray-500 hover:text-gray-700">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
+            @endunless
             <h1 class="text-lg font-semibold text-gray-800">
                 {{ $title ?? 'Dashboard' }}
             </h1>
@@ -22,6 +24,42 @@
 
         <!-- Right: Actions -->
         <div class="flex items-center gap-3">
+            <!-- Quick actions -->
+            @php
+                $quickActions = [];
+                $quick = [
+                    ['leads.create', 'Add lead', 'users', 'leads', []],
+                    ['tasks.create', 'Add task', 'check-circle', 'tasks', []],
+                    ['meetings.create', 'Schedule meeting', 'clock', 'meetings', []],
+                    ['forms.create', 'Create form', 'form', 'forms', ['admin', 'manager']],
+                    ['leads.import', 'Import leads', 'upload', 'leads', ['admin', 'manager']],
+                ];
+                foreach ($quick as [$qRoute, $qLabel, $qIcon, $qModule, $qRoles]) {
+                    if (Route::has($qRoute) && auth()->user()->canAccessModule($qModule) && (!$qRoles || in_array(auth()->user()->role, $qRoles, true))) {
+                        $quickActions[] = ['route' => $qRoute, 'label' => $qLabel, 'icon' => $qIcon];
+                    }
+                }
+            @endphp
+            @if ($quickActions)
+                <div x-data="{ open: false }" class="relative">
+                    <button type="button" @click="open = !open"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+                        <x-icon name="plus" class="h-4 w-4" />
+                        <span class="hidden sm:inline">Quick add</span>
+                    </button>
+                    <div x-show="open" @click.away="open = false" x-transition
+                         class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-gray-100 bg-white py-1 shadow-lg">
+                        <p class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick add</p>
+                        @foreach ($quickActions as $qa)
+                            <a href="{{ route($qa['route']) }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                                <x-icon :name="$qa['icon']" class="h-4 w-4 text-gray-400" />
+                                {{ $qa['label'] }}
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <!-- Notifications -->
             <div x-data="{ open: false }" class="relative">
                 <button @click="open = !open" class="relative text-gray-500 hover:text-gray-700">

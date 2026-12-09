@@ -202,6 +202,69 @@ return [
         'monitoring' => ['label' => 'Employee Monitoring', 'group' => 'hr', 'icon' => 'monitor', 'description' => 'Daily activity, tasks and output tracking for the team.', 'roles' => ['admin', 'manager'], 'nav' => null, 'status' => 'soon'],
     ],
 
+    // Left menu inside a module: only that module's own pages. "All modules" is always shown above it.
+    'module_menus' => [
+        'leads' => [
+            ['route' => 'leads.index', 'label' => 'All leads', 'icon' => 'users'],
+            ['route' => 'leads.create', 'label' => 'Add lead', 'icon' => 'plus'],
+            ['route' => 'leads.import', 'label' => 'Import leads', 'icon' => 'upload', 'roles' => ['admin', 'manager']],
+        ],
+        'pipeline' => [
+            ['route' => 'pipeline.index', 'label' => 'Pipeline', 'icon' => 'pipeline'],
+            ['route' => 'pipeline.stages', 'label' => 'Stages', 'icon' => 'layers', 'roles' => ['admin', 'manager']],
+        ],
+        'calls' => [
+            ['route' => 'calls.index', 'label' => 'Call log', 'icon' => 'phone'],
+            ['route' => 'calls.tracking-numbers', 'label' => 'Tracking numbers', 'icon' => 'phone-call'],
+        ],
+        'whatsapp-ads' => [
+            ['route' => 'whatsapp-ads.index', 'label' => 'Campaigns', 'icon' => 'megaphone'],
+            ['route' => 'whatsapp-ads.create', 'label' => 'New campaign', 'icon' => 'plus'],
+        ],
+        'campaigns' => [
+            ['route' => 'campaigns.index', 'label' => 'Campaigns', 'icon' => 'send'],
+            ['route' => 'campaigns.create', 'label' => 'New campaign', 'icon' => 'plus'],
+        ],
+        'tasks' => [
+            ['route' => 'tasks.index', 'label' => 'All tasks', 'icon' => 'check-circle'],
+            ['route' => 'tasks.create', 'label' => 'Add task', 'icon' => 'plus'],
+        ],
+        'meetings' => [
+            ['route' => 'meetings.index', 'label' => 'Meetings', 'icon' => 'clock'],
+            ['route' => 'meetings.create', 'label' => 'Schedule meeting', 'icon' => 'plus'],
+        ],
+        'projects' => [
+            ['route' => 'projects.index', 'label' => 'Projects', 'icon' => 'layers'],
+            ['route' => 'projects.create', 'label' => 'New project', 'icon' => 'plus'],
+        ],
+        'service' => [
+            ['route' => 'service.index', 'label' => 'Jobs', 'icon' => 'wrench'],
+            ['route' => 'service.create', 'label' => 'New job', 'icon' => 'plus'],
+        ],
+        'sales-documents' => [
+            ['route' => 'sales-documents.index', 'label' => 'Invoices & quotes', 'icon' => 'file-spreadsheet'],
+            ['route' => 'sales-documents.create', 'label' => 'New document', 'icon' => 'plus'],
+        ],
+        'greetings' => [
+            ['route' => 'greetings.index', 'label' => 'Greetings', 'icon' => 'heart'],
+            ['route' => 'greetings.create', 'label' => 'New greeting', 'icon' => 'plus'],
+        ],
+        'forms' => [
+            ['route' => 'forms.index', 'label' => 'Forms', 'icon' => 'form'],
+            ['route' => 'forms.create', 'label' => 'Create form', 'icon' => 'plus'],
+        ],
+        'integrations' => [
+            ['route' => 'api-tokens.index', 'label' => 'API & webhooks', 'icon' => 'braces'],
+            ['route' => 'meta.index', 'label' => 'Meta (Facebook)', 'icon' => 'facebook'],
+            ['route' => 'google-ads.index', 'label' => 'Google Ads', 'icon' => 'search'],
+        ],
+        'hrms' => [
+            ['route' => 'hrms.index', 'label' => 'Staff', 'icon' => 'briefcase'],
+            ['route' => 'hrms.attendance', 'label' => 'Attendance', 'icon' => 'calendar-check'],
+            ['route' => 'hrms.leaves', 'label' => 'Leave', 'icon' => 'clock'],
+        ],
+    ],
+
     'plans' => [
         'free' => [
             'name' => 'Free',

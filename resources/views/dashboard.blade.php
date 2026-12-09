@@ -87,7 +87,7 @@
     <section class="mb-6" x-data="{ edit: false }">
         <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-                <h2 class="text-base font-semibold text-gray-800">Your modules</h2>
+                <h2 class="text-base font-semibold text-gray-800">All modules</h2>
                 <p class="mt-0.5 text-sm text-gray-500">
                     @if ($isAdmin)
                         Open any module. You can also switch modules on or off for your team.
@@ -116,24 +116,36 @@
             </div>
         </div>
 
-        <div x-show="!edit">
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-                @foreach ($moduleTiles as $m)
-                    @php $tone = $tones[$m['group'] ?? ''] ?? $toneDefault; @endphp
-                    <a href="{{ $m['enabled'] ? $m['url'] : '#' }}"
-                       class="group relative flex flex-col items-center rounded-2xl border px-3 pb-4 pt-5 text-center transition
-                              {{ $m['enabled'] ? 'border-gray-200 bg-white hover:border-blue-200 hover:shadow-sm' : 'pointer-events-none border-dashed border-gray-200 bg-gray-50 opacity-60' }}">
-                        @if (!empty($m['default']))
-                            <span class="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-blue-500" title="Opens first"></span>
-                        @endif
-                        <span class="flex h-14 w-14 items-center justify-center rounded-full {{ $m['enabled'] ? $tone : 'bg-gray-100 text-gray-400' }}">
-                            <x-icon :name="$m['icon']" class="h-7 w-7" />
-                        </span>
-                        <span class="mt-3 text-sm font-semibold leading-tight text-gray-800">{{ $m['label'] }}</span>
-                        <span class="mt-1 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</span>
-                    </a>
-                @endforeach
-            </div>
+        @php
+            $groupedTiles = [];
+            foreach ($moduleTiles as $m) {
+                $groupedTiles[$m['group'] ?: 'more'][] = $m;
+            }
+            $groupTitles = ['sales' => 'Sales', 'messaging' => 'WhatsApp & Campaigns', 'work' => 'Work', 'capture' => 'Capture & Tools', 'hr' => 'Team & HR', 'more' => 'More'];
+        @endphp
+        <div x-show="!edit" class="space-y-5">
+            @foreach ($groupedTiles as $groupKey => $tiles)
+                <section>
+                    <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">{{ $groupTitles[$groupKey] ?? 'More' }}</h3>
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+                        @foreach ($tiles as $m)
+                            @php $tone = $tones[$m['group'] ?? ''] ?? $toneDefault; @endphp
+                            <a href="{{ $m['enabled'] ? $m['url'] : '#' }}"
+                               class="group relative flex flex-col items-center rounded-2xl border px-3 pb-4 pt-5 text-center transition
+                                      {{ $m['enabled'] ? 'border-gray-200 bg-white hover:border-blue-200 hover:shadow-sm' : 'pointer-events-none border-dashed border-gray-200 bg-gray-50 opacity-60' }}">
+                                @if (!empty($m['default']))
+                                    <span class="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full bg-blue-500" title="Opens first"></span>
+                                @endif
+                                <span class="flex h-14 w-14 items-center justify-center rounded-full {{ $m['enabled'] ? $tone : 'bg-gray-100 text-gray-400' }}">
+                                    <x-icon :name="$m['icon']" class="h-7 w-7" />
+                                </span>
+                                <span class="mt-3 text-sm font-semibold leading-tight text-gray-800">{{ $m['label'] }}</span>
+                                <span class="mt-1 text-xs text-gray-500">{{ $m['stat'] ?? ($m['enabled'] ? 'Open' : 'Switched off') }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endforeach
         </div>
 
         {{-- Manage mode: the same modules as a plain list with their switches --}}
