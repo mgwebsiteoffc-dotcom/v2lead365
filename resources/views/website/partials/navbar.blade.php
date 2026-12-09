@@ -51,6 +51,13 @@
                                 </a>
                             @endforeach
                         </div>
+                        <div class="ld-nav-mega-more">
+                            <span>Also inside</span>
+                            <a href="{{ route('website.feature', 'invoices-quotations') }}">Invoices &amp; quotations</a>
+                            <a href="{{ route('website.feature', 'task-management') }}">Tasks &amp; projects</a>
+                            <a href="{{ route('website.feature', 'payroll') }}">Payroll &amp; HR</a>
+                            <a href="{{ route('website.features') }}">All features</a>
+                        </div>
                         <a class="ld-nav-mega-feature" href="{{ $productTourUrl }}">
                             <span class="ld-nav-mega-play" aria-hidden="true"><x-icon name="play" :size="12"/></span>
                             <b>See Lead365 in 2 minutes</b>

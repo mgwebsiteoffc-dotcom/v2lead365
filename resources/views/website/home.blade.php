@@ -232,7 +232,7 @@
                 <header class="l365-section-heading reveal">
                     <span class="l365-section-kicker">Platform at a glance</span>
                     <h2 id="l365-platform-title">Everything a sales team needs. <span>Nothing it doesn't.</span></h2>
-                    <p>Six connected pieces, one workspace. Turn on what your team needs this week, add the rest when you are ready.</p>
+                    <p>Sales, day-to-day work and payroll in one workspace. Turn on what your team needs this week, add the rest when you are ready.</p>
                 </header>
                 <div class="l365-bento">
                     <article class="l365-bento-card l365-bento-wide reveal">
@@ -272,7 +272,29 @@
                         <p>Give every teammate the right access, a clear set of leads and follow-ups that stay visible to everyone.</p>
                     </article>
                 </div>
-                <a class="l365-inline-cta" href="{{ route('website.features') }}">Explore the full platform <x-icon name="arrow-right" :size="16"/></a>
+                @php
+                    $moreFeatures = [
+                        ['invoices-quotations', 'Invoices & quotations'],
+                        ['task-management', 'Tasks'],
+                        ['project-management', 'Projects'],
+                        ['calendar', 'Calendar'],
+                        ['meetings-reminders', 'Meetings & reminders'],
+                        ['target-management', 'Targets'],
+                        ['greetings', 'Greetings'],
+                        ['team-chat', 'Team chat'],
+                        ['notes', 'Notes'],
+                        ['hiring', 'Hiring'],
+                        ['attendance-hrms', 'Attendance & leave'],
+                        ['payroll', 'Payroll'],
+                    ];
+                @endphp
+                <nav class="l365-more" aria-label="More features inside Lead365">
+                    <span>Also inside Lead365</span>
+                    @foreach ($moreFeatures as [$slug, $label])
+                        <a href="{{ route('website.feature', $slug) }}">{{ $label }}</a>
+                    @endforeach
+                </nav>
+                <a class="l365-inline-cta" href="{{ route('website.features') }}">Explore all {{ count($moreFeatures) + 6 }} features <x-icon name="arrow-right" :size="16"/></a>
             </div>
         </section>
 

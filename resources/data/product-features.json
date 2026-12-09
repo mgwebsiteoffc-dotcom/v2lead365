@@ -3,6 +3,7 @@
         "name": "Meta Lead Ads Integration",
         "short": "Facebook & Instagram leads flow into Lead365 the moment they are submitted. No CSV downloads, no copy-paste.",
         "icon": "facebook",
+        "group": "sales",
         "hero_title": "Every Meta lead reaches your pipeline in seconds.",
         "hero_subtitle": "Connect your Facebook Page once. Leads from Facebook and Instagram instant forms arrive in Lead365 in real time, tagged with the campaign they came from, ready for your team to call back.",
         "meta_description": "Lead365 syncs Facebook and Instagram lead ads into your CRM in real time. Auto-tag by campaign, spot duplicates and call back while buyers are still interested.",
@@ -83,6 +84,7 @@
         "name": "Website Popups & Widgets",
         "short": "Turn website visitors into leads with entry popups, exit-intent offers, slide-ins and a floating WhatsApp button.",
         "icon": "popup",
+        "group": "sales",
         "hero_title": "Website popups that catch visitors before they leave.",
         "hero_subtitle": "Add a popup, slide-in or floating button to any website in minutes. Every submission goes straight into Lead365 with the page URL and UTM details attached.",
         "meta_description": "Capture visitors with Lead365 popups, exit-intent offers, slide-ins and floating WhatsApp buttons. Every lead lands in your CRM with page URL and UTM attached.",
@@ -159,6 +161,7 @@
         "name": "Lead Form Builder",
         "short": "Build lead forms with drag and drop, then share them by link, QR code, WhatsApp or embed on any website.",
         "icon": "form",
+        "group": "sales",
         "hero_title": "Lead forms that bring every enquiry into one place.",
         "hero_subtitle": "Create a lead form in minutes with 11 field types, share it anywhere your customers are, and watch submissions arrive in Lead365 with the source attached.",
         "meta_description": "Build lead forms with Lead365's drag-and-drop form builder. Share by link, QR code or WhatsApp, embed on your site, and get every submission in your CRM.",
@@ -235,6 +238,7 @@
         "name": "Visual Pipeline",
         "short": "A drag-and-drop kanban board with industry-specific stages, so every lead shows its status and its next step.",
         "icon": "pipeline",
+        "group": "sales",
         "hero_title": "A visual pipeline where every deal has a next step.",
         "hero_subtitle": "Lead365's visual pipeline gives your team one board with the stages your business actually uses, from new enquiry to won. Drag a card, and the history, owner and follow-up move with it.",
         "meta_description": "Manage leads on a visual drag-and-drop pipeline built for Indian SMBs: industry stages, custom colours, quick capture and stage value tracking.",
@@ -311,6 +315,7 @@
         "name": "Automation Workflows",
         "short": "Auto-reply on WhatsApp, assign leads round-robin and create follow-ups automatically. No coding required.",
         "icon": "workflow",
+        "group": "sales",
         "hero_title": "Lead automation that follows up, so you don't have to.",
         "hero_subtitle": "Set up simple rules: when a new lead arrives, send a WhatsApp reply, assign an owner and schedule a follow-up. Lead365 does the repetitive work so nothing slips through.",
         "meta_description": "Automate lead follow-up with Lead365 workflows: automatic WhatsApp replies, round-robin assignment, follow-ups and stage-based triggers. No coding required.",
@@ -387,6 +392,7 @@
         "name": "Conversions API",
         "short": "Send closed-deal signals back to Meta so your ads optimise for customers, not just form fills.",
         "icon": "cloud",
+        "group": "sales",
         "hero_title": "Conversions API: teach Meta who your real customers are.",
         "hero_subtitle": "When a lead moves to a winning stage in Lead365, the Conversions API sends a hashed, server-side signal to Meta so your ads optimise for deals, not just cheap form fills.",
         "meta_description": "Send server-side conversion signals to Meta from Lead365. Map pipeline stages to events, hash customer details, deduplicate events and lower cost per lead.",
@@ -458,5 +464,1018 @@
             "visual-pipeline",
             "automations"
         ]
+    },
+    "invoices-quotations": {
+        "name": "Invoices & Quotations",
+        "group": "sales",
+        "icon": "file-spreadsheet",
+        "short": "Create GST invoices and quotations from your pipeline, share them on WhatsApp or email, and track what has been paid.",
+        "hero_title": "Quote, invoice and get paid, without leaving your CRM.",
+        "hero_subtitle": "Turn a closed deal into a GST quotation or invoice in a minute. Add line items with their own GST rates, share it on WhatsApp or email, print a clean PDF, and mark payments as they arrive so you always know who owes what.",
+        "meta_description": "Create GST invoices and quotations in Lead365 CRM, share on WhatsApp or email, track payments and turn accepted quotes into invoices. Built for Indian SMBs.",
+        "meta_keywords": "GST invoice software, quotation software India, CRM with invoicing, invoice WhatsApp share, payment tracking small business, Lead365",
+        "summary": "Invoices & Quotations lives inside Lead365, so every document starts from a customer you already have. Pick a lead, add items with quantities, rates and GST rates (0, 5, 12, 18 or 28%), and Lead365 calculates the taxable value, CGST/SGST or IGST and the total, and writes the amount in words for you. Quotations keep their own number series and become an invoice in one click when the customer says yes. Each document has a status: draft, sent, paid, accepted or cancelled, so your list of who owes what is always current.",
+        "bullets": [
+            "GST and non-GST billing with a rate per line item (0, 5, 12, 18 or 28%)",
+            "Quotation to invoice in one click, with separate QT and INV numbers",
+            "Share on WhatsApp or email as a link, or print a clean A4 PDF",
+            "Amount in words, business details and place of supply on every document",
+            "Payment status per document, with a running total of what is outstanding"
+        ],
+        "process": [
+            {
+                "icon": "file-spreadsheet",
+                "title": "Pick the customer",
+                "desc": "Choose a lead or type the billing name, address and GSTIN once."
+            },
+            {
+                "icon": "plus",
+                "title": "Add line items",
+                "desc": "Quantity, rate and GST rate for each item. Totals and the tax split update as you type."
+            },
+            {
+                "icon": "send",
+                "title": "Share it",
+                "desc": "Send the document on WhatsApp or email, or print it. The status moves from draft to sent."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Track payment",
+                "desc": "Mark it paid when the money arrives, or convert an accepted quotation into an invoice."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 minute",
+                "text": "from closed deal to a GST invoice ready to send, with the amount in words filled in."
+            },
+            {
+                "big": "1 click",
+                "text": "to turn an accepted quotation into an invoice, with no retyping."
+            },
+            {
+                "big": "Always current",
+                "text": "outstanding list, because every document carries its own payment status."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does Lead365 create GST-compliant invoices?",
+                "a": "Yes. Each line item carries its own GST rate, and the invoice shows the taxable value, CGST/SGST (or IGST), the tax total and the grand total, along with your business details and the customer GSTIN when you add it. The amount in words is included."
+            },
+            {
+                "q": "Can I take payments online?",
+                "a": "Lead365 tracks payments rather than collecting them. Mark an invoice as paid when the money reaches your bank or UPI, and your outstanding total updates. Payment gateway integration is on our roadmap."
+            },
+            {
+                "q": "How do I send an invoice on WhatsApp?",
+                "a": "Open the document and tap Share on WhatsApp. Lead365 opens WhatsApp with a short message and a link to the document, ready to send to the customer number saved on the lead."
+            },
+            {
+                "q": "What is the difference between a quotation and an invoice?",
+                "a": "A quotation is an offer with its own QT number. An invoice is the bill with an INV number. When a customer accepts a quotation, convert it to an invoice and the items carry over."
+            },
+            {
+                "q": "Can I use it for non-GST billing?",
+                "a": "Yes. Set the GST rate on an item to 0 and the invoice is a plain bill with no tax columns."
+            }
+        ],
+        "related": [
+            "visual-pipeline",
+            "target-management",
+            "greetings",
+            "automations"
+        ],
+        "process_title": [
+            "Quote, send and get paid,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Invoices & Quotations, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Invoices & Quotations for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Invoices & Quotations switched on from day one."
+    },
+    "target-management": {
+        "name": "Target Management",
+        "group": "sales",
+        "icon": "target",
+        "short": "Set monthly sales targets for each person or the whole team and watch progress fill up as deals are won.",
+        "hero_title": "Targets everyone can see, and actually hit.",
+        "hero_subtitle": "Set a monthly target in deals won or in revenue, for the whole team or for each salesperson. Lead365 measures progress from your pipeline every day, so the Monday review needs no spreadsheet.",
+        "meta_description": "Set monthly sales targets by revenue or deals won in Lead365 CRM and track live progress from the pipeline. Simple target management for Indian SMBs.",
+        "meta_keywords": "sales target management, monthly sales target tracker, team target CRM, revenue target dashboard India, Lead365",
+        "summary": "Target Management keeps the numbers your team is chasing in the same place as the deals that count towards them. Create a target for a month, choose whether it is measured in deals won or in revenue, and pick the whole team or one person. Progress comes from the pipeline: a deal counts when it reaches the Won stage in that month. The target board shows the bar filling, the gap that remains and the days left.",
+        "bullets": [
+            "Targets in deals won or revenue, per person or for the whole team",
+            "Progress calculated from the Won stage of your pipeline, updated automatically",
+            "One view of every target for the month, with percent achieved and days left",
+            "Edit or remove a target at any point in the month",
+            "Team members see their own targets on the board"
+        ],
+        "process": [
+            {
+                "icon": "target",
+                "title": "Set the target",
+                "desc": "Choose the month, the measure (deals or revenue), who it is for and the number."
+            },
+            {
+                "icon": "pipeline",
+                "title": "Work the pipeline",
+                "desc": "Your team moves deals through the stages as usual."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Deals are won",
+                "desc": "When a deal reaches the Won stage, it counts towards the target for that month."
+            },
+            {
+                "icon": "chart",
+                "title": "Review progress",
+                "desc": "See percent achieved and the gap on the target board, every day."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "0 spreadsheets",
+                "text": "needed for the monthly target review, because the number is live."
+            },
+            {
+                "big": "Per person",
+                "text": "targets that add up to the team number, visible in one place."
+            },
+            {
+                "big": "Won only",
+                "text": "counts, because a target is measured on deals that close, not calls made."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "How does Lead365 calculate target progress?",
+                "a": "A target is measured against leads that reached the Won pipeline stage during the target month. Revenue targets use the deal value on the lead; deal targets count the number of leads won."
+            },
+            {
+                "q": "Can I set different targets for each salesperson?",
+                "a": "Yes. Create one target per person, or a single team target. Both appear on the same board."
+            },
+            {
+                "q": "Can a salesperson see their own progress?",
+                "a": "Yes. Members with access to Targets see the target board, including the targets that belong to them."
+            },
+            {
+                "q": "What happens to a deal won after the month ends?",
+                "a": "It counts towards the month in which it was marked Won, so last month target stays as it was."
+            }
+        ],
+        "related": [
+            "visual-pipeline",
+            "invoices-quotations",
+            "automations"
+        ],
+        "process_title": [
+            "From target set to target hit,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Target Management, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Target Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Target Management switched on from day one."
+    },
+    "task-management": {
+        "name": "Task Management",
+        "group": "operations",
+        "icon": "check-circle",
+        "short": "Turn follow-ups, call-backs and to-dos into tasks with an owner, a due date and a priority, so nothing slips.",
+        "hero_title": "Every to-do has an owner and a due date.",
+        "hero_subtitle": "Create tasks for yourself or assign them to a teammate, set a priority and a due date, and link them to a project. See what is due today, what is overdue and what is done, in one list.",
+        "meta_description": "Assign tasks with due dates and priorities in Lead365 CRM. Filter by status, owner or project and see overdue work at a glance. Task management for teams.",
+        "meta_keywords": "task management CRM, assign tasks to team, due date reminders, small business task tracker India, Lead365",
+        "summary": "Task Management gives your team one shared to-do list inside the CRM. Each task has a title, an owner, a status (to do, in progress or done), a priority and a due date, and can belong to a project. Filter the list by status, priority, owner or project, and mark work done with one click. Overdue tasks rise to the top so the morning stand-up starts with what is late.",
+        "bullets": [
+            "Assign tasks to any teammate and set priority, due date and status",
+            "Group tasks under projects to see everything due for one piece of work",
+            "Filters for status, priority, owner and project",
+            "Today and overdue views for the daily stand-up",
+            "Mark done in one click, with the full history kept"
+        ],
+        "process": [
+            {
+                "icon": "plus",
+                "title": "Create the task",
+                "desc": "Title, owner, priority and due date. Attach it to a project if it belongs to one."
+            },
+            {
+                "icon": "users",
+                "title": "Work the list",
+                "desc": "Each person filters to their own tasks and moves them to in progress."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Mark it done",
+                "desc": "One click sets the status to done and clears it from the open list."
+            },
+            {
+                "icon": "clock",
+                "title": "Review what is late",
+                "desc": "Sort by due date to see overdue tasks first, every morning."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 list",
+                "text": "for the whole team instead of tasks scattered across WhatsApp and notebooks."
+            },
+            {
+                "big": "0 slips",
+                "text": "because every task has a name and a date on it."
+            },
+            {
+                "big": "1 click",
+                "text": "to mark work done, so the list stays accurate."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Can I assign a task to someone else?",
+                "a": "Yes. Pick the owner when you create or edit the task. They see it in their list immediately."
+            },
+            {
+                "q": "Do tasks send reminders?",
+                "a": "Tasks appear in the open list with their due date, and overdue tasks are highlighted. Email or WhatsApp reminders for tasks are planned for a future release."
+            },
+            {
+                "q": "What is the difference between a task and a follow-up?",
+                "a": "A follow-up is a dated reminder to contact a specific lead. A task is any piece of work, such as a call, a document or a visit, and may or may not be tied to a lead."
+            },
+            {
+                "q": "Can tasks be part of a project?",
+                "a": "Yes. Choose the project on the task and it appears on the project page along with the other tasks."
+            }
+        ],
+        "related": [
+            "project-management",
+            "meetings-reminders",
+            "calendar"
+        ],
+        "process_title": [
+            "From to-do to done,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Task Management, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Task Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Task Management switched on from day one."
+    },
+    "project-management": {
+        "name": "Project Management",
+        "group": "operations",
+        "icon": "layers",
+        "short": "Group work into projects with their own tasks, status and deadline, from site visits to delivery.",
+        "hero_title": "Projects with tasks, deadlines and status, not a spreadsheet.",
+        "hero_subtitle": "Create a project for any piece of work, give it a deadline and a status, and add tasks underneath. Open the project to see everything that is due, who owns it and how far along it is.",
+        "meta_description": "Manage projects inside Lead365 CRM: tasks per project, owners, deadlines and status. See progress at a glance for deliveries, installations and client work.",
+        "meta_keywords": "project management for small business, simple project tracker, tasks per project, CRM with projects India, Lead365",
+        "summary": "Project Management is for work that has more than one step: a site installation, a wedding order, a website build. Each project has a name, a client, a status (not started, in progress, on hold or completed), start and end dates and a description. Tasks created under the project appear on its page with their owners and due dates, and the progress bar shows how many are done.",
+        "bullets": [
+            "Projects with status, start and end dates and a client name",
+            "Tasks grouped under each project",
+            "Progress bar based on tasks completed",
+            "Notes on the project page for the team",
+            "Filter by status to see what is active, on hold or done"
+        ],
+        "process": [
+            {
+                "icon": "layers",
+                "title": "Create the project",
+                "desc": "Name it, pick the client and set the deadline."
+            },
+            {
+                "icon": "plus",
+                "title": "Break it into tasks",
+                "desc": "Add tasks with owners and due dates under the project."
+            },
+            {
+                "icon": "users",
+                "title": "The team works",
+                "desc": "Each person completes their tasks; the progress bar fills as they are marked done."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Close it out",
+                "desc": "Set the project to completed once every task is done."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 page",
+                "text": "per project with every task, owner and deadline on it."
+            },
+            {
+                "big": "Live progress",
+                "text": "based on tasks completed, not a guess typed into a cell."
+            },
+            {
+                "big": "Any work",
+                "text": "such as delivery, installation or creative work, can be a project."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Is this a full project management tool like Asana?",
+                "a": "No. Lead365 Projects covers what a small business needs (tasks, owners, deadlines and status) without Gantt charts or time sheets. It is designed to be learned in minutes."
+            },
+            {
+                "q": "Can a project be linked to a lead or customer?",
+                "a": "Yes. You record the client name on the project, and tasks can be linked to leads so the work shows against the customer."
+            },
+            {
+                "q": "How is progress calculated?",
+                "a": "By the share of tasks marked done. A project with 4 of 10 tasks done shows 40 percent."
+            },
+            {
+                "q": "Who can see projects?",
+                "a": "Everyone with access to the Projects module, unless the admin restricts it per person under Settings, Team access."
+            }
+        ],
+        "related": [
+            "task-management",
+            "calendar",
+            "invoices-quotations"
+        ],
+        "process_title": [
+            "From brief to completed project,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Project Management, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Project Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Project Management switched on from day one."
+    },
+    "calendar": {
+        "name": "Calendar",
+        "group": "operations",
+        "icon": "calendar",
+        "short": "See follow-ups, meetings and task due dates on one month view, and jump to any day.",
+        "hero_title": "Your team's month on one page.",
+        "hero_subtitle": "Lead365 Calendar pulls in customer follow-ups, meetings and task due dates automatically. Move month to month, tap a day to see what is scheduled, and add a meeting right from the date.",
+        "meta_description": "See follow-ups, meetings and task deadlines on one calendar in Lead365 CRM. Navigate by month, filter by type and schedule meetings from any date.",
+        "meta_keywords": "CRM calendar, sales calendar India, follow-up calendar, team calendar small business, Lead365",
+        "summary": "Calendar gathers the dated items already in your CRM (follow-ups due, meetings scheduled, tasks due) onto one month grid so nothing exists in isolation. Each day shows a compact list colour-coded by type, and the legend lets you show only one type. Previous and Next month links and a Today button keep you oriented, and the plus on any day starts a new meeting on that date.",
+        "bullets": [
+            "Follow-ups, meetings and task due dates on one grid",
+            "Colour-coded by type, with a legend to filter",
+            "Previous, Next and Today navigation by month",
+            "Click the plus on a day to schedule a meeting for that date",
+            "Links straight to the lead or task behind each item"
+        ],
+        "process": [
+            {
+                "icon": "calendar",
+                "title": "Work as usual",
+                "desc": "Schedule follow-ups, meetings and tasks anywhere in Lead365."
+            },
+            {
+                "icon": "clock",
+                "title": "Dates are collected",
+                "desc": "Calendar reads the due dates of all three automatically. Nothing to re-enter."
+            },
+            {
+                "icon": "search",
+                "title": "Review the month",
+                "desc": "Open Calendar to see the whole month, colour-coded by type."
+            },
+            {
+                "icon": "plus",
+                "title": "Add from the day",
+                "desc": "Need something on the 14th? Click the plus on that day to schedule a meeting."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "0 double entry",
+                "text": "because the calendar is built from items you already created."
+            },
+            {
+                "big": "1 glance",
+                "text": "to know how busy tomorrow is and what was missed yesterday."
+            },
+            {
+                "big": "Fewer slips",
+                "text": "because follow-ups sit next to meetings, not in a separate app."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does the calendar sync with Google Calendar or Outlook?",
+                "a": "Two-way sync with Google and Outlook Calendar is not available yet. Lead365 Calendar shows your CRM schedule, and you can copy a meeting time into your phone calendar."
+            },
+            {
+                "q": "What appears on the calendar?",
+                "a": "Customer follow-ups with a due date, meetings and reminders you schedule, and tasks with due dates."
+            },
+            {
+                "q": "Can I filter to see only meetings?",
+                "a": "Yes. The legend under the month lets you show or hide each type."
+            },
+            {
+                "q": "Can I create something from the calendar?",
+                "a": "Yes. The plus on any day opens a new meeting with that date pre-filled."
+            }
+        ],
+        "related": [
+            "meetings-reminders",
+            "task-management",
+            "project-management"
+        ],
+        "process_title": [
+            "Everything dated, on one page,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Calendar, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Calendar for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Calendar switched on from day one."
+    },
+    "meetings-reminders": {
+        "name": "Meetings & Reminders",
+        "group": "operations",
+        "icon": "clock",
+        "short": "Schedule meetings and reminders with the customer, the time and the outcome, and see what is coming up next.",
+        "hero_title": "Never miss a meeting or a promised call-back.",
+        "hero_subtitle": "Schedule a meeting or set a reminder against any lead or project. See today and upcoming items first, mark them done, and reschedule in a click when the customer moves the time.",
+        "meta_description": "Schedule meetings and customer reminders in Lead365 CRM with date, time, attendees and outcome. Track upcoming, done and cancelled items in one list.",
+        "meta_keywords": "meeting scheduler CRM, customer reminders, appointment tracking small business, sales meeting notes India, Lead365",
+        "summary": "Meetings & Reminders is where appointments with customers live. Create one with a title, date and time, the lead it concerns, the location or meeting link and a note. It appears on the upcoming list and on the Calendar. When it happens, mark it done and add the outcome. If the customer postpones, reschedule it rather than creating a new entry, so the history stays in one place.",
+        "bullets": [
+            "Meetings and reminders with date, time, lead, location and notes",
+            "Upcoming, done and cancelled lists with the next item first",
+            "Reschedule in one click instead of duplicating",
+            "Outcome notes kept on the meeting",
+            "Shown on the Calendar together with follow-ups and tasks"
+        ],
+        "process": [
+            {
+                "icon": "clock",
+                "title": "Schedule",
+                "desc": "Title, date and time, the lead, where to meet and a note."
+            },
+            {
+                "icon": "calendar",
+                "title": "It shows up",
+                "desc": "On the upcoming list and on the Calendar for that day."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Mark the outcome",
+                "desc": "After the meeting, mark it done and add what was decided."
+            },
+            {
+                "icon": "sync",
+                "title": "Reschedule if needed",
+                "desc": "Customer moved it? Change the time. The history stays on one record."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "Next up first",
+                "text": "so the team always knows what is coming today."
+            },
+            {
+                "big": "1 record",
+                "text": "per meeting, even after three reschedules."
+            },
+            {
+                "big": "Outcome noted",
+                "text": "so the next person knows what was agreed."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does Lead365 send reminders to the customer?",
+                "a": "Not automatically. You can share the meeting details with the customer on WhatsApp from the lead. Automatic WhatsApp reminders to customers are planned."
+            },
+            {
+                "q": "Will I be reminded before a meeting?",
+                "a": "Upcoming meetings appear on the Meetings page and on the Calendar. In-app and WhatsApp notifications to staff are on the roadmap."
+            },
+            {
+                "q": "Can I attach a Google Meet or Zoom link?",
+                "a": "Yes. Paste the meeting link into the location field."
+            },
+            {
+                "q": "What is the difference between a meeting and a follow-up?",
+                "a": "A follow-up is your reminder to contact a lead. A meeting is a fixed appointment with a time and place. Both appear on the Calendar."
+            }
+        ],
+        "related": [
+            "calendar",
+            "task-management",
+            "notes"
+        ],
+        "process_title": [
+            "From scheduled to outcome recorded,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Meetings & Reminders, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Meetings & Reminders for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Meetings & Reminders switched on from day one."
+    },
+    "notes": {
+        "name": "Notes",
+        "group": "operations",
+        "icon": "file",
+        "short": "A shared notebook for the team: pin the important ones, search the rest, edit in place.",
+        "hero_title": "The things worth remembering, written down once.",
+        "hero_subtitle": "Notes is a simple shared space for pricing rules, vendor numbers, process steps and customer quirks. Write a note, pin the ones the team needs daily, and find the rest by search.",
+        "meta_description": "Shared team notes inside Lead365 CRM: pin important notes, search by keyword, edit inline and delete when outdated. A simple shared notebook for small teams.",
+        "meta_keywords": "team notes CRM, shared notes small business, pinned notes, knowledge notes India, Lead365",
+        "summary": "Notes gives your team one place for information that does not belong to a single lead: a supplier phone number, the steps for a refund, the words to use on a first call. Notes are shared with everyone who has access to the module, can be pinned so the important ones stay on top, and are searched by title and text. Editing happens inline on the card, so a correction takes seconds.",
+        "bullets": [
+            "Shared notes visible to everyone with module access",
+            "Pin the notes the team needs daily",
+            "Search across titles and text",
+            "Edit in place without opening a form",
+            "Colour tags to group notes by topic"
+        ],
+        "process": [
+            {
+                "icon": "plus",
+                "title": "Write it down",
+                "desc": "A title, the text and an optional colour tag."
+            },
+            {
+                "icon": "pin",
+                "title": "Pin the essentials",
+                "desc": "Pinned notes stay at the top for the whole team."
+            },
+            {
+                "icon": "search",
+                "title": "Find it later",
+                "desc": "Search by keyword across all notes."
+            },
+            {
+                "icon": "file",
+                "title": "Keep it current",
+                "desc": "Edit in place when something changes; delete when it is out of date."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 place",
+                "text": "for the team's know-how instead of WhatsApp messages that scroll away."
+            },
+            {
+                "big": "Seconds",
+                "text": "to correct a note, because editing happens on the card."
+            },
+            {
+                "big": "Pinned",
+                "text": "so the daily rules are never more than a glance away."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Who can see notes?",
+                "a": "Everyone in your workspace with access to the Notes module. There is no private-notes mode; use the notes on a lead for customer-specific information."
+            },
+            {
+                "q": "Can I attach files to a note?",
+                "a": "File attachments are not supported yet. You can paste links to documents in the note text."
+            },
+            {
+                "q": "How many notes can I pin?",
+                "a": "Pin as many as you need. Pinned notes appear first."
+            },
+            {
+                "q": "Is there a limit on note length?",
+                "a": "No practical limit. Notes are plain text with line breaks."
+            }
+        ],
+        "related": [
+            "task-management",
+            "team-chat",
+            "meetings-reminders"
+        ],
+        "process_title": [
+            "From written down to found again,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Notes, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Notes for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Notes switched on from day one."
+    },
+    "team-chat": {
+        "name": "Team Chat",
+        "group": "operations",
+        "icon": "message-circle",
+        "short": "A simple chat room for your team inside the CRM. Ask, update and decide without leaving the lead.",
+        "hero_title": "Team conversations that stay next to the work.",
+        "hero_subtitle": "Chat with your whole team in one shared room inside Lead365. Messages appear within seconds, with the sender and time. No phone numbers to save, no personal WhatsApp groups for work.",
+        "meta_description": "Built-in team chat in Lead365 CRM: one shared room for your staff, messages appear in seconds. Work chat without mixing personal WhatsApp groups.",
+        "meta_keywords": "team chat CRM, internal chat small business, staff chat without WhatsApp, team messaging India, Lead365",
+        "summary": "Team Chat is one shared room for your workspace. Anyone with access to the module can post a short update, question or decision, and it appears for everyone within seconds. It is intentionally simple (text messages with the sender name and time) so the team does not need another app, and work conversations stop getting lost in personal WhatsApp groups.",
+        "bullets": [
+            "One shared room for the whole workspace",
+            "Messages appear for everyone within seconds",
+            "Sender name and time on every message",
+            "Works on phone and desktop browsers",
+            "No personal phone numbers shared"
+        ],
+        "process": [
+            {
+                "icon": "message-circle",
+                "title": "Open Team Chat",
+                "desc": "It is in the sidebar under Work, on any device."
+            },
+            {
+                "icon": "send",
+                "title": "Post an update",
+                "desc": "Type and send. The message lands with your name and time."
+            },
+            {
+                "icon": "sync",
+                "title": "Everyone sees it",
+                "desc": "The room refreshes every few seconds. Nothing to install."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Decide and move on",
+                "desc": "Answers stay in the room, next to the CRM data the team works in."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 room",
+                "text": "for the team instead of several personal WhatsApp groups."
+            },
+            {
+                "big": "Seconds",
+                "text": "between sending and everyone seeing the message."
+            },
+            {
+                "big": "0 apps",
+                "text": "to install. It runs in the browser your team already uses."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Is team chat private per person, or one group?",
+                "a": "One shared room for the workspace. Direct one-to-one chats and chat per lead are planned."
+            },
+            {
+                "q": "Are messages stored?",
+                "a": "Yes. Messages stay in the room so new team members can catch up."
+            },
+            {
+                "q": "Can I send files or images?",
+                "a": "Not yet. Team Chat supports text messages; file sharing is on the roadmap."
+            },
+            {
+                "q": "Who can use Team Chat?",
+                "a": "Anyone the admin gives the Team Chat module to, under Settings, Team access."
+            }
+        ],
+        "related": [
+            "notes",
+            "task-management",
+            "greetings"
+        ],
+        "process_title": [
+            "From typed to seen by everyone,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Team Chat, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Team Chat for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Team Chat switched on from day one."
+    },
+    "greetings": {
+        "name": "Greetings",
+        "group": "operations",
+        "icon": "heart",
+        "short": "Personalised birthday, anniversary and festive wishes for every customer, ready to send on WhatsApp in a tap.",
+        "hero_title": "Remember every customer, on the day that matters to them.",
+        "hero_subtitle": "Create a greeting for birthdays, purchase anniversaries or festivals. Lead365 prepares a personal message for each customer with their name filled in, and a WhatsApp link per person, so your wishes go out on time from your own number.",
+        "meta_description": "Send personalised birthday, anniversary and festive greetings to customers from Lead365 CRM, with a WhatsApp link per customer and a sent list.",
+        "meta_keywords": "customer birthday wishes CRM, festive greeting WhatsApp business, anniversary wishes customers India, personalised greetings small business, Lead365",
+        "summary": "Greetings keeps the personal touches that win repeat business from falling through the cracks. Save a greeting once (for birthdays, customer anniversaries, Diwali, New Year or any occasion) with the customer name as a placeholder. Choose who it is for: all leads, won customers or open leads. Lead365 then prepares a personal message and a WhatsApp link for each customer, and you review and send from your phone or desktop. Mark each one as sent to see who has been greeted.",
+        "bullets": [
+            "Templates for birthdays, anniversaries and festivals with the customer name filled in",
+            "Audience: all leads, won customers or open leads",
+            "One WhatsApp link per customer, ready to send",
+            "Mark as sent to see who has received the greeting",
+            "Sends from your own WhatsApp number, so no template approval is needed"
+        ],
+        "process": [
+            {
+                "icon": "heart",
+                "title": "Write the greeting",
+                "desc": "Pick the occasion, write the message and use {name} where the customer's name goes."
+            },
+            {
+                "icon": "users",
+                "title": "Choose who",
+                "desc": "All leads, only won customers, or only open leads."
+            },
+            {
+                "icon": "send",
+                "title": "Send on WhatsApp",
+                "desc": "Open the send page, tap each customer's link and send from your WhatsApp."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Mark as sent",
+                "desc": "Keep track of who has been greeted so nobody is missed or messaged twice."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "Minutes",
+                "text": "to greet hundreds of customers instead of an afternoon of typing."
+            },
+            {
+                "big": "Personal",
+                "text": "because every message carries the customer name."
+            },
+            {
+                "big": "0 approvals",
+                "text": "needed, since it sends from your own number with no template review to wait for."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does Lead365 send the greetings automatically?",
+                "a": "Greetings are prepared for you and sent with one tap per customer from WhatsApp. Fully automated sending requires the WhatsApp Business API and approved templates, which Lead365 supports separately."
+            },
+            {
+                "q": "Where do birthdays come from?",
+                "a": "From the date of birth on the lead record. If it is missing, you can add it on the lead page."
+            },
+            {
+                "q": "Can I schedule greetings for a future date?",
+                "a": "The greeting stores an occasion date, and the send page is always ready, so you open it on the day and send."
+            },
+            {
+                "q": "Can I edit the message for one customer?",
+                "a": "Yes. The text is editable on the send page before you tap the WhatsApp link."
+            }
+        ],
+        "related": [
+            "team-chat",
+            "target-management",
+            "automations"
+        ],
+        "process_title": [
+            "From template to customer phone,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Greetings, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Greetings for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Greetings switched on from day one."
+    },
+    "hiring": {
+        "name": "Hiring",
+        "group": "hr",
+        "icon": "user-plus",
+        "short": "Post a role, collect candidates and move them through screening, interview and offer on one board.",
+        "hero_title": "Hiring for a small team, without a spreadsheet.",
+        "hero_subtitle": "Create a job opening, add candidates as they apply, and move each one across a simple board: Applied, Screening, Interview, Offer, Hired. Everyone sees the same stage and the same notes.",
+        "meta_description": "Track job openings and candidates in Lead365 CRM on a simple hiring board: applied, screening, interview, offer, hired. Built for small businesses.",
+        "meta_keywords": "hiring tracker small business, candidate pipeline, recruitment kanban India, job openings tracker, Lead365 HR",
+        "summary": "Hiring is a candidate board built into Lead365. Create job postings for the roles you are recruiting for, then add candidates with their name, phone, email and a note. Change a candidate stage from the card, filter the board by role, and keep interview notes on the candidate. When someone accepts, move them to Hired and the record stays for reference.",
+        "bullets": [
+            "Job postings with title, department and status",
+            "Candidates with contact details, notes and stage",
+            "Board by stage: Applied, Screening, Interview, Offer, Hired, Rejected",
+            "Filter by job so each role has its own view",
+            "Stage changes and notes visible to the hiring team"
+        ],
+        "process": [
+            {
+                "icon": "briefcase",
+                "title": "Post the role",
+                "desc": "Job title, department and a short description of what you need."
+            },
+            {
+                "icon": "user-plus",
+                "title": "Add candidates",
+                "desc": "Enter each applicant with contact details and a note from their application."
+            },
+            {
+                "icon": "users",
+                "title": "Interview and decide",
+                "desc": "Move candidates across stages as they progress and record notes."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Make the offer",
+                "desc": "Move the chosen candidate to Offer, then to Hired when they accept."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 board",
+                "text": "for every role and candidate instead of email threads and spreadsheets."
+            },
+            {
+                "big": "Same page",
+                "text": "because the whole hiring team sees the same stage for each candidate."
+            },
+            {
+                "big": "History kept",
+                "text": "for every candidate, including the ones you did not hire."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does Hiring post jobs to job boards?",
+                "a": "Not automatically. You create the opening in Lead365 and add candidates as they come in from Naukri, LinkedIn, referrals or walk-ins. Job board integrations are planned."
+            },
+            {
+                "q": "Can candidates apply through a careers page?",
+                "a": "Not yet. Candidates are added by your team. A public application form linked to a job posting is on the roadmap."
+            },
+            {
+                "q": "Who can see offer details?",
+                "a": "Only members with access to the Hiring module. Keep sensitive notes to yourself if the module is shared with the wider team."
+            },
+            {
+                "q": "Can I reject a candidate?",
+                "a": "Yes. Move them to Rejected with a note. They stay in the list under that stage and out of the active pipeline."
+            }
+        ],
+        "related": [
+            "attendance-hrms",
+            "payroll",
+            "task-management"
+        ],
+        "process_title": [
+            "From open role to new hire,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Hiring, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Hiring for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Hiring switched on from day one."
+    },
+    "attendance-hrms": {
+        "name": "Staff, Attendance & Leave",
+        "group": "hr",
+        "icon": "user-check",
+        "short": "Staff profiles, a monthly attendance grid and leave requests with approval: the HR basics in the same tool as your sales.",
+        "hero_title": "Attendance and leave, without a separate HR app.",
+        "hero_subtitle": "Keep each employee's designation, department, joining date and salary in one profile. Mark attendance on a month grid (present, absent, half day or leave) and let staff apply for leave that a manager approves.",
+        "meta_description": "Staff profiles, monthly attendance marking and leave approvals in Lead365 CRM: present, absent, half day and leave statuses for small teams. HRMS for SMBs.",
+        "meta_keywords": "attendance management small business, leave management India, staff records CRM, HRMS for MSME, half day attendance, Lead365",
+        "summary": "Staff, Attendance & Leave covers the day-to-day HR a small team needs. Each team member gets a staff profile with designation, department, joining date, monthly salary and monthly leave allowance. HR or a manager marks attendance on a month grid for each person (present, absent, half day or leave), with a one-click fill for a full month. Staff submit leave requests with dates and a reason; a manager approves or rejects, and approved leave shows on the attendance grid automatically. Payroll uses the same grid.",
+        "bullets": [
+            "Staff profiles with designation, department, joining date and salary",
+            "Month-grid attendance: present, absent, half day, leave",
+            "One-click fill for a full month of attendance",
+            "Leave requests with manager approval",
+            "Approved leave appears on the attendance grid and feeds payroll"
+        ],
+        "process": [
+            {
+                "icon": "briefcase",
+                "title": "Create staff profiles",
+                "desc": "Designation, department, joining date, salary and monthly leave allowance."
+            },
+            {
+                "icon": "calendar",
+                "title": "Mark attendance",
+                "desc": "HR sets each day status on the month grid; a fill button sets a full month."
+            },
+            {
+                "icon": "send",
+                "title": "Staff apply for leave",
+                "desc": "A team member submits dates and a reason."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Manager approves",
+                "desc": "Approved leave is marked on the grid automatically and counts for payroll."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 tool",
+                "text": "for sales and HR basics instead of a separate attendance app."
+            },
+            {
+                "big": "Minutes",
+                "text": "to close a month of attendance with the fill button."
+            },
+            {
+                "big": "No disputes",
+                "text": "because leave balances and approvals are on the record."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Is this face-recognition attendance?",
+                "a": "No. Attendance in Lead365 is marked by HR or a manager on a month grid. Face and GPS based attendance through a mobile app is listed as coming soon."
+            },
+            {
+                "q": "Can employees mark their own attendance?",
+                "a": "Not in this version. Attendance is maintained by a manager, and employees can apply for leave themselves."
+            },
+            {
+                "q": "How is half day handled?",
+                "a": "Choose Half day for that date. For payroll, a half day counts as half a paid day."
+            },
+            {
+                "q": "How many leave days does an employee get?",
+                "a": "Each staff profile has a monthly leave allowance (2 days by default), which you can change per person."
+            }
+        ],
+        "related": [
+            "payroll",
+            "hiring",
+            "team-chat"
+        ],
+        "process_title": [
+            "From profile to approved leave,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Staff, Attendance & Leave, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Staff, Attendance & Leave for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Staff, Attendance & Leave switched on from day one."
+    },
+    "payroll": {
+        "name": "Payroll",
+        "group": "hr",
+        "icon": "indian-rupee",
+        "short": "Generate a month's payroll from attendance in one click: net pay per person, a payslip to print, and a record of what was paid.",
+        "hero_title": "Salary runs your accountant will thank you for.",
+        "hero_subtitle": "Pick a month and generate payroll for everyone with a salary on file. Lead365 calculates net pay from attendance and approved leave, shows the totals, and gives each person a printable payslip. Mark the run as paid when the transfers go out.",
+        "meta_description": "Generate monthly payroll from attendance in Lead365 CRM: net salary per employee, printable payslips, paid status per run. Simple payroll for small business.",
+        "meta_keywords": "payroll software small business India, salary slip generator, payroll from attendance, MSME payroll, monthly payroll CRM, Lead365",
+        "summary": "Payroll turns the attendance you already maintain into a monthly salary run. Choose the month and Lead365 builds a payroll item for every staff member with a monthly salary on file: gross salary, paid days (present days plus half days at half weight plus approved leave), deductions for unpaid days and the net amount. Open the run to see each payslip, print or save it as PDF, and mark the run as paid once salaries are transferred. It is a clear record for your accountant, not a replacement for statutory filings.",
+        "bullets": [
+            "One-click payroll for every staff member with a salary on file",
+            "Paid days calculated from attendance and approved leave",
+            "Per-employee payslip: gross, paid days, deductions, net",
+            "Print or save payslips as PDF",
+            "Mark the run as paid and keep every month on record"
+        ],
+        "process": [
+            {
+                "icon": "calendar",
+                "title": "Attendance is ready",
+                "desc": "Close the month's attendance and approve pending leave first."
+            },
+            {
+                "icon": "indian-rupee",
+                "title": "Generate the run",
+                "desc": "Pick the month. Lead365 creates a payroll item per employee."
+            },
+            {
+                "icon": "file",
+                "title": "Review payslips",
+                "desc": "Open each payslip to check paid days and net pay; print or save as PDF."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Pay and record",
+                "desc": "Transfer salaries and mark the run as paid."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 click",
+                "text": "to create a full month's payroll for the team."
+            },
+            {
+                "big": "Same numbers",
+                "text": "as attendance, because payroll is built from the same grid."
+            },
+            {
+                "big": "Clean record",
+                "text": "of gross, deductions and net for every month, ready for your accountant."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Does Lead365 calculate TDS, PF or ESI?",
+                "a": "Not automatically. Payroll in Lead365 computes gross salary, deductions for unpaid days and net pay. Statutory deductions such as TDS, PF, ESI and professional tax are handled by your accountant or payroll provider; the payslip and run summary give them the inputs."
+            },
+            {
+                "q": "How is net pay calculated?",
+                "a": "Monthly salary multiplied by paid days divided by the number of days in the month, capped at the monthly salary. Paid days equal present days plus half days at half weight plus approved leave days."
+            },
+            {
+                "q": "Can I generate payroll twice for the same month?",
+                "a": "There is one payroll run per month. If attendance changes, regenerate before marking the run as paid."
+            },
+            {
+                "q": "Can employees see their payslip?",
+                "a": "Managers print or download payslips from the run and share them. Employee self-service login is on the roadmap."
+            }
+        ],
+        "related": [
+            "attendance-hrms",
+            "hiring",
+            "invoices-quotations"
+        ],
+        "process_title": [
+            "From attendance to payslip,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Payroll, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Payroll for your team, add your people, and start using it in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Payroll switched on from day one."
     }
 }

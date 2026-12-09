@@ -52,6 +52,9 @@
                 <a href="{{ route('website.feature', 'website-popups') }}">Popups &amp; widgets</a>
                 <a href="{{ route('website.feature', 'form-builder') }}">Form builder</a>
                 <a href="{{ route('website.feature', 'visual-pipeline') }}">Visual pipeline</a>
+                <a href="{{ route('website.feature', 'invoices-quotations') }}">Invoices &amp; quotations</a>
+                <a href="{{ route('website.feature', 'task-management') }}">Tasks &amp; projects</a>
+                <a href="{{ route('website.feature', 'payroll') }}">Payroll &amp; HR</a>
                 <a href="{{ route('website.whatsapp-automations.index') }}">WhatsApp workflows</a>
                 <a href="{{ route('website.free-tools.index') }}">Free tools</a>
             </div>

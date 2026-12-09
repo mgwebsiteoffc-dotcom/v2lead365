@@ -15,6 +15,10 @@ class FeatureController extends Controller
     public function index(): View
     {
         $features = FeatureCatalog::all();
+        $grouped = [];
+        foreach ($features as $slug => $feature) {
+            $grouped[$feature['group'] ?? 'sales'][$slug] = $feature;
+        }
 
         $schemas = [
             SeoService::softwareSchema(),
@@ -28,6 +32,7 @@ class FeatureController extends Controller
 
         return view('website.features', [
             'features' => $features,
+            'grouped' => $grouped,
             'schemas' => $schemas,
             'breadcrumbs' => $breadcrumbs,
         ]);

@@ -36,9 +36,13 @@
                 <header class="ft-section-heading">
                     <div>
                         <span class="eyebrow">How it works</span>
-                        <h2>From first touch to follow-up, <span class="serif">in four steps.</span></h2>
+                        @if (isset($feature['process_title']))
+                            <h2>{{ $feature['process_title'][0] }} <span class="serif">{{ $feature['process_title'][1] }}</span></h2>
+                        @else
+                            <h2>From first touch to follow-up, <span class="serif">in four steps.</span></h2>
+                        @endif
                     </div>
-                    <p>Here is the exact path a lead takes through {{ $feature['name'] }}, from the moment a customer responds to the moment your team acts on it.</p>
+                    <p>{{ $feature['process_intro'] ?? 'Here is the exact path a lead takes through ' . $feature['name'] . ', from the moment a customer responds to the moment your team acts on it.' }}</p>
                 </header>
                 <x-process-flow :steps="$feature['process']" :label="$feature['name'] . ' process'"/>
             </div>
@@ -83,7 +87,7 @@
                     <div class="feature-cta-card">
                         <span class="eyebrow">Try it on your own leads</span>
                         <h3>{{ $feature['hero_title'] }}</h3>
-                        <p>Connect your Meta Page and website, import existing leads with a CSV, and see the pipeline fill up in minutes.</p>
+                        <p>{{ $feature['aside_text'] ?? 'Connect your Meta Page and website, import existing leads with a CSV, and see the pipeline fill up in minutes.' }}</p>
                         <a class="btn btn-primary btn-block" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                         <a class="feature-wa" href="https://wa.me/917275013628?text={{ urlencode('Hi! I would like a walkthrough of ' . $feature['name'] . '.') }}" target="_blank" rel="noopener"><x-icon name="whatsapp" :size="16"/> Get a walkthrough on WhatsApp</a>
                         <small>No credit card needed. Cancel anytime.</small>
@@ -109,7 +113,7 @@
             <div style="position:relative;z-index:1">
                 <span class="eyebrow" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#d9ccff">Ready when you are</span>
                 <h2 style="margin-top:18px">Start following up better today. <span class="serif">Setup takes about 30 minutes.</span></h2>
-                <p class="sub" style="margin:18px auto 0;max-width:560px">Bring Meta ads, WhatsApp and website leads into one shared pipeline, with {{ $feature['name'] }} switched on from day one.</p>
+                <p class="sub" style="margin:18px auto 0;max-width:560px">{{ $feature['final_text'] ?? 'Bring Meta ads, WhatsApp and website leads into one shared pipeline, with ' . $feature['name'] . ' switched on from day one.' }}</p>
                 <div class="hero-ctas" style="margin-top:32px">
                     <a class="btn btn-lime" href="{{ $trialUrl }}">{{ $trialCta }} <span class="arrow">→</span></a>
                     <a class="btn btn-ghost" href="{{ route('website.contact') }}">Schedule a demo</a>
