@@ -201,6 +201,11 @@
         <form id="dashboard-modules-form" method="POST" action="{{ route('dashboard.modules.pin') }}" class="hidden">@csrf</form>
     </section>
 
+    <div class="mb-3 mt-2 flex items-center gap-3">
+        <h2 class="text-base font-semibold text-gray-800">Overview</h2>
+        <span class="h-px flex-1 bg-gray-200"></span>
+    </div>
+
     <!-- Stats Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="card p-5">

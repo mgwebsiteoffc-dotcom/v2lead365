@@ -8,6 +8,24 @@
 @php
     // The dashboard is the all-modules screen, so it has no left menu.
     $launcher = request()->routeIs('dashboard');
+
+    // The header shows the module you are inside (e.g. Lead Management); the page title stays in the page.
+    $navTitle = $title ?? 'Lead365';
+    foreach ((array) config('leadflow.menu_groups', []) as $group) {
+        foreach ((array) ($group['modules'] ?? []) as $key) {
+            $module = config("leadflow.modules.{$key}");
+            if (!is_array($module) || empty($module['nav'])) {
+                continue;
+            }
+            $route = (string) $module['nav'][0];
+            $prefix = explode('.', $route)[0];
+            $also = $key === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [];
+            if (request()->routeIs($route) || request()->routeIs($prefix . '.*') || ($also && request()->routeIs(...$also))) {
+                $navTitle = (string) $group['label'];
+                break 2;
+            }
+        }
+    }
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

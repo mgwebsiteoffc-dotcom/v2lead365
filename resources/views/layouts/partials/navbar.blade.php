@@ -17,8 +17,8 @@
                 </svg>
             </button>
             @endunless
-            <h1 class="text-lg font-semibold text-gray-800">
-                {{ $title ?? 'Dashboard' }}
+            <h1 class="truncate text-lg font-semibold text-gray-800">
+                {{ $navTitle ?? ($title ?? 'Lead365') }}
             </h1>
         </div>
 
