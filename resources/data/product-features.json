@@ -806,6 +806,90 @@
         "aside_text": "Switch on Project Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
         "final_text": "Run your sales, your work and your team from one workspace, with Project Management switched on from day one."
     },
+    "service-management": {
+        "name": "Service Management",
+        "group": "operations",
+        "icon": "wrench",
+        "short": "Take repair, installation and service requests, assign a technician, and track each job to completion.",
+        "hero_title": "Every service job, from request to done.",
+        "hero_subtitle": "Log a customer request in seconds, schedule it, assign the right technician and follow the job on a timeline. The customer details come straight from the lead, and the history stays on the record.",
+        "meta_description": "Track repair and service jobs in Lead365 CRM: schedule, assign a technician, add notes and mark complete. Simple job management for small businesses.",
+        "meta_keywords": "service management software, job card software India, repair service tracker, technician scheduling small business, AMC tracking, Lead365",
+        "summary": "Service Management is for businesses that go out and do the work: appliance repair, installations, annual maintenance contracts, site visits. Each job gets a number (SR-0001), the customer and address, a type and priority, a scheduled time and an assigned technician. The job page shows the whole history (when it was scheduled, started and completed, and every note the technician added), so anyone picking up the phone knows exactly where things stand.",
+        "bullets": [
+            "Job cards with customer, address, type and priority",
+            "Schedule a time and assign a technician in one step",
+            "Status from Requested to Scheduled, In progress and Completed",
+            "A timeline of every status change and note, with who did it",
+            "Amount to bill on the job, with the customer one tap away on WhatsApp"
+        ],
+        "process": [
+            {
+                "icon": "plus",
+                "title": "Log the request",
+                "desc": "Pick the lead or type the customer details, describe the problem and set a priority."
+            },
+            {
+                "icon": "calendar",
+                "title": "Schedule and assign",
+                "desc": "Choose a time and the technician who will go. The job appears in their list."
+            },
+            {
+                "icon": "user-check",
+                "title": "Do the work",
+                "desc": "The technician starts the job on the page and adds notes on what was found."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Complete and bill",
+                "desc": "Mark the job completed, record the amount and share it with the customer."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "Seconds",
+                "text": "to log a request while the customer is on the phone."
+            },
+            {
+                "big": "1 timeline",
+                "text": "per job, so nobody has to ask what happened with it."
+            },
+            {
+                "big": "0 job cards",
+                "text": "on paper, because every job carries its own history."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Who can see service jobs?",
+                "a": "Everyone you give the Service Jobs module to, under Settings, Team access. A technician sees the list and can filter it to the jobs assigned to them."
+            },
+            {
+                "q": "Can the technician update the job from a phone?",
+                "a": "Yes. Lead365 runs in the phone browser, so the technician can open the job, tap Start job and add a note from the site."
+            },
+            {
+                "q": "Does it create an invoice for the job?",
+                "a": "Not automatically. The job records the amount to bill, and you can create a GST invoice for the customer in Invoices & Quotations. Linking a job to an invoice in one tap is on the roadmap."
+            },
+            {
+                "q": "Is GPS tracking of field staff included?",
+                "a": "Not in this version. Field staff tracking with location check-ins is listed as coming soon and will need the mobile app."
+            }
+        ],
+        "related": [
+            "task-management",
+            "invoices-quotations",
+            "attendance-hrms"
+        ],
+        "process_title": [
+            "From request to completed job,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Service Management, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Service Management for your team, add your technicians, and start logging jobs in minutes. No setup project, no consultant.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Service Management switched on from day one."
+    },
     "calendar": {
         "name": "Calendar",
         "group": "operations",

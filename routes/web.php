@@ -577,4 +577,17 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::get('/{run}', [App\Http\Controllers\Modules\PayrollController::class, 'show'])->name('show');
         Route::patch('/{run}/pay', [App\Http\Controllers\Modules\PayrollController::class, 'markPaid'])->name('pay');
     });
+    Route::middleware('module:service')->prefix('service')->name('service.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\ServiceController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\ServiceController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\ServiceController::class, 'store'])->name('store');
+        Route::get('/{job}', [App\Http\Controllers\Modules\ServiceController::class, 'show'])->name('show');
+        Route::get('/{job}/edit', [App\Http\Controllers\Modules\ServiceController::class, 'edit'])->name('edit');
+        Route::put('/{job}', [App\Http\Controllers\Modules\ServiceController::class, 'update'])->name('update');
+        Route::patch('/{job}/status', [App\Http\Controllers\Modules\ServiceController::class, 'status'])->name('status');
+        Route::post('/{job}/note', [App\Http\Controllers\Modules\ServiceController::class, 'note'])->name('note');
+        Route::patch('/{job}/assign', [App\Http\Controllers\Modules\ServiceController::class, 'assign'])->name('assign');
+        Route::delete('/{job}', [App\Http\Controllers\Modules\ServiceController::class, 'destroy'])->name('destroy');
+    });
+
 });

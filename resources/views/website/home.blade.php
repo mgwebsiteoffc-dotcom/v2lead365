@@ -277,6 +277,7 @@
                         ['invoices-quotations', 'Invoices & quotations'],
                         ['task-management', 'Tasks'],
                         ['project-management', 'Projects'],
+                        ['service-management', 'Service jobs'],
                         ['calendar', 'Calendar'],
                         ['meetings-reminders', 'Meetings & reminders'],
                         ['target-management', 'Targets'],
