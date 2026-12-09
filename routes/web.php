@@ -568,6 +568,7 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/candidates', [App\Http\Controllers\Modules\HiringController::class, 'storeCandidate'])->name('candidates.store');
         Route::patch('/candidates/{candidate}/stage', [App\Http\Controllers\Modules\HiringController::class, 'stage'])->name('candidates.stage');
         Route::put('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'updateCandidate'])->name('candidates.update');
+        Route::post('/candidates/{candidate}/staff', [App\Http\Controllers\Modules\HiringController::class, 'addToStaff'])->name('candidates.staff');
         Route::get('/candidates/{candidate}/edit', [App\Http\Controllers\Modules\HiringController::class, 'editCandidate'])->name('candidates.edit');
         Route::delete('/candidates/{candidate}', [App\Http\Controllers\Modules\HiringController::class, 'destroyCandidate'])->name('candidates.destroy');
     });

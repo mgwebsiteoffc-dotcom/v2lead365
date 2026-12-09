@@ -9,7 +9,7 @@ class Candidate extends Model
 {
     protected $fillable = [
         'organization_id', 'job_posting_id', 'name', 'email', 'phone', 'stage', 'expected_salary',
-        'notes', 'source', 'interview_at', 'interview_notes', 'rating',
+        'notes', 'source', 'interview_at', 'interview_notes', 'rating', 'staff_user_id',
     ];
 
     protected $casts = ['interview_at' => 'datetime'];
@@ -19,5 +19,16 @@ class Candidate extends Model
     public function job(): BelongsTo
     {
         return $this->belongsTo(JobPosting::class, 'job_posting_id');
+    }
+
+    /** The team member this candidate became after "Add to staff". */
+    public function staff(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'staff_user_id');
+    }
+
+    public function isStaff(): bool
+    {
+        return (bool) $this->staff_user_id;
     }
 }

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Modules;
 
 use App\Models\Candidate;
 use App\Models\JobPosting;
+use App\Models\StaffProfile;
+use App\Models\User;
 use App\Services\AiCreativeService;
 use App\Services\WalletService;
 use Illuminate\Http\JsonResponse;
@@ -160,6 +162,81 @@ class HiringController extends ModuleController
         $candidate->update($this->candidateData($request));
 
         return back()->with('success', 'Candidate updated.');
+    }
+
+    /** One click on a hired candidate: create their team account and HRMS staff profile. */
+    public function addToStaff(Request $request, Candidate $candidate): RedirectResponse
+    {
+        $this->guard($candidate);
+
+        if ($candidate->stage !== 'hired') {
+            return back()->withErrors(['error' => 'Move this candidate to Hired before adding them as staff.']);
+        }
+
+        if ($candidate->staff_user_id) {
+            return back()->with('success', $candidate->name . ' is already a staff member.');
+        }
+
+        $organization = $this->organization();
+        $phone = preg_replace('/\s+/', '', trim((string) $candidate->phone)) ?: null;
+        $email = $candidate->email ? trim((string) $candidate->email) : null;
+
+        // An existing team member with the same phone or email is reused, never duplicated.
+        $digits = preg_replace('/\D+/', '', (string) $phone);
+        $tail = strlen($digits) >= 10 ? substr($digits, -10) : '';
+        $user = null;
+        if ($tail) {
+            $user = User::where('organization_id', $this->orgId())->where('phone', $phone)->first()
+                ?? User::where('organization_id', $this->orgId())->where('phone', 'like', '%' . $tail)->first();
+        }
+        if (!$user && $email) {
+            $user = User::where('organization_id', $this->orgId())->where('email', $email)->first();
+        }
+
+        if (!$user) {
+            $takenPhone = $tail ? User::where('phone', 'like', '%' . $tail)->exists() : false;
+            $takenEmail = $email ? User::where('email', $email)->exists() : false;
+            if ($takenPhone || $takenEmail) {
+                return back()->withErrors(['error' => 'This phone or email already belongs to an account in another workspace. Change it on the candidate and try again.']);
+            }
+
+            if (!$organization || !$organization->canAddUser()) {
+                return back()->withErrors(['error' => 'Team member limit reached for your plan. Upgrade the plan to add more staff.']);
+            }
+
+            $user = User::create([
+                'organization_id' => $this->orgId(),
+                'name' => $candidate->name,
+                'phone' => $phone,
+                'email' => $email,
+                'role' => 'agent',
+                'is_active' => true,
+            ]);
+        }
+
+        StaffProfile::updateOrCreate(
+            ['organization_id' => $this->orgId(), 'user_id' => $user->id],
+            [
+                'designation' => $candidate->job?->title ?: 'Staff',
+                'department' => $candidate->job?->department,
+                'location' => $candidate->job?->location,
+                'joining_date' => now()->toDateString(),
+                'monthly_salary' => $candidate->expected_salary ?: $candidate->job?->salary_min,
+                'monthly_leave_days' => 2,
+            ]
+        );
+
+        $candidate->update(['staff_user_id' => $user->id]);
+
+        $message = $user->wasRecentlyCreated
+            ? $candidate->name . ' is now a staff member with a profile in Staff & Attendance.'
+            : $candidate->name . ' was linked to their existing team member account.';
+
+        if (!$user->phone) {
+            $message .= ' Add a phone number in Team so they can sign in.';
+        }
+
+        return back()->with('success', $message);
     }
 
     public function destroyCandidate(Candidate $candidate): RedirectResponse

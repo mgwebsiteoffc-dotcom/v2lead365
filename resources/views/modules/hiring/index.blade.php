@@ -111,7 +111,7 @@
                                                 </div>
                                             </form>
                                         @else
-                                            <div class="mt-2 flex items-center gap-3 text-xs">
+                                            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                                                 <form method="POST" action="{{ route('hiring.candidates.stage', $candidate) }}" class="flex items-center gap-1">
                                                     @csrf @method('PATCH')
                                                     <select name="stage" class="rounded-lg border-gray-200 py-1 text-xs" onchange="this.form.submit()">
@@ -119,6 +119,16 @@
                                                     </select>
                                                 </form>
                                                 <a href="{{ route('hiring.candidates.edit', array_filter(['candidate' => $candidate->id, 'job' => $jobId])) }}" class="text-gray-500 hover:text-gray-800">Edit</a>
+                                                @if ($candidate->stage === 'hired')
+                                                    @if ($candidate->staff_user_id)
+                                                        <span class="rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-700">Staff member</span>
+                                                    @else
+                                                        <form method="POST" action="{{ route('hiring.candidates.staff', $candidate) }}" onsubmit="return confirm('Add {{ $candidate->name }} as a staff member? This creates their team account and staff profile.')">
+                                                            @csrf
+                                                            <button type="submit" class="rounded-full bg-green-600 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-green-700">Add to staff</button>
+                                                        </form>
+                                                    @endif
+                                                @endif
                                                 <form method="POST" action="{{ route('hiring.candidates.destroy', $candidate) }}" onsubmit="return confirm('Remove {{ $candidate->name }}?')">
                                                     @csrf @method('DELETE')
                                                     <button type="submit" class="text-red-500 hover:text-red-700">Remove</button>
