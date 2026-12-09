@@ -281,6 +281,7 @@
                         ['calendar', 'Calendar'],
                         ['meetings-reminders', 'Meetings & reminders'],
                         ['target-management', 'Targets'],
+                        ['bulk-campaigns', 'Campaigns'],
                         ['greetings', 'Greetings'],
                         ['team-chat', 'Team chat'],
                         ['notes', 'Notes'],

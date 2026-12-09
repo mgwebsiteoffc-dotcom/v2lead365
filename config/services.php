@@ -52,6 +52,14 @@ return [
         'api_key' => env('MCUBE_API_KEY'),
         'caller_number' => env('MCUBE_CALLER_NUMBER'),
     ],
+
+    // SMS for bulk campaigns (MSG91). Leave the key empty to hide the SMS channel.
+    'msg91' => [
+        'key' => env('MSG91_AUTH_KEY'),
+        'sender' => env('MSG91_SENDER_ID', 'LEAD365'),
+        'route' => env('MSG91_ROUTE', '4'),
+        'country' => env('MSG91_COUNTRY', '91'),
+    ],
     
       'razorpay' => [
         'key' => env('RAZORPAY_KEY'),

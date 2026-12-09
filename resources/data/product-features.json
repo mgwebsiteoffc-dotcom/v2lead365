@@ -638,6 +638,94 @@
         "aside_text": "Switch on Target Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
         "final_text": "Run your sales, your work and your team from one workspace, with Target Management switched on from day one."
     },
+    "bulk-campaigns": {
+        "name": "Bulk Campaigns · Email, WhatsApp & SMS",
+        "group": "sales",
+        "icon": "send",
+        "short": "Send one message to a segment of leads by email, WhatsApp or SMS, with a record of who received it.",
+        "hero_title": "One message. Every customer who should hear it.",
+        "hero_subtitle": "Choose an audience (all leads, open leads or won customers), write one message, and send it by email, from your WhatsApp, from your WhatsApp Business number or by SMS. Lead365 personalises each copy and keeps the delivery record.",
+        "meta_description": "Send bulk email, WhatsApp and SMS campaigns to your leads in Lead365 CRM. Personalised messages, audience segments and a delivery record for each customer.",
+        "meta_keywords": "bulk email CRM, WhatsApp broadcast CRM India, SMS campaign software small business, customer segmentation, Lead365",
+        "summary": "Campaigns turns your lead list into an audience. Pick who should receive the message (all leads, open leads, won customers or your own leads), write it once with {name} where the customer name goes, and choose how it goes out. Email is sent from your workspace address through the mailer Lead365 sets up for you. WhatsApp can go out from your own phone through ready-made links, or automatically from your WhatsApp Business number using an approved template. SMS uses the SMS provider configured for your workspace. Every campaign keeps a recipient list with sent, failed and waiting statuses.",
+        "bullets": [
+            "Audiences: all leads, open leads, won customers or leads assigned to you",
+            "Personalise every message with the customer name",
+            "Email, WhatsApp (links or Business API) and SMS from one screen",
+            "A delivery record per campaign: who received it, who did not and why",
+            "Only leads with a valid email or phone are included; archived leads are excluded"
+        ],
+        "process": [
+            {
+                "icon": "users",
+                "title": "Choose the audience",
+                "desc": "All leads, open leads, won customers or your own. We count how many have a contact for the channel."
+            },
+            {
+                "icon": "file",
+                "title": "Write once",
+                "desc": "One message with {name}. Preview it with a sample name before sending."
+            },
+            {
+                "icon": "send",
+                "title": "Send it",
+                "desc": "Email and SMS go out in the background. WhatsApp links are sent from your phone one tap at a time."
+            },
+            {
+                "icon": "check-circle",
+                "title": "See the record",
+                "desc": "Sent, failed and waiting per customer, with the reason for any failure."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "Minutes",
+                "text": "to reach every open lead instead of an afternoon of copy-paste."
+            },
+            {
+                "big": "1 record",
+                "text": "per campaign, so you know exactly who was contacted and when."
+            },
+            {
+                "big": "0 spreadsheets",
+                "text": "because the audience comes from the leads already in your CRM."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Can I send WhatsApp messages in bulk without the WhatsApp Business API?",
+                "a": "Yes. Choose \"From my WhatsApp\" and Lead365 prepares a personalised wa.me link for every customer. You open each link, send, and tick it off. This uses your own number and needs no template approval, but it is one tap per customer."
+            },
+            {
+                "q": "How does automatic WhatsApp sending work?",
+                "a": "Connect a WhatsApp Business number in WhatsApp Inbox, create an approved template in Meta, and choose it in the campaign. Lead365 sends the template through your number and records the result. Meta rules and pricing apply."
+            },
+            {
+                "q": "What email address do campaigns come from?",
+                "a": "From the mailer configured for your workspace. Lead365 sets this up so replies reach you."
+            },
+            {
+                "q": "Is SMS available?",
+                "a": "SMS appears as a channel when an SMS provider key (MSG91) is configured for your workspace. Ask Lead365 support to enable it."
+            },
+            {
+                "q": "Can I cancel a campaign that is sending?",
+                "a": "Yes. Cancelling stops the messages that have not gone out yet; messages already delivered are unaffected."
+            }
+        ],
+        "related": [
+            "greetings",
+            "automations",
+            "visual-pipeline"
+        ],
+        "process_title": [
+            "From audience to delivery record,",
+            "in four steps."
+        ],
+        "process_intro": "Here is the exact path through Bulk Campaigns, from the first step to the result, with nothing left out.",
+        "aside_text": "Switch on Campaigns for your team and send to the leads already in your CRM. No mailing tool to connect.",
+        "final_text": "Run your sales, your work and your team from one workspace, with Bulk Campaigns switched on from day one."
+    },
     "task-management": {
         "name": "Task Management",
         "group": "operations",

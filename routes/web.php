@@ -590,4 +590,16 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::delete('/{job}', [App\Http\Controllers\Modules\ServiceController::class, 'destroy'])->name('destroy');
     });
 
+    Route::middleware('module:campaigns')->prefix('campaigns')->name('campaigns.')->group(function () {
+        Route::get('/', [App\Http\Controllers\Modules\BulkCampaignController::class, 'index'])->name('index');
+        Route::get('/create', [App\Http\Controllers\Modules\BulkCampaignController::class, 'create'])->name('create');
+        Route::post('/', [App\Http\Controllers\Modules\BulkCampaignController::class, 'store'])->name('store');
+        Route::get('/{campaign}', [App\Http\Controllers\Modules\BulkCampaignController::class, 'show'])->name('show');
+        Route::post('/{campaign}/send', [App\Http\Controllers\Modules\BulkCampaignController::class, 'send'])->name('send');
+        Route::get('/{campaign}/links', [App\Http\Controllers\Modules\BulkCampaignController::class, 'links'])->name('links');
+        Route::patch('/recipients/{recipient}/sent', [App\Http\Controllers\Modules\BulkCampaignController::class, 'markSent'])->name('recipients.sent');
+        Route::post('/{campaign}/cancel', [App\Http\Controllers\Modules\BulkCampaignController::class, 'cancel'])->name('cancel');
+        Route::delete('/{campaign}', [App\Http\Controllers\Modules\BulkCampaignController::class, 'destroy'])->name('destroy');
+    });
+
 });

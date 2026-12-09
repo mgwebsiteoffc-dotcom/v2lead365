@@ -163,7 +163,7 @@ class SitemapController extends Controller
             '## Key pages',
             '',
             '- [Home](' . route('website.home') . '): Product overview, features, pricing summary, testimonials, and FAQ.',
-            '- [Features](' . route('website.features') . '): Full feature list — lead capture (Meta Lead Ads, popups, forms), pipeline, automation, Conversions API, invoices & quotations, targets, tasks, projects, calendar, meetings, notes, team chat, greetings, service jobs, hiring, attendance & leave, payroll.',
+            '- [Features](' . route('website.features') . '): Full feature list — lead capture (Meta Lead Ads, popups, forms), pipeline, automation, Conversions API, invoices & quotations, targets, bulk campaigns (email/WhatsApp/SMS), tasks, projects, calendar, meetings, notes, team chat, greetings, service jobs, hiring, attendance & leave, payroll.',
             ...array_map(fn (string $slug) => '- [' . \App\Support\FeatureCatalog::find($slug)['name'] . '](' . route('website.feature', $slug) . '): ' . \App\Support\FeatureCatalog::find($slug)['short'], \App\Support\FeatureCatalog::slugs()),
             '- [Pricing](' . route('website.pricing') . '): Plans and pricing, billed monthly or annually.',
             '- [Industries](' . route('website.industries') . '): Industry-specific workflows (real estate, education/coaching, healthcare, D2C/e-commerce, B2B services).',
