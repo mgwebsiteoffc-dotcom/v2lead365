@@ -1649,5 +1649,82 @@
         "process_intro": "Here is the exact path through Payroll, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Payroll for your team, add your people, and start using it in minutes. No setup project, no consultant.",
         "final_text": "Run your sales, your work and your team from one workspace, with Payroll switched on from day one."
+    },
+    "modular-workspace": {
+        "name": "Modular Workspace",
+        "short": "Lead365 opens on a dashboard made of modules. Switch a module on or off, keep only what you use, and start with the modules your industry needs.",
+        "icon": "grid",
+        "group": "operations",
+        "hero_title": "Your CRM shows only the modules your business actually uses.",
+        "hero_subtitle": "Sales, WhatsApp campaigns, work, lead capture and HR sit in one workspace as separate modules. Pick your industry and the recommended modules switch on. Keep the rest switched off until you need it, and choose which modules stay on your dashboard.",
+        "meta_description": "Lead365 is a modular CRM for Indian small businesses. Choose your industry to get recommended modules, switch modules on or off any time, and keep only what you use on your dashboard.",
+        "meta_keywords": "modular CRM, CRM modules, CRM for small business India, industry CRM setup, customisable CRM, Lead365 modules",
+        "summary": "A modular workspace means every part of Lead365 is a switchable module: leads, pipeline, follow-ups, calls, WhatsApp campaigns, tasks, meetings, service jobs, staff and payroll. When you set your industry, Lead365 recommends the modules that businesses like yours use most and switches them on in one click. The dashboard then shows one box per module with today's number, such as leads to call or follow-ups due, so the team opens the module they need without hunting through menus. Modules you do not use stay switched off and disappear from the menu, which keeps the screen simple for new staff.",
+        "bullets": [
+            "One dashboard box per module with today's number and a direct link to open it",
+            "Industry presets for real estate, coaching, healthcare, e-commerce, gyms, events, home services, agencies, automobile, insurance and restaurants",
+            "Switch any module on or off for the whole team; switched-off modules leave the menu",
+            "Each team member chooses which modules stay on their own dashboard",
+            "The sidebar is grouped by module: Sales, WhatsApp & Campaigns, Work, Capture & Tools, Team & HR"
+        ],
+        "process": [
+            {
+                "icon": "building",
+                "title": "Choose your industry",
+                "desc": "Pick your industry once in settings or on the dashboard. Lead365 lists the modules businesses like yours use most."
+            },
+            {
+                "icon": "toggle-on",
+                "title": "Apply the recommended modules",
+                "desc": "One click switches the recommended modules on. Nothing you already use is switched off."
+            },
+            {
+                "icon": "grid",
+                "title": "Open from the dashboard",
+                "desc": "Every active module shows a live number, such as follow-ups due today, and opens in one click."
+            },
+            {
+                "icon": "sliders",
+                "title": "Adjust any time",
+                "desc": "Switch modules on or off for the team, and let each member choose what stays on their dashboard."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "1 click",
+                "text": "to apply the module set recommended for your industry."
+            },
+            {
+                "big": "5 groups",
+                "text": "in the sidebar instead of one long menu, so new staff find things faster."
+            },
+            {
+                "big": "0 clutter",
+                "text": "Switched-off modules disappear from the menu until you need them."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "What happens to my data when I switch a module off?",
+                "a": "Nothing is deleted. The module and its records stay in your account and come back as soon as you switch it on again."
+            },
+            {
+                "q": "Can different team members see different modules?",
+                "a": "Yes. The admin decides which modules each role can access in Team access. Within that, every member chooses which modules stay on their own dashboard."
+            },
+            {
+                "q": "Is the industry recommendation compulsory?",
+                "a": "No. It is a starting point. Apply it, then switch anything on or off to match how your business works."
+            },
+            {
+                "q": "Which industries have a recommended module set?",
+                "a": "Real estate, coaching and education, clinics and healthcare, e-commerce and D2C, B2B services, gyms and fitness, weddings and events, home services, digital agencies, automobile, insurance and finance, restaurants, and a general set for other businesses."
+            }
+        ],
+        "related": [
+            "visual-pipeline",
+            "bulk-campaigns",
+            "service-management"
+        ]
     }
 }

@@ -13,6 +13,7 @@
     ];
     $productLinks = [
         ['icon' => 'facebook', 'label' => 'Meta Lead Ads sync', 'desc' => 'Facebook & Instagram leads flow in, in real time.', 'url' => route('website.feature', 'meta-lead-ads')],
+        ['icon' => 'grid', 'label' => 'Modules & dashboard', 'desc' => 'Industry presets, switch modules on or off, one box per module.', 'url' => route('website.feature', 'modular-workspace')],
         ['icon' => 'popup', 'label' => 'Popups & widgets', 'desc' => 'Popups, floating buttons and slide-ins for your site.', 'url' => route('website.feature', 'website-popups')],
         ['icon' => 'form', 'label' => 'Form builder', 'desc' => 'Share forms by link, QR code, WhatsApp or embed.', 'url' => route('website.feature', 'form-builder')],
         ['icon' => 'pipeline', 'label' => 'Visual pipeline', 'desc' => 'Drag-and-drop stages built for your industry.', 'url' => route('website.feature', 'visual-pipeline')],
@@ -108,7 +109,7 @@
                 @else
                     <a class="ld-login-link" href="{{ route('login') }}">Log in</a>
                 @endauth
-                <a class="ld-nav-cta" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
+                <a class="ld-nav-cta" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="external-link" :size="14" /></a>
 
                 <details class="ld-mobile-nav">
                     <summary aria-label="Toggle navigation menu"><span class="ld-menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
@@ -140,7 +141,7 @@
                         @else
                             <a class="ld-mobile-secondary" href="{{ route('login') }}">Log in</a>
                         @endauth
-                        <a class="ld-nav-cta ld-mobile-cta" href="{{ $trialUrl }}">{{ $trialCta }} <span aria-hidden="true">↗</span></a>
+                        <a class="ld-nav-cta ld-mobile-cta" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="external-link" :size="14" /></a>
                         <a class="ld-mobile-phone" href="tel:+917275013628"><x-icon name="phone-call" :size="14"/> +91 72750 13628</a>
                     </nav>
                 </details>

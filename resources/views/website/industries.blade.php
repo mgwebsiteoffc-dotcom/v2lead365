@@ -10,7 +10,7 @@
             <div class="shell">
                 <span class="eyebrow" style="justify-content:center">Industries</span>
                 <h1>Built for businesses that run Meta ads and want <span class="serif">better conversion.</span></h1>
-                <p class="sub">See how Lead365 helps Real Estate, Education, Healthcare, D2C, and B2B service teams capture Meta leads, automate follow-up, and close more sales with industry-specific workflows.</p>
+                <p class="sub">See how Lead365 helps Real Estate, Education, Healthcare, D2C, and B2B service teams capture Meta leads, automate follow-up, and close more sales with industry-specific workflows. Pick your industry in Lead365 and the modules businesses like yours use most switch on in one click.</p>
             </div>
         </section>
 

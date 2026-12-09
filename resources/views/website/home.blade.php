@@ -278,6 +278,7 @@
                         ['task-management', 'Tasks'],
                         ['project-management', 'Projects'],
                         ['service-management', 'Service jobs'],
+                        ['modular-workspace', 'Modules & dashboard'],
                         ['calendar', 'Calendar'],
                         ['meetings-reminders', 'Meetings & reminders'],
                         ['target-management', 'Targets'],
