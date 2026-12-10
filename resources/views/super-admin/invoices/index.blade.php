@@ -6,9 +6,12 @@
             @if(request('organization_id'))
                 <input type="hidden" name="organization_id" value="{{ request('organization_id') }}">
             @endif
-            <input type="text" name="search" value="{{ request('search') }}"
-                   class="flex-1 min-w-[200px] px-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
-                   placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Invoice number or organization...">
+            <div class="relative flex-1 min-w-[200px]">
+                <x-icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <input type="text" name="search" value="{{ request('search') }}"
+                       class="w-full pl-10 pr-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
+                       placeholder="Invoice number or organization...">
+            </div>
             <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium">Filter</button>
             <a href="{{ route('super.invoices.index') }}" class="px-4 py-2 bg-gray-700 text-gray-300 rounded-xl text-sm">Clear</a>
             <span class="text-sm text-gray-400 ml-auto">Total: <strong class="text-white">₹{{ number_format($totalRevenue, 2) }}</strong></span>

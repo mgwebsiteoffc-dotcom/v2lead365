@@ -8,7 +8,7 @@
     {{-- Templates --}}
     @if(isset($templates) && $templates->isNotEmpty())
         <div class="bg-white rounded-xl shadow p-6">
-            <h3 class="text-lg font-semibold mb-2">
+            <h3 class="text-base font-semibold mb-2 text-gray-800">
                 <i class="fas fa-magic text-purple-500 mr-2"></i>Start with a Template
             </h3>
             <p class="text-sm text-gray-500 mb-6">Use prebuilt WhatsApp Flow templates.</p>
@@ -103,7 +103,7 @@
 
             <div class="border-t pt-6">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-lg font-semibold text-gray-900">Screen Definition</h3>
+                    <h3 class="text-base font-semibold text-gray-900">Screen Definition</h3>
                     <div class="inline-flex rounded-md border overflow-hidden text-sm">
                         <button type="button" @click="builderMode = 'visual'"
                                 :class="builderMode === 'visual' ? 'bg-emerald-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'"
@@ -144,7 +144,7 @@
             {{-- Screens Builder --}}
      <div x-show="builderMode === 'visual'">
     <div class="flex justify-between items-center mb-4">
-        <h3 class="text-lg font-semibold text-gray-900">Screens Builder</h3>
+        <h3 class="text-base font-semibold text-gray-900">Screens Builder</h3>
         <button type="button" @click="addScreen()" class="px-3 py-2 bg-emerald-600 text-white rounded-md text-sm hover:bg-emerald-700">
             <i class="fas fa-plus mr-1"></i> Add Screen
         </button>

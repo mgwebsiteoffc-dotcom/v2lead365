@@ -6,7 +6,7 @@
 <div class="max-w-2xl space-y-6">
     {{-- Profile --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Profile Information</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Profile Information</h3>
         <form method="POST" action="{{ route('account.update') }}" enctype="multipart/form-data" class="space-y-4">
             @csrf @method('PUT')
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -39,7 +39,7 @@
 
     {{-- Change Password --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Change Password</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Change Password</h3>
         <form method="POST" action="{{ route('account.password') }}" class="space-y-4">
             @csrf @method('PUT')
             <div>

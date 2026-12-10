@@ -193,10 +193,8 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="py-16 text-center">
-                                <div class="text-4xl mb-3"><x-icon name="phone" class="h-10 w-10" /></div>
-                                <p class="text-gray-500 font-medium">No call logs yet</p>
-                                <p class="text-gray-400 text-sm mt-1">Log calls manually from lead detail pages or set up a call provider webhook</p>
+                            <td colspan="8" class="py-6">
+                                <x-empty-state icon="phone" title="No call logs yet" message="Log calls from a lead's page or connect a call provider to record them automatically." />
                             </td>
                         </tr>
                     @endforelse

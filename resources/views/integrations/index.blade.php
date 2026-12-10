@@ -2,7 +2,7 @@
     <x-slot:title>Integrations</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800"><x-icon name="plug" class="h-4 w-4 inline" /> Integrations & API</h2>
+        <h2 class="flex items-center gap-2 text-xl font-bold text-gray-800"><x-icon name="plug" class="h-5 w-5 text-gray-400" /> Integrations &amp; API</h2>
         <p class="text-gray-500 text-sm">Connect LeadFlow with Zapier, Pabbly, and other tools via REST API</p>
     </div>
 
@@ -16,7 +16,7 @@
     @if(session('new_token'))
         <div class="card p-4 mb-6 bg-green-50 border-green-200">
             <div class="flex items-start gap-3">
-                <span class="text-green-500 text-xl"><x-icon name="key" class="h-7 w-7" /></span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-100 text-green-600"><x-icon name="key" class="h-5 w-5" /></span>
                 <div class="flex-1">
                     <p class="font-semibold text-green-800 mb-1">API Token Created! Copy it now — it won't be shown again.</p>
                     <div class="flex gap-2" x-data="{ copied: false }">
@@ -37,8 +37,8 @@
     <!-- Integration Cards -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="phone" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">Whatify</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="whatsapp" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">Whatify</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Send WhatsApp template messages & use them in automations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: X-API-Key
@@ -54,8 +54,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="circle" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">AiSensy</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="message-circle" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">AiSensy</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Send WhatsApp campaign templates & use them in automations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: apiKey (body)
@@ -71,8 +71,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="facebook" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">Meta (Facebook)</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="facebook" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">Meta (Facebook)</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Capture Facebook &amp; Instagram lead forms, send conversions via CAPI and map stage events</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Facebook login
@@ -88,8 +88,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="star" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">WhatsApp Business number</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="smartphone" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">WhatsApp Business number</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Your own WhatsApp API number for click-to-WhatsApp ads, tracked links and chats — linked in the same step as your Facebook Page</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Facebook login / Embedded Signup
@@ -100,8 +100,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="search" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">Google Ads</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="search" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">Google Ads</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Capture Google lead form leads and send offline conversions back to Google Ads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Google login
@@ -117,8 +117,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="building" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">MagicBricks</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="building" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">MagicBricks</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Receive MagicBricks property enquiries directly as leads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Webhook URL + Secret
@@ -134,8 +134,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="book-open" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">JustDial</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="map-pin" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">JustDial</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Receive JustDial enquiries directly as leads</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Lead API URL + Secret
@@ -151,8 +151,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="bolt" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">Zapier</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="bolt" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">Zapier</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Connect with 5,000+ apps via Zapier</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Base URL: {{ url('/api/v1') }}
@@ -167,8 +167,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="link" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">Pabbly Connect</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="link" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">Pabbly Connect</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Auto-send leads from any source to LeadFlow</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Webhook: {{ url('/api/v1/pabbly/webhook') }}
@@ -183,8 +183,8 @@
         </div>
 
         <div class="card p-5 text-center hover:shadow-md transition-shadow">
-            <div class="text-4xl mb-2"><x-icon name="target" class="h-10 w-10" /></div>
-            <h3 class="font-semibold text-gray-800">REST API</h3>
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gray-50 text-gray-500"><x-icon name="key" class="h-6 w-6" /></div>
+            <h3 class="text-base font-semibold text-gray-800">REST API</h3>
             <p class="text-xs text-gray-500 mt-1 mb-3">Full CRUD API for custom integrations</p>
             <div class="text-xs bg-gray-50 rounded-lg p-2 font-mono text-gray-600 text-left mb-3">
                 Auth: Bearer Token
@@ -202,7 +202,7 @@
         <!-- API Tokens -->
         <div class="card">
             <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                <h3 class="font-semibold text-gray-800"><x-icon name="key" class="h-4 w-4 inline" /> API Tokens</h3>
+                <h3 class="flex items-center gap-2 text-base font-semibold text-gray-800"><x-icon name="key" class="h-4 w-4 text-gray-400" /> API Tokens</h3>
                 <button onclick="document.getElementById('create-token-form').classList.toggle('hidden')"
                         class="btn-primary btn-sm text-xs">+ New Token</button>
             </div>
@@ -251,7 +251,7 @@
         <!-- Webhooks -->
         <div class="card">
             <div class="p-4 border-b border-gray-100 flex items-center justify-between">
-                <h3 class="font-semibold text-gray-800"><x-icon name="target" class="h-4 w-4 inline" /> Outgoing Webhooks</h3>
+                <h3 class="flex items-center gap-2 text-base font-semibold text-gray-800"><x-icon name="link" class="h-4 w-4 text-gray-400" /> Outgoing Webhooks</h3>
                 <button onclick="document.getElementById('create-webhook-form').classList.toggle('hidden')"
                         class="btn-primary btn-sm text-xs">+ Add Webhook</button>
             </div>

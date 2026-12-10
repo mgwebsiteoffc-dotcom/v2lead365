@@ -33,7 +33,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="whatsapp" class="h-3.5 w-3.5" /> Your own WhatsApp Business API number
                 </div>
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900">WhatsApp Business number (WABA)</h2>
+                <h2 class="text-xl font-bold tracking-tight text-gray-900">WhatsApp Business number (WABA)</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     This is the number click-to-WhatsApp ads, tracked <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">wa.me</code> links and inbound chats use.
                     It is normally linked <strong class="text-gray-700">in the same step as connecting your Facebook Page</strong>; here you see what was found,
@@ -140,10 +140,8 @@
             NUMBERS TABLE
         ============================================================ --}}
         @if ($accounts->isEmpty())
-            <div class="card p-10 text-center">
-                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"><x-icon name="whatsapp" class="h-6 w-6" /></div>
-                <h3 class="text-base font-semibold text-gray-900">No numbers yet</h3>
-                <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-gray-500">Once a Facebook Page is connected, Lead365 looks for WhatsApp Business numbers on the same login, registers them for the Cloud API and subscribes the app to their webhooks — all in one go.</p>
+            <div class="card">
+                <x-empty-state icon="smartphone" title="No numbers yet" message="Once a Facebook Page is connected, Lead365 looks for WhatsApp Business numbers on the same login, registers them for the Cloud API and subscribes the app to their webhooks, all in one go." />
             </div>
         @else
             <div class="card overflow-hidden">

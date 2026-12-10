@@ -57,7 +57,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {{-- Details --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Automation Details</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Automation Details</h3>
             <div class="space-y-3 text-sm">
                 <div class="flex justify-between py-1 border-b">
                     <span class="text-gray-500">Name</span>
@@ -108,7 +108,7 @@
 
         {{-- Flow Steps Summary --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Flow Steps</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Flow Steps</h3>
             @if($automation->steps->isEmpty())
                 <div class="text-center py-8 text-gray-400">
                     <i class="fas fa-project-diagram text-3xl mb-2"></i>
@@ -170,7 +170,7 @@
     {{-- Recent Execution Logs --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="px-6 py-4 border-b flex justify-between items-center">
-            <h3 class="text-lg font-semibold">Recent Execution Logs</h3>
+            <h3 class="text-base font-semibold text-gray-800">Recent Execution Logs</h3>
         </div>
         @if($recentLogs->isEmpty())
             <div class="p-8 text-center text-gray-500">

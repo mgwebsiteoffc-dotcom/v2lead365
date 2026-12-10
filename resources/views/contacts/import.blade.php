@@ -6,7 +6,7 @@
 <div class="max-w-2xl">
     <div class="bg-white rounded-lg shadow p-6">
         <div class="mb-6">
-            <h3 class="text-lg font-semibold mb-2">Import from CSV/Excel</h3>
+            <h3 class="text-base font-semibold mb-2 text-gray-800">Import from CSV/Excel</h3>
             <div class="bg-blue-50 border border-blue-200 rounded p-4 text-sm text-blue-700">
                 <p class="font-medium mb-1"><i class="fas fa-info-circle mr-1"></i> File Format Requirements:</p>
                 <ul class="list-disc list-inside space-y-0.5">

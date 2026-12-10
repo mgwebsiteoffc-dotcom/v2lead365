@@ -4,7 +4,7 @@
     <div class="max-w-5xl mx-auto">
         <x-integration-tabs group="google" />
         <div class="mb-6 flex items-center gap-3">
-            <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center text-xl"><x-icon name="target" class="h-7 w-7" /></div>
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50"><x-icon name="target" class="h-6 w-6" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Google Ads Offline Conversions</h2>
                 <p class="text-sm text-gray-500">Tell Google which leads became qualified or won, so Smart Bidding finds more of them</p>
@@ -12,9 +12,14 @@
         </div>
 
         @if(!$integration || !$integration->hasAccountSelected())
-            <div class="card p-8 text-center">
-                <p class="text-gray-500 mb-4">Connect Google Ads and select an account first.</p>
-                <a href="{{ route('google-ads.index') }}" class="btn-primary">Go to Google Ads Integration</a>
+            <div class="card">
+                <x-empty-state
+                    icon="target"
+                    title="Connect Google Ads first"
+                    message="Link a Google Ads account before sending offline conversions."
+                    :action="route('google-ads.index')"
+                    actionLabel="Go to Google Ads"
+                    actionIcon="search" />
             </div>
         @else
             @php $actions = $integration->conversion_actions ?? []; @endphp

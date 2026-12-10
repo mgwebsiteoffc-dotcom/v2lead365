@@ -6,7 +6,7 @@
 <div class="space-y-6">
     {{-- Add Member Form --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Add Team Member</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Add Team Member</h3>
         <form method="POST" action="{{ route('team.store') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4">
             @csrf
             <div>

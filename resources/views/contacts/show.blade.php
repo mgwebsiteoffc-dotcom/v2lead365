@@ -90,7 +90,7 @@
             </div>
 
             <div class="bg-white rounded-lg shadow p-6">
-    <h3 class="text-lg font-semibold mb-4">Send WhatsApp Flow</h3>
+    <h3 class="text-base font-semibold mb-3 text-gray-800">Send WhatsApp Flow</h3>
 
     @php
         $owner = auth()->user()->getBusinessOwner() ?? auth()->user();
@@ -140,7 +140,7 @@
 </div>
 
             <div class="bg-white rounded-lg shadow p-6">
-    <h3 class="text-lg font-semibold mb-4">Send Template</h3>
+    <h3 class="text-base font-semibold mb-3 text-gray-800">Send Template</h3>
 
     @php
     
@@ -236,7 +236,7 @@
     <div class="lg:col-span-2 space-y-6">
         {{-- Recent Messages --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Recent Messages</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Recent Messages</h3>
             @if($messages->isEmpty())
                 <p class="text-center text-gray-500 py-4">No messages yet</p>
             @else
@@ -276,7 +276,7 @@
 
         {{-- Conversations --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Conversations</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Conversations</h3>
             @forelse($conversations as $conv)
                 <div class="flex items-center justify-between p-3 rounded hover:bg-gray-50 border-b last:border-0">
                     <div>
@@ -300,7 +300,7 @@
 
         {{-- Campaign History --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Campaign History</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Campaign History</h3>
             @forelse($campaigns as $cc)
                 <div class="flex items-center justify-between p-3 rounded hover:bg-gray-50 border-b last:border-0">
                     <div>

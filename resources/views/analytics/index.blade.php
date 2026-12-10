@@ -37,11 +37,11 @@
     {{-- Charts --}}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Message Trends</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Message Trends</h3>
             <canvas id="msgChart" height="250"></canvas>
         </div>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Peak Hours (Inbound Messages)</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Peak Hours (Inbound Messages)</h3>
             <canvas id="hourChart" height="250"></canvas>
         </div>
     </div>
@@ -49,7 +49,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Campaign Stats --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Campaigns</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Campaigns</h3>
             <div class="space-y-3 text-sm">
                 @foreach([
                     ['Total Campaigns', $campaignStats['total']],
@@ -70,7 +70,7 @@
 
         {{-- Contact Stats --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Contacts</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Contacts</h3>
             <div class="space-y-3 text-sm">
                 @foreach([
                     ['Total Contacts', number_format($contactStats['total'])],
@@ -96,7 +96,7 @@
 
         {{-- Spending --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Spending</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Spending</h3>
             <div class="space-y-3 text-sm">
                 @foreach([
                     ['Total Recharged', '₹'.number_format($spendingStats['total_recharged'], 2)],
@@ -124,7 +124,7 @@
     {{-- Top Campaigns --}}
     @if($topCampaigns->isNotEmpty())
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Top Campaigns</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Top Campaigns</h3>
             <table class="min-w-full">
                 <thead>
                     <tr class="text-xs text-gray-500 uppercase">

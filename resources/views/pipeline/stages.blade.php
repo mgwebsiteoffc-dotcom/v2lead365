@@ -111,7 +111,7 @@
              x-data="deleteStageModal()" x-show="isOpen" x-cloak>
             <div class="fixed inset-0 bg-gray-900/50" @click="close()"></div>
             <div class="relative bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full mx-4 z-10">
-                <h3 class="text-lg font-bold text-gray-800 mb-2">Delete Stage</h3>
+                <h3 class="text-base font-semibold text-gray-800 mb-2">Delete Stage</h3>
                 <p class="text-sm text-gray-600 mb-4">
                     Are you sure you want to delete "<span x-text="stageName" class="font-medium"></span>"?
                     <template x-if="leadsCount > 0">

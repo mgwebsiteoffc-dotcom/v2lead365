@@ -10,9 +10,11 @@
 
         @if(!$integration)
             <!-- ============= NOT CONNECTED ============= -->
-            <div class="card p-8 text-center mb-6">
-                <div class="text-5xl mb-3"><x-icon name="search" class="h-10 w-10" /></div>
-                <h3 class="font-semibold text-gray-800 text-lg mb-1">Connect Google Ads</h3>
+            <div class="card p-8 mb-6 text-center">
+                <span class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-50 text-gray-400">
+                    <x-icon name="search" class="h-7 w-7" />
+                </span>
+                <h3 class="text-base font-semibold text-gray-800 mb-1">Connect Google Ads</h3>
                 <p class="text-sm text-gray-500 max-w-md mx-auto mb-5">
                     Sign in with the Google account that has access to your Google Ads account. We'll sync your
                     lead form assets and give you a webhook URL so new leads land in your CRM instantly.
@@ -33,7 +35,7 @@
             <div class="card p-6 mb-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center text-xl"><x-icon name="search" class="h-7 w-7" /></div>
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-500"><x-icon name="search" class="h-6 w-6" /></div>
                         <div>
                             <h3 class="font-semibold text-gray-800">{{ $integration->customer_name ?? 'No account selected' }}</h3>
                             <p class="text-sm text-gray-500">

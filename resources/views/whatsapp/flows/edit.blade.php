@@ -39,7 +39,7 @@
 
             <div class="border-t pt-6">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-lg font-semibold text-gray-900">Screen Definition</h3>
+                    <h3 class="text-base font-semibold text-gray-900">Screen Definition</h3>
                     <div class="inline-flex rounded-md border overflow-hidden text-sm">
                         <button type="button" @click="builderMode = 'visual'"
                                 :class="builderMode === 'visual' ? 'bg-emerald-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'"
@@ -278,7 +278,7 @@
 
             <div class="border-t pt-6">
                 <div class="flex justify-between items-center mb-3">
-                    <h3 class="text-lg font-semibold text-gray-900">Compiled JSON Preview</h3>
+                    <h3 class="text-base font-semibold text-gray-900">Compiled JSON Preview</h3>
                     <button type="button" @click="generatePreview()" class="px-3 py-2 border rounded-md text-sm hover:bg-gray-50">
                         <i class="fas fa-code mr-1"></i> Generate Preview
                     </button>

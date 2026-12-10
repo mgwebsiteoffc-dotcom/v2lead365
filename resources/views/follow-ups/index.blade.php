@@ -46,6 +46,15 @@
     @endif
 
     <!-- Follow-ups List -->
+    @php
+        [$emptyIcon, $emptyTitle] = match($filter) {
+            'overdue' => ['sparkles', 'No overdue follow-ups'],
+            'completed' => ['inbox', 'No completed follow-ups yet'],
+            'today' => ['calendar', 'No follow-ups for today'],
+            'range' => ['calendar', 'No follow-ups ' . $rangeLabel],
+            default => ['calendar', 'No upcoming follow-ups'],
+        };
+    @endphp
     <div class="space-y-3">
         @forelse($followUps as $followUp)
             <div class="card p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3
@@ -104,19 +113,8 @@
                 </div>
             </div>
         @empty
-            <div class="card p-12 text-center">
-                <div class="text-5xl mb-4">
-                    <x-icon :name="match($filter) { 'overdue' => 'sparkles', 'completed' => 'inbox', default => 'calendar' }" class="h-10 w-10" />
-                </div>
-                <h3 class="text-lg font-semibold text-gray-700 mb-1">
-                    {{ match($filter) {
-                        'overdue' => 'No overdue follow-ups!',
-                        'completed' => 'No completed follow-ups yet',
-                        'today' => 'No follow-ups for today',
-                        'range' => 'No follow-ups ' . $rangeLabel,
-                        default => 'No upcoming follow-ups',
-                    } }}
-                </h3>
+            <div class="card">
+                <x-empty-state :icon="$emptyIcon" :title="$emptyTitle" />
             </div>
         @endforelse
     </div>

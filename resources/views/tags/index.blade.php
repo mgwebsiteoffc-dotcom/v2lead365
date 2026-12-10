@@ -6,7 +6,7 @@
 <div class="max-w-3xl space-y-6">
     {{-- Create Tag --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Create Tag</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Create Tag</h3>
         <form method="POST" action="{{ route('tags.store') }}" class="flex gap-3 items-end">
             @csrf
             <div class="flex-1">

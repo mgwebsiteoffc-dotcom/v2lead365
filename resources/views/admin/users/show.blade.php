@@ -56,7 +56,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {{-- Details --}}
         <div class="bg-white rounded-lg shadow p-6 space-y-3 text-sm">
-            <h3 class="text-lg font-semibold mb-2">Account Details</h3>
+            <h3 class="text-base font-semibold mb-2 text-gray-800">Account Details</h3>
             @foreach([
                 ['Status', ucfirst($user->status)],
                 ['Role', ucfirst(str_replace('_',' ',$user->role))],
@@ -106,7 +106,7 @@
         {{-- Add Credits --}}
         <div class="space-y-6">
             <div class="bg-white rounded-lg shadow p-6">
-                <h3 class="text-lg font-semibold mb-4">Add Wallet Credits</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800">Add Wallet Credits</h3>
                 <form method="POST" action="{{ route('admin.users.addCredits', $user) }}" class="space-y-3">
                     @csrf
                     <input type="number" name="amount" required min="1" max="100000" placeholder="Amount (₹)"
@@ -121,7 +121,7 @@
 
             {{-- Remove Credits --}}
             <div class="bg-white rounded-lg shadow p-6">
-                <h3 class="text-lg font-semibold mb-4">Remove Wallet Credits</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800">Remove Wallet Credits</h3>
                 <p class="text-xs text-gray-400 mb-3">Current balance: ₹{{ number_format($user->wallet?->balance ?? 0, 2) }}. A debit transaction will be logged.</p>
                 <form method="POST" action="{{ route('admin.users.removeCredits', $user) }}" class="space-y-3"
                       onsubmit="return confirm('Remove credits from {{ $user->name }}\'s wallet?');">
@@ -138,7 +138,7 @@
 
             {{-- Recent Transactions --}}
             <div class="bg-white rounded-lg shadow p-6">
-                <h3 class="text-lg font-semibold mb-4">Recent Transactions</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800">Recent Transactions</h3>
                 <div class="space-y-2 max-h-64 overflow-y-auto">
                     @forelse($walletTransactions as $txn)
                         <div class="flex justify-between items-center text-sm border-b pb-2">

@@ -4,9 +4,12 @@
     <!-- Filters -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-4 mb-6">
         <form method="GET" action="{{ route('super.logs.index') }}" class="flex flex-wrap gap-3">
-            <input type="text" name="search" value="{{ request('search') }}"
-                   class="flex-1 min-w-[200px] px-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
-                   placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search logs...">
+            <div class="relative flex-1 min-w-[200px]">
+                <x-icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <input type="text" name="search" value="{{ request('search') }}"
+                       class="w-full pl-10 pr-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
+                       placeholder="Search logs...">
+            </div>
             <select name="action" class="px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
                 <option value="">All Actions</option>
                 @foreach($actionTypes as $action)

@@ -30,11 +30,12 @@
             <!-- Search Bar -->
             <div class="flex flex-col md:flex-row gap-3">
                 <div class="flex-1 relative">
+                    <x-icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                     <input type="text"
                            name="search"
                            value="{{ $filters['search'] ?? '' }}"
-                           placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search by name, phone, email, city..."
-                           class="input-field pl-4 pr-10">
+                           placeholder="Search by name, phone, email, city..."
+                           class="input-field pl-10 pr-4">
                 </div>
                 <button type="button" @click="showFilters = !showFilters"
                         class="btn-secondary btn-sm flex items-center gap-1">
@@ -329,21 +330,19 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="10" class="py-16 text-center">
-                                <div class="text-5xl mb-4"><x-icon name="inbox" class="h-10 w-10" /></div>
-                                <h3 class="text-lg font-semibold text-gray-700 mb-1">No leads found</h3>
-                                <p class="text-gray-500 text-sm mb-4">
-                                    @if(count(array_filter($filters ?? [])) > 0)
-                                        Try adjusting your filters
-                                    @else
-                                        Start by adding your first lead
-                                    @endif
-                                </p>
-                                @if(count(array_filter($filters ?? [])) > 0)
-                                    <a href="{{ route('leads.index') }}" class="btn-secondary btn-sm">Clear Filters</a>
-                                @else
-                                    <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">+ Add Lead</a>
-                                @endif
+                            <td colspan="10" class="py-6">
+                                <x-empty-state
+                                    icon="inbox"
+                                    title="No leads found"
+                                    :message="count(array_filter($filters ?? [])) > 0 ? 'Try adjusting your filters.' : 'Start by adding your first lead.'">
+                                    <div class="mt-5">
+                                        @if(count(array_filter($filters ?? [])) > 0)
+                                            <a href="{{ route('leads.index') }}" class="btn-secondary btn-sm">Clear filters</a>
+                                        @else
+                                            <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">+ Add Lead</a>
+                                        @endif
+                                    </div>
+                                </x-empty-state>
                             </td>
                         </tr>
                     @endforelse

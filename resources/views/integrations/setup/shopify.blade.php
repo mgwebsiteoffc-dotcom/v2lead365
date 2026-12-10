@@ -85,7 +85,7 @@
 
     {{-- What You Get --}}
     <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">What You Can Automate</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">What You Can Automate</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             @foreach([
                 ['fas fa-check-circle text-green-500', 'Order Confirmations', 'Auto-send WhatsApp message when order is placed'],
@@ -108,7 +108,7 @@
 
     {{-- How It Works --}}
     <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">How It Works</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">How It Works</h3>
         <div class="space-y-4">
             @foreach([
                 ['1', 'Connect', 'Enter your Shopify store URL and authorize Whatify'],

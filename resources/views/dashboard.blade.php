@@ -367,19 +367,14 @@
                 </table>
             </div>
         @else
-            <div class="text-center py-12">
-                <div class="text-5xl mb-4"><x-icon name="rocket" class="h-10 w-10" /></div>
-                <h3 class="text-lg font-semibold text-gray-800 mb-2">Start Capturing Leads!</h3>
-                <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
-                    Add your first lead, create a form, or set up a popup widget.
-                </p>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">+ Add First Lead</a>
+            <x-empty-state icon="rocket" title="Start capturing leads" message="Add your first lead, create a form, or set up a popup widget.">
+                <div class="mt-5 flex flex-wrap justify-center gap-3">
+                    <a href="{{ route('leads.create') }}" class="btn-primary btn-sm">Add first lead</a>
                     @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
-                        <a href="{{ route('leads.import') }}" class="btn-secondary btn-sm"><x-icon name="download" class="h-4 w-4 inline" /> Import from Excel</a>
+                        <a href="{{ route('leads.import') }}" class="btn-secondary btn-sm"><x-icon name="download" class="h-4 w-4" /> Import from Excel</a>
                     @endif
                 </div>
-            </div>
+            </x-empty-state>
         @endif
     </div>
 

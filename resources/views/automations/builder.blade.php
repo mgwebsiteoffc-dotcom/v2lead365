@@ -96,7 +96,7 @@
     <template x-if="steps.length === 0">
         <div class="bg-white rounded-lg shadow p-12 text-center">
             <i class="fas fa-project-diagram text-5xl text-gray-300 mb-4"></i>
-            <h3 class="text-lg font-semibold text-gray-700 mb-2">No Steps Yet</h3>
+            <h3 class="text-base font-semibold text-gray-700 mb-2">No Steps Yet</h3>
             <p class="text-gray-500 text-sm">Click any step type above to build your flow</p>
         </div>
     </template>

@@ -15,14 +15,14 @@
     {{-- Stats --}}
     <div class="grid grid-cols-4 gap-4 mb-6">
         @foreach([
-            ['', $stats['total'], 'Total Posts'],
-            ['', $stats['published'], 'Published'],
-            ['', $stats['draft'], 'Drafts'],
-            ['', number_format($stats['total_views']), 'Total Views'],
+            ['file-text', $stats['total'], 'Total Posts'],
+            ['check-circle', $stats['published'], 'Published'],
+            ['edit', $stats['draft'], 'Drafts'],
+            ['eye', number_format($stats['total_views']), 'Total Views'],
         ] as [$icon, $value, $label])
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-4">
                 <p class="text-2xl font-bold text-white">{{ $value }}</p>
-                <p class="text-sm text-gray-400">{{ $icon }} {{ $label }}</p>
+                <p class="flex items-center gap-1.5 text-sm text-gray-400"><x-icon :name="$icon" class="h-4 w-4" /> {{ $label }}</p>
             </div>
         @endforeach
     </div>
@@ -30,9 +30,12 @@
     {{-- Filters --}}
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-4 mb-6">
         <form method="GET" class="flex flex-wrap gap-3">
-            <input type="text" name="search" value="{{ request('search') }}"
-                   class="flex-1 min-w-[200px] px-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
-                   placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search posts...">
+            <div class="relative flex-1 min-w-[200px]">
+                <x-icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <input type="text" name="search" value="{{ request('search') }}"
+                       class="w-full pl-10 pr-4 py-2 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-sm"
+                       placeholder="Search posts...">
+            </div>
             <select name="status" class="px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
                 <option value="">All Status</option>
                 @foreach(['draft', 'published', 'scheduled', 'archived'] as $s)

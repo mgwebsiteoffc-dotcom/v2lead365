@@ -5,7 +5,7 @@
 
     <div class="mb-6">
         <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-xl"><x-icon name="link" class="h-7 w-7" /></div>
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100"><x-icon name="link" class="h-6 w-6" /></div>
             <div>
                 <h2 class="text-xl font-bold text-gray-800">Stage → Meta Event Mapping</h2>
                 <p class="text-sm text-gray-500">Map your pipeline stages to Meta events for automatic ad optimization</p>
@@ -61,7 +61,7 @@
                 <!-- How it works -->
                 <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
                     <div class="flex items-start gap-3">
-                        <span class="text-xl mt-0.5"><x-icon name="lightbulb" class="h-7 w-7" /></span>
+                        <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/70 text-blue-700"><x-icon name="lightbulb" class="h-4 w-4" /></span>
                         <div class="text-sm text-blue-700">
                             <p class="font-semibold mb-1">How Stage-Event Sync Works:</p>
                             <ol class="list-decimal list-inside space-y-0.5 text-blue-600 text-xs">
@@ -330,7 +330,11 @@
     <!-- Test Result Modal -->
     <div id="test-result" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-white rounded-xl shadow-2xl border p-4">
         <div class="flex items-start gap-3">
-            <span id="test-icon" class="text-xl"><x-icon name="clock" class="h-7 w-7" /></span>
+            <span id="test-icon" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-50 text-gray-500">
+                <x-icon name="clock" data-state="pending" class="h-5 w-5 animate-pulse" />
+                <x-icon name="check-circle" data-state="success" class="hidden h-5 w-5 text-green-600" />
+                <x-icon name="x-circle" data-state="error" class="hidden h-5 w-5 text-red-600" />
+            </span>
             <div>
                 <p id="test-message" class="text-sm font-medium text-gray-800"></p>
                 <p id="test-event-id" class="text-xs text-gray-400 mt-0.5"></p>
@@ -341,14 +345,19 @@
 
     @push('scripts')
     <script>
+        function setTestIcon(state) {
+            document.querySelectorAll('#test-icon [data-state]').forEach((el) => {
+                el.classList.toggle('hidden', el.dataset.state !== state);
+            });
+        }
+
         async function testStageEvent(stageId, stageName) {
             const resultDiv = document.getElementById('test-result');
-            const icon = document.getElementById('test-icon');
             const message = document.getElementById('test-message');
             const eventId = document.getElementById('test-event-id');
 
             resultDiv.classList.remove('hidden');
-            icon.innerHTML = '<x-icon name="clock" class="h-7 w-7 animate-pulse" />';
+            setTestIcon('pending');
             message.textContent = `Testing "${stageName}" event...`;
             eventId.textContent = '';
 
@@ -364,13 +373,13 @@
 
                 const data = await response.json();
 
-                icon.innerHTML = data.success ? '<x-icon name="check-circle" class="h-7 w-7 text-green-600" />' : '<x-icon name="x-circle" class="h-7 w-7 text-red-600" />';
+                setTestIcon(data.success ? 'success' : 'error');
                 message.textContent = data.message;
                 eventId.textContent = data.event_id ? `Event ID: ${data.event_id}` : '';
 
                 setTimeout(() => resultDiv.classList.add('hidden'), 8000);
             } catch (err) {
-                icon.innerHTML = '<x-icon name="x-circle" class="h-7 w-7 text-red-600" />';
+                setTestIcon('error');
                 message.textContent = 'Network error. Please try again.';
                 setTimeout(() => resultDiv.classList.add('hidden'), 5000);
             }

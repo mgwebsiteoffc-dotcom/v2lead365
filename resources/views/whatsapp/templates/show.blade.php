@@ -11,7 +11,7 @@
         {{-- Details --}}
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-semibold">Template Details</h3>
+                <h3 class="text-base font-semibold text-gray-800">Template Details</h3>
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-medium
                     {{ $template->status === 'approved' ? 'bg-green-100 text-green-700' :
                        ($template->status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700') }}">
@@ -55,7 +55,7 @@
 
         {{-- Content --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Template Content</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Template Content</h3>
 
             @if($template->header && !empty($template->header['type']) && $template->header['type'] !== 'none')
                 <div class="mb-3">

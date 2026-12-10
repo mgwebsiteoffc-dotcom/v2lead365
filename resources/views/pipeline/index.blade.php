@@ -18,9 +18,10 @@
     <!-- Filters Bar -->
     <div class="card p-3 mb-4" x-data="{ showFilters: false }">
         <form method="GET" action="{{ route('pipeline.index') }}" class="flex flex-wrap gap-2 items-center">
-            <div class="flex-1 min-w-[200px]">
+            <div class="relative flex-1 min-w-[200px]">
+                <x-icon name="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
                 <input type="text" name="search" value="{{ $filters['search'] ?? '' }}"
-                       placeholder="<x-icon name="search" class="h-4 w-4 inline" /> Search leads..." class="input-field text-sm py-2">
+                       placeholder="Search leads..." class="input-field pl-10 text-sm py-2">
             </div>
 
             <button type="button" @click="showFilters = !showFilters" class="btn-secondary btn-sm text-xs">

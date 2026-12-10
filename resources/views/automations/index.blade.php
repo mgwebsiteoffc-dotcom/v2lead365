@@ -84,32 +84,33 @@
             @endforeach
         </div>
     @else
-        <div class="card p-12 text-center">
-            <div class="text-5xl mb-4"><x-icon name="workflow" class="h-10 w-10" /></div>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">No Automations Yet</h3>
-            <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
-                Create automations to save time — auto-reply to leads, assign agents, send follow-ups, and more!
-            </p>
-            <a href="{{ route('automations.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4 inline" /> Create First Automation</a>
+        <div class="card">
+            <x-empty-state
+                icon="workflow"
+                title="No automations yet"
+                message="Create automations to save time: auto-reply to leads, assign agents, send follow-ups and more."
+                :action="route('automations.create')"
+                actionLabel="Create first automation"
+                actionIcon="plus" />
         </div>
     @endif
 
     <!-- How It Works -->
     <div class="card p-6 mt-6">
-        <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="lightbulb" class="h-4 w-4 inline" /> How Automations Work</h3>
+        <h3 class="mb-3 flex items-center gap-2 text-base font-semibold text-gray-800"><x-icon name="lightbulb" class="h-4 w-4 text-gray-400" /> How automations work</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div class="bg-blue-50 rounded-xl p-4">
-                <div class="text-2xl mb-2"><x-icon name="bolt" class="h-7 w-7" /></div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-blue-700"><x-icon name="bolt" class="h-5 w-5" /></div>
                 <h4 class="font-semibold text-blue-800 mb-1">1. Choose Trigger</h4>
                 <p class="text-blue-600 text-xs">When something happens (new lead, stage change, no contact, etc.)</p>
             </div>
             <div class="bg-purple-50 rounded-xl p-4">
-                <div class="text-2xl mb-2"><x-icon name="search" class="h-7 w-7" /></div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-purple-700"><x-icon name="search" class="h-5 w-5" /></div>
                 <h4 class="font-semibold text-purple-800 mb-1">2. Set Conditions</h4>
                 <p class="text-purple-600 text-xs">Only run if lead matches certain criteria (optional)</p>
             </div>
             <div class="bg-green-50 rounded-xl p-4">
-                <div class="text-2xl mb-2"><x-icon name="check-circle" class="h-7 w-7" /></div>
+                <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-green-700"><x-icon name="check-circle" class="h-5 w-5" /></div>
                 <h4 class="font-semibold text-green-800 mb-1">3. Execute Actions</h4>
                 <p class="text-green-600 text-xs">Automatically send WhatsApp, assign agent, change stage, etc.</p>
             </div>

@@ -44,7 +44,7 @@
     {{-- Delivery Rates --}}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Campaign Details</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Campaign Details</h3>
             <div class="space-y-2 text-sm">
                 <div class="flex justify-between py-1 border-b">
                     <span class="text-gray-500">Status</span>
@@ -114,7 +114,7 @@
 
         {{-- Status Breakdown Chart --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Delivery Breakdown</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Delivery Breakdown</h3>
             @if($campaign->total_contacts > 0)
                 <div class="space-y-4">
                     @foreach([
@@ -146,7 +146,7 @@
     {{-- Contact Results --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="px-6 py-4 border-b">
-            <h3 class="text-lg font-semibold">Contact Results</h3>
+            <h3 class="text-base font-semibold text-gray-800">Contact Results</h3>
         </div>
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">

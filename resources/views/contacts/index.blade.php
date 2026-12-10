@@ -108,7 +108,7 @@
         @if($contacts->isEmpty())
             <div class="p-12 text-center">
                 <i class="fas fa-address-book text-5xl text-gray-300 mb-4"></i>
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">No Contacts Found</h3>
+                <h3 class="text-base font-semibold text-gray-900 mb-2">No Contacts Found</h3>
                 <p class="text-gray-500 mb-6">Add your first contact or import from a file.</p>
                 <div class="flex gap-3 justify-center">
                     <a href="{{ route('contacts.create') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm">

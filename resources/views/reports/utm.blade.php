@@ -163,20 +163,14 @@
             BREAKDOWNS
         ============================================================ --}}
         @if ($summary['leads'] === 0)
-            <div class="card p-10 text-center">
-                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                    <x-icon name="target" class="h-6 w-6" />
-                </div>
-                <h3 class="text-base font-semibold text-gray-900">No UTM-tagged leads yet</h3>
-                <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-gray-500">
-                    Add <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">utm_source</code>, <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">utm_medium</code> and
-                    <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">utm_campaign</code> to any link that brings visitors to your website or WhatsApp —
-                    Meta ads, Google ads, WhatsApp broadcasts, QR codes. The moment a visitor becomes a lead, the parameters are stored on the lead and appear here.
-                </p>
+            <div class="card">
+              <x-empty-state icon="target" title="No UTM-tagged leads yet"
+                message="Add utm_source, utm_medium and utm_campaign to any link that brings visitors to your website or WhatsApp: Meta ads, Google ads, WhatsApp broadcasts or QR codes. The moment a visitor becomes a lead, the parameters are stored on the lead and appear here.">
                 <div class="mt-5 flex flex-wrap justify-center gap-2">
                     <a href="{{ route('whatsapp-click-links.index') }}" class="btn-primary btn-sm">Create a tracked WhatsApp link</a>
                     <a href="{{ route('leads.index') }}" class="btn-secondary btn-sm">Open leads</a>
                 </div>
+              </x-empty-state>
             </div>
         @else
             <div class="grid gap-6 lg:grid-cols-2">

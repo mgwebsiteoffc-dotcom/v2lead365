@@ -69,19 +69,19 @@
                 <label class="block text-sm font-medium text-gray-700 mb-3">Partner Type *</label>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     @foreach([
-                        'agency' => ['', 'Digital Agency'],
-                        'reseller' => ['', 'Reseller'],
-                        'influencer' => ['', 'Influencer'],
-                        'freelancer' => ['', 'Freelancer'],
-                        'technology' => ['', 'Technology'],
-                        'consultant' => ['', 'Consultant'],
-                    ] as $val => [$emoji, $label])
+                        'agency' => ['building', 'Digital Agency'],
+                        'reseller' => ['users', 'Reseller'],
+                        'influencer' => ['star', 'Influencer'],
+                        'freelancer' => ['user', 'Freelancer'],
+                        'technology' => ['puzzle', 'Technology'],
+                        'consultant' => ['briefcase', 'Consultant'],
+                    ] as $val => [$icon, $label])
                         <label class="relative flex items-center gap-2 p-3 border-2 rounded-xl cursor-pointer hover:bg-emerald-50 transition-colors
                                       has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
                             <input type="radio" name="type" value="{{ $val }}" required
                                    {{ old('type') === $val ? 'checked' : '' }}
                                    class="text-emerald-600 focus:ring-emerald-500">
-                            <span class="text-lg">{{ $emoji }}</span>
+                            <x-icon :name="$icon" class="h-4 w-4 text-gray-500" />
                             <span class="text-sm font-medium text-gray-700">{{ $label }}</span>
                         </label>
                     @endforeach

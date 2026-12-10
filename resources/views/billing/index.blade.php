@@ -19,7 +19,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2 mb-1">
-                        <h3 class="text-xl font-bold">{{ $currentSubscription->plan->name }} Plan</h3>
+                        <h3 class="text-xl font-bold text-white">{{ $currentSubscription->plan->name }} Plan</h3>
                         <span class="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">Active</span>
                     </div>
                     <p class="text-blue-100 text-sm">
@@ -120,7 +120,7 @@
     <!-- Plans Grid -->
     <div id="plans" class="mb-8" x-data="{ cycle: 'monthly' }">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="font-semibold text-gray-800 text-lg">Available Plans</h3>
+            <h3 class="font-semibold text-gray-800 text-base">Available Plans</h3>
 
             <!-- Billing Cycle Toggle -->
             <div class="flex items-center gap-2 bg-gray-100 rounded-xl p-1">

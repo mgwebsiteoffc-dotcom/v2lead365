@@ -10,7 +10,7 @@
     {{-- Account Info --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Account Details</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Account Details</h3>
             <div class="grid grid-cols-2 gap-4 text-sm">
                 <div>
                     <span class="text-gray-500">Phone Number:</span>
@@ -50,7 +50,7 @@
         </div>
 
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Stats</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Stats</h3>
             <div class="space-y-3">
                 @foreach([
                     ['Total Messages', $stats['total_messages'], 'fas fa-comments', 'blue'],
@@ -73,7 +73,7 @@
 
 @if($account->status === 'connected')
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Send Test Message</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Send Test Message</h3>
 
         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
             <p class="text-sm text-yellow-800">
@@ -128,7 +128,7 @@
 @endif
 
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Inbound Webhook (Panel Messages)</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Inbound Webhook (Panel Messages)</h3>
         <p class="text-sm text-gray-500 mb-4">
             Register your endpoint to receive every incoming panel message via webhook.
             Deliveries are queued with a short delay to protect server stability.
@@ -192,7 +192,7 @@
 
     {{-- Actions --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Actions</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Actions</h3>
 
         @if($account->status === 'pending')
             <div class="mb-4 rounded-md bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">

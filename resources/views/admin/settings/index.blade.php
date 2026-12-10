@@ -28,7 +28,7 @@
     {{-- General Settings --}}
     <div x-show="activeTab === 'general'" x-cloak>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">General Settings</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">General Settings</h3>
             <form method="POST" action="{{ route('admin.settings.general') }}" class="space-y-4">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -59,7 +59,7 @@
     {{-- WhatsApp Settings --}}
     <div x-show="activeTab === 'whatsapp'" x-cloak>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">WhatsApp Business API Settings</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">WhatsApp Business API Settings</h3>
 
             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                 <p class="text-sm text-blue-800 font-medium"><i class="fas fa-info-circle mr-1"></i> Webhook Configuration</p>
@@ -110,7 +110,7 @@
     {{-- Payment Settings --}}
     <div x-show="activeTab === 'payment'" x-cloak>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Payment Gateway Settings</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Payment Gateway Settings</h3>
             <form method="POST" action="{{ route('admin.settings.payment') }}" class="space-y-6">
                 @csrf
 
@@ -173,7 +173,7 @@
     {{-- Mail Settings --}}
     <div x-show="activeTab === 'mail'" x-cloak>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Email / SMTP Settings</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Email / SMTP Settings</h3>
             <form method="POST" action="{{ route('admin.settings.mail') }}" class="space-y-4">
                 @csrf
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -248,7 +248,7 @@
     {{-- Messaging & Pricing Settings --}}
     <div x-show="activeTab === 'messaging'" x-cloak>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Message Pricing & Platform Limits</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Message Pricing & Platform Limits</h3>
             <form method="POST" action="{{ route('admin.settings.messaging') }}" class="space-y-6">
                 @csrf
 
@@ -324,7 +324,7 @@
     {{-- Shopify Settings --}}
 <div x-show="activeTab === 'shopify'" x-cloak>
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Shopify App Credentials</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Shopify App Credentials</h3>
 
         <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
             <h4 class="text-sm font-semibold text-green-800 mb-2"><i class="fab fa-shopify mr-1"></i> How to Create Shopify App</h4>

@@ -48,11 +48,14 @@
 
         <div class="mt-6">{{ $forms->links() }}</div>
     @else
-        <div class="card p-12 text-center">
-            <div class="text-5xl mb-4"><x-icon name="file-text" class="h-10 w-10" /></div>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">No Forms Yet</h3>
-            <p class="text-gray-500 text-sm mb-6">Create your first lead form and start capturing leads</p>
-            <a href="{{ route('forms.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4 inline" /> Create Your First Form</a>
+        <div class="card">
+            <x-empty-state
+                icon="file-text"
+                title="No forms yet"
+                message="Create your first lead form and start capturing leads."
+                :action="route('forms.create')"
+                actionLabel="Create your first form"
+                actionIcon="plus" />
         </div>
     @endif
 </x-app-layout>

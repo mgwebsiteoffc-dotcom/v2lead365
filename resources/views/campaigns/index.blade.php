@@ -43,7 +43,7 @@
     @if($campaigns->isEmpty())
         <div class="bg-white rounded-lg shadow p-12 text-center">
             <i class="fas fa-bullhorn text-5xl text-gray-300 mb-4"></i>
-            <h3 class="text-lg font-semibold mb-2">No Campaigns Yet</h3>
+            <h3 class="text-base font-semibold mb-2 text-gray-800">No Campaigns Yet</h3>
             <p class="text-gray-500 mb-6">Create your first broadcast campaign to reach your customers.</p>
             <a href="{{ route('campaigns.create') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm">
                 <i class="fas fa-plus mr-1"></i> Create Campaign

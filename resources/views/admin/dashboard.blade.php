@@ -48,11 +48,11 @@
     {{-- Charts --}}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Revenue (Last 30 Days)</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Revenue (Last 30 Days)</h3>
             <canvas id="revenueChart" height="200"></canvas>
         </div>
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Messages (Last 7 Days)</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Messages (Last 7 Days)</h3>
             <canvas id="messageChart" height="200"></canvas>
         </div>
     </div>
@@ -60,7 +60,7 @@
     {{-- Recent Users --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="px-6 py-4 border-b flex justify-between items-center">
-            <h3 class="text-lg font-semibold">Recent Signups</h3>
+            <h3 class="text-base font-semibold text-gray-800">Recent Signups</h3>
             <a href="{{ route('admin.users.index') }}" class="text-sm text-emerald-600 hover:underline">View All →</a>
         </div>
         <table class="min-w-full divide-y divide-gray-200">

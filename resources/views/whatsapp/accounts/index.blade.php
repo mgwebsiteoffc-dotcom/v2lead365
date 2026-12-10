@@ -14,7 +14,7 @@
     @if($accounts->isEmpty())
         <div class="bg-white rounded-lg shadow p-12 text-center">
             <div class="text-6xl text-emerald-500 mb-4"><i class="fab fa-whatsapp"></i></div>
-            <h3 class="text-xl font-semibold text-gray-900 mb-2">No WhatsApp Accounts Connected</h3>
+            <h3 class="text-base font-semibold text-gray-900 mb-2">No WhatsApp Accounts Connected</h3>
             <p class="text-gray-500 mb-6">Connect your first WhatsApp Business API number to start sending messages.</p>
             <a href="{{ route('whatsapp.accounts.create') }}" class="px-6 py-3 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 font-medium">
                 <i class="fas fa-plus mr-2"></i>Connect WhatsApp Number
@@ -31,7 +31,7 @@
                                     <i class="fab fa-whatsapp text-2xl text-emerald-600"></i>
                                 </div>
                                 <div>
-                                    <h3 class="text-lg font-semibold text-gray-900">
+                                    <h3 class="text-base font-semibold text-gray-900">
                                         {{ $account->display_name ?? $account->phone_number }}
                                     </h3>
                                     <p class="text-sm text-gray-500">+{{ $account->phone_number }}</p>

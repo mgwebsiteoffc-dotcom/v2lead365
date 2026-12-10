@@ -512,7 +512,7 @@
         <div class="hidden md:flex flex-1 items-center justify-center bg-gray-50">
             <div class="text-center text-gray-400">
                 <i class="fas fa-comments text-6xl mb-4"></i>
-                <h3 class="text-xl font-semibold mb-2">Select a conversation</h3>
+                <h3 class="text-base font-semibold mb-2 text-gray-800">Select a conversation</h3>
                 <p class="text-sm">Choose a conversation from the left panel</p>
             </div>
         </div>

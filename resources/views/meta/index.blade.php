@@ -389,13 +389,11 @@
         @else
             <!-- ============= NOT CONNECTED STATE ============= -->
             <div class="card p-8 text-center">
-                <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg class="w-10 h-10 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                    <x-icon name="facebook" class="h-7 w-7" />
                 </div>
 
-                <h3 class="text-lg font-bold text-gray-800 mb-2">Connect Your Facebook Page</h3>
+                <h3 class="text-base font-semibold text-gray-800 mb-2">Connect Your Facebook Page</h3>
                 <p class="text-gray-500 text-sm mb-6 max-w-md mx-auto">
                     Auto-sync leads from your Facebook and Instagram Lead Ads. Select specific forms and import historical leads.
                     The same Facebook login also links your WhatsApp Business number (WABA) for click-to-WhatsApp ads and chats.
@@ -403,26 +401,24 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8 max-w-lg mx-auto text-left">
                     @foreach([
-                        ['', 'Select which ad forms to sync'],
-                        ['', 'Import leads by date range'],
-                        ['', 'Real-time webhook sync'],
-                        ['', 'Automatic deduplication'],
-                        ['', 'Campaign & ad tracking'],
-                        ['', 'Links your WhatsApp Business number too'],
-                        ['', '2-minute setup'],
+                        'Select which ad forms to sync',
+                        'Import leads by date range',
+                        'Real-time webhook sync',
+                        'Automatic deduplication',
+                        'Campaign & ad tracking',
+                        'Links your WhatsApp Business number too',
+                        '2-minute setup',
                     ] as $benefit)
                         <div class="flex items-center gap-2 text-sm text-gray-600">
-                            <span>{{ $benefit[0] }}</span>
-                            <span>{{ $benefit[1] }}</span>
+                            <x-icon name="check-circle" class="h-4 w-4 shrink-0 text-green-600" />
+                            <span>{{ $benefit }}</span>
                         </div>
                     @endforeach
                 </div>
 
                 <a href="{{ route('meta.connect') }}"
                    class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
+                    <x-icon name="facebook" class="h-5 w-5" />
                     Connect Facebook Page
                 </a>
 

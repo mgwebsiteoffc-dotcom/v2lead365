@@ -39,7 +39,7 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Headline</label>
                         <input type="text" x-model="config.headline" class="input-field"
-                               placeholder="<x-icon name="sparkles" class="h-4 w-4 inline" /> Welcome!">
+                               placeholder="Welcome!">
                     </div>
 
                     <div>

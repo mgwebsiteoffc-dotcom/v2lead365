@@ -50,7 +50,7 @@
 
     {{-- Create New Key --}}
     <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">
+        <h3 class="text-base font-semibold mb-3 text-gray-800">
             <i class="fas fa-plus-circle text-emerald-600 mr-2"></i>Create API Key
         </h3>
         <form method="POST" action="{{ route('settings.api-keys.store') }}" class="space-y-4">
@@ -103,7 +103,7 @@
     {{-- Existing Keys --}}
     <div class="bg-white rounded-xl shadow overflow-hidden">
         <div class="px-6 py-4 border-b">
-            <h3 class="text-lg font-semibold">Your API Keys</h3>
+            <h3 class="text-base font-semibold text-gray-800">Your API Keys</h3>
         </div>
 
         @if($apiKeys->isEmpty())
@@ -189,7 +189,7 @@
 
     {{-- Quick API Reference --}}
     <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">
+        <h3 class="text-base font-semibold mb-3 text-gray-800">
             <i class="fas fa-book text-blue-600 mr-2"></i>Quick API Reference
         </h3>
         <div class="bg-gray-900 rounded-lg p-4 text-sm font-mono text-gray-100 overflow-x-auto">

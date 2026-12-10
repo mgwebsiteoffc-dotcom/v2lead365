@@ -133,13 +133,13 @@
                         <div class="flex items-center gap-2">
                             @php
                                 $roleConfig = match($member->role) {
-                                    'admin' => ['', 'Admin', 'badge-purple'],
-                                    'manager' => ['', 'Manager', 'badge-blue'],
-                                    'agent' => ['', 'Agent', 'badge-gray'],
-                                    default => ['', $member->role, 'badge-gray'],
+                                    'admin' => ['Admin', 'badge-purple'],
+                                    'manager' => ['Manager', 'badge-blue'],
+                                    'agent' => ['Agent', 'badge-gray'],
+                                    default => [ucfirst((string) $member->role), 'badge-gray'],
                                 };
                             @endphp
-                            <span class="badge {{ $roleConfig[2] }} text-xs">{{ $roleConfig[0] }} {{ $roleConfig[1] }}</span>
+                            <span class="badge {{ $roleConfig[1] }} text-xs">{{ $roleConfig[0] }}</span>
 
                             @if(auth()->user()->isAdmin() && $member->id !== auth()->id())
                                 <div x-data="{ open: false, editOpen: {{ (int) old('edit_member_id') === $member->id ? 'true' : 'false' }} }" class="relative">

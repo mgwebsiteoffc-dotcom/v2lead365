@@ -14,7 +14,7 @@
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-semibold">Current Plan: {{ $currentSub->plan->name }}</h3>
+                    <h3 class="text-base font-semibold text-gray-800">Current Plan: {{ $currentSub->plan->name }}</h3>
                     <p class="text-sm text-gray-500">
                         {{ $currentSub->isTrial() ? 'Trial' : 'Active' }} •
                         Expires: {{ $currentSub->ends_at->format('M d, Y') }} •
@@ -62,7 +62,7 @@
                     <div class="bg-emerald-600 text-white text-center py-1 text-sm font-medium">Most Popular</div>
                 @endif
                 <div class="p-6">
-                    <h3 class="text-xl font-bold text-gray-900">{{ $plan->name }}</h3>
+                    <h3 class="text-base font-semibold text-gray-900">{{ $plan->name }}</h3>
                     <div class="mt-4">
                         <span class="text-4xl font-bold text-gray-900">₹{{ number_format($plan->price) }}</span>
                         <span class="text-gray-500">/month</span>

@@ -69,9 +69,8 @@
         </div>
         <div class="mt-6">{{ $logs->links() }}</div>
     @else
-        <div class="card p-12 text-center">
-            <div class="text-4xl mb-3"><x-icon name="file-text" class="h-10 w-10" /></div>
-            <p class="text-gray-500">No logs yet. The automation hasn't run yet.</p>
+        <div class="card">
+            <x-empty-state icon="file-text" title="No logs yet" message="This automation has not run yet. Every run will be listed here." />
         </div>
     @endif
 </x-app-layout>

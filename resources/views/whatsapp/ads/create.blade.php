@@ -24,7 +24,7 @@
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp campaigns</a>
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900">New click-to-WhatsApp campaign</h2>
+                <h2 class="text-xl font-bold tracking-tight text-gray-900">New click-to-WhatsApp campaign</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Five steps, in the same order as Ads Manager: setup, ad, audience, budget, review. Nothing is sent to Meta until you press publish.
                 </p>

@@ -12,7 +12,7 @@
 
             {{-- Step 1: Basic Info --}}
             <div class="border-b pb-6">
-                <h3 class="text-lg font-semibold mb-4"><span class="text-emerald-600 mr-2">1.</span>Campaign Details</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800"><span class="text-emerald-600 mr-2">1.</span>Campaign Details</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="sm:col-span-2">
                         <label class="block text-sm font-medium text-gray-700">Campaign Name *</label>
@@ -85,7 +85,7 @@
 
             {{-- Step 2: Audience --}}
             <div class="border-b pb-6">
-                <h3 class="text-lg font-semibold mb-4"><span class="text-emerald-600 mr-2">2.</span>Select Audience</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800"><span class="text-emerald-600 mr-2">2.</span>Select Audience</h3>
                 <div class="space-y-3">
                     <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-gray-50">
                         <input type="radio" name="audience_type" value="all" x-model="audienceType" class="text-emerald-600">
@@ -160,7 +160,7 @@
 
             {{-- Step 3: Variables --}}
             <div class="border-b pb-6" x-show="hasVariables" x-cloak>
-                <h3 class="text-lg font-semibold mb-4"><span class="text-emerald-600 mr-2">3.</span>Template Variables</h3>
+                <h3 class="text-base font-semibold mb-3 text-gray-800"><span class="text-emerald-600 mr-2">3.</span>Template Variables</h3>
                 <p class="text-sm text-gray-500 mb-3">Map template variables to contact data or static values.</p>
                 <template x-for="(v, idx) in variables" :key="idx">
                     <div class="flex gap-3 mb-3 items-center">
@@ -180,7 +180,7 @@
 
             {{-- Step 4: Schedule --}}
             <div class="border-b pb-6">
-<h3 class="text-lg font-semibold mb-4">
+<h3 class="text-base font-semibold mb-3 text-gray-800">
     <span class="text-emerald-600 mr-2" x-text="hasVariables ? '4.' : '3.'"></span>
     Scheduling & Settings
 </h3>

@@ -144,7 +144,7 @@
 
     {{-- Manual --}}
     <div class="bg-white rounded-xl shadow p-6">
-        <h3 class="text-lg font-semibold mb-2">Manual Setup</h3>
+        <h3 class="text-base font-semibold mb-2 text-gray-800">Manual Setup</h3>
         <p class="text-sm text-gray-500 mb-4">Already have WhatsApp Business API credentials?</p>
         <a href="{{ route('whatsapp.accounts.manual') }}" class="inline-flex items-center px-6 py-2 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
             <i class="fas fa-keyboard mr-2"></i> Enter Credentials Manually

@@ -44,10 +44,8 @@
         </div>
         <div class="mt-6">{{ $widgets->links() }}</div>
     @else
-        <div class="card p-12 text-center">
-            <div class="text-5xl mb-4"><x-icon name="image" class="h-4 w-4 inline" /></div>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">No Widgets Yet</h3>
-            <p class="text-gray-500 text-sm mb-6">Create popups to capture leads from your website visitors</p>
+        <div class="card">
+            <x-empty-state icon="image" title="No widgets yet" message="Create popups to capture leads from your website visitors.">
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto mb-6">
                 @foreach(['entry_popup' => 'Entry Popup', 'exit_popup' => 'Exit Popup', 'floating_button' => 'Floating Button', 'slide_in_bar' => 'Slide-in Bar'] as $type => $label)
@@ -58,6 +56,7 @@
                     </a>
                 @endforeach
             </div>
+            </x-empty-state>
         </div>
     @endif
 </x-app-layout>

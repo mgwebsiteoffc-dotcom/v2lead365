@@ -13,7 +13,7 @@
         <div class="card p-6 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-gray-800">Current Plan: {{ ucfirst($organization->plan) }}</h3>
+                    <h3 class="text-base font-semibold text-gray-800">Current Plan: {{ ucfirst($organization->plan) }}</h3>
                     <p class="text-sm text-gray-500 mt-0.5">
                         @if($organization->plan === 'free')
                             Free forever with basic features

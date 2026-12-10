@@ -50,7 +50,7 @@
 
     {{-- Actions --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Actions</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Actions</h3>
         <div class="flex flex-wrap gap-3">
             {{-- Test Connection --}}
             <form method="POST" action="{{ route('integrations.sync', [$integration, 'test']) }}">
@@ -113,7 +113,7 @@
 
     {{-- Configuration --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Configuration</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Configuration</h3>
         <div class="grid grid-cols-2 gap-4 text-sm">
             @foreach($integration->config ?? [] as $key => $value)
                 @if(!in_array($key, ['access_token', 'consumer_secret', 'service_account_json', 'api_key']))
@@ -139,7 +139,7 @@
     {{-- Recent Logs --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="px-6 py-4 border-b">
-            <h3 class="text-lg font-semibold">Recent Activity</h3>
+            <h3 class="text-base font-semibold text-gray-800">Recent Activity</h3>
         </div>
         @if($logs->isEmpty())
             <div class="p-8 text-center text-gray-500 text-sm">No activity logs yet</div>

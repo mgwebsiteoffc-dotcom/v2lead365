@@ -78,7 +78,7 @@
 
     {{-- Send Test --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Send Test Flow</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Send Test Flow</h3>
         <form method="POST" action="{{ route('whatsapp.flows.sendTest', $flow) }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             @csrf
             <div>
@@ -101,14 +101,14 @@
 
     {{-- Screens JSON --}}
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold mb-4">Compiled Meta JSON</h3>
+        <h3 class="text-base font-semibold mb-3 text-gray-800">Compiled Meta JSON</h3>
         <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-xs overflow-x-auto">{{ json_encode($flow->screens, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
     </div>
 
     {{-- Builder JSON --}}
     @if($flow->builder_data)
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold mb-4">Builder Data</h3>
+            <h3 class="text-base font-semibold mb-3 text-gray-800">Builder Data</h3>
             <pre class="bg-gray-900 text-blue-300 rounded-lg p-4 text-xs overflow-x-auto">{{ json_encode($flow->builder_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) }}</pre>
         </div>
     @endif
@@ -116,7 +116,7 @@
     {{-- Responses --}}
     <div class="bg-white rounded-lg shadow overflow-hidden">
         <div class="px-6 py-4 border-b">
-            <h3 class="text-lg font-semibold">Flow Responses</h3>
+            <h3 class="text-base font-semibold text-gray-800">Flow Responses</h3>
         </div>
 
         @if($flow->responses->isEmpty())

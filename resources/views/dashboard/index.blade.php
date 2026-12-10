@@ -92,13 +92,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {{-- Messages Chart --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Messages (Last 7 Days)</h3>
+            <h3 class="text-base font-semibold text-gray-900 mb-3">Messages (Last 7 Days)</h3>
             <canvas id="messagesChart" height="200"></canvas>
         </div>
 
         {{-- Recent Conversations --}}
         <div class="bg-white rounded-lg shadow p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Conversations</h3>
+            <h3 class="text-base font-semibold text-gray-900 mb-3">Recent Conversations</h3>
             @if($recentConversations->isEmpty())
                 <div class="text-center py-8 text-gray-500">
                     <i class="fas fa-comments text-4xl mb-2"></i>
@@ -141,7 +141,7 @@
 
     {{-- Quick Actions --}}
 <div class="bg-white rounded-lg shadow p-6">
-    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+    <h3 class="text-base font-semibold text-gray-900 mb-3">Quick Actions</h3>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <a href="{{ route('wallet.recharge') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-plus-circle text-2xl text-emerald-600"></i>

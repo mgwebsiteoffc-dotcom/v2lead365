@@ -8,7 +8,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
     <div class="bg-white rounded-lg shadow p-6">
-        <h3 class="text-lg font-semibold text-gray-900">Profile For +{{ $account->phone_number }}</h3>
+        <h3 class="text-base font-semibold text-gray-900">Profile For +{{ $account->phone_number }}</h3>
         <p class="text-sm text-gray-500 mt-1">Update public WhatsApp Business profile details shown to customers.</p>
     </div>
 

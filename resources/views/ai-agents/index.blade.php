@@ -27,7 +27,7 @@
     @if($agents->isEmpty())
         <div class="bg-white rounded-lg shadow p-12 text-center">
             <i class="fas fa-brain text-5xl text-gray-300 mb-4"></i>
-            <h3 class="text-lg font-semibold mb-2">No AI Agents Yet</h3>
+            <h3 class="text-base font-semibold mb-2 text-gray-800">No AI Agents Yet</h3>
             <p class="text-gray-500 mb-6">Create an agent, train it on your content, and let it answer customers automatically.</p>
             @if($hasAiAgentAccess)
                 <a href="{{ route('ai-agents.create') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm">

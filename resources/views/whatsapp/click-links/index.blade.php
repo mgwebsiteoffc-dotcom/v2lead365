@@ -21,7 +21,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="whatsapp" class="h-3.5 w-3.5" /> WhatsApp lead attribution
                 </div>
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900">Click-to-WhatsApp ads</h2>
+                <h2 class="text-xl font-bold tracking-tight text-gray-900">Click-to-WhatsApp ads</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Run native Meta click-to-WhatsApp ads or any tracked <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">wa.me</code> link. Every inbound chat is saved to your pipeline as a lead tagged
                     <strong class="text-gray-700">whatsapp</strong>, with the campaign, ad and UTM detail attached, so you can see which ads bring deals, not just chats.
@@ -99,7 +99,7 @@
             <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-gray-400">Funnel · {{ $range['label'] }}</p>
-                    <h3 class="mt-1 text-lg font-bold text-gray-900">From ad click to won deal</h3>
+                    <h3 class="mt-1 text-base font-semibold text-gray-900">From ad click to won deal</h3>
                 </div>
                 <p class="text-xs text-gray-400">Counts leads created in the period; "won" is their current stage.</p>
             </div>
@@ -129,7 +129,7 @@
             <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <div class="border-b border-gray-100 px-5 py-4 sm:px-6">
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">New tracker</p>
-                    <h3 class="mt-1 text-lg font-bold text-gray-900">Create a tracked WhatsApp link</h3>
+                    <h3 class="mt-1 text-base font-semibold text-gray-900">Create a tracked WhatsApp link</h3>
                     <p class="mt-1 text-sm text-gray-500">One link per ad set, campaign, landing page or channel. Add UTM parameters to the URL for full attribution.</p>
                 </div>
 
@@ -170,7 +170,7 @@
             <section x-data="{ tab: 'native' }" class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                 <div class="border-b border-gray-100 px-5 py-4 sm:px-6">
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600">Ads Manager setup</p>
-                    <h3 class="mt-1 text-lg font-bold text-gray-900">Two ways to run click-to-WhatsApp ads</h3>
+                    <h3 class="mt-1 text-base font-semibold text-gray-900">Two ways to run click-to-WhatsApp ads</h3>
                     <div class="mt-3 inline-flex rounded-xl bg-gray-100 p-1" role="tablist">
                         <button type="button" role="tab" :aria-selected="tab === 'native'" @click="tab = 'native'"
                                 class="rounded-lg px-3 py-1.5 text-xs font-semibold transition"

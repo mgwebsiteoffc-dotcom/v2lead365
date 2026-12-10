@@ -31,7 +31,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="megaphone" class="h-3.5 w-3.5" /> Meta ads · click to WhatsApp
                 </div>
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900">WhatsApp campaigns</h2>
+                <h2 class="text-xl font-bold tracking-tight text-gray-900">WhatsApp campaigns</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Create, publish and monitor click-to-WhatsApp ads without leaving Lead365. Each campaign is built on your connected Facebook Page and ad account,
                     sends customers straight into a WhatsApp chat with your business, and reports spend, clicks and conversations next to the leads it produced.
@@ -110,16 +110,9 @@
             CAMPAIGN TABLE
         ============================================================ --}}
         @if ($campaigns->isEmpty())
-            <div class="card p-10 text-center">
-                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                    <x-icon name="megaphone" class="h-6 w-6" />
-                </div>
-                <h3 class="text-base font-semibold text-gray-900">No campaigns yet</h3>
-                <p class="mx-auto mt-2 max-w-xl text-sm leading-6 text-gray-500">
-                    Build your first click-to-WhatsApp ad in five steps. Generate the headline, copy and image with AI, pick your audience and budget,
-                    then publish — Meta usually reviews new ads within minutes.
-                </p>
-                <ol class="mx-auto mt-6 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
+            <div class="card">
+              <x-empty-state icon="megaphone" title="No campaigns yet" message="Build your first click-to-WhatsApp ad in five steps: generate the headline, copy and image with AI, pick your audience and budget, then publish. Meta usually reviews new ads within minutes.">
+                <ol class="mx-auto mt-5 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
                     @foreach ([['Setup', 'Page, ad account, WhatsApp number'], ['Ad + AI creative', 'Normal, video or carousel — image, headline, text, welcome message; button always WhatsApp'], ['Audience → budget → publish', 'Countries, age, daily budget, duration']] as [$title, $detail])
                         <li class="rounded-xl border border-gray-200 bg-gray-50/60 p-4">
                             <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Step {{ $loop->index + 1 }}</p>
@@ -129,8 +122,9 @@
                     @endforeach
                 </ol>
                 <div class="mt-6">
-                    <a href="{{ $createUrl }}" class="btn-primary btn-sm inline-flex items-center"><x-icon name="plus" class="mr-2 h-4 w-4" /> Create your first campaign</a>
+                    <a href="{{ $createUrl }}" class="btn-primary btn-sm inline-flex items-center gap-1.5"><x-icon name="plus" class="h-4 w-4" /> Create your first campaign</a>
                 </div>
+              </x-empty-state>
             </div>
         @else
             <div class="card overflow-hidden">

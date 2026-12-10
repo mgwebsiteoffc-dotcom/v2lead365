@@ -598,7 +598,7 @@
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium">Notification Message</label>
                                         <input type="text" x-model="action.message" class="input-field text-sm py-1.5"
-                                               placeholder="<x-icon name="bell" class="h-4 w-4 inline" /> New lead: @{{name}} from @{{source}}">
+                                               placeholder="New lead: @{{name}} from @{{source}}">
                                     </div>
                                     <div>
                                         <label class="text-xs text-gray-500 font-medium">Notify Who</label>

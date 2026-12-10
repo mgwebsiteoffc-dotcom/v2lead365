@@ -11,9 +11,9 @@
         'whatsapp' => [
             'title' => 'WhatsApp',
             'tabs' => [
-                ['route' => 'whatify.index', 'icon' => 'phone', 'label' => 'Whatify'],
+                ['route' => 'whatify.index', 'icon' => 'whatsapp', 'label' => 'Whatify'],
                 ['route' => 'aisensy.index', 'icon' => 'message-circle', 'label' => 'AiSensy'],
-                ['route' => 'whatsapp-business.index', 'icon' => 'star', 'label' => 'Your number (WABA)'],
+                ['route' => 'whatsapp-business.index', 'icon' => 'smartphone', 'label' => 'Your number (WABA)'],
             ],
         ],
         'meta' => [
@@ -33,7 +33,7 @@
         @foreach($g['tabs'] as $tab)
             <a href="{{ route($tab['route']) }}"
                class="px-4 py-2 text-sm font-medium -mb-px border-b-2 {{ request()->routeIs($tab['route'] . '*') ? 'border-blue-600 text-blue-700' : 'border-transparent text-gray-500 hover:text-gray-800' }}">
-                <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> <x-icon :name="$tab['icon']" class="h-4 w-4 inline" /> {{ $tab['label'] }}
+                <span class="inline-flex items-center gap-2"><x-icon :name="$tab['icon']" class="h-4 w-4" /> {{ $tab['label'] }}</span>
             </a>
         @endforeach
     </div>
