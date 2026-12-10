@@ -24,6 +24,14 @@
 
         <!-- Right: Actions -->
         <div class="flex items-center gap-3">
+            <!-- Global search (Ctrl+K) -->
+            <button type="button" @click="$dispatch('command-palette-open')"
+                    class="hidden items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-400 transition-colors hover:border-gray-300 hover:text-gray-600 md:inline-flex">
+                <x-icon name="search" class="h-4 w-4" />
+                <span>Search</span>
+                <kbd class="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400">Ctrl K</kbd>
+            </button>
+
             <!-- Quick actions -->
             @php
                 $quickActions = [];
@@ -59,6 +67,10 @@
                     </div>
                 </div>
             @endif
+
+            <a href="{{ route('support.index') }}" title="Help & support" class="text-gray-500 transition-colors hover:text-gray-700">
+                <x-icon name="life-buoy" class="h-5 w-5" />
+            </a>
 
             <!-- Notifications -->
             <div x-data="{ open: false }" class="relative">

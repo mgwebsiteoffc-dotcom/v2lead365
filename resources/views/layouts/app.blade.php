@@ -9,6 +9,24 @@
     // The dashboard is the all-modules screen, so it has no left menu.
     $launcher = request()->routeIs('dashboard');
 
+    // Everything searchable in the command palette (Ctrl+K).
+    $commandItems = [['route' => 'dashboard', 'label' => 'Home', 'icon' => 'grid', 'group' => 'Home', 'search' => 'home all modules']];
+    foreach ((array) config('leadflow.menu_groups', []) as $group) {
+        foreach ((array) ($group['modules'] ?? []) as $key) {
+            $module = config("leadflow.modules.{$key}");
+            if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !auth()->user()->canAccessModule((string) $key)) {
+                continue;
+            }
+            $commandItems[] = [
+                'route' => (string) $module['nav'][0],
+                'label' => (string) $module['nav'][1],
+                'icon' => (string) ($module['icon'] ?? 'grid'),
+                'group' => (string) $group['label'],
+                'search' => strtolower($group['label'] . ' ' . $module['nav'][1]),
+            ];
+        }
+    }
+
     // The header shows the module you are inside (e.g. Lead Management); the page title stays in the page.
     $navTitle = $title ?? 'Lead365';
     foreach ((array) config('leadflow.menu_groups', []) as $group) {
@@ -97,6 +115,34 @@
 
                 {{ $slot }}
             </main>
+        </div>
+    </div>
+
+    {{-- Command palette: search every module and page (Ctrl+K) --}}
+    <div x-data="{ open: false, q: '' }"
+         @command-palette-open.window="open = true; q = ''; $nextTick(() => $refs.search.focus())"
+         @keydown.ctrl.k.window.prevent="open = true; q = ''; $nextTick(() => $refs.search.focus())"
+         @keydown.escape.window="open = false">
+        <div x-show="open" x-transition.opacity class="fixed inset-0 z-[60] bg-gray-900/40" @click="open = false"></div>
+        <div x-show="open" x-transition
+             class="fixed left-1/2 top-24 z-[70] w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
+            <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-3">
+                <x-icon name="search" class="h-4 w-4 text-gray-400" />
+                <input x-ref="search" x-model="q" type="text" placeholder="Search modules and pages..."
+                       class="w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400">
+                <kbd class="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400">ESC</kbd>
+            </div>
+            <div class="max-h-80 overflow-y-auto p-2">
+                @foreach ($commandItems as $item)
+                    <a href="{{ route($item['route']) }}" data-search="{{ $item['search'] }}"
+                       x-show="!q || $el.dataset.search.toLowerCase().includes(q.toLowerCase())"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                        <x-icon :name="$item['icon']" class="h-4 w-4 text-gray-400" />
+                        <span class="truncate">{{ $item['label'] }}</span>
+                        <span class="ml-auto text-[11px] text-gray-400">{{ $item['group'] }}</span>
+                    </a>
+                @endforeach
+            </div>
         </div>
     </div>
 
