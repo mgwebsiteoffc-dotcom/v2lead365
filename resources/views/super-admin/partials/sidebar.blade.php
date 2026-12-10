@@ -28,6 +28,7 @@
     ['route' => 'super.invoices.index', 'icon' => 'file-text', 'label' => 'Invoices'],
     ['route' => 'super.signup-automations.index', 'icon' => 'phone', 'label' => 'Signup WhatsApp'],
     ['route' => 'super.whatsapp-automation.index', 'icon' => 'wallet', 'label' => 'WhatsApp & Wallets'],
+    ['route' => 'super.platform-settings.index', 'icon' => 'settings', 'label' => 'Meta app settings'],
     ['route' => 'super.website-stories.index', 'icon' => 'star', 'label' => 'Clients & stories'],
     ['route' => 'super.blog.index', 'icon' => 'edit', 'label' => 'Blog'],
     ['route' => 'super.support.index', 'icon' => 'ticket', 'label' => 'Support'],

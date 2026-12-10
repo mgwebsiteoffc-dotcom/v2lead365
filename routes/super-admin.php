@@ -8,6 +8,7 @@ use App\Http\Controllers\SuperAdmin\InvoiceController;
 use App\Http\Controllers\SuperAdmin\ModuleController;
 use App\Http\Controllers\SuperAdmin\OrganizationController;
 use App\Http\Controllers\SuperAdmin\PlanController;
+use App\Http\Controllers\SuperAdmin\PlatformSettingsController;
 use App\Http\Controllers\SuperAdmin\ProfileController;
 use App\Http\Controllers\SuperAdmin\SignupAutomationController;
 use App\Http\Controllers\SuperAdmin\SupportController;
@@ -109,6 +110,11 @@ Route::middleware('super.admin')->group(function () {
     Route::patch('/signup-automations/{signupAutomation}/toggle', [SignupAutomationController::class, 'toggle'])->name('super.signup-automations.toggle');
     Route::delete('/signup-automations/{signupAutomation}', [SignupAutomationController::class, 'destroy'])->name('super.signup-automations.destroy');
     Route::post('/signup-automations/{signupAutomation}/test', [SignupAutomationController::class, 'test'])->name('super.signup-automations.test');
+
+    // Platform settings: the Meta app behind WhatsApp, lead sync and ads management
+    Route::get('/platform-settings', [PlatformSettingsController::class, 'index'])->name('super.platform-settings.index');
+    Route::post('/platform-settings/meta', [PlatformSettingsController::class, 'updateMeta'])->name('super.platform-settings.update-meta');
+    Route::post('/platform-settings/meta/test', [PlatformSettingsController::class, 'testMeta'])->name('super.platform-settings.test-meta');
 
     // WhatsApp Automation (templates, pricing, org wallets)
     Route::get('/whatsapp-automation', [WhatsappAutomationController::class, 'index'])->name('super.whatsapp-automation.index');
