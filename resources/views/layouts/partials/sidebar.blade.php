@@ -52,6 +52,9 @@
             ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Settings', 'also' => ['settings.*']],
             ['route' => 'support.index', 'icon' => 'life-buoy', 'label' => 'Help & support', 'also' => []],
         ];
+        if ($currentUser->isAdmin()) {
+            $bottomItems[] = ['route' => 'dashboard', 'icon' => 'sliders', 'label' => 'Manage modules', 'params' => ['manage' => 1]];
+        }
         if ($currentUser->isManager()) {
             $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'Wallet', 'also' => []];
         }
@@ -103,7 +106,9 @@
                 <button type="button" @click="open = !open"
                         class="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400 transition-colors hover:text-gray-700">
                     {{ $module['label'] }}
-                    <x-icon name="chevron-down" class="ml-auto h-3.5 w-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''" />
+                    <span class="ml-auto transition-transform duration-200" :class="open ? 'rotate-180' : ''">
+                        <x-icon name="chevron-down" class="h-3.5 w-3.5" />
+                    </span>
                 </button>
 
                 <div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="mt-0.5 space-y-0.5">
@@ -127,7 +132,7 @@
     <div class="shrink-0 border-t border-gray-100 p-2">
         @foreach ($bottomItems as $item)
             @php $bottomActive = request()->routeIs($item['route'] . '*') || request()->routeIs(...($item['also'] ?? [])); @endphp
-            <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
+            <a href="{{ Route::has($item['route']) ? route($item['route'], $item['params'] ?? []) : '#' }}"
                class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors
                       {{ $bottomActive ? 'bg-blue-50 font-semibold text-blue-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                 <x-icon :name="$item['icon']" class="h-4 w-4 shrink-0 {{ $bottomActive ? 'text-blue-600' : 'text-gray-400' }}" />

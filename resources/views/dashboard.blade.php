@@ -1,6 +1,6 @@
 
 <x-app-layout>
-    <x-slot:title>All modules</x-slot:title>
+    <x-slot:title>Dashboard</x-slot:title>
     
         <!-- Active Announcements -->
     @php $announcements = \App\Models\Announcement::getActive($currentOrganization?->plan ?? 'free'); @endphp
@@ -73,30 +73,8 @@
         </p>
     </div>
 
-    {{-- Your modules: the app menu, one clean tile per module --}}
-    @php
-        $tones = [
-            'sales' => 'bg-indigo-50 text-indigo-600',
-            'messaging' => 'bg-emerald-50 text-emerald-600',
-            'work' => 'bg-amber-50 text-amber-600',
-            'capture' => 'bg-rose-50 text-rose-600',
-            'hr' => 'bg-violet-50 text-violet-600',
-        ];
-        $toneDefault = 'bg-sky-50 text-sky-600';
-    @endphp
-    <section class="mb-6" x-data="{ edit: false }">
-        <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
-            <div>
-                <h2 class="text-base font-semibold text-gray-800">All modules</h2>
-                <p class="mt-0.5 text-sm text-gray-500">Open any module.</p>
-            </div>
-            <button type="button" @click="edit = !edit" :title="edit ? 'Done' : '{{ $isAdmin ? 'Manage modules' : 'Choose modules' }}'"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 transition-colors hover:text-gray-800"
-                    :class="edit ? 'border-blue-600 bg-blue-600 !text-white' : ''">
-                <x-icon name="sliders" class="h-4 w-4" />
-            </button>
-        </div>
-
+    {{-- Module management for admins only, at /dashboard?manage=1 (modules live in the left menu) --}}
+    @if ($isAdmin && request()->has('manage'))
         @php
             $groupedTiles = [];
             foreach ($moduleTiles as $m) {
@@ -104,48 +82,13 @@
             }
             $groupMeta = (array) config('leadflow.menu_groups', []);
         @endphp
-        {{-- One card per module; each card lists every feature inside it --}}
-        <div x-show="!edit" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            @foreach ($groupedTiles as $groupKey => $features)
-                @php
-                    $meta = $groupMeta[$groupKey] ?? ['label' => 'More', 'icon' => 'grid', 'description' => ''];
-                    $tone = $tones[$groupKey] ?? $toneDefault;
-                @endphp
-                <div class="rounded-2xl border border-gray-200 bg-white p-5">
-                    <div class="flex items-start gap-3">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $tone }}">
-                            <x-icon :name="$meta['icon']" class="h-5 w-5" />
-                        </span>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-gray-800">{{ $meta['label'] }}</h3>
-                            <p class="mt-0.5 text-xs text-gray-500">{{ $meta['description'] ?? '' }}</p>
-                        </div>
-                        @php $firstOpen = collect($features)->firstWhere('enabled'); @endphp
-                        @if ($firstOpen)
-                            <a href="{{ $firstOpen['url'] }}" class="ml-auto shrink-0 text-xs font-semibold text-blue-600 hover:underline">Open</a>
-                        @endif
-                    </div>
-                    <div class="mt-4 grid grid-cols-2 gap-2">
-                        @foreach ($features as $m)
-                            <a href="{{ $m['enabled'] ? $m['url'] : '#' }}"
-                               class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-gray-50 px-2.5 py-2 transition-colors
-                                      {{ $m['enabled'] ? 'hover:border-blue-200 hover:bg-blue-50' : 'pointer-events-none opacity-50' }}">
-                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-gray-600 group-hover:text-blue-600">
-                                    <x-icon :name="$m['icon']" class="h-4 w-4" />
-                                </span>
-                                <span class="min-w-0 text-[11px] font-medium leading-tight text-gray-700">{{ $m['label'] }}</span>
-                            </a>
-                        @endforeach
-                    </div>
+        <section class="card mb-6 divide-y divide-gray-100">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <div>
+                    <h2 class="text-base font-semibold text-gray-800">Manage modules</h2>
+                    <p class="text-sm text-gray-500">Switch modules on or off for your team. Members see only what is switched on.</p>
                 </div>
-            @endforeach
-        </div>
-
-        {{-- Manage mode: the same modules as a plain list with their switches --}}
-        <div x-show="edit" style="display:none" class="card divide-y divide-gray-100">
-            @if ($isAdmin && $recommended)
-                <div class="flex flex-wrap items-center gap-2 px-4 py-3">
-                    <p class="text-xs text-gray-500">Recommended for {{ $industries[$industry] ?? $industry }}:</p>
+                @if ($recommended)
                     <form method="POST" action="{{ route('dashboard.industry') }}" class="flex flex-wrap items-center gap-2">
                         @csrf
                         <select name="industry" class="input-field w-auto py-1 text-xs">
@@ -155,51 +98,49 @@
                         </select>
                         <button type="submit" class="btn-secondary btn-sm">Apply recommended</button>
                     </form>
-                </div>
-            @endif
+                @endif
+            </div>
+
             @foreach ($groupedTiles as $groupKey => $features)
                 <p class="bg-gray-50 px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">{{ ($groupMeta[$groupKey]['label'] ?? 'More') }}</p>
                 @foreach ($features as $m)
-                <div class="flex flex-wrap items-center gap-3 px-4 py-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $m['enabled'] ? ($tones[$m['group'] ?? ''] ?? $toneDefault) : 'bg-gray-100 text-gray-400' }}">
-                        <x-icon :name="$m['icon']" class="h-5 w-5" />
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-medium text-gray-800">{{ $m['label'] }}</p>
-                        <p class="text-xs text-gray-500">{{ $m['enabled'] ? ($m['stat'] ?? 'Open') : 'Switched off' }}</p>
-                    </div>
-                    @if ($isAdmin)
+                    <div class="flex flex-wrap items-center gap-3 px-4 py-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $m['enabled'] ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-400' }}">
+                            <x-icon :name="$m['icon']" class="h-5 w-5" />
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-medium text-gray-800">{{ $m['label'] }}</p>
+                            <p class="text-xs text-gray-500">{{ $m['enabled'] ? ($m['stat'] ?? 'Open') : 'Switched off' }}</p>
+                        </div>
                         <form method="POST" action="{{ route('dashboard.modules.toggle', $m['key']) }}">
                             @csrf @method('PATCH')
                             <button type="submit" class="rounded-full px-2.5 py-1 text-[11px] font-semibold {{ $m['enabled'] ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600' }}">
                                 {{ $m['enabled'] ? 'On' : 'Off' }}
                             </button>
                         </form>
-                    @endif
-                    @if ($m['enabled'])
-                        <label class="flex items-center gap-1.5 text-xs text-gray-600">
-                            <input type="checkbox" name="modules[]" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ $m['pinned'] ? 'checked' : '' }} class="h-3.5 w-3.5 rounded border-gray-300 text-blue-600">
-                            On my dashboard
-                        </label>
-                        <label class="flex items-center gap-1.5 text-xs text-gray-600">
-                            <input type="radio" name="default_module" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ !empty($m['default']) ? 'checked' : '' }} class="h-3.5 w-3.5 border-gray-300 text-blue-600">
-                            Opens first
-                        </label>
-                    @endif
-                </div>
+                        @if ($m['enabled'])
+                            <label class="flex items-center gap-1.5 text-xs text-gray-600">
+                                <input type="checkbox" name="modules[]" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ $m['pinned'] ? 'checked' : '' }} class="h-3.5 w-3.5 rounded border-gray-300 text-blue-600">
+                                On my dashboard
+                            </label>
+                            <label class="flex items-center gap-1.5 text-xs text-gray-600">
+                                <input type="radio" name="default_module" value="{{ $m['key'] }}" form="dashboard-modules-form" {{ !empty($m['default']) ? 'checked' : '' }} class="h-3.5 w-3.5 border-gray-300 text-blue-600">
+                                Opens first
+                            </label>
+                        @endif
+                    </div>
                 @endforeach
             @endforeach
+
             <div class="flex flex-wrap items-center gap-3 px-4 py-3">
                 <button type="submit" form="dashboard-modules-form" class="btn-primary btn-sm">Save my dashboard</button>
-                <span class="text-xs text-gray-500">Tick the modules to keep here and pick the one that opens first.</span>
-                @if ($isAdmin)
-                    <a href="{{ route('settings.access') }}" class="ml-auto text-xs font-medium text-blue-600 hover:underline">Decide who can access each module</a>
-                @endif
+                <span class="text-xs text-gray-500">Tick the modules to keep on your dashboard and pick the one that opens first.</span>
+                <a href="{{ route('settings.access') }}" class="ml-auto text-xs font-medium text-blue-600 hover:underline">Decide who can access each module</a>
             </div>
-        </div>
+        </section>
 
         <form id="dashboard-modules-form" method="POST" action="{{ route('dashboard.modules.pin') }}" class="hidden">@csrf</form>
-    </section>
+    @endif
 
     <div class="mb-3 mt-2 flex items-center gap-3">
         <h2 class="text-base font-semibold text-gray-800">Overview</h2>

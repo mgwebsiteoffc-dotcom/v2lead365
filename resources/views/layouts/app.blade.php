@@ -6,9 +6,6 @@
         && ! session('impersonating_from');
 @endphp
 @php
-    // The dashboard is the all-modules screen, so it has no left menu.
-    $launcher = request()->routeIs('dashboard');
-
     // Everything searchable in the command palette (Ctrl+K).
     $commandItems = [['route' => 'dashboard', 'label' => 'Home', 'icon' => 'grid', 'group' => 'Home', 'search' => 'home all modules']];
     foreach ((array) config('leadflow.menu_groups', []) as $group) {
@@ -66,13 +63,11 @@
 <body class="font-sans antialiased bg-gray-50" x-data="{ sidebarOpen: false }">
 
     <div class="min-h-screen flex">
-        {{-- The dashboard is the all-modules screen: no left menu there. --}}
-        @unless($launcher)
-            @include('layouts.partials.sidebar')
-        @endunless
+        <!-- Sidebar -->
+        @include('layouts.partials.sidebar')
 
         <!-- Main Content -->
-        <div class="flex-1 min-w-0 flex flex-col min-h-screen {{ $launcher ? '' : 'lg:ml-64' }}">
+        <div class="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-64">
             <!-- Top Navbar -->
             @include('layouts.partials.navbar')
 
