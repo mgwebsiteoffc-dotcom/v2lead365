@@ -163,7 +163,7 @@ class MetaService
                 // Needed to enumerate Pages owned by a Business Portfolio
                 // (New Pages Experience) when /me/accounts is empty.
                 'business_management',
-            ], array_values(array_filter((array) config('leadflow.meta.whatsapp_scopes', []))))),
+            ], array_values(array_filter((array) config('leadflow.meta.whatsapp_scopes', []))), array_values(array_filter((array) config('leadflow.meta.ads_scopes', []))))),
             'response_type' => 'code',
             // Ask Facebook to echo the granted/declined scopes back on the callback.
             'return_scopes' => 'true',

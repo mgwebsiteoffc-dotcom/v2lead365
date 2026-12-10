@@ -4,8 +4,8 @@
     <div class="max-w-4xl mx-auto">
         <x-integration-tabs group="meta" />
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="facebook" class="h-4 w-4 inline" /> Meta (Facebook) Integration</h2>
-            <p class="text-gray-500 text-sm">Connect one or more Facebook Pages, select forms for each, and sync leads from all your campaigns into this account</p>
+            <h2 class="flex items-center gap-2 text-xl font-bold text-gray-800"><x-icon name="facebook" class="h-5 w-5 text-gray-400" /> Meta Integration</h2>
+            <p class="text-gray-500 text-sm">One Meta app connection: Facebook Pages and lead forms (lead sync), your WhatsApp Business number (chats, click-to-WhatsApp ads) and ads management</p>
         </div>
 
         @if($integrations->isNotEmpty())
@@ -26,8 +26,11 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
+                        @if ($embedded['enabled'])
+                            <a href="{{ route('whatsapp-business.embedded-signup') }}" class="btn-primary btn-sm inline-flex items-center" title="One login for the WhatsApp number, your Pages and ads management"><x-icon name="facebook" class="mr-2 h-4 w-4" /> Connect with Meta</a>
+                        @endif
                         @if($canAddMore)
-                            <a href="{{ route('meta.connect') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Add more Pages</a>
+                            <a href="{{ route('meta.connect') }}" class="{{ $embedded['enabled'] ? 'btn-secondary' : 'btn-primary' }} btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Add more Pages</a>
                         @endif
                         <a href="{{ route('meta.connect') }}" class="btn-secondary btn-sm" title="Re-authorise Facebook to refresh Page access or change a Page's forms"><x-icon name="key" class="h-4 w-4 inline" /> Reconnect / refresh access</a>
                         @if($integrations->count() > 1)
@@ -77,7 +80,10 @@
                         @if (! $waConnected)
                             <a href="{{ route('meta.connect') }}" class="btn-secondary btn-sm" title="Re-authorise Facebook — the login now also asks for the WhatsApp permissions">Reconnect with WhatsApp permissions</a>
                         @endif
-                        <a href="{{ route('whatsapp-business.index') }}" class="{{ $waConnected ? 'btn-secondary' : 'btn-primary' }} btn-sm">{{ $waConnected ? 'Manage number' : 'Connect WhatsApp number' }}</a>
+                        @if (! $waConnected && $embedded['enabled'])
+                            <a href="{{ route('whatsapp-business.embedded-signup') }}" class="btn-primary btn-sm inline-flex items-center"><x-icon name="facebook" class="mr-2 h-4 w-4" /> Connect WhatsApp number</a>
+                        @endif
+                        <a href="{{ route('whatsapp-business.index') }}" class="btn-secondary btn-sm">{{ $waConnected ? 'Manage number' : ($embedded['enabled'] ? 'All number options' : 'Connect WhatsApp number') }}</a>
                     </div>
                 </div>
             </div>
@@ -416,14 +422,39 @@
                     @endforeach
                 </div>
 
-                <a href="{{ route('meta.connect') }}"
-                   class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">
-                    <x-icon name="facebook" class="h-5 w-5" />
-                    Connect Facebook Page
-                </a>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    @if ($embedded['enabled'])
+                        <a href="{{ route('whatsapp-business.embedded-signup') }}"
+                           class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors"
+                           title="Meta Embedded Signup: WhatsApp Business number + Facebook Pages + ads management in one login">
+                            <x-icon name="facebook" class="h-5 w-5" />
+                            Connect with Meta
+                        </a>
+                        <a href="{{ route('meta.connect') }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                            Connect Facebook Pages only
+                        </a>
+                    @else
+                        <a href="{{ route('meta.connect') }}"
+                           class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors">
+                            <x-icon name="facebook" class="h-5 w-5" />
+                            Connect Facebook Page
+                        </a>
+                    @endif
+                </div>
+
+                <div class="mx-auto mt-6 grid max-w-2xl grid-cols-1 gap-3 text-left sm:grid-cols-3">
+                    @foreach ($permissionGroups as $group)
+                        @php $groupIcon = ['whatsapp' => 'whatsapp', 'leads' => 'facebook', 'ads' => 'megaphone'][$group['key']] ?? 'check-circle'; @endphp
+                        <div class="rounded-xl border border-gray-200 p-3">
+                            <x-icon :name="$groupIcon" class="h-5 w-5 text-blue-600" />
+                            <p class="mt-2 text-sm font-semibold text-gray-800">{{ $group['title'] }}</p>
+                            <p class="mt-0.5 text-xs leading-5 text-gray-500">{{ $group['detail'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
 
                 <p class="text-xs text-gray-400 mt-4">
-                    We'll request permissions for: pages, lead retrieval, and ads reading only.
+                    Permissions: Pages and lead retrieval, WhatsApp Business management and messaging, ads management. Only what you approve on the Facebook screen is granted.
                 </p>
             </div>
         @endif

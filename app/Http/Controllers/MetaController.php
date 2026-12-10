@@ -66,7 +66,17 @@ class MetaController extends Controller
             ->filter(fn ($account) => in_array($account->status, ['connected', 'active', 'pending'], true))
             ->count();
 
-        return view('meta.index', compact('integrations', 'syncLogs', 'pagesLimit', 'canAddMore', 'whatsappPrimary', 'whatsappCount'));
+        // The single "Connect with Meta" (Embedded Signup) login: WhatsApp number
+        // + Pages/lead sync + ads management in one go, when the app is configured.
+        $embedded = $this->whatsappBusiness->embeddedSignupConfig();
+        $permissionGroups = $integrations->isNotEmpty()
+            ? $this->whatsappBusiness->permissionGroups($this->metaService->getUserAccessToken($integrations->first()))
+            : $this->whatsappBusiness->permissionGroups(null, []);
+
+        return view('meta.index', compact(
+            'integrations', 'syncLogs', 'pagesLimit', 'canAddMore',
+            'whatsappPrimary', 'whatsappCount', 'embedded', 'permissionGroups'
+        ));
     }
 
     /**

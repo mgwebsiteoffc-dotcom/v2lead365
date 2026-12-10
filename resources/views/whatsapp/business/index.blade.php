@@ -48,8 +48,8 @@
                     </button>
                 </form>
                 @if ($embedded['enabled'])
-                    <a href="{{ route('whatsapp-business.embedded-signup') }}" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">
-                        <x-icon name="whatsapp" class="mr-2 h-4 w-4" /> Embedded Signup
+                    <a href="{{ route('whatsapp-business.embedded-signup') }}" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700" title="One Facebook login: WhatsApp number, Facebook Pages (lead sync) and ads management">
+                        <x-icon name="facebook" class="mr-2 h-4 w-4" /> Connect with Meta
                     </a>
                 @endif
                 <a href="{{ route('whatsapp-business.manual') }}" class="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50" title="Add with the phone number id + WABA id from Meta Business Suite">
@@ -253,6 +253,59 @@
         @endif
 
         {{-- ============================================================
+            ONE META APP, THREE CONNECTIONS
+        ============================================================ --}}
+        <div class="card p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-900">Meta app permissions</h3>
+                    <p class="mt-1 text-xs leading-5 text-gray-500">
+                        One Meta app connection covers all three. The status below is read from the Facebook login stored for your Pages;
+                        anything missing is fixed by signing in again (the Embedded Signup configuration of the app must list the permission).
+                    </p>
+                </div>
+                @if ($embedded['enabled'])
+                    <a href="{{ route('whatsapp-business.embedded-signup') }}" class="btn-secondary btn-sm inline-flex items-center"><x-icon name="facebook" class="mr-2 h-4 w-4" /> Connect with Meta</a>
+                @else
+                    <a href="{{ $connectUrl }}" class="btn-secondary btn-sm inline-flex items-center"><x-icon name="facebook" class="mr-2 h-4 w-4" /> Reconnect Facebook</a>
+                @endif
+            </div>
+            <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+                @foreach ($permissionGroups as $group)
+                    @php
+                        $groupIcon = ['whatsapp' => 'whatsapp', 'leads' => 'facebook', 'ads' => 'megaphone'][$group['key']] ?? 'check-circle';
+                        $groupLinks = [
+                            'whatsapp' => ['Connect number', $embedded['enabled'] ? route('whatsapp-business.embedded-signup') : route('whatsapp-business.manual')],
+                            'leads' => ['Facebook Pages & forms', route('meta.index')],
+                            'ads' => ['WhatsApp campaigns', $adsUrl ?: route('meta.index')],
+                        ][$group['key']];
+                    @endphp
+                    <div class="rounded-xl border p-4 {{ $group['granted'] ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white' }}">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $group['granted'] ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-500' }}">
+                                <x-icon :name="$groupIcon" class="h-5 w-5" />
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-gray-800">{{ $group['title'] }}</p>
+                                <p class="mt-0.5 text-xs leading-5 text-gray-500">{{ $group['detail'] }}</p>
+                                <p class="mt-2 text-xs font-medium {{ $group['granted'] ? 'text-emerald-700' : 'text-amber-700' }}">
+                                    @if ($group['granted'])
+                                        <x-icon name="check-circle" class="mr-1 h-4 w-4 inline" /> Permission granted
+                                    @elseif ($hasPage)
+                                        <x-icon name="alert-triangle" class="mr-1 h-4 w-4 inline" /> Missing: {{ implode(', ', $group['missing']) }}
+                                    @else
+                                        <x-icon name="info" class="mr-1 h-4 w-4 inline" /> Connect Facebook to check
+                                    @endif
+                                </p>
+                                <a href="{{ $groupLinks[1] }}" class="mt-2 inline-block text-xs font-semibold text-blue-700 hover:underline">{{ $groupLinks[0] }} →</a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- ============================================================
             HOW IT WORKS + WEBHOOK
         ============================================================ --}}
         <div class="grid gap-4 lg:grid-cols-3">
@@ -260,7 +313,7 @@
                 <h3 class="text-sm font-semibold text-gray-900">How the number gets linked</h3>
                 <ol class="mt-3 space-y-3 text-sm">
                     @foreach ([
-                        ['Connect Facebook Page', 'The Facebook login asks for the Page permissions and the WhatsApp permissions together (configurable: META_WHATSAPP_SCOPES).'],
+                        ['Connect with Meta', '“Connect with Meta” (Embedded Signup) or “Connect Facebook Page” asks for the Page and WhatsApp permissions in one login.'],
                         ['Numbers are found automatically', 'Right after the Page is saved, Lead365 lists the WhatsApp Business accounts on that login and their phone numbers.'],
                         ['Registered + subscribed', 'Each number is registered for the Cloud API (so it can send) and the Lead365 app is subscribed to the WABA webhooks (so chats arrive). Status is shown above.'],
                         ['Primary number drives ads', 'Click-to-WhatsApp campaigns and tracked links open a chat with the primary number; change it any time with “Make primary”.'],
@@ -288,7 +341,7 @@
                     </div>
                     <div>
                         <dt class="font-medium text-gray-500">Verify token</dt>
-                        <dd class="mt-0.5 {{ $webhookVerifyTokenSet ? 'text-emerald-700' : 'text-amber-700' }}">{{ $webhookVerifyTokenSet ? 'Configured on the server (WHATIFY verify token)' : 'Not configured on the server yet' }}</dd>
+                        <dd class="mt-0.5 {{ $webhookVerifyTokenSet ? 'text-emerald-700' : 'text-amber-700' }}">{{ $webhookVerifyTokenSet ? 'Configured on the server (META_VERIFY_TOKEN)' : 'Not configured on the server yet' }}</dd>
                     </div>
                     <div>
                         <dt class="font-medium text-gray-500">Webhook fields</dt>

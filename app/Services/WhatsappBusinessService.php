@@ -24,6 +24,89 @@ class WhatsappBusinessService extends MetaService
 {
     public const REQUIRED_SCOPES = ['whatsapp_business_management', 'whatsapp_business_messaging'];
 
+    /** Facebook permissions behind "Facebook Pages & lead forms" (lead sync). */
+    public const PAGE_SCOPES = ['pages_show_list', 'leads_retrieval'];
+
+    /** Either one lets Lead365 create and pause ads (Page token / user token). */
+    public const ADS_SCOPES = ['pages_manage_ads', 'ads_management'];
+
+    /**
+     * Meta Embedded Signup ("Connect with Meta"): one Facebook login for the
+     * WhatsApp Business number, the Facebook Pages (lead sync) and ads
+     * management. Works without any legacy whatify config file.
+     *
+     * @return array{enabled: bool, app_id: ?string, config_id: ?string, scopes: string[], version: string}
+     */
+    public function embeddedSignupConfig(): array
+    {
+        $appId = config('leadflow.meta.app_id') ?: config('whatify.whatsapp.app_id');
+        $configId = config('leadflow.meta.embedded_config_id') ?: config('whatify.whatsapp.config_id');
+
+        return [
+            'enabled' => filled($appId) && filled($configId),
+            'app_id' => $appId ?: null,
+            'config_id' => $configId ?: null,
+            'scopes' => array_values(array_filter((array) config('leadflow.meta.embedded_scopes', []))),
+            'version' => (string) (config('leadflow.meta.api_version', 'v21.0') ?: 'v21.0'),
+        ];
+    }
+
+    /**
+     * What the Meta app connection unlocks, and which permissions the stored
+     * Page login is still missing for each part.
+     *
+     * @return array<int, array{key: string, title: string, detail: string, all: string[], any: string[], granted: bool, missing: string[]}>
+     */
+    public function permissionGroups(?string $userToken, ?array $granted = null): array
+    {
+        if ($granted === null) {
+            $granted = [];
+            if ($userToken) {
+                try {
+                    $granted = $this->scopeStatus($userToken)['granted'] ?? [];
+                } catch (Throwable $e) {
+                    $granted = [];
+                }
+            }
+        }
+
+        $groups = [
+            [
+                'key' => 'whatsapp',
+                'title' => 'WhatsApp Business number',
+                'detail' => 'Register the number, receive chats in the inbox and use it for click-to-WhatsApp ads.',
+                'all' => self::REQUIRED_SCOPES,
+                'any' => [],
+            ],
+            [
+                'key' => 'leads',
+                'title' => 'Facebook Pages & lead forms',
+                'detail' => 'Read your Pages, subscribe their lead forms to the webhook and sync the leads.',
+                'all' => self::PAGE_SCOPES,
+                'any' => [],
+            ],
+            [
+                'key' => 'ads',
+                'title' => 'Ads management',
+                'detail' => 'List ad accounts, publish, pause and report on click-to-WhatsApp campaigns.',
+                'all' => [],
+                'any' => self::ADS_SCOPES,
+            ],
+        ];
+
+        foreach ($groups as &$group) {
+            $missing = array_values(array_diff($group['all'], $granted));
+            if ($group['any'] !== [] && array_intersect($group['any'], $granted) === []) {
+                $missing = array_merge($missing, ['one of: ' . implode(' / ', $group['any'])]);
+            }
+            $group['missing'] = $missing;
+            $group['granted'] = $missing === [];
+        }
+        unset($group);
+
+        return $groups;
+    }
+
     /**
      * Every WhatsApp Business number the Facebook user can manage.
      *

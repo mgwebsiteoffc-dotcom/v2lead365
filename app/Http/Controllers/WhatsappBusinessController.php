@@ -33,6 +33,7 @@ class WhatsappBusinessController extends Controller
             : ['granted' => [], 'missing' => WhatsappBusinessService::REQUIRED_SCOPES, 'has_business_management' => false];
 
         $embedded = $this->embeddedSignupConfig();
+        $permissionGroups = $this->whatsapp->permissionGroups($token, $scopes['granted']);
 
         return view('whatsapp.business.index', [
             'accounts' => $accounts,
@@ -41,6 +42,7 @@ class WhatsappBusinessController extends Controller
             'scopes' => $scopes,
             'requiredScopes' => WhatsappBusinessService::REQUIRED_SCOPES,
             'whatsappScopesRequested' => config('leadflow.meta.whatsapp_scopes', []) !== [],
+            'permissionGroups' => $permissionGroups,
             'embedded' => $embedded,
             'webhookUrl' => url('/api/webhook/whatsapp'),
             'webhookVerifyTokenSet' => filled(config('whatify.whatsapp.verify_token')),
@@ -113,15 +115,18 @@ class WhatsappBusinessController extends Controller
         $embedded = $this->embeddedSignupConfig();
 
         if (!$embedded['enabled']) {
-            return back()->with('error', 'WhatsApp Embedded Signup is not configured on this Lead365 installation (WHATIFY_WHATSAPP_APP_ID / CONFIG_ID). Use "Find numbers from Facebook login" instead.');
+            return back()->with('error', 'Meta Embedded Signup is not configured on this Lead365 installation yet. Set META_APP_ID + META_EMBEDDED_CONFIG_ID (or Super Admin → WhatsApp settings → App id / Config id), or use "Find numbers from Facebook login" for now.');
         }
 
         return view('whatsapp.business.embedded-signup', [
             'appId' => $embedded['app_id'],
             'configId' => $embedded['config_id'],
             'sdkVersion' => $embedded['version'],
+            'scopes' => $embedded['scopes'],
             'callbackUrl' => route('whatsapp-business.embedded-signup.callback'),
             'indexUrl' => route('whatsapp-business.index'),
+            'metaUrl' => route('meta.index'),
+            'permissionGroups' => $this->whatsapp->permissionGroups(null),
         ]);
     }
 
@@ -173,12 +178,64 @@ class WhatsappBusinessController extends Controller
             $this->whatsapp->setPrimary($account);
         }
 
+        $numberNote = $account->status === 'connected'
+            ? "WhatsApp number {$label} connected — registered for the Cloud API and subscribed to webhooks."
+            : "WhatsApp number {$label} added, but Meta has not confirmed " . $this->missingSteps($account) . '. Press "Retry setup" in a minute.';
+        $status = $account->status === 'connected' ? 'success' : 'warning';
+
+        // Same login, same Meta app: the Facebook Pages behind it become the
+        // lead-sync and ads-management connection. Hand the user straight to
+        // the Page picker; "Skip" keeps just the WhatsApp number.
+        $pages = $this->pagesFromLogin($token);
+
+        if ($pages !== []) {
+            return redirect()->route('meta.select-page')->with(
+                $status,
+                $numberNote . ' Now choose the Facebook Page(s) whose lead forms and ads Lead365 should manage.'
+            );
+        }
+
         return redirect()->route('whatsapp-business.index')->with(
-            $account->status === 'connected' ? 'success' : 'warning',
-            $account->status === 'connected'
-                ? "WhatsApp number {$label} connected — registered for the Cloud API and subscribed to webhooks."
-                : "WhatsApp number {$label} added, but Meta has not confirmed " . $this->missingSteps($account) . '. Press "Retry setup" in a minute.'
+            $status,
+            $numberNote . ' No Facebook Page was returned by this login — to sync Facebook leads and manage ads, '
+            . 'make sure the Embedded Signup configuration includes pages_show_list and leads_retrieval, then connect a Page from Integrations → Meta.'
         );
+    }
+
+    /**
+     * Facebook Pages (with their page tokens) the Embedded Signup login can
+     * manage, stored in the session for the Page picker. Best-effort: a login
+     * without Page permissions simply yields no Pages.
+     *
+     * @return array<int, array{id: string, name: string, access_token: string, category?: string}>
+     */
+    protected function pagesFromLogin(string $token): array
+    {
+        try {
+            $longLived = $this->whatsapp->getLongLivedToken($token);
+            $userToken = $longLived['access_token'] ?? $token;
+        } catch (\Throwable $e) {
+            $userToken = $token;
+        }
+
+        try {
+            $pages = $this->whatsapp->getUserPages($userToken);
+        } catch (\Throwable $e) {
+            $this->whatsapp->log('warning', 'Embedded signup: could not list Facebook Pages', [
+                'organization_id' => $this->organizationId(),
+                'exception' => $e->getMessage(),
+            ]);
+
+            return [];
+        }
+
+        if ($pages === []) {
+            return [];
+        }
+
+        session(['meta_access_token' => $userToken, 'meta_pages' => $pages]);
+
+        return $pages;
     }
 
     /* ===================================================================
@@ -319,15 +376,7 @@ class WhatsappBusinessController extends Controller
      */
     protected function embeddedSignupConfig(): array
     {
-        $appId = config('whatify.whatsapp.app_id') ?: config('leadflow.meta.app_id');
-        $configId = config('whatify.whatsapp.config_id');
-
-        return [
-            'enabled' => filled($appId) && filled($configId),
-            'app_id' => $appId ?: null,
-            'config_id' => $configId ?: null,
-            'version' => (string) (config('whatify.whatsapp.api_version') ?: config('leadflow.meta.api_version', 'v21.0')),
-        ];
+        return $this->whatsapp->embeddedSignupConfig();
     }
 
     protected function label(WhatsappAccount $account): string

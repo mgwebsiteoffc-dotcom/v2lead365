@@ -215,6 +215,10 @@ class WhatsappAdCampaignController extends Controller
             'uploadUrl' => route('whatsapp-ads.upload'),
             'whatsappPhone' => $readiness['whatsapp_phone'],
             'whatsappNumbers' => $whatsappNumbers,
+            'metaConnectUrl' => $this->whatsapp->embeddedSignupConfig()['enabled']
+                ? route('whatsapp-business.embedded-signup')
+                : route('meta.connect'),
+            'metaConnectLabel' => $this->whatsapp->embeddedSignupConfig()['enabled'] ? 'Connect with Meta' : 'Reconnect Facebook',
             'csrf' => csrf_token(),
             'savedAudiences' => $this->savedAudiences($organization),
             'targetingSearchUrl' => route('whatsapp-ads.targeting-search'),

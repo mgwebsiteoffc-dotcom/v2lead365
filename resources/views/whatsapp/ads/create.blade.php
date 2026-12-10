@@ -85,8 +85,10 @@
                             <p class="font-semibold text-amber-900">Some requirements are still open</p>
                             <ul class="mt-2 space-y-1.5 text-amber-800">
                                 <li class="flex items-start gap-2"><span x-text="readiness.page ? '' : '○'" class="font-bold"></span> Facebook Page connected @unless($readiness['page'])<a class="ml-1 font-semibold underline" href="{{ route('meta.index') }}">Connect</a>@endunless</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.token ? '' : '○'" class="font-bold"></span> Ads permission granted @unless($readiness['token'])<a class="ml-1 font-semibold underline" href="{{ route('meta.connect') }}">Reconnect Facebook</a>@endunless</li>
-                                <li class="flex items-start gap-2"><span x-text="readiness.ad_account ? '' : '○'" class="font-bold"></span> Usable ad account found</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.token ? '' : '○'" class="font-bold"></span> Ads permission granted @unless($readiness['token'])<a class="ml-1 font-semibold underline" href="{{ $metaConnectUrl }}">{{ $metaConnectLabel }}</a>@endunless</li>
+                                <li class="flex items-start gap-2"><span x-text="readiness.ad_account ? '' : '○'" class="font-bold"></span>
+                                    <span>Usable ad account found @unless($readiness['ad_account'])<span class="block text-xs font-normal text-gray-500">The Facebook user needs a role on an ad account and the login must include <span class="font-mono">ads_read</span> / <span class="font-mono">ads_management</span> (or <span class="font-mono">pages_manage_ads</span>). <a class="font-semibold underline" href="{{ $metaConnectUrl }}">{{ $metaConnectLabel }}</a></span>@endunless</span>
+                                </li>
                                 <li class="flex items-start gap-2"><span x-text="readiness.whatsapp ? '' : '○'" class="font-bold"></span> WhatsApp Business number linked to the Page @unless($readiness['whatsapp'])<a class="ml-1 font-semibold underline" href="{{ route('whatsapp-business.index') }}">Connect number</a>@endunless</li>
                             </ul>
                             <p class="mt-2 text-xs text-amber-700">You can build and save the campaign now; publishing unlocks once these are done.</p>

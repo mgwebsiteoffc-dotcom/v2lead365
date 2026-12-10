@@ -21,6 +21,27 @@ return [
             'trim',
             explode(',', (string) env('META_WHATSAPP_SCOPES', 'whatsapp_business_management,whatsapp_business_messaging'))
         ))),
+        // Extra ads permissions for "Connect Facebook Page" (e.g.
+        // META_ADS_SCOPES=ads_management). Only list permissions the Meta app has
+        // approved, otherwise Facebook rejects the whole login with "Invalid Scopes".
+        'ads_scopes' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('META_ADS_SCOPES', ''))
+        ))),
+        // Meta Embedded Signup — the single "Connect with Meta" login that asks
+        // for the WhatsApp Business number, the Facebook Pages (lead sync) and ads
+        // management together. Configuration ID: Meta App Dashboard → WhatsApp →
+        // Configuration → Embedded Signup. The app id / secret are META_APP_ID /
+        // META_APP_SECRET (WHATIFY_WHATSAPP_* still work as a legacy fallback).
+        'embedded_config_id' => env('META_EMBEDDED_CONFIG_ID') ?: env('WHATIFY_WHATSAPP_CONFIG_ID'),
+        // Permissions the Embedded Signup asks for. Leave empty to use the
+        // permission list of the Embedded Signup configuration itself (recommended);
+        // set META_EMBEDDED_SCOPES only when the configuration does not already
+        // cover Pages, leads and ads management.
+        'embedded_scopes' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('META_EMBEDDED_SCOPES', ''))
+        ))),
     ],
 
     'google_ads' => [

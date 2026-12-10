@@ -1,16 +1,31 @@
 <x-app-layout>
-    <x-slot:title>Connect WhatsApp number · Embedded Signup</x-slot:title>
+    <x-slot:title>Connect with Meta</x-slot:title>
 
     <div class="mx-auto max-w-3xl space-y-6">
         <x-integration-tabs group="whatsapp" />
 
         <div class="card p-6">
             <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp Business number</a>
-            <h2 class="text-xl font-bold tracking-tight text-gray-900">Connect with Meta Embedded Signup</h2>
+            <h2 class="text-xl font-bold tracking-tight text-gray-900">Connect with Meta</h2>
             <p class="mt-1 text-sm leading-6 text-gray-500">
-                Meta's official flow: sign in to Facebook, pick or create a WhatsApp Business Account, add a phone number and verify it with an OTP.
-                Lead365 receives the account and number ids, registers the number for the Cloud API and subscribes to its webhooks — the same steps as the automatic link during Page connect.
+                Meta's official Embedded Signup, one login for everything WhatsApp and ads need in Lead365: sign in to Facebook,
+                pick or create a WhatsApp Business Account, add a phone number and verify it with an OTP. Lead365 registers the
+                number for the Cloud API and subscribes to its webhooks (inbound chats become leads), then asks which Facebook
+                Pages to use for lead-form sync and click-to-WhatsApp ads.
             </p>
+
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                @foreach ($permissionGroups as $group)
+                    <div class="rounded-xl border border-gray-200 bg-white p-3">
+                        <p class="text-sm font-semibold text-gray-800">{{ $loop->index + 1 }}. {{ $group['title'] }}</p>
+                        <p class="mt-1 text-xs leading-5 text-gray-500">{{ $group['detail'] }}</p>
+                        <p class="mt-2 font-mono text-[11px] leading-4 text-gray-400">
+                            @if ($group['all'] !== []){{ implode(', ', $group['all']) }}@endif
+                            @if ($group['any'] !== []){{ $group['all'] !== [] ? ' · ' : '' }}{{ implode(' / ', $group['any']) }}@endif
+                        </p>
+                    </div>
+                @endforeach
+            </div>
 
             <div id="statusArea" class="hidden mt-5">
                 <div id="statusLoading" class="flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-900">
@@ -24,8 +39,9 @@
 
             <div class="mt-6 flex flex-wrap items-center gap-3">
                 <button type="button" id="fbLoginBtn" onclick="launchWhatsAppSignup()"
+                        data-scopes="{{ implode(',', $scopes ?? []) }}"
                         class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700">
-                    <x-icon name="whatsapp" class="mr-2 h-5 w-5" /> Continue with Facebook
+                    <x-icon name="facebook" class="mr-2 h-5 w-5" /> Continue with Facebook
                 </button>
                 <a href="{{ $indexUrl }}" class="text-sm font-semibold text-gray-500 hover:text-gray-800">Cancel</a>
             </div>
@@ -35,8 +51,14 @@
                 <ul class="mt-1 list-disc pl-4">
                     <li>Use a phone number that is not already on the WhatsApp or WhatsApp Business apps (or delete it from them first).</li>
                     <li>You need a role on the Facebook Business Portfolio that will own the WhatsApp Business Account.</li>
+                    <li>The Facebook account must manage at least one Page and an ad account to use lead sync and ads management.</li>
                     <li>Meta reviews new numbers and business profiles; sending limits start low and grow with quality.</li>
                 </ul>
+                <p class="mt-3 text-gray-400">
+                    The permissions come from the Embedded Signup configuration of your Meta app (App Dashboard → WhatsApp → Configuration).
+                    It must include the WhatsApp Business permissions, <span class="font-mono">pages_show_list</span>, <span class="font-mono">leads_retrieval</span>
+                    and <span class="font-mono">pages_manage_ads</span> or <span class="font-mono">ads_management</span>.
+                </p>
             </div>
         </div>
 
@@ -97,6 +119,17 @@
         waSessionInfo = { waba_id: null, phone_number_id: null, business_id: null };
         waCancelReason = null;
 
+        const loginOptions = {
+            config_id: '{{ $configId }}',
+            response_type: 'code',
+            override_default_response_type: true,
+            extras: { setup: {} }
+        };
+        // Permissions normally come from the Embedded Signup configuration;
+        // META_EMBEDDED_SCOPES adds an explicit scope list when needed.
+        const extraScopes = btn.dataset.scopes || '';
+        if (extraScopes) { loginOptions.scope = extraScopes; }
+
         FB.login(function (response) {
             if (!response.authResponse) {
                 btn.disabled = false;
@@ -114,12 +147,7 @@
                 document.getElementById('fbPhoneNumberId').value = waSessionInfo.phone_number_id || '';
                 document.getElementById('callbackForm').submit();
             }, 1500);
-        }, {
-            config_id: '{{ $configId }}',
-            response_type: 'code',
-            override_default_response_type: true,
-            extras: { setup: {} }
-        });
+        }, loginOptions);
     }
 </script>
     @endpush
