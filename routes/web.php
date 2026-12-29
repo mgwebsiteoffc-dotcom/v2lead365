@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\OnboardingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FollowUpController;
 use App\Http\Controllers\FormController;
+use App\Http\Controllers\HotLeadController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\LeadImportController;
 use App\Http\Controllers\MetaController;
@@ -199,6 +200,12 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
 
     // Leads
     Route::middleware('module:leads')->group(function () {
+    // Hot leads queue — declared before the resource so /leads/hot is not read as /leads/{lead}
+    Route::get('/leads/hot', [HotLeadController::class, 'index'])->name('leads.hot');
+    Route::post('/leads/{lead}/hot/draft', [HotLeadController::class, 'draft'])->name('leads.hot.draft');
+    Route::post('/leads/{lead}/hot/reply', [HotLeadController::class, 'reply'])->name('leads.hot.reply');
+    Route::patch('/leads/{lead}/hot/stage', [HotLeadController::class, 'stage'])->name('leads.hot.stage');
+
     Route::resource('leads', LeadController::class);
     Route::post('/leads/bulk-action', [LeadController::class, 'bulkAction'])->name('leads.bulk-action');
     Route::post('/leads/{lead}/note', [LeadController::class, 'addNote'])->name('leads.add-note');

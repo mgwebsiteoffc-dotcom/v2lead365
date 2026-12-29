@@ -30,6 +30,39 @@ return [
         ],
     ],
 
+    // Message prices used when a plan does not set its own rate (per message, in wallet currency).
+    'message_cost' => [
+        'marketing' => env('MESSAGE_COST_MARKETING', 0),
+        'utility' => env('MESSAGE_COST_UTILITY', 0),
+        'authentication' => env('MESSAGE_COST_AUTHENTICATION', 0),
+        'service' => env('MESSAGE_COST_SERVICE', 0),
+    ],
+
+    // AI (Gemini / OpenRouter): AI Agents, knowledge retrieval and the Hot leads "Draft with AI" reply.
+    // Keys are optional at platform level — an AI Agent can bring its own key.
+    'gemini' => [
+        'api_url' => env('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+        'api_key' => env('GEMINI_API_KEY'),
+        'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'text-embedding-004'),
+        'generation_model' => env('GEMINI_GENERATION_MODEL', 'gemini-2.0-flash'),
+        'image_model' => env('GEMINI_IMAGE_MODEL', 'imagen-3.0-generate-002'),
+        'image_cost' => env('GEMINI_IMAGE_COST', 0.04),
+        'cost_per_1k_input_tokens' => env('GEMINI_COST_PER_1K_INPUT_TOKENS', 0),
+        'cost_per_1k_output_tokens' => env('GEMINI_COST_PER_1K_OUTPUT_TOKENS', 0),
+        'cost_per_1k_embedding_tokens' => env('GEMINI_COST_PER_1K_EMBEDDING_TOKENS', 0),
+        'markup_percentage' => env('GEMINI_MARKUP_PERCENTAGE', 50),
+        'min_relevance_score' => env('GEMINI_MIN_RELEVANCE_SCORE', 0.55),
+        'retrieval_top_k' => env('GEMINI_RETRIEVAL_TOP_K', 5),
+    ],
+
+    'openrouter' => [
+        'api_url' => env('OPENROUTER_API_URL', 'https://openrouter.ai/api/v1'),
+        'default_model' => env('OPENROUTER_DEFAULT_MODEL', 'openai/gpt-4o-mini'),
+    ],
+
+    // Flat platform fee per AI reply when the customer uses their own API key.
+    'ai_byok_flat_fee_per_reply' => env('AI_BYOK_FLAT_FEE_PER_REPLY', 0.20),
+
     // Platform webhooks (outgoing webhooks + delayed inbound delivery)
     'webhooks' => [
         'timeout_seconds' => env('WEBHOOK_TIMEOUT_SECONDS', 15),

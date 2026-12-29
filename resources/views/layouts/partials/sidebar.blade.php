@@ -14,35 +14,88 @@
     @php
         $currentUser = auth()->user();
 
-        // Modules are groups of related features. Only the features this member can use appear.
-        $modules = [];
-        $activeGroup = null;
+        // Every live module the member can open, keyed by module key.
+        $accessible = [];
+        foreach ((array) config('leadflow.modules', []) as $key => $module) {
+            if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !$currentUser->canAccessModule((string) $key)) {
+                continue;
+            }
+            $accessible[(string) $key] = [
+                'key' => (string) $key,
+                'route' => (string) $module['nav'][0],
+                'icon' => (string) ($module['icon'] ?? 'grid'),
+                'label' => (string) $module['nav'][1],
+                'except' => [],
+            ];
+        }
+        // The Leads entry must not light up while the rep is on the Hot leads queue.
+        if (isset($accessible['leads'])) {
+            $accessible['leads']['except'] = ['leads.hot*'];
+        }
+
+        // Quick access: the pages used every day, shown directly (config: leadflow.quick_nav).
+        // A string is a module key; an array is a custom page ('module' gates access, 'match' highlights it).
+        $quick = [];
+        foreach ((array) config('leadflow.quick_nav', []) as $item) {
+            if (is_string($item)) {
+                if (isset($accessible[$item])) {
+                    $quick[] = $accessible[$item];
+                }
+                continue;
+            }
+            if (!is_array($item) || empty($item['route']) || !Route::has($item['route'])) {
+                continue;
+            }
+            if (!empty($item['module']) && !isset($accessible[$item['module']])) {
+                continue;
+            }
+            $quick[] = [
+                'key' => (string) ($item['key'] ?? $item['route']),
+                'route' => (string) $item['route'],
+                'icon' => (string) ($item['icon'] ?? 'grid'),
+                'label' => (string) $item['label'],
+                'match' => (array) ($item['match'] ?? []),
+                'except' => [],
+            ];
+        }
+        $quickKeys = array_flip(array_column($quick, 'key'));
+
+        // Everything else, one click away under "More", still grouped by module.
+        $more = [];
         foreach ((array) config('leadflow.menu_groups', []) as $groupId => $group) {
             $features = [];
             foreach ((array) ($group['modules'] ?? []) as $key) {
-                $module = config("leadflow.modules.{$key}");
-                if (!is_array($module) || ($module['status'] ?? 'live') !== 'live' || empty($module['nav']) || !$currentUser->canAccessModule((string) $key)) {
+                if (isset($quickKeys[$key]) || !isset($accessible[$key])) {
                     continue;
                 }
-                $features[] = [
-                    'key' => (string) $key,
-                    'route' => (string) $module['nav'][0],
-                    'icon' => (string) ($module['icon'] ?? 'grid'),
-                    'label' => (string) $module['nav'][1],
-                ];
+                $features[] = $accessible[$key];
             }
             if ($features) {
-                $modules[] = ['id' => (string) $groupId, 'label' => (string) $group['label'], 'icon' => (string) ($group['icon'] ?? 'grid'), 'features' => $features];
+                $more[] = ['id' => (string) $groupId, 'label' => (string) $group['label'], 'features' => $features];
             }
         }
 
-        // Which module is open? Any of its features can be the current page.
-        foreach ($modules as $module) {
-            foreach ($module['features'] as $feature) {
-                $prefix = explode('.', $feature['route'])[0];
-                $also = $feature['key'] === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [];
-                if (request()->routeIs($feature['route']) || request()->routeIs($prefix . '.*') || ($also && request()->routeIs(...$also))) {
-                    $activeGroup = $module['id'];
+        $isActive = function (array $item): bool {
+            foreach ($item['except'] ?? [] as $pattern) {
+                if (request()->routeIs($pattern)) {
+                    return false;
+                }
+            }
+            if (!empty($item['match'])) {
+                return request()->routeIs(...$item['match']);
+            }
+            $also = $item['key'] === 'integrations' ? ['meta.*', 'capi.*', 'stage-events.*', 'google-ads.*', 'google-conversions.*', 'portal.*', 'whatify.*', 'aisensy.*'] : [];
+
+            return request()->routeIs($item['route'])
+                || request()->routeIs(explode('.', $item['route'])[0] . '.*')
+                || ($also && request()->routeIs(...$also));
+        };
+
+        $moreOpen = false;
+        foreach ($more as $group) {
+            foreach ($group['features'] as $feature) {
+                if ($isActive($feature)) {
+                    $moreOpen = true;
                     break 2;
                 }
             }
@@ -101,31 +154,49 @@
             Home
         </a>
 
-        @foreach ($modules as $module)
-            <div class="mt-3" x-data="{ open: {{ $activeGroup === $module['id'] ? 'true' : 'false' }} }">
+        {{-- Quick access: the day-to-day pages, no expanding needed --}}
+        <div class="mt-3 space-y-0.5">
+            @foreach ($quick as $item)
+                @php $itemActive = $isActive($item); @endphp
+                <a href="{{ route($item['route']) }}"
+                   class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors
+                          {{ $itemActive ? 'bg-blue-50 font-semibold text-blue-700' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900' }}">
+                    <x-icon :name="$item['icon']" class="h-4 w-4 shrink-0 {{ $itemActive ? 'text-blue-600' : 'text-gray-400' }}" />
+                    <span class="truncate">{{ $item['label'] }}</span>
+                </a>
+            @endforeach
+        </div>
+
+        {{-- Everything else, one click away --}}
+        @if ($more)
+            <div class="mt-3" x-data="{ open: {{ $moreOpen ? 'true' : 'false' }} }">
                 <button type="button" @click="open = !open"
-                        class="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400 transition-colors hover:text-gray-700">
-                    {{ $module['label'] }}
-                    <span class="ml-auto transition-transform duration-200" :class="open ? 'rotate-180' : ''">
+                        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900">
+                    <x-icon name="menu" class="h-4 w-4 shrink-0 text-gray-400" />
+                    <span>More</span>
+                    <span class="ml-auto transition-transform duration-200 text-gray-400" :class="open ? 'rotate-180' : ''">
                         <x-icon name="chevron-down" class="h-3.5 w-3.5" />
                     </span>
                 </button>
 
-                <div x-show="open" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="mt-0.5 space-y-0.5">
-                    @foreach ($module['features'] as $feature)
-                        @php
-                            $featureActive = request()->routeIs($feature['route']) || request()->routeIs(explode('.', $feature['route'])[0] . '.*');
-                        @endphp
-                        <a href="{{ route($feature['route']) }}"
-                           class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors
-                                  {{ $featureActive ? 'bg-blue-50 font-semibold text-blue-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
-                            <x-icon :name="$feature['icon']" class="h-4 w-4 shrink-0 {{ $featureActive ? 'text-blue-600' : 'text-gray-400' }}" />
-                            <span class="truncate">{{ $feature['label'] }}</span>
-                        </a>
+                <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="mt-0.5">
+                    @foreach ($more as $group)
+                        <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">{{ $group['label'] }}</p>
+                        <div class="space-y-0.5">
+                            @foreach ($group['features'] as $feature)
+                                @php $featureActive = $isActive($feature); @endphp
+                                <a href="{{ route($feature['route']) }}"
+                                   class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors
+                                          {{ $featureActive ? 'bg-blue-50 font-semibold text-blue-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
+                                    <x-icon :name="$feature['icon']" class="h-4 w-4 shrink-0 {{ $featureActive ? 'text-blue-600' : 'text-gray-400' }}" />
+                                    <span class="truncate">{{ $feature['label'] }}</span>
+                                </a>
+                            @endforeach
+                        </div>
                     @endforeach
                 </div>
             </div>
-        @endforeach
+        @endif
     </nav>
 
     <!-- Bottom links + user -->

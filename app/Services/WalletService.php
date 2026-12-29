@@ -46,6 +46,47 @@ class WalletService
     }
 
     /**
+     * Price of one message for a user's organization. The plan's own rate wins
+     * over the platform default (whatify.message_cost.{category}); 0 means the
+     * plan includes messages.
+     */
+    public function getMessageCost(string $category, User $user): float
+    {
+        $plan = $user->organization?->planModel();
+
+        $planCost = $plan ? match ($category) {
+            'marketing' => $plan->cost_marketing,
+            'utility' => $plan->cost_utility,
+            'authentication' => $plan->cost_authentication,
+            'service' => $plan->cost_service,
+            default => null,
+        } : null;
+
+        $cost = $planCost ?? config("whatify.message_cost.{$category}", 0);
+
+        return round((float) $cost, 4);
+    }
+
+    /**
+     * Debit the organization wallet behind a user (the per-user entry point the
+     * messaging code uses). Returns null when the balance is too low.
+     */
+    public function debit(User $user, float $amount, string $description, string $referenceType, ?int $referenceId = null): ?WalletTransaction
+    {
+        $organization = $user->organization;
+
+        if (! $organization || $amount <= 0) {
+            return null;
+        }
+
+        if (! $this->hasSufficientBalance($organization, $amount)) {
+            return null;
+        }
+
+        return $this->charge($organization, $amount, $referenceType, $referenceId, $description);
+    }
+
+    /**
      * Deduct the wallet for a message Whatify has accepted, recorded as a
      * completed debit. Called only after the API reports success, so it always
      * deducts; callers gate on hasSufficientBalance() before sending.

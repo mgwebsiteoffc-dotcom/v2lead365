@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\LeadScoringService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -55,12 +56,17 @@ class Lead extends Model
         'landing_page_url',
         'user_agent',
         'ip_address',
+        'lead_score',
+        'score_reasons',
+        'scored_at',
     ];
 
     protected $casts = [
         'custom_fields' => 'array',
         'meta_data' => 'array',
         'tags' => 'array',
+        'score_reasons' => 'array',
+        'scored_at' => 'datetime',
         'last_contacted_at' => 'datetime',
         'next_follow_up_at' => 'datetime',
         'is_archived' => 'boolean',
@@ -165,7 +171,22 @@ class Lead extends Model
     {
         return $this->followUps()->where('status', 'pending')->first();
     }
-    
+
+    /** Hot / Warm / Cold bucket for the stored score (see LeadScoringService). */
+    public function scoreLabel(): string
+    {
+        return (int) ($this->lead_score ?? 0) >= LeadScoringService::HOT ? 'hot'
+            : ((int) ($this->lead_score ?? 0) >= LeadScoringService::WARM ? 'warm' : 'cold');
+    }
+
+    /** The WhatsApp conversation this lead was captured from, if any. */
+    public function linkedConversation(): ?Conversation
+    {
+        $conversationId = $this->meta_data['whatsapp']['conversation_id'] ?? null;
+
+        return $conversationId ? Conversation::find($conversationId) : null;
+    }
+
     /**
      * Check if a Meta event has already been sent for this lead
      */

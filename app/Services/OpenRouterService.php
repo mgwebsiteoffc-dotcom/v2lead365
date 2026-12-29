@@ -97,6 +97,64 @@ class OpenRouterService
         ];
     }
 
+    /**
+     * Free-form chat completion for rep-assist features (AI-drafted replies),
+     * without the knowledge-base rule added by generateReply().
+     *
+     * @param  array<int, array{direction?: string, content?: string}>  $conversationHistory
+     * @return array{success: bool, text: ?string, prompt_tokens: int, completion_tokens: int}
+     */
+    public function complete(
+        string $apiKey,
+        string $model,
+        string $systemPrompt,
+        array $conversationHistory,
+        string $lastMessage,
+        float $temperature = 0.5
+    ): array {
+        $messages = [['role' => 'system', 'content' => $systemPrompt]];
+        $lastRole = null;
+
+        $push = function (string $role, string $text) use (&$messages, &$lastRole): void {
+            $text = trim($text);
+            if ($text === '') {
+                return;
+            }
+            if ($lastRole === $role) {
+                $messages[array_key_last($messages)]['content'] .= "\n" . $text;
+
+                return;
+            }
+            $messages[] = ['role' => $role, 'content' => $text];
+            $lastRole = $role;
+        };
+
+        foreach ($conversationHistory as $turn) {
+            $push(($turn['direction'] ?? 'inbound') === 'outbound' ? 'assistant' : 'user', (string) ($turn['content'] ?? ''));
+        }
+        $push('user', $lastMessage);
+
+        $result = $this->sendRequest($apiKey, [
+            'model' => $model,
+            'messages' => $messages,
+            'temperature' => $temperature,
+        ]);
+
+        if (! $result['success']) {
+            return ['success' => false, 'text' => null, 'prompt_tokens' => 0, 'completion_tokens' => 0];
+        }
+
+        $data = $result['data'];
+        $text = $data['choices'][0]['message']['content'] ?? null;
+
+        return [
+            'success' => $text !== null,
+            'text' => $text,
+            'prompt_tokens' => $data['usage']['prompt_tokens'] ?? 0,
+            'completion_tokens' => $data['usage']['completion_tokens'] ?? 0,
+        ];
+    }
+
     protected function sendRequest(string $apiKey, array $payload): array
     {
         try {

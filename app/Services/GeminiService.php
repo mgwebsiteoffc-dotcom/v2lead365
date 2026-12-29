@@ -106,6 +106,70 @@ class GeminiService
         ];
     }
 
+    /**
+     * Free-form generation for rep-assist features (AI-drafted replies), without
+     * the "answer only from the knowledge base" rule that generateReply adds.
+     * Consecutive turns from the same side are merged so the role sequence
+     * stays strictly user → model → user …, which Gemini expects.
+     *
+     * @param  array<int, array{direction?: string, content?: string}>  $conversationHistory
+     * @return array{success: bool, text: ?string, prompt_tokens: int, completion_tokens: int}
+     */
+    public function complete(
+        string $systemPrompt,
+        array $conversationHistory,
+        string $lastMessage,
+        float $temperature = 0.5,
+        ?string $apiKeyOverride = null,
+        ?string $modelOverride = null
+    ): array {
+        $url = "{$this->apiUrl}/models/" . ($modelOverride ?: $this->generationModel) . ":generateContent";
+
+        $contents = [];
+        $lastRole = null;
+
+        $push = function (string $role, string $text) use (&$contents, &$lastRole): void {
+            $text = trim($text);
+            if ($text === '') {
+                return;
+            }
+            if ($lastRole === $role) {
+                $contents[array_key_last($contents)]['parts'][0]['text'] .= "\n" . $text;
+
+                return;
+            }
+            $contents[] = ['role' => $role, 'parts' => [['text' => $text]]];
+            $lastRole = $role;
+        };
+
+        foreach ($conversationHistory as $turn) {
+            $push(($turn['direction'] ?? 'inbound') === 'outbound' ? 'model' : 'user', (string) ($turn['content'] ?? ''));
+        }
+        $push('user', $lastMessage);
+
+        $payload = [
+            'system_instruction' => ['parts' => [['text' => $systemPrompt]]],
+            'contents' => $contents,
+            'generationConfig' => ['temperature' => $temperature],
+        ];
+
+        $result = $this->sendRequest($url, $payload, $apiKeyOverride);
+
+        if (! $result['success']) {
+            return ['success' => false, 'text' => null, 'prompt_tokens' => 0, 'completion_tokens' => 0];
+        }
+
+        $data = $result['data'];
+        $text = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+
+        return [
+            'success' => $text !== null,
+            'text' => $text,
+            'prompt_tokens' => $data['usageMetadata']['promptTokenCount'] ?? 0,
+            'completion_tokens' => $data['usageMetadata']['candidatesTokenCount'] ?? 0,
+        ];
+    }
+
     // ──────────────────────────────────
     // PRIVATE HELPERS
     // ──────────────────────────────────

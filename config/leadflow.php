@@ -178,6 +178,22 @@ return [
     ],
 
     // A module is a group of related features (e.g. Lead Management = Leads, Pipeline, Follow-ups...).
+    // Pages shown directly in the sidebar (quick access). A string is a module key;
+    // an array is a custom page — 'module' gates who sees it, 'match' is the route
+    // pattern that highlights it. Every other module sits one click away under "More".
+    'quick_nav' => [
+        ['module' => 'leads', 'route' => 'leads.hot', 'label' => 'Hot leads', 'icon' => 'flame', 'key' => 'hot-leads', 'match' => ['leads.hot', 'leads.hot.*']],
+        'leads',
+        'pipeline',
+        'whatsapp-lead-capture',
+        'follow-ups',
+        'tasks',
+        'calendar',
+        'automations',
+        'campaigns',
+        'forms',
+    ],
+
     'menu_groups' => [
         'sales' => ['label' => 'Lead Management', 'description' => 'Every lead, follow-up and deal in one place.', 'icon' => 'users', 'modules' => ['leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'automations']],
         'messaging' => ['label' => 'WhatsApp & Campaigns', 'description' => 'WhatsApp inbox, campaigns and click-to-WhatsApp.', 'icon' => 'message-circle', 'modules' => ['whatsapp-lead-capture', 'whatsapp-ads', 'campaigns', 'click-links', 'greetings']],

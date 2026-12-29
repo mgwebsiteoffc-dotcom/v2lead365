@@ -8,6 +8,9 @@
             <p class="text-gray-500 text-sm">{{ $leads->total() }} total leads</p>
         </div>
         <div class="flex items-center gap-2">
+            <a href="{{ route('leads.hot') }}" class="btn-secondary btn-sm flex items-center gap-1">
+                <x-icon name="flame" class="h-4 w-4 inline text-orange-500" /> Hot leads
+            </a>
             @if(in_array(auth()->user()?->role, ['admin', 'manager'], true))
                 <a href="{{ route('leads.export') }}" class="btn-secondary btn-sm flex items-center gap-1">
                     <x-icon name="upload" class="h-4 w-4 inline" /> Export
