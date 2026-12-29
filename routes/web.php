@@ -214,6 +214,25 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::get('/leads-export', [LeadController::class, 'export'])->middleware(['role:admin,manager', 'module:leads'])->name('leads.export');
     });
 
+    // AI Agent — qualification settings (prototype V3) + intent signals
+    Route::middleware(['role:admin,manager', 'module:ai-qualification'])->group(function () {
+        Route::get('/ai-qualification', [App\Http\Controllers\AiQualificationController::class, 'index'])->name('ai-qualification.index');
+        Route::put('/ai-qualification', [App\Http\Controllers\AiQualificationController::class, 'update'])->name('ai-qualification.update');
+        Route::post('/ai-qualification/questions', [App\Http\Controllers\AiQualificationController::class, 'storeQuestion'])->name('ai-qualification.questions.store');
+        Route::delete('/ai-qualification/questions/{question}', [App\Http\Controllers\AiQualificationController::class, 'destroyQuestion'])->name('ai-qualification.questions.destroy');
+        Route::post('/ai-qualification/starter/{starter}', [App\Http\Controllers\AiQualificationController::class, 'applyStarter'])->name('ai-qualification.starter');
+        Route::post('/ai-qualification/sources', [App\Http\Controllers\AiQualificationController::class, 'storeSource'])->name('ai-qualification.sources.store');
+        Route::post('/ai-qualification/sources/{source}/retry', [App\Http\Controllers\AiQualificationController::class, 'retrySource'])->name('ai-qualification.sources.retry');
+        Route::delete('/ai-qualification/sources/{source}', [App\Http\Controllers\AiQualificationController::class, 'destroySource'])->name('ai-qualification.sources.destroy');
+        Route::post('/ai-qualification/simulate', [App\Http\Controllers\AiQualificationController::class, 'simulate'])->name('ai-qualification.simulate');
+    });
+
+    Route::middleware(['role:admin,manager', 'module:intent-signals'])->group(function () {
+        Route::get('/intent-signals', [App\Http\Controllers\IntentSignalController::class, 'index'])->name('intent-signals.index');
+        Route::put('/intent-signals/rules', [App\Http\Controllers\IntentSignalController::class, 'updateRules'])->name('intent-signals.rules.update');
+        Route::post('/intent-signals/simulate', [App\Http\Controllers\IntentSignalController::class, 'simulate'])->name('intent-signals.simulate');
+    });
+
     // Import
     Route::middleware(['role:admin,manager', 'module:leads'])->group(function () {
         Route::get('/import', [LeadImportController::class, 'show'])->name('leads.import');

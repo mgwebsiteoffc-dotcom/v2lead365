@@ -9,6 +9,7 @@ use App\Models\Message;
 use App\Models\PipelineStage;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Rep-priority scoring for the Hot leads queue.
@@ -36,6 +37,9 @@ class LeadScoringService
 
     /** @var array<int, array<int, int>> organization id → [stage id => position] */
     protected array $stagePositions = [];
+
+    /** @var bool|null cached — whether the intent-signal table exists on this install */
+    protected ?bool $signalsTable = null;
 
     public function label(?int $score): string
     {
@@ -159,6 +163,16 @@ class LeadScoringService
         if ($lead->created_at && $lead->created_at->diffInDays($now) > 30 && ! $lastInbound) {
             $score -= 10;
             $reasons[] = 'Older than 30 days, never replied';
+        }
+
+        // Intent signals logged on the lead (clicks, downloads, flow completions…).
+        if ($this->signalsTable ??= Schema::hasTable('lead_signals')) {
+            $signalPoints = app(IntentSignalService::class)->totalForLead($lead);
+
+            if ($signalPoints !== 0) {
+                $score += $signalPoints;
+                $reasons[] = 'Intent signals ' . ($signalPoints > 0 ? '+' : '') . $signalPoints . ' (clicks, downloads, replies)';
+            }
         }
 
         $score = max(0, min(100, $score));
