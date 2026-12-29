@@ -1726,5 +1726,159 @@
             "bulk-campaigns",
             "service-management"
         ]
+    },
+    "ai-qualification": {
+        "name": "AI Qualification & Hot Leads",
+        "short": "An AI agent answers and qualifies every new lead on WhatsApp in seconds, 24/7, using your own price lists and brochures. Reps get a hot-lead queue with the reply already drafted.",
+        "icon": "sparkles",
+        "group": "sales",
+        "hero_title": "Every lead answered in seconds. Every hot one in front of your best rep.",
+        "hero_subtitle": "Switch on an AI agent for your WhatsApp number. It greets new leads, asks your qualification questions, answers product questions from your knowledge base and scores each lead Hot, Warm or Cold, so your team starts the day with a ranked queue instead of a cold call list.",
+        "meta_description": "Lead365 AI agents qualify leads on WhatsApp 24/7 using your knowledge base, score every lead Hot, Warm or Cold and give your sales reps a hot-lead queue with AI-drafted replies ready to send.",
+        "meta_keywords": "AI lead qualification, WhatsApp AI agent India, hot leads queue, AI drafted replies CRM, lead scoring CRM, WhatsApp chatbot for sales",
+        "summary": "AI qualification turns every incoming enquiry into a scored, tagged lead before a human ever opens the chat. The AI agent is built from your own documents — price lists, brochures, FAQs, website pages — so its answers are about your business, not generic scripts. Hot leads are routed to a rep immediately with the conversation attached; warm leads go to a follow-up sequence; cold leads stay in the pipeline without taking anyone's time.",
+        "bullets": [
+            "AI agent on your WhatsApp Business number, live in minutes",
+            "Knowledge base built from PDFs, brochures and links you upload",
+            "Hot / Warm / Cold scoring with the reasons behind the score",
+            "Hot-lead queue, hottest first, with the full conversation on screen",
+            "AI-drafted replies the rep can edit and send in one tap"
+        ],
+        "process": [
+            {
+                "icon": "download",
+                "title": "Lead arrives",
+                "desc": "A lead lands from an ad, portal, form or WhatsApp message. Lead365 creates the lead and the conversation in one step."
+            },
+            {
+                "icon": "sparkles",
+                "title": "AI qualifies",
+                "desc": "The agent greets the lead, asks your questions — budget, timeline, location, intent — and answers product questions from the knowledge base."
+            },
+            {
+                "icon": "flame",
+                "title": "Scored and routed",
+                "desc": "The lead is scored Hot, Warm or Cold. Hot leads are pushed to the hot-lead queue and assigned; others enter a follow-up sequence."
+            },
+            {
+                "icon": "send",
+                "title": "Rep closes",
+                "desc": "Your rep opens the chat, reads the history and a drafted reply, edits it if needed and sends it on WhatsApp."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "Seconds",
+                "text": "to the first reply, at any hour, on the number the lead already messaged."
+            },
+            {
+                "big": "Every lead",
+                "text": "qualified with the same questions your best rep would ask."
+            },
+            {
+                "big": "One queue",
+                "text": "of the leads that are ready to talk, sorted so nobody wastes a morning on cold ones."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Will the AI agent message my customers without my approval?",
+                "a": "Only if you switch it on for a WhatsApp number. You choose the knowledge base it uses, the questions it asks and the keywords that hand a chat over to a human. AI-drafted replies in the hot-lead queue are never sent until a rep presses Send."
+            },
+            {
+                "q": "Where does the AI get its answers?",
+                "a": "From the knowledge base you build inside Lead365: upload PDFs, brochures, price lists or paste website links. The agent only uses those sources and hands over to a person when a question is not covered."
+            },
+            {
+                "q": "How is a lead scored Hot, Warm or Cold?",
+                "a": "The score combines how recently the lead replied, whether they are waiting for an answer, their priority, stage, source and contact details. Every score shows the reasons behind it, so a rep knows why a lead is at the top."
+            },
+            {
+                "q": "Does this need the WhatsApp Business API?",
+                "a": "Yes. AI agents reply through your connected WhatsApp Business number. Lead365 links the number through the official Meta Embedded Signup during setup."
+            }
+        ],
+        "related": [
+            "automations",
+            "visual-pipeline",
+            "bulk-campaigns"
+        ]
+    },
+    "click-to-whatsapp-ads": {
+        "name": "Click-to-WhatsApp Ads",
+        "short": "Run click-to-WhatsApp ads on Facebook and Instagram from inside Lead365. Every click opens a chat on your number and arrives as a lead with the campaign, ad set and creative attached.",
+        "icon": "megaphone",
+        "group": "sales",
+        "hero_title": "Ads that open a WhatsApp chat, not a landing page.",
+        "hero_subtitle": "Create click-to-WhatsApp campaigns in Lead365, pick the audience and budget, and publish to your Meta ad account. When someone taps, they land in a chat with your business number — and in your pipeline with the full ad context.",
+        "meta_description": "Launch Meta click-to-WhatsApp ads from Lead365. Every click starts a WhatsApp chat with your business number and becomes a lead with campaign, ad set and creative details attached.",
+        "meta_keywords": "click to WhatsApp ads India, WhatsApp ads manager, Meta ads WhatsApp CRM, CTWA ads, WhatsApp advertising for small business",
+        "summary": "Click-to-WhatsApp ads skip the form. A person sees your ad on Facebook or Instagram, taps it and is already messaging your business. Lead365 builds the campaign against your connected Meta ad account, generates the click link and records every click, so the conversation that follows arrives as a lead that knows which ad, ad set and creative brought it in.",
+        "bullets": [
+            "Campaign builder for your connected Meta ad account",
+            "Click links that carry campaign, ad set and creative into the lead",
+            "Pre-filled first message so the chat starts with context",
+            "Leads created automatically when the first message arrives",
+            "Campaign cost and lead counts on one report"
+        ],
+        "process": [
+            {
+                "icon": "megaphone",
+                "title": "Create the campaign",
+                "desc": "Choose the objective, audience, budget and creative inside Lead365 using your connected Meta ad account and Page."
+            },
+            {
+                "icon": "link",
+                "title": "Generate the click link",
+                "desc": "Lead365 creates the click-to-WhatsApp link with a pre-filled opening message and tracking parameters."
+            },
+            {
+                "icon": "whatsapp",
+                "title": "Lead messages you",
+                "desc": "The person taps the ad and lands in WhatsApp. Their first message creates the contact, the conversation and the lead."
+            },
+            {
+                "icon": "chart",
+                "title": "Measure what converts",
+                "desc": "See clicks, conversations and qualified leads per campaign, and push stage changes back to Meta with the Conversions API."
+            }
+        ],
+        "outcomes": [
+            {
+                "big": "No form",
+                "text": "between the ad and the conversation, so more of the people who click actually talk to you."
+            },
+            {
+                "big": "Full context",
+                "text": "on every lead: the campaign, ad set and creative that started the chat stay attached."
+            },
+            {
+                "big": "One report",
+                "text": "for ad spend and the leads it produced, next to the pipeline it moved."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Do I need a Meta ad account?",
+                "a": "Yes. Connect your Meta ad account and Facebook Page in Lead365. Campaigns are created in your account, so you keep ownership of the ads and the billing stays with Meta."
+            },
+            {
+                "q": "What happens when someone clicks the ad?",
+                "a": "WhatsApp opens with a pre-filled message to your business number. As soon as the message arrives, Lead365 creates the contact, the conversation and a lead tagged with the campaign details."
+            },
+            {
+                "q": "Can the AI agent answer these leads?",
+                "a": "Yes. Click-to-WhatsApp leads flow into the same WhatsApp number as any other enquiry, so an AI agent, automations and follow-up sequences apply to them automatically."
+            },
+            {
+                "q": "Is this available on every plan?",
+                "a": "Click-to-WhatsApp ads are an add-on on top of your plan. Contact us or check the pricing page for the current add-on price."
+            }
+        ],
+        "related": [
+            "meta-lead-ads",
+            "conversions-api",
+            "bulk-campaigns"
+        ]
     }
 }

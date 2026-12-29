@@ -21,3 +21,6 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+# Static homepage preview output (dev-tools/site-preview)
+dev-tools/site-preview/out/
