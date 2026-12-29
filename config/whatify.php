@@ -78,6 +78,11 @@ return [
         'chat_provider' => env('AI_CHAT_PROVIDER', 'gemini'),
         'transcription_provider' => env('AI_TRANSCRIPTION_PROVIDER', 'auto'),
         'support_url' => env('AI_SUPPORT_URL', null),
+        // AI wallet: below this balance agents are paused and the business is asked to top up.
+        'low_balance_alert' => env('AI_LOW_BALANCE_ALERT', 10),
+        'min_recharge' => env('AI_MIN_RECHARGE', 10),
+        'max_recharge' => env('AI_MAX_RECHARGE', 200000),
+        'presets' => [200, 500, 1000, 2000],
     ],
 
     // Flat platform fee per AI reply when the customer uses their own API key.

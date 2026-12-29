@@ -71,7 +71,7 @@ class AiKnowledgeService
         if ($owner && !$this->billing->hasBalance($owner, $estimatedCost)) {
             $source->update([
                 'status' => 'failed',
-                'error_message' => "Insufficient wallet balance to index this content (estimated cost: ₹{$estimatedCost}). Please recharge your wallet.",
+                'error_message' => "Insufficient AI balance to index this content (estimated cost: ₹{$estimatedCost}). Please top up your AI wallet (AI Wallet in the sidebar).",
             ]);
             return;
         }
@@ -115,7 +115,8 @@ class AiKnowledgeService
                 $cost,
                 "AI knowledge indexing ({$source->title}) — {$indexedCount} chunk(s), ~{$billedTokens} embedding tokens, incl. {$markup}% platform markup",
                 'ai_indexing',
-                $source->id
+                $source->id,
+                ['provider' => app(AiProviderService::class)->availability()['gemini'] ? 'gemini' : 'openai', 'prompt_tokens' => (int) $billedTokens, 'completion_tokens' => 0, 'agent_id' => $source->ai_agent_id, 'chunks' => $indexedCount]
             );
         }
 

@@ -141,6 +141,7 @@ Route::middleware('super.admin')->group(function () {
     Route::patch('/whatsapp-automation/templates/{template}/toggle', [WhatsappAutomationController::class, 'toggleTemplate'])->name('super.whatsapp-automation.toggle-template');
     Route::patch('/whatsapp-automation/templates/{template}', [WhatsappAutomationController::class, 'updateTemplateLabel'])->name('super.whatsapp-automation.update-template');
     Route::post('/whatsapp-automation/wallet/adjust', [WhatsappAutomationController::class, 'adjustWallet'])->name('super.whatsapp-automation.adjust-wallet');
+    Route::post('/whatsapp-automation/ai-wallet/adjust', [WhatsappAutomationController::class, 'adjustAiWallet'])->name('super.whatsapp-automation.adjust-ai-wallet');
 
     // Announcements
     Route::get('/announcements', [AnnouncementController::class, 'index'])->name('super.announcements.index');

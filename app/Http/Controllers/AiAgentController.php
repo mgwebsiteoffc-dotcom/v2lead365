@@ -190,10 +190,12 @@ class AiAgentController extends Controller
             return back()->with('error', 'Add your Gemini API key in Settings before activating this agent.');
         }
 
-        if (!$owner->wallet || $owner->wallet->isLowBalance()) {
-            $threshold = (float) config('whatify.wallet.low_balance_alert', 100);
+        $aiBalance = app(\App\Services\AiBillingService::class)->balance($owner);
+        $threshold = (float) config('whatify.ai.low_balance_alert', 10);
+
+        if ($aiBalance < $threshold) {
             $currency = config('whatify.wallet.currency', 'INR');
-            return back()->with('error', "Your wallet balance is below {$currency} {$threshold}. Recharge your wallet before activating the AI agent.");
+            return back()->with('error', "Your AI balance is below {$currency} {$threshold} (currently {$currency} " . number_format($aiBalance, 2) . "). Top up your AI wallet before activating the AI agent.");
         }
 
         $aiAgent->update(['status' => 'active']);
@@ -317,7 +319,7 @@ class AiAgentController extends Controller
 
         if (!$billing->hasBalance($owner, $preCheckCost)) {
             return response()->json([
-                'reply' => 'Your wallet balance is too low to run this test. Please recharge your wallet.',
+                'reply' => 'Your AI balance is too low to run this test. Top up your AI wallet (AI Wallet in the sidebar).',
                 'handed_off' => true,
             ], 402);
         }
@@ -367,7 +369,7 @@ class AiAgentController extends Controller
         }
 
         if ($cost > 0) {
-            $billing->charge($owner, $cost, $description, 'ai_test', $aiAgent->id);
+            $billing->charge($owner, $cost, $description, 'ai_test', $aiAgent->id, ['provider' => $result['provider'] ?? ($usesOpenRouter ? 'openrouter' : 'gemini'), 'model' => $usesOpenRouter ? $aiAgent->openrouter_model : $aiAgent->gemini_model, 'prompt_tokens' => (int) $result['prompt_tokens'], 'completion_tokens' => (int) $result['completion_tokens'], 'byok' => $isBYOK, 'agent_id' => $aiAgent->id]);
         }
 
         return response()->json([

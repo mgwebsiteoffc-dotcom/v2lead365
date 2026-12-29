@@ -128,7 +128,8 @@
             $bottomItems[] = ['route' => 'dashboard', 'icon' => 'sliders', 'label' => 'Manage modules', 'params' => ['manage' => 1]];
         }
         if ($currentUser->isManager()) {
-            $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'Wallet', 'also' => []];
+            $bottomItems[] = ['route' => 'ai-wallet.index', 'icon' => 'sparkles', 'label' => 'AI wallet', 'also' => ['ai-wallet.*']];
+            $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'WhatsApp wallet', 'also' => ['wallet.*']];
         }
     @endphp
 

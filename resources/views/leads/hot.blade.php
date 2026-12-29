@@ -14,6 +14,7 @@
     @endphp
 
     @include('partials.ai-not-enabled', ['aiFeature' => 'AI-drafted replies and lead scoring'])
+    @include('partials.ai-low-balance', ['aiFeature' => 'AI-drafted replies and lead scoring'])
 
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">

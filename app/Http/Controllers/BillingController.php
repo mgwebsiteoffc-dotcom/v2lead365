@@ -6,6 +6,7 @@ use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
+use App\Services\AiWalletService;
 use App\Services\RazorpayService;
 use App\Services\WalletService;
 use Illuminate\Http\JsonResponse;
@@ -18,7 +19,8 @@ class BillingController extends Controller
 {
     public function __construct(
         protected RazorpayService $razorpayService,
-        protected WalletService $walletService
+        protected WalletService $walletService,
+        protected AiWalletService $aiWalletService
     ) {}
 
     /**
@@ -389,6 +391,8 @@ class BillingController extends Controller
         // makes it back to rechargeVerify() after paying.
         if (!empty($entity)) {
             $this->walletService->captureRechargeFromWebhook($entity);
+            // AI credit top-ups use Payment type "ai_wallet_recharge"; a no-op for other payments.
+            $this->aiWalletService->captureRechargeFromWebhook($entity);
 
             try {
                 $this->razorpayService->settlePlanPaymentFromWebhook($entity);
@@ -406,6 +410,7 @@ class BillingController extends Controller
 
         if (!empty($entity)) {
             $this->walletService->failRechargeFromWebhook($entity);
+            $this->aiWalletService->failRechargeFromWebhook($entity);
             $this->razorpayService->failPlanPaymentFromWebhook($entity);
         }
     }

@@ -147,7 +147,7 @@ PROMPT;
         }
 
         if ($agent && ! $this->billing->hasBalance($owner, 0.05)) {
-            return ['ok' => false, 'reply' => null, 'error' => 'Your wallet balance is too low to run the simulator. Please recharge.', 'handed_off' => false, 'score' => 0, 'signals' => [], 'cost' => 0.0];
+            return ['ok' => false, 'reply' => null, 'error' => 'Your AI balance is too low to run the simulator. Top up your AI wallet (AI Wallet in the sidebar).', 'handed_off' => false, 'score' => 0, 'signals' => [], 'cost' => 0.0];
         }
 
         $result = $agent
@@ -163,7 +163,7 @@ PROMPT;
         if ($agent && ($result['success'] ?? false) && ! empty($result['prompt_tokens'])) {
             $cost = $this->billing->estimateGenerationCost((int) $result['prompt_tokens'], (int) ($result['completion_tokens'] ?? 0));
             $markup = (float) config('whatify.gemini.markup_percentage', 50);
-            $this->billing->charge($owner, $cost, "AI qualification simulator — {$result['prompt_tokens']} prompt + " . ($result['completion_tokens'] ?? 0) . " completion tokens, incl. {$markup}% platform markup", 'ai_test', $agent->id);
+            $this->billing->charge($owner, $cost, "AI qualification simulator — {$result['prompt_tokens']} prompt + " . ($result['completion_tokens'] ?? 0) . " completion tokens, incl. {$markup}% platform markup", 'ai_qualification', $agent->id, ['provider' => $result['provider'] ?? 'gemini', 'prompt_tokens' => (int) $result['prompt_tokens'], 'completion_tokens' => (int) ($result['completion_tokens'] ?? 0), 'agent_id' => $agent->id]);
         }
 
         $text = $result['text'] ?? null;

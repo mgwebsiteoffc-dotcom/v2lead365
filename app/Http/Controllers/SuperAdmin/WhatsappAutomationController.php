@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AiWalletTransaction;
 use App\Models\Organization;
 use App\Models\WalletTransaction;
 use App\Models\WhatsappAutomationMessage;
 use App\Models\WhatsappPlatformSetting;
 use App\Models\WhatsappPlatformTemplate;
+use App\Services\AiWalletService;
 use App\Services\WalletService;
 use App\Services\WhatifyService;
 use Illuminate\Http\RedirectResponse;
@@ -18,7 +20,8 @@ class WhatsappAutomationController extends Controller
 {
     public function __construct(
         protected WhatifyService $whatifyService,
-        protected WalletService $walletService
+        protected WalletService $walletService,
+        protected AiWalletService $aiWalletService
     ) {}
 
     public function index(): View
@@ -30,7 +33,7 @@ class WhatsappAutomationController extends Controller
             ->orderBy('template_name')
             ->get();
 
-        $organizations = Organization::with('wallet')
+        $organizations = Organization::with(['wallet', 'aiWallet'])
             ->orderBy('name')
             ->get();
 
@@ -44,8 +47,13 @@ class WhatsappAutomationController extends Controller
             ->limit(30)
             ->get();
 
+        $recentAiTransactions = AiWalletTransaction::with('organization')
+            ->latest('id')
+            ->limit(30)
+            ->get();
+
         return view('super-admin.whatsapp-automation.index', compact(
-            'setting', 'templates', 'organizations', 'recentTransactions', 'recentMessages'
+            'setting', 'templates', 'organizations', 'recentTransactions', 'recentMessages', 'recentAiTransactions'
         ));
     }
 
@@ -167,6 +175,29 @@ class WhatsappAutomationController extends Controller
             auth('super_admin')->id()
         );
 
-        return back()->with('success', "Wallet {$validated['type']}ed ₹{$validated['amount']} for {$organization->name}.");
+        return back()->with('success', "WhatsApp wallet {$validated['type']}ed ₹{$validated['amount']} for {$organization->name}.");
+    }
+
+    /** Super admin: add or remove AI credits for a business (recorded as an adjustment). */
+    public function adjustAiWallet(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'organization_id' => 'required|exists:organizations,id',
+            'type' => 'required|in:credit,debit',
+            'amount' => 'required|numeric|min:0.01|max:1000000',
+            'description' => 'required|string|max:255',
+        ]);
+
+        $organization = Organization::findOrFail($validated['organization_id']);
+        $amount = (float) $validated['amount'];
+
+        $this->aiWalletService->adjust(
+            $organization,
+            $validated['type'] === 'debit' ? -$amount : $amount,
+            $validated['description'],
+            auth('super_admin')->id()
+        );
+
+        return back()->with('success', "AI wallet {$validated['type']}ed ₹{$validated['amount']} for {$organization->name}.");
     }
 }

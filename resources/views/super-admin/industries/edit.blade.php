@@ -133,7 +133,7 @@
                                 <td class="px-5 py-3">
                                     <input type="hidden" name="signals[{{ $i }}][key]" value="{{ $signal['key'] }}">
                                     <input type="text" name="signals[{{ $i }}][label]" value="{{ old('signals.'.$i.'.label', $signal['label']) }}" maxlength="80" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
-                                    <p class="mt-1 text-[11px] text-gray-500"><span class="font-mono">{{ $signal['key'] }}</span>@if($signal['custom']) · custom @endif</p>
+                                    <p class="mt-1 text-[11px] text-gray-500"><span class="font-mono">{{ $signal['key'] }}</span>{{ $signal['custom'] ? ' · custom' : '' }}</p>
                                 </td>
                                 <td class="px-2 py-3"><input type="text" name="signals[{{ $i }}][description]" value="{{ old('signals.'.$i.'.description', $signal['description']) }}" maxlength="200" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300"></td>
                                 <td class="px-2 py-3"><input type="number" name="signals[{{ $i }}][points]" value="{{ old('signals.'.$i.'.points', $signal['points']) }}" min="-100" max="100" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"></td>

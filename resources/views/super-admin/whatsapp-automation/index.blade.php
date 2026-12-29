@@ -1,7 +1,7 @@
 <x-super-admin-layout>
     <x-slot:title>WhatsApp & Wallets</x-slot:title>
 
-    <div x-data="{ adjustModal: false, adjustOrgId: null, adjustOrgName: '' }">
+    <div x-data="{ adjustModal: false, adjustAiModal: false, adjustOrgId: null, adjustOrgName: '' }">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-6">
             <div class="min-w-0">
                 <h2 class="text-xl font-bold text-white"><x-icon name="wallet" class="h-4 w-4 inline" /> WhatsApp Automation & Wallets</h2>
@@ -125,7 +125,7 @@
         <div class="bg-gray-800 border border-gray-700 rounded-xl mb-6">
             <div class="p-5 border-b border-gray-700">
                 <h3 class="font-semibold text-white">Organizations & Wallets</h3>
-                <p class="text-xs text-gray-400 mt-0.5">Activate/deactivate a SaaS customer's account, or top up/deduct their WhatsApp wallet.</p>
+                <p class="text-xs text-gray-400 mt-0.5">Activate/deactivate a SaaS customer's account, or top up/deduct their WhatsApp wallet and AI credit wallet.</p>
             </div>
             <div class="divide-y divide-gray-700">
                 @forelse($organizations as $org)
@@ -136,12 +136,16 @@
                                 <span class="w-2 h-2 inline-block rounded-full {{ $org->is_active ? 'bg-green-500' : 'bg-red-500' }}"></span>
                                 <span class="ml-1">{{ $org->is_active ? 'Active' : 'Inactive' }}</span>
                                 <span class="mx-1">·</span>
-                                Balance: ₹{{ number_format($org->wallet->balance ?? 0, 2) }}
+                                WhatsApp: ₹{{ number_format($org->wallet->balance ?? 0, 2) }}
+                                <span class="mx-1">·</span>
+                                AI: ₹{{ number_format($org->aiWallet->balance ?? 0, 2) }}
                             </p>
                         </div>
                         <div class="flex items-center gap-3 flex-shrink-0">
+                            <button @click="adjustAiModal = true; adjustOrgId = {{ $org->id }}; adjustOrgName = @js($org->name)"
+                                    class="text-xs text-blue-400 hover:text-blue-300 whitespace-nowrap">Adjust AI Wallet</button>
                             <button @click="adjustModal = true; adjustOrgId = {{ $org->id }}; adjustOrgName = @js($org->name)"
-                                    class="text-xs text-blue-400 hover:text-blue-300 whitespace-nowrap">Adjust Balance</button>
+                                    class="text-xs text-blue-400 hover:text-blue-300 whitespace-nowrap">Adjust WhatsApp Wallet</button>
                             <form method="POST" action="{{ route('super.organizations.toggle', $org) }}">
                                 @csrf @method('PATCH')
                                 <button class="text-xs whitespace-nowrap {{ $org->is_active ? 'text-red-400 hover:text-red-300' : 'text-green-400 hover:text-green-300' }}"
@@ -185,6 +189,39 @@
             </div>
         </div>
 
+        <!-- Recent AI wallet transactions -->
+        <div class="bg-gray-800 border border-gray-700 rounded-xl mb-6">
+            <div class="p-5 border-b border-gray-700">
+                <h3 class="font-semibold text-white">Recent AI Wallet Transactions</h3>
+                <p class="text-xs text-gray-400 mt-0.5">Every AI charge (feature, provider, model, tokens) and every top-up, across all organizations.</p>
+            </div>
+            <div class="divide-y divide-gray-700 max-h-[28rem] overflow-y-auto">
+                @forelse($recentAiTransactions as $tx)
+                    <div class="p-3 flex flex-wrap items-center justify-between gap-y-1 text-sm">
+                        <div class="min-w-0">
+                            <span class="text-gray-200">{{ $tx->organization?->name ?? '—' }}</span>
+                            <span class="text-gray-500">{{ $tx->description }}</span>
+                            @if($tx->feature && $tx->type === 'debit')
+                                <span class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-gray-700 text-gray-300">{{ $tx->featureLabel() }}@if($tx->provider) · {{ $tx->provider }}@endif</span>
+                            @endif
+                        </div>
+                        <div class="flex items-center gap-3 flex-shrink-0">
+                            <span class="text-xs px-1.5 py-0.5 rounded {{ $tx->status === 'completed' ? 'bg-green-900/40 text-green-300' : 'bg-red-900/40 text-red-300' }}">
+                                {{ ucfirst($tx->status) }}
+                            </span>
+                            <span class="font-mono {{ (float) $tx->amount >= 0 ? 'text-green-400' : 'text-red-400' }}">
+                                {{ (float) $tx->amount >= 0 ? '+' : '' }}₹{{ number_format(abs((float) $tx->amount), 2) }}
+                            </span>
+                            <span class="text-xs text-gray-500">₹{{ number_format((float) $tx->balance_after, 2) }}</span>
+                            <span class="text-xs text-gray-500">{{ $tx->created_at?->diffForHumans() }}</span>
+                        </div>
+                    </div>
+                @empty
+                    <div class="p-4 text-sm text-gray-500">No AI wallet activity yet.</div>
+                @endforelse
+            </div>
+        </div>
+
         <!-- Recent WhatsApp sends -->
         <div class="bg-gray-800 border border-gray-700 rounded-xl">
             <div class="p-5 border-b border-gray-700">
@@ -213,10 +250,42 @@
             </div>
         </div>
 
-        <!-- Adjust wallet modal -->
+        <!-- Adjust AI wallet modal -->
+        <div x-show="adjustAiModal" x-cloak class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 w-full max-w-md" @click.outside="adjustAiModal = false">
+                <h3 class="font-semibold text-white mb-4">Adjust AI Wallet — <span x-text="adjustOrgName"></span></h3>
+                <form method="POST" action="{{ route('super.whatsapp-automation.adjust-ai-wallet') }}" class="space-y-3">
+                    @csrf
+                    <input type="hidden" name="organization_id" :value="adjustOrgId">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Type</label>
+                        <select name="type" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+                            <option value="credit">Credit (add AI balance)</option>
+                            <option value="debit">Debit (remove AI balance)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Amount (₹)</label>
+                        <input type="number" step="0.01" min="0.01" name="amount" required
+                               class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">Reason</label>
+                        <input type="text" name="description" required maxlength="255" placeholder="e.g., Complimentary AI credits"
+                               class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+                    </div>
+                    <div class="flex items-center gap-2 pt-2">
+                        <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg">Save</button>
+                        <button type="button" @click="adjustAiModal = false" class="px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded-lg">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Adjust WhatsApp wallet modal -->
         <div x-show="adjustModal" x-cloak class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
             <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 w-full max-w-md" @click.outside="adjustModal = false">
-                <h3 class="font-semibold text-white mb-4">Adjust Wallet — <span x-text="adjustOrgName"></span></h3>
+                <h3 class="font-semibold text-white mb-4">Adjust WhatsApp Wallet — <span x-text="adjustOrgName"></span></h3>
                 <form method="POST" action="{{ route('super.whatsapp-automation.adjust-wallet') }}" class="space-y-3">
                     @csrf
                     <input type="hidden" name="organization_id" :value="adjustOrgId">

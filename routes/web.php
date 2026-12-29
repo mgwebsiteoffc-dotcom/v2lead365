@@ -596,6 +596,14 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/recharge/verify', [App\Http\Controllers\WalletController::class, 'rechargeVerify'])->name('wallet.recharge-verify');
         Route::post('/recharge/failed', [App\Http\Controllers\WalletController::class, 'rechargeFailed'])->name('wallet.recharge-failed');
     });
+
+    // AI credit wallet — every AI charge is debited here; businesses top up via Razorpay.
+    Route::middleware('role:admin,manager')->prefix('ai-wallet')->group(function () {
+        Route::get('/', [App\Http\Controllers\AiWalletController::class, 'index'])->name('ai-wallet.index');
+        Route::post('/recharge/order', [App\Http\Controllers\AiWalletController::class, 'rechargeOrder'])->name('ai-wallet.recharge-order');
+        Route::post('/recharge/verify', [App\Http\Controllers\AiWalletController::class, 'rechargeVerify'])->name('ai-wallet.recharge-verify');
+        Route::post('/recharge/failed', [App\Http\Controllers\AiWalletController::class, 'rechargeFailed'])->name('ai-wallet.recharge-failed');
+    });
     // ----------------------------------------------------------------------
     // Feature modules (config('leadflow.php') → modules). Every route sits behind
     // module:<key> (organisation switch + per-member access); ModuleController::guard()

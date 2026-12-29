@@ -143,9 +143,13 @@
 <div class="bg-white rounded-lg shadow p-6">
     <h3 class="text-base font-semibold text-gray-900 mb-3">Quick Actions</h3>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <a href="{{ route('ai-wallet.index') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 transition-colors">
+            <i class="fas fa-magic text-2xl text-blue-600"></i>
+            <span class="text-sm font-medium text-gray-700">AI Wallet</span>
+        </a>
         <a href="{{ route('wallet.index') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-plus-circle text-2xl text-emerald-600"></i>
-            <span class="text-sm font-medium text-gray-700">Recharge Wallet</span>
+            <span class="text-sm font-medium text-gray-700">Recharge WhatsApp Wallet</span>
         </a>
         <a href="{{ route('campaigns.create') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-paper-plane text-2xl text-blue-600"></i>

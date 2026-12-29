@@ -41,9 +41,8 @@ class AiAutoresponderService
             return;
         }
 
-        $wallet = $planOwner->wallet;
-
-        if (!$wallet || $wallet->isLowBalance()) {
+        // Prepaid AI wallet: an empty balance means no AI replies (no charge can be made).
+        if (! $this->billing->hasBalance($planOwner, 0.01)) {
             $this->disableForLowBalance($agent, $planOwner);
             return;
         }
@@ -137,7 +136,8 @@ class AiAutoresponderService
                 $cost,
                 $description,
                 'ai_message',
-                $inboundMessage->id
+                $inboundMessage->id,
+                ['provider' => $usesOpenRouter ? 'openrouter' : ($result['provider'] ?? 'gemini'), 'model' => $usesOpenRouter ? $agent->openrouter_model : $agent->gemini_model, 'prompt_tokens' => (int) $promptTokens, 'completion_tokens' => (int) $completionTokens, 'byok' => $usesOpenRouter || $usesOwnGeminiKey, 'agent_id' => $agent->id, 'conversation_id' => $conversation->id]
             );
 
             if (!$transaction) {
@@ -145,7 +145,7 @@ class AiAutoresponderService
                 return;
             }
 
-            if ($planOwner->wallet?->fresh()?->isLowBalance()) {
+            if ($this->billing->balance($planOwner) < (float) config('whatify.ai.low_balance_alert', 10)) {
                 $this->disableForLowBalance($agent, $planOwner);
             }
         }
@@ -191,21 +191,21 @@ class AiAutoresponderService
             ->where('current_handler', 'ai_agent')
             ->update(['current_handler' => 'human']);
 
-        $threshold = (float) config('whatify.wallet.low_balance_alert', 100);
+        $threshold = (float) config('whatify.ai.low_balance_alert', 10);
 
         PlatformNotification::create([
             'user_id' => $agent->user_id,
-            'title' => 'AI agent disabled — low wallet balance',
-            'message' => "{$agent->name} was automatically disabled because your wallet balance dropped below "
-                . config('whatify.wallet.currency', 'INR') . " {$threshold}. Recharge your wallet to reactivate it.",
+            'title' => 'AI agent paused — AI balance too low',
+            'message' => "{$agent->name} was automatically paused because your AI balance could not cover the next reply (below "
+                . config('whatify.wallet.currency', 'INR') . " {$threshold}). Top up your AI wallet to reactivate it.",
             'type' => 'ai_agent',
-            'action_url' => route('wallet.index'),
+            'action_url' => route('ai-wallet.index'),
         ]);
 
-        Log::channel('ai')->warning('AI agent auto-disabled due to low wallet balance', [
+        Log::channel('ai')->warning('AI agent auto-disabled due to low AI wallet balance', [
             'user_id' => $agent->user_id,
             'ai_agent_id' => $agent->id,
-            'wallet_balance' => $owner->wallet?->balance,
+            'ai_wallet_balance' => $this->billing->balance($owner),
         ]);
     }
 

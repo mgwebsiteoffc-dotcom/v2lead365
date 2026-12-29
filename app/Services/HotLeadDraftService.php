@@ -26,7 +26,7 @@ class HotLeadDraftService
         protected GeminiService $gemini,
         protected OpenRouterService $openRouter,
         protected AiProviderService $aiProvider,
-        protected WalletService $wallet,
+        protected AiWalletService $wallet,
     ) {}
 
     /**
@@ -98,11 +98,20 @@ class HotLeadDraftService
         $organization = $owner->organization;
 
         if ($cost > 0 && $organization) {
-            if (! $this->wallet->hasSufficientBalance($organization, $cost)) {
-                return $this->fail('Wallet balance is too low for AI drafting. Please recharge and try again.');
+            if (! $this->wallet->hasBalance($organization, $cost)) {
+                return $this->fail('Your AI balance is too low to draft a reply. Top up your AI wallet (AI Wallet in the sidebar) and try again.');
             }
 
-            $this->wallet->charge($organization, $cost, 'ai_draft', $lead->id, "AI reply draft for lead #{$lead->id}");
+            $this->wallet->debit(
+                $organization,
+                $cost,
+                'hot_lead_draft',
+                "AI reply draft for lead #{$lead->id}" . ($byok ? ' (own API key)' : ' — ' . ($result['prompt_tokens'] ?? 0) . ' prompt + ' . ($result['completion_tokens'] ?? 0) . ' completion tokens'),
+                ['provider' => $result['provider'] ?? null, 'model' => $agent?->gemini_model ?? $agent?->openrouter_model, 'prompt_tokens' => (int) ($result['prompt_tokens'] ?? 0), 'completion_tokens' => (int) ($result['completion_tokens'] ?? 0), 'byok' => $byok, 'lead_id' => $lead->id, 'agent_id' => $agent?->id],
+                'ai_draft',
+                $lead->id,
+                $owner
+            );
         }
 
         return ['ok' => true, 'draft' => $text, 'cost' => $cost, 'source' => $byok ? 'agent' : 'platform'];

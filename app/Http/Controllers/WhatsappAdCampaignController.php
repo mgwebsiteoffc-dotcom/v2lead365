@@ -53,6 +53,7 @@ class WhatsappAdCampaignController extends Controller
         protected MetaAdsService $ads,
         protected AiCreativeService $ai,
         protected WalletService $wallet,
+        protected \App\Services\AiWalletService $aiWallet,
         protected WhatsappBusinessService $whatsapp
     ) {}
 
@@ -872,11 +873,11 @@ class WhatsappAdCampaignController extends Controller
             return null;
         }
 
-        if (!$this->wallet->hasSufficientBalance($organization, $cost)) {
-            return 'Generated, but your wallet could not cover ₹' . number_format($cost, 2) . '. Recharge in Wallet to keep using AI creative.';
+        if (! $this->aiWallet->hasBalance($organization, $cost)) {
+            return 'Generated, but your AI balance could not cover ₹' . number_format($cost, 2) . '. Top up your AI wallet (AI Wallet in the sidebar) to keep using AI creative.';
         }
 
-        $this->wallet->charge($organization, $cost, 'ai_creative', null, $description);
+        $this->aiWallet->debit($organization, $cost, 'ai_creative', $description, [], 'ai_creative');
 
         return null;
     }

@@ -5,6 +5,7 @@
 @section('content')
 <div class="space-y-6">
     @include('partials.ai-not-enabled', ['aiFeature' => 'AI agents and knowledge-base answers'])
+    @include('partials.ai-low-balance', ['aiFeature' => 'AI agents and knowledge-base answers'])
     <div class="flex justify-between items-center">
         <p class="text-sm text-gray-500">AI agents that auto-reply to WhatsApp conversations using your own content — powered by the AI provider Lead365 has enabled (Gemini, OpenRouter or ChatGPT), or your own key.</p>
         @if($hasAiAgentAccess)

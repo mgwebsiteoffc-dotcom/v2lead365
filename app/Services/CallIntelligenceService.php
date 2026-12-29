@@ -152,7 +152,7 @@ class CallIntelligenceService
             $cost = $ownKey ? (float) config('whatify.ai_byok_flat_fee_per_reply', 0.20) : $this->billing->estimateGenerationCost($promptTokens, $completionTokens);
 
             if ($owner && $this->billing->hasBalance($owner, $cost)) {
-                $this->billing->charge($owner, $cost, 'Call Intelligence — ' . ($ownKey ? 'flat fee, own API key' : "{$promptTokens} prompt + {$completionTokens} completion tokens") . ' (' . $callLog->formatted_duration . ' call)', 'ai_call', $transcript->id);
+                $this->billing->charge($owner, $cost, 'Call Intelligence — ' . ($ownKey ? 'flat fee, own API key' : "{$promptTokens} prompt + {$completionTokens} completion tokens") . ' (' . $callLog->formatted_duration . ' call)', 'ai_call', $transcript->id, ['provider' => $result['provider'] ?? ($summary['provider'] ?? 'gemini'), 'prompt_tokens' => (int) $promptTokens, 'completion_tokens' => (int) $completionTokens, 'byok' => $ownKey, 'call_log_id' => $callLog->id]);
             }
 
             $transcript->update([

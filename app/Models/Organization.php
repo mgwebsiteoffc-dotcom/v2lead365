@@ -98,6 +98,12 @@ class Organization extends Model
         return $this->hasOne(Wallet::class);
     }
 
+    /** Prepaid AI balance (AI features debit this; businesses top it up via Razorpay). */
+    public function aiWallet(): HasOne
+    {
+        return $this->hasOne(\App\Models\AiWallet::class);
+    }
+
     /**
      * The DB plan row matching this organization's plan key (admin-managed).
      */
