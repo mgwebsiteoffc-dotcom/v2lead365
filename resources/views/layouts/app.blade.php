@@ -132,6 +132,7 @@
     <div x-data="{ open: false, q: '' }"
          @command-palette-open.window="open = true; q = ''; $nextTick(() => $refs.search.focus())"
          @keydown.ctrl.k.window.prevent="open = true; q = ''; $nextTick(() => $refs.search.focus())"
+         @keydown.meta.k.window.prevent="open = true; q = ''; $nextTick(() => $refs.search.focus())"
          @keydown.escape.window="open = false">
         <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[60] bg-gray-900/40" @click="open = false"></div>
         <div x-show="open" x-cloak x-transition

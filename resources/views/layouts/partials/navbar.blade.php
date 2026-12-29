@@ -27,7 +27,7 @@
                     class="hidden items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-400 transition-colors hover:border-gray-300 hover:text-gray-600 md:inline-flex">
                 <x-icon name="search" class="h-4 w-4" />
                 <span>Search</span>
-                <kbd class="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400">Ctrl K</kbd>
+                <kbd class="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[10px] font-semibold text-gray-400" x-text="/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'">Ctrl K</kbd>
             </button>
 
             <!-- Quick actions -->
@@ -47,13 +47,13 @@
                 }
             @endphp
             @if ($quickActions)
-                <div x-data="{ open: false }" class="relative shrink-0">
-                    <button type="button" @click="open = !open" @keydown.escape.stop="open = false" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'"
+                <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+                    <button type="button" @click="open = !open" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'"
                             class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                         <x-icon name="plus" class="h-4 w-4" />
                         <span class="hidden sm:inline">Quick add</span>
                     </button>
-                    <div x-show="open" x-cloak @click.away="open = false" @keydown.escape.window="open = false" x-transition.origin.top.right
+                    <div x-show="open" x-cloak x-transition
                          role="menu" class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
                         <p class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick add</p>
                         @foreach ($quickActions as $qa)
@@ -71,8 +71,8 @@
             </a>
 
             <!-- Notifications -->
-            <div x-data="{ open: false }" class="relative">
-                <button @click="open = !open" class="relative text-gray-500 hover:text-gray-700">
+            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+                <button type="button" @click="open = !open" aria-label="Notifications" :aria-expanded="open ? 'true' : 'false'" class="relative text-gray-500 hover:text-gray-700">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                               d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
@@ -85,9 +85,8 @@
                     @endif
                 </button>
 
-                <div x-show="open" x-cloak @click.away="open = false"
-                     x-transition
-                     class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-gray-100 z-50 max-h-96 overflow-y-auto">
+                <div x-show="open" x-cloak x-transition
+                     class="absolute right-0 z-50 mt-2 w-80 origin-top-right rounded-xl border border-gray-200 bg-white shadow-lg max-h-96 overflow-y-auto">
                     <div class="p-3 border-b border-gray-100 flex items-center justify-between">
                         <h4 class="font-semibold text-gray-800 text-sm">Notifications</h4>
                         @if($unreadCount > 0)
@@ -131,8 +130,8 @@
             </div>
 
             <!-- User Dropdown -->
-            <div x-data="{ open: false }" class="relative">
-                <button @click="open = !open" class="flex items-center gap-2 text-sm">
+            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+                <button type="button" @click="open = !open" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" class="flex items-center gap-2 text-sm">
                     <img src="{{ auth()->user()->avatar_url ?? '' }}"
                          alt="{{ auth()->user()->name ?? '' }}"
                          class="w-8 h-8 rounded-full object-cover border-2 border-gray-200">
@@ -144,14 +143,14 @@
                     </svg>
                 </button>
 
-                <div x-show="open" x-cloak @click.away="open = false"
+                <div x-show="open" x-cloak
                      x-transition:enter="transition ease-out duration-100"
                      x-transition:enter-start="transform opacity-0 scale-95"
                      x-transition:enter-end="transform opacity-100 scale-100"
                      x-transition:leave="transition ease-in duration-75"
                      x-transition:leave-start="transform opacity-100 scale-100"
                      x-transition:leave-end="transform opacity-0 scale-95"
-                     class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-1 z-50">
+                     class="absolute right-0 z-50 mt-2 w-48 origin-top-right rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
                     <a href="{{ route('settings.index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Settings</a>
                     @if($pwaEligible ?? false)
                         <button type="button" x-cloak x-show="$store.pwa.canInstall"
