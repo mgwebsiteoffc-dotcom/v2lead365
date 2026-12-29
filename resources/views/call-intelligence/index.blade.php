@@ -129,7 +129,7 @@
                             <button type="button" @click="visible = false" class="text-gray-400 hover:text-gray-600"><x-icon name="x" class="h-5 w-5" /></button>
                         </div>
 
-                        <div x-show="loading" class="text-sm text-gray-500">Loading…</div>
+                        <div x-show="loading" x-cloak class="text-sm text-gray-500">Loading…</div>
 
                         <template x-if="!loading && item">
                             <div class="space-y-5">

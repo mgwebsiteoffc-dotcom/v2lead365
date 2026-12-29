@@ -25,7 +25,7 @@
             <p class="text-xs text-gray-500 mt-1" x-show="callState === 'ringing'">Ringing...</p>
             <p class="text-sm text-emerald-600 font-medium mt-1" x-show="callState === 'connected'" x-text="formatCallDuration()"></p>
             <p class="text-xs text-gray-500 mt-1" x-show="callState === 'ended' && !callError">Call ended</p>
-            <p class="text-xs text-red-500 mt-1" x-show="callError" x-text="callError"></p>
+            <p class="text-xs text-red-500 mt-1" x-show="callError" x-cloak x-text="callError"></p>
 
             <div x-show="callState === 'connected'" class="mt-2 flex items-center justify-center gap-1.5 text-xs font-medium text-red-600">
                 <i class="fas fa-circle text-[6px] animate-pulse"></i>

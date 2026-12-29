@@ -71,7 +71,7 @@
                                 <button type="button" @click="testConnection()" :disabled="testing"
                                         class="btn-secondary btn-sm flex items-center gap-1">
                                     <span x-show="!testing"><x-icon name="sliders" class="h-4 w-4 inline" /> Test Connection</span>
-                                    <span x-show="testing"><x-icon name="sync" class="h-4 w-4 inline" /> Testing...</span>
+                                    <span x-show="testing" x-cloak><x-icon name="sync" class="h-4 w-4 inline" /> Testing...</span>
                                 </button>
                             @endif
                         </div>
@@ -169,7 +169,7 @@
                         <button type="button" @click="sendTest()" :disabled="sending || !sendForm.template_name || !sendForm.phone"
                                 class="btn-primary btn-sm text-xs" :class="{ 'opacity-50 cursor-not-allowed': sending || !sendForm.template_name || !sendForm.phone }">
                             <span x-show="!sending"><x-icon name="upload" class="h-4 w-4 inline" /> Send Test Message</span>
-                            <span x-show="sending"><x-icon name="sync" class="h-4 w-4 inline" /> Sending...</span>
+                            <span x-show="sending" x-cloak><x-icon name="sync" class="h-4 w-4 inline" /> Sending...</span>
                         </button>
 
                         <div x-show="sendResult" x-cloak

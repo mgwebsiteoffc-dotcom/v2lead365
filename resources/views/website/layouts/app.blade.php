@@ -55,7 +55,7 @@
             </div>
 
             <!-- Mobile Menu -->
-            <div x-show="mobileOpen" x-transition class="md:hidden pb-4 border-t border-gray-100 mt-2 pt-4">
+            <div x-show="mobileOpen" x-cloak x-transition class="md:hidden pb-4 border-t border-gray-100 mt-2 pt-4">
                 <div class="space-y-2">
                     @foreach(['website.features' => 'Features', 'website.pricing' => 'Pricing', 'website.about' => 'About', 'website.contact' => 'Contact'] as $route => $label)
                         <a href="{{ route($route) }}" class="block px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg">{{ $label }}</a>

@@ -15,7 +15,7 @@
             </svg>
         </button>
 
-        <div x-show="open" @click.away="open = false" x-transition
+        <div x-show="open" x-cloak @click.away="open = false" x-transition
              class="absolute right-0 mt-1 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-1 z-50">
             @foreach($languages as $code => $lang)
                 <a href="{{ route('website.set-language', $code) }}"

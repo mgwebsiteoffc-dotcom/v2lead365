@@ -83,7 +83,7 @@
                             <button @click="open = !open" class="btn-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg px-3 py-1.5 text-xs font-medium">
                                 <x-icon name="sync" class="h-4 w-4 inline" /> Reschedule
                             </button>
-                            <div x-show="open" @click.away="open = false" class="absolute right-0 mt-1 bg-white rounded-lg shadow-lg border p-3 z-10 w-64">
+                            <div x-show="open" x-cloak @click.away="open = false" class="absolute right-0 mt-1 bg-white rounded-lg shadow-lg border p-3 z-10 w-64">
                                 <form method="POST" action="{{ route('follow-ups.reschedule', $followUp) }}">
                                     @csrf @method('PATCH')
                                     <input type="datetime-local" name="scheduled_at" class="input-field text-sm mb-2" required

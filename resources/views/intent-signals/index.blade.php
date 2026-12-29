@@ -68,7 +68,7 @@
                 <div class="flex items-end gap-2 mt-1"><p class="text-4xl font-bold text-gray-800" x-text="score"></p><span class="text-sm text-gray-500 mb-1" x-text="score >= {{ $hotThreshold }} ? 'HOT — rep notified' : (score >= 40 ? 'WARM' : 'COLD')"></span></div>
                 <div class="h-2 rounded-full bg-white mt-2 overflow-hidden"><div class="h-full rounded-full bg-blue-600 transition-all" :style="'width:' + score + '%'"></div></div>
                 <p class="text-xs text-gray-500 mt-2" x-show="last" x-cloak>Applied <b x-text="last ? last.label : ''"></b> <span x-text="last ? (last.points >= 0 ? '+' : '') + last.points + ' points' : ''"></span></p>
-                <p class="text-xs text-red-600 mt-2" x-show="error" x-text="error"></p>
+                <p class="text-xs text-red-600 mt-2" x-show="error" x-cloak x-text="error"></p>
                 <p class="text-xs text-gray-500 mt-3">Reps trust the score because every signal is on the lead timeline.</p>
             </div>
         </div>

@@ -18,7 +18,7 @@
         <p class="mt-2 whitespace-pre-line text-sm text-gray-600">{{ $note->body }}</p>
         <p class="mt-3 text-xs text-gray-400">{{ $note->user?->name ?? 'Team' }} · {{ $note->updated_at->diffForHumans() }}</p>
     </div>
-    <form x-show="editing" method="POST" action="{{ route('notes.update', $note) }}" class="space-y-2">
+    <form x-show="editing" x-cloak method="POST" action="{{ route('notes.update', $note) }}" class="space-y-2">
         @csrf @method('PUT')
         <input type="hidden" name="note_id" value="{{ $note->id }}">
         <input type="text" name="title" value="{{ $note->title }}" required maxlength="200" class="input-field py-2 text-sm">

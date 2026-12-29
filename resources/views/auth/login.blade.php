@@ -106,7 +106,7 @@
 
                         <button type="submit" class="btn btn-lime btn-block" :disabled="!valid || loading" :style="(!valid || loading) ? 'opacity:.5;cursor:not-allowed' : ''">
                             <span x-show="!loading">Send OTP</span>
-                            <span x-show="loading">Sending...</span>
+                            <span x-show="loading" x-cloak>Sending...</span>
                         </button>
                     </form>
 
@@ -160,7 +160,7 @@
 
                         <button type="submit" class="btn btn-lime btn-block" :disabled="!valid || password.length === 0 || loading" :style="(!valid || password.length === 0 || loading) ? 'opacity:.5;cursor:not-allowed' : ''">
                             <span x-show="!loading">Login</span>
-                            <span x-show="loading">Logging in...</span>
+                            <span x-show="loading" x-cloak>Logging in...</span>
                         </button>
                     </form>
 

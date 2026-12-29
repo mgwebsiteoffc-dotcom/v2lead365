@@ -179,13 +179,13 @@
                         <div class="flex items-center gap-2">
                             <button type="button" @click="fillTemplate()" class="text-xs font-medium text-blue-600 hover:underline">Use a template</button>
                             <button type="button" x-show="aiReady" @click="writeWithAi()" :disabled="busy" class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700 hover:bg-violet-100 disabled:opacity-60">
-                                <span x-show="busy" class="h-3 w-3 animate-spin rounded-full border-2 border-violet-500 border-t-transparent"></span>
+                                <span x-show="busy" x-cloak class="h-3 w-3 animate-spin rounded-full border-2 border-violet-500 border-t-transparent"></span>
                                 <span x-text="busy ? 'Writing' : 'Write with AI'"></span>
                             </button>
                         </div>
                     </div>
                     <textarea name="description" x-ref="jd" rows="9" maxlength="5000" class="input-field text-sm" placeholder="What the person will do, what you need, pay, and how to apply. Use the template or AI to start.">{{ old('description', $editingJob?->description) }}</textarea>
-                    <p x-show="message" x-text="message" class="mt-1 text-xs" :class="error ? 'text-red-600' : 'text-gray-500'" style="display:none"></p>
+                    <p x-show="message" x-cloak x-text="message" class="mt-1 text-xs" :class="error ? 'text-red-600' : 'text-gray-500'" style="display:none"></p>
                 </div>
                 @if ($editingJob)
                     <select name="status" class="input-field py-2 text-sm">

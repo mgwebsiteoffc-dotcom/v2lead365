@@ -51,7 +51,7 @@
             <button @click="payWithRazorpay()" :disabled="loading || amount < {{ config('whatify.wallet.min_recharge') }}"
                     class="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed">
                 <span x-show="!loading"><i class="fas fa-lock mr-2"></i>Pay ₹<span x-text="amount"></span> via Razorpay</span>
-                <span x-show="loading"><i class="fas fa-spinner fa-spin mr-2"></i>Processing...</span>
+                <span x-show="loading" x-cloak><i class="fas fa-spinner fa-spin mr-2"></i>Processing...</span>
             </button>
         </div>
     </div>

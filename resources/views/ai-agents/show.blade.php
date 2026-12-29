@@ -164,7 +164,7 @@
                             x-text="entry.text"></span>
                     </div>
                 </template>
-                <div x-show="loading" class="text-xs text-gray-400">Thinking…</div>
+                <div x-show="loading" x-cloak class="text-xs text-gray-400">Thinking…</div>
             </div>
 
             <form @submit.prevent="sendTest" class="flex gap-2">

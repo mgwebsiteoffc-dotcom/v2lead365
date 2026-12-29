@@ -134,7 +134,7 @@
                     <textarea x-model="jsonInput" rows="18" spellcheck="false"
                               placeholder='[{"id":"FIRST_ENTRY_SCREEN","title":"Book Appointment","terminal":true,"layout":{"type":"SingleColumnLayout","children":[...]}}]'
                               class="w-full rounded-md border-gray-300 text-xs px-3 py-2 border font-mono"></textarea>
-                    <p class="text-xs text-red-600 mt-2" x-show="jsonError" x-text="jsonError"></p>
+                    <p class="text-xs text-red-600 mt-2" x-show="jsonError" x-cloak x-text="jsonError"></p>
                     <button type="button" @click="validateJsonInput()" class="mt-2 px-3 py-1.5 border rounded-md text-sm hover:bg-gray-50">
                         <i class="fas fa-check mr-1"></i> Validate JSON
                     </button>

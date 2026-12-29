@@ -7,9 +7,9 @@
     </div>
 @endif
 <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-    <div class="flex items-center justify-between px-4 sm:px-6 xl:px-8 h-14">
-        <!-- Left: Hamburger + Title -->
-        <div class="flex items-center gap-3">
+    <div class="flex items-center justify-between gap-4 px-4 sm:px-6 xl:px-8 h-14">
+        <!-- Left: Hamburger + Title (min-w-0 so a long module name truncates instead of pushing the actions) -->
+        <div class="flex min-w-0 items-center gap-3">
             <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-gray-500 hover:text-gray-700">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -20,8 +20,8 @@
             </span>
         </div>
 
-        <!-- Right: Actions -->
-        <div class="flex items-center gap-3">
+        <!-- Right: Actions (never shrink: stable position on every page) -->
+        <div class="flex shrink-0 items-center gap-3">
             <!-- Global search (Ctrl+K) -->
             <button type="button" @click="$dispatch('command-palette-open')"
                     class="hidden items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-400 transition-colors hover:border-gray-300 hover:text-gray-600 md:inline-flex">
@@ -47,14 +47,14 @@
                 }
             @endphp
             @if ($quickActions)
-                <div x-data="{ open: false }" class="relative">
-                    <button type="button" @click="open = !open"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+                <div x-data="{ open: false }" class="relative shrink-0">
+                    <button type="button" @click="open = !open" @keydown.escape.stop="open = false" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'"
+                            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                         <x-icon name="plus" class="h-4 w-4" />
                         <span class="hidden sm:inline">Quick add</span>
                     </button>
-                    <div x-show="open" @click.away="open = false" x-transition
-                         class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-gray-100 bg-white py-1 shadow-lg">
+                    <div x-show="open" x-cloak @click.away="open = false" @keydown.escape.window="open = false" x-transition.origin.top.right
+                         role="menu" class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
                         <p class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick add</p>
                         @foreach ($quickActions as $qa)
                             <a href="{{ route($qa['route']) }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
@@ -85,7 +85,7 @@
                     @endif
                 </button>
 
-                <div x-show="open" @click.away="open = false"
+                <div x-show="open" x-cloak @click.away="open = false"
                      x-transition
                      class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border border-gray-100 z-50 max-h-96 overflow-y-auto">
                     <div class="p-3 border-b border-gray-100 flex items-center justify-between">
@@ -144,7 +144,7 @@
                     </svg>
                 </button>
 
-                <div x-show="open" @click.away="open = false"
+                <div x-show="open" x-cloak @click.away="open = false"
                      x-transition:enter="transition ease-out duration-100"
                      x-transition:enter-start="transform opacity-0 scale-95"
                      x-transition:enter-end="transform opacity-100 scale-100"

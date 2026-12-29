@@ -62,7 +62,7 @@
             <button @click="saveFlow()" :disabled="saving"
                     class="px-4 py-1.5 bg-emerald-600 text-white rounded-md text-xs hover:bg-emerald-700 disabled:opacity-50 font-medium">
                 <span x-show="!saving"><i class="fas fa-save mr-1"></i> Save Flow</span>
-                <span x-show="saving"><i class="fas fa-spinner fa-spin mr-1"></i> Saving...</span>
+                <span x-show="saving" x-cloak><i class="fas fa-spinner fa-spin mr-1"></i> Saving...</span>
             </button>
         </div>
     </div>

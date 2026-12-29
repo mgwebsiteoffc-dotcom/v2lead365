@@ -63,7 +63,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="text-xs font-medium text-gray-600">Slots</label>
-                        <span class="text-[11px] text-gray-400" x-show="loading">Loading…</span>
+                        <span class="text-[11px] text-gray-400" x-show="loading" x-cloak>Loading…</span>
                     </div>
                     <div class="flex flex-wrap gap-2" x-show="!loading">
                         <template x-for="slot in slots" :key="slot.time">

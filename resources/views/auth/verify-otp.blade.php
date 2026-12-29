@@ -124,7 +124,7 @@
 
                         <button type="submit" class="btn btn-lime btn-block" :disabled="fullOtp.length !== 6 || loading" :style="(fullOtp.length !== 6 || loading) ? 'opacity:.5;cursor:not-allowed' : ''">
                             <span x-show="!loading">Verify &amp; Login</span>
-                            <span x-show="loading">Verifying...</span>
+                            <span x-show="loading" x-cloak>Verifying...</span>
                         </button>
                     </form>
 

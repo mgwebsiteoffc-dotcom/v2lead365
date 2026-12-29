@@ -55,7 +55,7 @@
             </div>
 
             <!-- Advanced Filters -->
-            <div x-show="showFilters" x-transition class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-gray-100">
+            <div x-show="showFilters" x-cloak x-transition class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 pt-4 border-t border-gray-100">
                 <!-- Source -->
                 <div>
                     <label class="block text-xs font-medium text-gray-500 mb-1">Source</label>

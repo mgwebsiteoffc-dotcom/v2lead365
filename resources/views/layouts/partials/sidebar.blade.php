@@ -1,7 +1,7 @@
 {{-- Module-wise left navigation (Zoho Creator style): workspace card on top, then a
      collapsible tree — one branch per module, each branch opens to its features. --}}
 <!-- Mobile Overlay -->
-<div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300"
+<div x-show="sidebarOpen" x-cloak x-transition:enter="transition-opacity ease-linear duration-300"
      x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
      x-transition:leave="transition-opacity ease-linear duration-300"
      x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
@@ -9,7 +9,7 @@
 </div>
 
 <!-- Sidebar -->
-<aside class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-200 bg-white transform transition-transform duration-300 ease-in-out lg:translate-x-0"
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-200 bg-white transform transition-transform duration-300 ease-in-out lg:translate-x-0"
        :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
 
     @php

@@ -222,7 +222,7 @@
                                   .catch(() => result = 'Request failed').finally(() => sending = false)"
                         class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm rounded-lg">
                     <span x-show="!sending">Send test</span>
-                    <span x-show="sending">Sending…</span>
+                    <span x-show="sending" x-cloak>Sending…</span>
                 </button>
             </div>
             <p x-show="result" class="text-xs text-gray-300 mt-2" x-text="result"></p>

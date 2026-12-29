@@ -273,7 +273,7 @@
                                 <button @click="open = !open" class="btn-primary btn-sm flex items-center gap-1 text-xs">
                                     <x-icon name="phone" class="h-4 w-4" /> Call now
                                 </button>
-                                <div x-show="open" class="absolute right-0 z-20 mt-1 w-44 rounded-lg border bg-white shadow-lg">
+                                <div x-show="open" x-cloak class="absolute right-0 z-20 mt-1 w-44 rounded-lg border bg-white shadow-lg">
                                     @foreach(['manual' => 'Manual Dial', 'exotel' => 'Exotel', 'knowlarity' => 'Knowlarity', 'mcube' => 'Mcube'] as $provider => $label)
                                         <button @click="initiateCall('{{ $provider }}', {{ $lead->id }}); open = false" class="w-full px-3 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">{{ $label }}</button>
                                     @endforeach

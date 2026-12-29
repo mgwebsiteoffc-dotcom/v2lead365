@@ -32,7 +32,7 @@
                 <a href="{{ route('pipeline.index') }}" class="text-xs text-gray-500 hover:text-gray-700"><x-icon name="x" class="h-4 w-4 inline" /> Clear</a>
             @endif
 
-            <div x-show="showFilters" x-transition class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 mt-3 pt-3 border-t border-gray-100">
+            <div x-show="showFilters" x-cloak x-transition class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 mt-3 pt-3 border-t border-gray-100">
                 <select name="source" class="input-field text-xs py-2">
                     <option value="">All Sources</option>
                     @foreach($sources as $key => $label)

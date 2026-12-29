@@ -50,7 +50,7 @@
                             Cancel Plan
                         </button>
                         <!-- Cancel modal -->
-                        <div x-show="showCancel" x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+                        <div x-show="showCancel" x-cloak x-transition class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
                             <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4">
                                 <h4 class="text-lg font-bold text-gray-800 mb-2">Cancel Subscription?</h4>
                                 <p class="text-sm text-gray-500 mb-4">

@@ -228,7 +228,7 @@
                     <button @click="navigator.clipboard.writeText('{{ $url }}'); copied = true; setTimeout(() => copied = false, 2000)"
                             class="btn-secondary btn-sm text-xs whitespace-nowrap">
                         <span x-show="!copied">Copy URL</span>
-                        <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied</span>
+                        <span x-show="copied" x-cloak><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied</span>
                     </button>
                 </div>
             @endforeach

@@ -345,6 +345,13 @@
     display: none !important;
 }
 
+/* Mobile sidebar stays off-canvas until Alpine applies its transform (desktop is visible from the first paint). */
+@media (max-width: 1023px) {
+    .sidebar-pre-init #app-sidebar {
+        transform: translateX(-100%);
+    }
+}
+
 /* Smooth scroll */
 html {
     scroll-behavior: smooth;

@@ -39,7 +39,7 @@
                     <button @click="navigator.clipboard.writeText(document.getElementById('embed-code').textContent); copied = true; setTimeout(() => copied = false, 2000)"
                             class="absolute top-3 right-3 px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white text-xs rounded-lg">
                         <span x-show="!copied"><x-icon name="file-text" class="h-4 w-4 inline" /> Copy</span>
-                        <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
+                        <span x-show="copied" x-cloak><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
                     </button>
                 </div>
 

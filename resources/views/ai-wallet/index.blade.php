@@ -64,10 +64,10 @@
                         :class="{ 'opacity-50 cursor-not-allowed': loading || !amount || amount < 10 }"
                         class="btn-primary whitespace-nowrap flex items-center gap-1">
                     <span x-show="!loading">Add Money</span>
-                    <span x-show="loading">Processing…</span>
+                    <span x-show="loading" x-cloak>Processing…</span>
                 </button>
             </div>
-            <p x-show="error" x-text="error" class="text-xs text-red-500 mt-2"></p>
+            <p x-show="error" x-cloak x-text="error" class="text-xs text-red-500 mt-2"></p>
             <p class="text-xs text-gray-400 mt-2"><x-icon name="lock" class="h-4 w-4 inline" /> Secured by Razorpay. Minimum ₹10. Need a manual top-up? Contact the Lead365 team.</p>
         </div>
     </div>

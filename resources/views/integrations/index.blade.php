@@ -26,7 +26,7 @@
                         <button @click="navigator.clipboard.writeText(document.getElementById('new-token').textContent.trim()); copied = true; setTimeout(() => copied = false, 3000)"
                                 class="btn-primary btn-sm whitespace-nowrap">
                             <span x-show="!copied"><x-icon name="file-text" class="h-4 w-4 inline" /> Copy</span>
-                            <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
+                            <span x-show="copied" x-cloak><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
                         </button>
                     </div>
                 </div>

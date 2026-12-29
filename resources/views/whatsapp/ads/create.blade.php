@@ -71,7 +71,7 @@
                         <ul class="mt-1 list-disc pl-5">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                     </div>
                 @endif
-                <p x-show="error" x-text="error" class="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"></p>
+                <p x-show="error" x-cloak x-text="error" class="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"></p>
 
                 {{-- STEP 1 · SETUP --}}
                 <section x-show="step === 1" class="card space-y-5 p-6">
@@ -580,7 +580,7 @@
                             <div class="relative mt-2">
                                 <input type="search" x-model="locationQuery" @input.debounce.400ms="searchTargeting('location')" @keydown.enter.prevent
                                        class="input-field py-2 text-sm" placeholder="Start typing a city, state or pin code…">
-                                <span x-show="locationLoading" class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
+                                <span x-show="locationLoading" x-cloak class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
                             </div>
                             <div x-show="locationResults.length" class="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
                                 <template x-for="result in locationResults" :key="result.value">
@@ -590,7 +590,7 @@
                                     </button>
                                 </template>
                             </div>
-                            <p x-show="locationError" x-text="locationError" class="mt-1 text-xs text-amber-700"></p>
+                            <p x-show="locationError" x-cloak x-text="locationError" class="mt-1 text-xs text-amber-700"></p>
                             <div class="mt-2 flex flex-wrap gap-1.5">
                                 <template x-for="place in form.places" :key="place.type + '-' + place.key">
                                     <span class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-100">
@@ -634,7 +634,7 @@
                         <div class="relative">
                             <input type="search" x-model="interestQuery" @input.debounce.400ms="searchTargeting('interest')" @keydown.enter.prevent
                                    class="input-field py-2 text-sm" placeholder="Search interests · e.g. online shopping, real estate, travel">
-                            <span x-show="interestLoading" class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
+                            <span x-show="interestLoading" x-cloak class="absolute right-3 top-2.5 h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></span>
                         </div>
                         <div x-show="interestResults.length" class="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
                             <template x-for="result in interestResults" :key="result.value">
@@ -644,7 +644,7 @@
                                 </button>
                             </template>
                         </div>
-                        <p x-show="interestError" x-text="interestError" class="mt-1 text-xs text-amber-700"></p>
+                        <p x-show="interestError" x-cloak x-text="interestError" class="mt-1 text-xs text-amber-700"></p>
                         <div class="mt-2 flex min-h-[26px] flex-wrap gap-1.5">
                             <template x-for="interest in form.interests" :key="interest.id">
                                 <span class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-medium text-violet-700 ring-1 ring-inset ring-violet-100">
@@ -813,7 +813,7 @@
                         </template>
                         <template x-if="step === 5">
                             <button type="submit" name="publish" value="1" @click="onPublishClick" :disabled="submitting || !ready.ready" :class="{ 'opacity-50 cursor-not-allowed': !ready.ready }" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
-                                <span x-show="submitting" class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                                <span x-show="submitting" x-cloak class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
                                 <span x-text="submitting ? 'Publishing to Meta…' : 'Publish to Meta'"></span>
                             </button>
                         </template>

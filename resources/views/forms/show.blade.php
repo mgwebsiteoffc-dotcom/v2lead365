@@ -44,7 +44,7 @@
                         <button @click="navigator.clipboard.writeText(document.getElementById('form-link').value); copied = true; setTimeout(() => copied = false, 2000)"
                                 class="btn-primary btn-sm whitespace-nowrap">
                             <span x-show="!copied"><x-icon name="file-text" class="h-4 w-4 inline" /> Copy</span>
-                            <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
+                            <span x-show="copied" x-cloak><x-icon name="check-circle" class="h-4 w-4 inline" /> Copied!</span>
                         </button>
                     </div>
                     <p class="text-xs text-gray-400 mt-1">Share this link on WhatsApp, email, or social media</p>
@@ -67,7 +67,7 @@
                         <button @click="navigator.clipboard.writeText(document.getElementById('embed-iframe').value); copied = true; setTimeout(() => copied = false, 2000)"
                                 class="absolute top-2 right-2 text-xs bg-white border rounded px-2 py-1 hover:bg-gray-50">
                             <span x-show="!copied">Copy</span>
-                            <span x-show="copied"><x-icon name="check-circle" class="h-4 w-4" /></span>
+                            <span x-show="copied" x-cloak><x-icon name="check-circle" class="h-4 w-4" /></span>
                         </button>
                     </div>
                 </div>

@@ -104,7 +104,7 @@
                             class="w-full mt-6 py-3 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2"
                             style="background-color: {{ $form->button_color }}">
                         <span x-show="!submitting">{{ $form->submit_button_text }}</span>
-                        <span x-show="submitting" class="flex items-center gap-2">
+                        <span x-show="submitting" x-cloak class="flex items-center gap-2">
                             <svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>

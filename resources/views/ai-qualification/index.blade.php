@@ -329,8 +329,8 @@
                         <div :class="m.from === 'lead' ? 'bg-blue-600 text-white rounded-2xl rounded-br-md' : 'bg-gray-100 text-gray-800 rounded-2xl rounded-bl-md'" class="max-w-[78%] px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line" x-text="m.text"></div>
                     </div>
                 </template>
-                <div x-show="busy" class="flex justify-start"><div class="bg-gray-100 rounded-2xl rounded-bl-md px-4 py-2.5 text-sm text-gray-500">Typing…</div></div>
-                <p x-show="error" x-text="error" class="text-sm text-red-600"></p>
+                <div x-show="busy" x-cloak class="flex justify-start"><div class="bg-gray-100 rounded-2xl rounded-bl-md px-4 py-2.5 text-sm text-gray-500">Typing…</div></div>
+                <p x-show="error" x-cloak x-text="error" class="text-sm text-red-600"></p>
             </div>
             <form class="flex items-center gap-2 p-3 border-t border-gray-100" @submit.prevent="send()">
                 <input x-model="input" type="text" placeholder="Chat as a lead — try “price kya hai?”" class="flex-1 rounded-full border-gray-300 text-sm px-4 py-2">

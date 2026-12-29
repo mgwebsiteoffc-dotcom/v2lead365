@@ -211,7 +211,7 @@
                     Delete Account
                 </button>
 
-                <div x-show="showDelete" x-transition class="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+                <div x-show="showDelete" x-cloak x-transition class="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl">
                     <p class="text-sm text-red-700 mb-3 font-medium">Type "DELETE" to confirm account deletion:</p>
                     <form method="POST" action="{{ route('settings.delete-account') }}">
                         @csrf @method('DELETE')

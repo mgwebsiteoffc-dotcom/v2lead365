@@ -11,7 +11,7 @@
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="sa-shell font-sans antialiased bg-gray-900 text-gray-100" x-data="{ sidebarOpen: false }">
+<body class="sa-shell sidebar-pre-init font-sans antialiased bg-gray-900 text-gray-100" x-data="{ sidebarOpen: false }" x-init="$el.classList.remove('sidebar-pre-init')">
 
 <div class="min-h-screen flex">
     @include('super-admin.partials.sidebar')

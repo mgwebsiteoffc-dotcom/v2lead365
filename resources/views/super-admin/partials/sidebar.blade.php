@@ -1,7 +1,7 @@
 <!-- Mobile Overlay -->
-<div x-show="sidebarOpen" class="fixed inset-0 bg-black/50 z-40 lg:hidden" @click="sidebarOpen = false"></div>
+<div x-show="sidebarOpen" x-cloak class="fixed inset-0 bg-black/50 z-40 lg:hidden" @click="sidebarOpen = false"></div>
 
-<aside class="fixed inset-y-0 left-0 z-50 w-64 bg-gray-800 border-r border-gray-700 transform transition-transform lg:translate-x-0"
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gray-800 border-r border-gray-700 transform transition-transform lg:translate-x-0"
        :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
     <div class="flex items-center gap-2 px-6 py-4 border-b border-gray-700">
         <div class="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
