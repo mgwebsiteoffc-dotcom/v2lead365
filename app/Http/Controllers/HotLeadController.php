@@ -15,6 +15,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -50,7 +51,7 @@ class HotLeadController extends Controller
             ->when($restricted, fn ($q) => $q->where(fn ($q2) => $q2->whereNull('assigned_to')->orWhere('assigned_to', $user->id)))
             ->where(fn ($q) => $q->where('priority', 'hot')->orWhereNotNull('meta_data->whatsapp->conversation_id'))
             ->with(['stage:id,name,color,position', 'assignedUser:id,name'])
-            ->orderByDesc('lead_score')
+            ->when($this->scoringReady(), fn ($q) => $q->orderByDesc('lead_score'))
             ->orderByDesc('updated_at')
             ->limit($this->candidateLimit)
             ->get();
@@ -242,12 +243,18 @@ class HotLeadController extends Controller
 
         foreach ($leads as $lead) {
             $signals = $context->get($lead->id, []);
-
-            $this->scoring->scoreAndStore($lead, [
+            $inputs = [
                 'last_message' => $signals['last_message'] ?? null,
                 'last_inbound' => $signals['last_inbound'] ?? null,
                 'last_activity_at' => $activityTimes->get($lead->id),
-            ]);
+            ];
+
+            if ($this->scoringReady()) {
+                $this->scoring->scoreAndStore($lead, $inputs);
+            } else {
+                // Migration not run yet: score in memory so the page still works.
+                $lead->setAttribute('lead_score', $this->scoring->score($lead, $inputs)['score']);
+            }
 
             /** @var ?Message $lastMessage */
             $lastMessage = $signals['last_message'] ?? null;
@@ -298,6 +305,14 @@ class HotLeadController extends Controller
         }
 
         return $items->sortBy('time')->values();
+    }
+
+    /** The score columns exist only after the lead_score migration has run. */
+    protected function scoringReady(): bool
+    {
+        static $ready = null;
+
+        return $ready ??= Schema::hasColumn('leads', 'lead_score');
     }
 
     protected function authorizeLead(Lead $lead): void
