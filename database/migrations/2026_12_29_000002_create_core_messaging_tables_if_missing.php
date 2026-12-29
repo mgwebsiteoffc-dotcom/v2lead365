@@ -29,6 +29,7 @@ return new class extends Migration
                 $table->timestamp('last_message_at')->nullable();
                 $table->timestamp('opted_in_at')->nullable();
                 $table->timestamp('opted_out_at')->nullable();
+                $table->softDeletes(); // Contact uses SoftDeletes
                 $table->timestamps();
 
                 $table->index(['user_id', 'phone']);
@@ -53,6 +54,7 @@ return new class extends Migration
                 $table->string('rejection_reason')->nullable();
                 $table->string('template_type', 32)->default('text');
                 $table->json('cards')->nullable();
+                $table->softDeletes(); // MessageTemplate uses SoftDeletes
                 $table->timestamps();
 
                 $table->index(['user_id', 'name']);

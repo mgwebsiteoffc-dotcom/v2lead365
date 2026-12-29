@@ -12,6 +12,8 @@ for (const f of process.argv.slice(2)) {
   let m;
   while ((m = re.exec(src))) {
     const d = m[1]; const line = src.slice(0, m.index).split('\n').length;
+    // Blade's directive regex is \B@... — a directive glued to a word character ("signal@endif") is silently left as text.
+    if (/[A-Za-z0-9_]$/.test(src.slice(Math.max(0, m.index - 1), m.index))) { console.log(`${f}:${line}: @${d} directly after a word character — Blade will NOT compile it (add a space)`); bad++; continue; }
     if (d === 'empty') { if (stack.at(-1)?.d !== 'forelse') { console.log(`${f}:${line}: @empty outside @forelse`); bad++; } continue; }
     if (['else', 'elseif', 'continue', 'break'].includes(d)) { if (!stack.length) { console.log(`${f}:${line}: @${d} without open block`); bad++; } continue; }
     if (d.startsWith('end')) { const need = closes[d]; const top = stack.pop(); if (!top || !(Array.isArray(need) ? need.includes(top.d) : need === top.d)) { console.log(`${f}:${line}: @${d} mismatched (open ${top?.d ?? 'none'})`); bad++; } continue; }

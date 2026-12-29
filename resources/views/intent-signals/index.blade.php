@@ -103,7 +103,7 @@
                         <tr class="{{ $rule->enabled ? '' : 'bg-gray-50' }}">
                             <td class="px-5 py-3">
                                 <input type="text" name="labels[{{ $rule->key }}]" value="{{ old('labels.'.$rule->key, $rule->label) }}" class="w-full rounded-md border-gray-200 text-sm text-gray-800 focus:border-blue-500 focus:ring-blue-500 {{ $rule->enabled ? '' : 'text-gray-400' }}" maxlength="80">
-                                <p class="mt-1 text-[11px] text-gray-400"><span class="font-mono">{{ $rule->key }}</span>@if($libraryDescriptions[$rule->key] ?? null) · {{ $libraryDescriptions[$rule->key] }}@elseif($rule->isCustom()) · custom signal@endif</p>
+                                <p class="mt-1 text-[11px] text-gray-400"><span class="font-mono">{{ $rule->key }}</span>@if($libraryDescriptions[$rule->key] ?? null) · {{ $libraryDescriptions[$rule->key] }}@elseif($rule->isCustom()) · custom signal @endif</p>
                             </td>
                             <td class="px-3 py-3"><input type="number" name="points[{{ $rule->key }}]" value="{{ old('points.'.$rule->key, $rule->points) }}" class="w-24 rounded-lg border-gray-300 text-sm"></td>
                             <td class="px-3 py-3"><input type="checkbox" name="enabled[]" value="{{ $rule->key }}" {{ $rule->enabled ? 'checked' : '' }} class="h-4 w-4 rounded border-gray-300 text-blue-600"></td>
@@ -145,7 +145,7 @@
                 </div>
                 <button type="submit" class="btn-secondary btn-sm justify-center inline-flex items-center gap-1.5"><x-icon name="plus" class="h-4 w-4" /> Add signal</button>
             </div>
-            @if ($library->isEmpty())
+            @if (empty($library))
                 <p class="mt-3 text-xs text-gray-400">Every library signal for {{ $industryLabel }} is already in your list — add your own above.</p>
             @endif
         </form>

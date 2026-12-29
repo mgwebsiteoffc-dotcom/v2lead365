@@ -12,7 +12,7 @@
                 <p class="mt-1 text-sm text-gray-400">
                     Industry, lead fields, wording and intent signals for <b class="text-gray-200">{{ $organization->name }}</b> — the same settings the organisation admin sees under Settings → Business fields and Intent signals, managed for them.
                 </p>
-                <p class="mt-1 text-xs text-gray-500">Current industry: <b class="text-gray-300">{{ $industryLabel }}</b>@if(!$usesPresetFields) · fields customised by the organisation@endif</p>
+                <p class="mt-1 text-xs text-gray-500">Current industry: <b class="text-gray-300">{{ $industryLabel }}</b>@if(!$usesPresetFields) · fields customised by the organisation @endif</p>
             </div>
             <form method="POST" action="{{ route('super.organizations.business.apply-preset', $organization) }}" onsubmit="return confirm('Replace this organisation\'s fields, wording and intent signals with the current {{ $industryLabel }} preset?')">
                 @csrf
@@ -115,7 +115,7 @@
                                         <tr>
                                             <td class="px-5 py-3">
                                                 <input type="text" name="labels[{{ $rule->key }}]" value="{{ old('labels.'.$rule->key, $rule->label) }}" maxlength="80" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
-                                                <p class="mt-1 text-[11px] text-gray-500"><span class="font-mono">{{ $rule->key }}</span>@if($rule->isCustom()) · custom@endif</p>
+                                                <p class="mt-1 text-[11px] text-gray-500"><span class="font-mono">{{ $rule->key }}</span>@if($rule->isCustom()) · custom @endif</p>
                                             </td>
                                             <td class="px-2 py-3"><input type="number" name="points[{{ $rule->key }}]" value="{{ $rule->points }}" min="-100" max="100" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"></td>
                                             <td class="px-2 py-3"><input type="checkbox" name="enabled[]" value="{{ $rule->key }}" {{ $rule->enabled ? 'checked' : '' }} class="h-4 w-4 rounded border-gray-600 text-blue-600"></td>

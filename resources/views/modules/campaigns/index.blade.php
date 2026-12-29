@@ -33,7 +33,7 @@
                                 <a href="{{ route('campaigns.show', $campaign) }}" class="font-medium text-gray-800 hover:text-blue-700">{{ $campaign->name }}</a>
                                 <p class="mt-0.5 text-xs text-gray-500">{{ $campaign->created_at?->format('d M Y') }} · {{ $campaign->creator?->name ?? '—' }}</p>
                             </td>
-                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 text-xs text-gray-700"><x-icon :name="$channelIcons[$campaign->channel] ?? 'send'" class="h-4 w-4 text-gray-400" />{{ $channels[$campaign->channel] ?? $campaign->channel }}@if ($campaign->channel === 'whatsapp' && $campaign->whatsapp_mode === 'api') · automatic@elseif ($campaign->channel === 'whatsapp') · links @endif</span></td>
+                            <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 text-xs text-gray-700"><x-icon :name="$channelIcons[$campaign->channel] ?? 'send'" class="h-4 w-4 text-gray-400" />{{ $channels[$campaign->channel] ?? $campaign->channel }}@if ($campaign->channel === 'whatsapp' && $campaign->whatsapp_mode === 'api') · automatic @elseif ($campaign->channel === 'whatsapp') · links @endif</span></td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $campaign->audience === 'all' ? 'All leads' : ucfirst((string) $campaign->audience) }}</td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2">

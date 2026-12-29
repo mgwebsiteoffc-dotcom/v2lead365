@@ -11,10 +11,10 @@
             <label for="cf_{{ $field['key'] }}" class="block text-sm font-medium text-gray-700 mb-1">{{ $field['label'] }}@if(!empty($field['required'])) <span class="text-red-500">*</span>@endif</label>
             @switch($field['type'])
                 @case('textarea')
-                    <textarea name="custom_fields[{{ $field['key'] }}]" id="cf_{{ $field['key'] }}" rows="2" class="input-field" placeholder="{{ $field['label'] }}"@if(!empty($field['required'])) required@endif>{{ $values[$field['key']] ?? '' }}</textarea>
+                    <textarea name="custom_fields[{{ $field['key'] }}]" id="cf_{{ $field['key'] }}" rows="2" class="input-field" placeholder="{{ $field['label'] }}"@if(!empty($field['required'])) required @endif>{{ $values[$field['key']] ?? '' }}</textarea>
                     @break
                 @case('select')
-                    <select name="custom_fields[{{ $field['key'] }}]" id="cf_{{ $field['key'] }}" class="input-field"@if(!empty($field['required'])) required@endif>
+                    <select name="custom_fields[{{ $field['key'] }}]" id="cf_{{ $field['key'] }}" class="input-field"@if(!empty($field['required'])) required @endif>
                         <option value="">Select…</option>
                         @foreach ($field['options'] ?? [] as $option)
                             <option value="{{ $option }}" @selected((string) ($values[$field['key']] ?? '') === (string) $option)>{{ $option }}</option>
@@ -24,7 +24,7 @@
                 @default
                     <input type="{{ in_array($field['type'], ['number', 'email', 'tel', 'date']) ? $field['type'] : 'text' }}"
                            name="custom_fields[{{ $field['key'] }}]" id="cf_{{ $field['key'] }}" value="{{ $values[$field['key']] ?? '' }}"
-                           class="input-field" placeholder="{{ $field['label'] }}"@if(!empty($field['required'])) required@endif>
+                           class="input-field" placeholder="{{ $field['label'] }}"@if(!empty($field['required'])) required @endif>
             @endswitch
         </div>
     @endforeach

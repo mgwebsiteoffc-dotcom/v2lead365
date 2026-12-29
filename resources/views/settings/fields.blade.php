@@ -58,7 +58,7 @@
                                     <input type="hidden" name="fields[{{ $i }}][key]" value="{{ $field['key'] }}">
                                     <input type="hidden" name="fields[{{ $i }}][_order]" value="{{ $i }}">
                                     <input type="text" name="fields[{{ $i }}][label]" value="{{ old('fields.'.$i.'.label', $field['label']) }}" maxlength="60" required class="w-full rounded-md border-gray-300 text-sm">
-                                    <p class="mt-1 text-[11px] text-gray-400 font-mono">{{ $field['key'] }}@if(!empty($field['core'])) · built-in column@endif</p>
+                                    <p class="mt-1 text-[11px] text-gray-400 font-mono">{{ $field['key'] }}@if(!empty($field['core'])) · built-in column @endif</p>
                                 </td>
                                 <td class="px-2 py-3">
                                     <select name="fields[{{ $i }}][type]" class="w-full rounded-md border-gray-300 text-sm">

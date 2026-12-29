@@ -228,7 +228,7 @@
                             <div class="min-w-0">
                                 <p class="truncate font-medium text-gray-800">{{ $job->title }} <span class="ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase {{ $job->status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">{{ $job->status }}</span></p>
                                 <p class="truncate text-xs text-gray-500">{{ implode(' · ', array_filter([$job->department, $job->location, $job->employment_type, $job->salaryText() ?: null, $job->openings > 1 ? $job->openings . ' openings' : null])) ?: 'No details yet' }}</p>
-                                <p class="text-xs text-gray-500">{{ $job->candidates_count }} applicant{{ $job->candidates_count === 1 ? '' : 's' }}@if ($job->hired_count) · {{ $job->hired_count }} hired@endif</p>
+                                <p class="text-xs text-gray-500">{{ $job->candidates_count }} applicant{{ $job->candidates_count === 1 ? '' : 's' }}@if ($job->hired_count) · {{ $job->hired_count }} hired @endif</p>
                             </div>
                         </div>
                         @if ($job->description)

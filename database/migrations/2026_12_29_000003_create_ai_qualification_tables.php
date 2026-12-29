@@ -35,6 +35,7 @@ return new class extends Migration
                 $table->boolean('fallback_to_human')->default(true);
                 $table->json('handoff_keywords')->nullable();
                 $table->unsignedInteger('execution_count')->default(0);
+                $table->softDeletes(); // AiAgent uses SoftDeletes
                 $table->timestamps();
             });
         }

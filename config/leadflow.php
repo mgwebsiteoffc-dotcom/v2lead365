@@ -183,20 +183,13 @@ return [
     // pattern that highlights it. Every other module sits one click away under "More".
     'quick_nav' => [
         ['module' => 'leads', 'route' => 'leads.hot', 'label' => 'Hot leads', 'icon' => 'flame', 'key' => 'hot-leads', 'match' => ['leads.hot', 'leads.hot.*']],
-        'leads',
-        'pipeline',
-        'whatsapp-lead-capture',
-        'follow-ups',
-        'tasks',
-        'calendar',
-        'automations',
-        'campaigns',
-        'forms',
     ],
 
     'menu_groups' => [
-        'sales' => ['label' => 'Lead Management', 'description' => 'Every lead, follow-up and deal in one place.', 'icon' => 'users', 'modules' => ['ai-qualification', 'speed-to-lead', 'bookings', 'intent-signals', 'ads-doctor', 'leads', 'pipeline', 'follow-ups', 'calls', 'call-intelligence', 'targets', 'documents', 'automations']],
-        'messaging' => ['label' => 'WhatsApp & Campaigns', 'description' => 'WhatsApp inbox, campaigns and click-to-WhatsApp.', 'icon' => 'message-circle', 'modules' => ['whatsapp-lead-capture', 'whatsapp-flows', 'whatsapp-ads', 'campaigns', 'click-links', 'greetings']],
+        // Order inside a branch = day-to-day usefulness: the core workflow first, then the
+        // AI / automation accelerators, then planning and back-office tools.
+        'sales' => ['label' => 'Lead Management', 'description' => 'Every lead, follow-up and deal in one place.', 'icon' => 'users', 'modules' => ['leads', 'pipeline', 'follow-ups', 'calls', 'bookings', 'ai-qualification', 'speed-to-lead', 'intent-signals', 'call-intelligence', 'ads-doctor', 'targets', 'documents', 'automations']],
+        'messaging' => ['label' => 'WhatsApp & Campaigns', 'description' => 'WhatsApp inbox, campaigns and click-to-WhatsApp.', 'icon' => 'message-circle', 'modules' => ['whatsapp-lead-capture', 'click-links', 'whatsapp-flows', 'whatsapp-ads', 'campaigns', 'greetings']],
         'work' => ['label' => 'Work & Tasks', 'description' => 'Tasks, calendar, meetings and team work.', 'icon' => 'check-circle', 'modules' => ['tasks', 'calendar', 'meetings', 'notes', 'chat', 'projects', 'service']],
         'capture' => ['label' => 'Capture & Tools', 'description' => 'Forms, widgets, UTM and integrations.', 'icon' => 'plug', 'modules' => ['forms', 'widgets', 'utm', 'integrations']],
         'hr' => ['label' => 'HR & Staff', 'description' => 'Staff, attendance, payroll and hiring.', 'icon' => 'briefcase', 'modules' => ['hrms', 'payroll', 'hiring']],
