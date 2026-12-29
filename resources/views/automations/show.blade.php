@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', $automation->name)
-@section('page-title')
+@section('page-title', $automation->name)
     <a href="{{ route('automations.index') }}" class="text-gray-400 hover:text-gray-600"><i class="fas fa-arrow-left mr-2"></i></a>
     {{ $automation->name }}
 @endsection
