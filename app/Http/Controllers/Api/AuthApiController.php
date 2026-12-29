@@ -178,7 +178,7 @@ class AuthApiController extends Controller
             'wallet_balance' => $user->wallet?->balance ?? 0,
             'is_onboarded' => $user->is_onboarded,
             'onboarding_step' => $user->onboarding_step,
-            'unread_notifications' => $user->notifications()->where('is_read', false)->count(),
+            'unread_notifications' => $user->notifications()->whereNull('read_at')->count(),
         ];
     }
 }

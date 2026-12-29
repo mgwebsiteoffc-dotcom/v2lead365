@@ -106,7 +106,7 @@ class ApiAuthController extends Controller
             ] : null,
             'wallet_balance' => $user->wallet?->balance ?? 0,
             'is_onboarded' => $user->is_onboarded,
-            'unread_notifications' => $user->notifications()->where('is_read', false)->count(),
+            'unread_notifications' => $user->notifications()->whereNull('read_at')->count(),
         ];
     }
 }

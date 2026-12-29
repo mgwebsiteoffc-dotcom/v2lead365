@@ -18,15 +18,22 @@ class NotificationService
         string $type = 'info',
         ?string $actionUrl = null,
         ?array $data = null
-    ): PlatformNotification {
-        $notification = PlatformNotification::create([
-            'user_id' => $user->id,
-            'title' => $title,
-            'message' => $message,
-            'type' => $type,
-            'action_url' => $actionUrl,
-            'data' => $data,
-        ]);
+    ): ?PlatformNotification {
+        try {
+            $notification = PlatformNotification::create([
+                'user_id' => $user->id,
+                'title' => $title,
+                'message' => $message,
+                'type' => $type,
+                'action_url' => $actionUrl,
+                'data' => $data,
+            ]);
+        } catch (\Throwable $e) {
+            // Notifications are best-effort: never let them fail message or automation handling.
+            \Log::warning('Platform notification not stored: ' . $e->getMessage());
+
+            return null;
+        }
 
         // Send push notification to mobile devices
         $this->sendPushNotification($user, $title, $message, $data);
