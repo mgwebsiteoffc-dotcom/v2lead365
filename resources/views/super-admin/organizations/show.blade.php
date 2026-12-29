@@ -27,11 +27,12 @@
                         <a href="#addons" class="px-2 py-0.5 text-xs rounded-full font-medium bg-amber-900/50 text-amber-300 hover:bg-amber-900/70">{{ $pendingCount }} add-on request{{ $pendingCount > 1 ? 's' : '' }}</a>
                     @endif
                 </div>
-                <p class="text-sm text-gray-400 mt-2">{{ config('leadflow.industries.' . $organization->industry, $organization->industry) }} • {{ $organization->city ?: '—' }}{{ $organization->state ? ', ' . $organization->state : '' }}</p>
+                <p class="text-sm text-gray-400 mt-2"><a href="{{ route('super.organizations.business', $organization) }}" class="hover:text-gray-200 underline decoration-dotted">{{ config('leadflow.industries.' . $organization->industry, $organization->industry) }}</a> • {{ $organization->city ?: '—' }}{{ $organization->state ? ', ' . $organization->state : '' }}</p>
                 <p class="text-xs text-gray-500 mt-1">{{ $organization->phone ?: '—' }} • {{ $organization->email ?: '—' }} • ID {{ $organization->id }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('super.invoices.index', ['organization_id' => $organization->id]) }}" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-xl text-xs font-medium">Invoices</a>
+                <a href="{{ route('super.organizations.business', $organization) }}" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-xl text-xs font-medium">Business setup</a>
                 <form method="POST" action="{{ route('super.organizations.impersonate', $organization) }}">
                     @csrf
                     <button type="submit" class="px-3 py-2 bg-yellow-600 hover:bg-yellow-700 text-white rounded-xl text-xs font-medium">Login as admin</button>

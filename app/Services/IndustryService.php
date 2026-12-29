@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\IndustryPreset;
 use App\Models\Organization;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Industry-driven wording and defaults for a multi-industry SaaS.
@@ -15,6 +17,9 @@ use App\Models\Organization;
  */
 class IndustryService
 {
+    /** Per-request cache of the super-admin presets (one row per industry). */
+    private array $platformPresets = [];
+
     public const FIELD_TYPES = [
         'text' => 'Short text',
         'textarea' => 'Long text',
@@ -49,7 +54,7 @@ class IndustryService
      */
     public function vocabulary(?Organization $organization): array
     {
-        $base = (array) (config('leadflow.industry_vocabulary.' . $this->industryKey($organization)) ?? config('leadflow.industry_vocabulary.other'));
+        $base = $this->platformVocabulary($this->industryKey($organization));
         $overrides = $this->settings($organization)['labels'] ?? [];
 
         $vocabulary = [
@@ -100,9 +105,19 @@ class IndustryService
 
     public function presetLeadFields(?Organization $organization): array
     {
-        $key = $this->industryKey($organization);
+        return $this->presetFieldsFor($this->industryKey($organization));
+    }
 
-        return $this->normaliseFields(config('leadflow.lead_field_presets.' . $key) ?: config('leadflow.lead_field_presets.*'));
+    /** Lead field preset for an industry key: super-admin row first, then config. */
+    public function presetFieldsFor(string $industry): array
+    {
+        $saved = $this->platformPreset($industry)['lead_fields'] ?? null;
+
+        if (is_array($saved) && $saved !== []) {
+            return $this->normaliseFields($saved);
+        }
+
+        return $this->normaliseFields(config('leadflow.lead_field_presets.' . $industry) ?: config('leadflow.lead_field_presets.*'));
     }
 
     /** Lead fields that are not the built-in phone / email / city columns. */
@@ -153,8 +168,36 @@ class IndustryService
     /** Intent signals the organisation starts with: key => [label, points, description]. */
     public function intentSignalPreset(?Organization $organization): array
     {
+        return $this->intentSignalsFor($this->industryKey($organization));
+    }
+
+    /** Intent signal preset for an industry key: super-admin row first, then config. */
+    public function intentSignalsFor(string $industry): array
+    {
+        $saved = $this->platformPreset($industry)['intent_signals'] ?? null;
+
+        if (is_array($saved) && $saved !== []) {
+            $preset = [];
+
+            foreach ($saved as $signal) {
+                $key = (string) ($signal['key'] ?? '');
+
+                if ($key === '') {
+                    continue;
+                }
+
+                $preset[$key] = [
+                    (string) ($signal['label'] ?? $key),
+                    (int) ($signal['points'] ?? 0),
+                    (string) ($signal['description'] ?? config('leadflow.intent_signal_library.' . $key . '.2', '')),
+                ];
+            }
+
+            return $preset;
+        }
+
         $library = (array) config('leadflow.intent_signal_library', []);
-        $keys = (array) (config('leadflow.intent_signal_presets.' . $this->industryKey($organization)) ?? config('leadflow.intent_signal_presets.*'));
+        $keys = (array) (config('leadflow.intent_signal_presets.' . $industry) ?? config('leadflow.intent_signal_presets.*'));
         $preset = [];
 
         foreach ($keys as $key) {
@@ -193,7 +236,126 @@ class IndustryService
     /** The label the industry gives a signal (used to refresh untouched defaults). */
     public function intentSignalLabel(?Organization $organization, string $key): ?string
     {
-        return config('leadflow.intent_signal_library.' . $key . '.0');
+        $preset = $this->intentSignalPreset($organization);
+
+        return isset($preset[$key]) ? (string) $preset[$key][0] : config('leadflow.intent_signal_library.' . $key . '.0');
+    }
+
+    /* ────────────────────────── Super admin: platform-wide presets ────────────────────────── */
+
+    /** @return array<string, string> industry key => label */
+    public function industries(): array
+    {
+        return (array) config('leadflow.industries', ['other' => 'Other']);
+    }
+
+    /** Wording defaults for an industry key (super-admin row, else config). */
+    public function platformVocabulary(string $industry): array
+    {
+        $saved = $this->platformPreset($industry)['vocabulary'] ?? null;
+
+        if (is_array($saved) && ($saved['booking'] ?? '') !== '') {
+            return $saved;
+        }
+
+        return (array) (config('leadflow.industry_vocabulary.' . $industry) ?? config('leadflow.industry_vocabulary.other'));
+    }
+
+    /**
+     * Everything the super-admin editor shows for one industry.
+     *
+     * @return array{vocabulary: array, lead_fields: array, intent_signals: array<int, array{key: string, label: string, points: int, description: string, custom: bool}>, customised: bool}
+     */
+    public function platformEditor(string $industry): array
+    {
+        $library = (array) config('leadflow.intent_signal_library', []);
+        $signals = [];
+
+        foreach ($this->intentSignalsFor($industry) as $key => [$label, $points, $description]) {
+            $signals[] = [
+                'key' => $key,
+                'label' => $label,
+                'points' => $points,
+                'description' => $description,
+                'custom' => ! isset($library[$key]),
+            ];
+        }
+
+        return [
+            'vocabulary' => $this->platformVocabulary($industry),
+            'lead_fields' => $this->presetFieldsFor($industry),
+            'intent_signals' => $signals,
+            'customised' => $this->platformPreset($industry) !== [],
+        ];
+    }
+
+    /** Built-in (config) values, for "reset to default". */
+    public function configEditor(string $industry): array
+    {
+        $library = (array) config('leadflow.intent_signal_library', []);
+        $signals = [];
+
+        foreach ((array) (config('leadflow.intent_signal_presets.' . $industry) ?? config('leadflow.intent_signal_presets.*')) as $key) {
+            if (isset($library[$key])) {
+                [$label, $points, $description] = $library[$key];
+                $signals[] = ['key' => $key, 'label' => $label, 'points' => $points, 'description' => $description, 'custom' => false];
+            }
+        }
+
+        return [
+            'vocabulary' => (array) (config('leadflow.industry_vocabulary.' . $industry) ?? config('leadflow.industry_vocabulary.other')),
+            'lead_fields' => $this->normaliseFields(config('leadflow.lead_field_presets.' . $industry) ?: config('leadflow.lead_field_presets.*')),
+            'intent_signals' => $signals,
+            'customised' => false,
+        ];
+    }
+
+    public function savePlatformPreset(string $industry, array $vocabulary, array $leadFields, array $signals): IndustryPreset
+    {
+        $signals = array_values(array_filter(array_map(fn ($s) => is_array($s) ? [
+            'key' => (string) ($s['key'] ?? ''),
+            'label' => mb_substr(trim((string) ($s['label'] ?? '')), 0, 80),
+            'points' => max(-100, min(100, (int) ($s['points'] ?? 0))),
+            'description' => mb_substr(trim((string) ($s['description'] ?? '')), 0, 200),
+        ] : null, $signals), fn ($s) => $s && $s['key'] !== '' && $s['label'] !== ''));
+
+        $vocabulary = array_filter(array_map(fn ($v) => mb_substr(trim((string) $v), 0, 40), $vocabulary), fn ($v) => $v !== '');
+
+        return IndustryPreset::updateOrCreate(['industry' => $industry], [
+            'vocabulary' => $vocabulary !== [] ? $vocabulary : null,
+            'lead_fields' => $this->normaliseFields($leadFields),
+            'intent_signals' => $signals,
+        ]);
+    }
+
+    public function resetPlatformPreset(string $industry): void
+    {
+        IndustryPreset::where('industry', $industry)->delete();
+        $this->platformPresets = [];
+    }
+
+    /** The super-admin row for an industry (empty array when none / table missing). */
+    protected function platformPreset(string $industry): array
+    {
+        if (array_key_exists($industry, $this->platformPresets)) {
+            return $this->platformPresets[$industry];
+        }
+
+        $row = null;
+
+        try {
+            if (Schema::hasTable('industry_presets')) {
+                $row = IndustryPreset::for($industry);
+            }
+        } catch (\Throwable) {
+            $row = null;
+        }
+
+        return $this->platformPresets[$industry] = $row ? [
+            'vocabulary' => (array) ($row->vocabulary ?? []),
+            'lead_fields' => (array) ($row->lead_fields ?? []),
+            'intent_signals' => (array) ($row->intent_signals ?? []),
+        ] : [];
     }
 
     /**

@@ -9,7 +9,10 @@ use App\Models\Organization;
 use App\Models\Payment;
 use App\Models\Subscription;
 use App\Models\SystemLog;
+use App\Models\IntentScoringRule;
 use App\Models\User;
+use App\Services\IndustryService;
+use App\Services\IntentSignalService;
 use App\Services\OrganizationSetupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -160,6 +163,158 @@ class OrganizationController extends Controller
     /**
      * Toggle active status
      */
+    /* ───────────────────────── Business setup (industry, fields, wording, signals) ───────────────────────── */
+
+    public function business(Organization $organization, IndustryService $industries, IntentSignalService $signals): View
+    {
+        $owner = IndustryController::ownerOf($organization);
+        $rules = $owner ? $signals->rules($owner) : collect();
+
+        return view('super-admin.organizations.business', [
+            'organization' => $organization,
+            'owner' => $owner,
+            'industries' => $industries->industries(),
+            'industryLabel' => $industries->industryLabel($organization),
+            'fields' => $industries->leadFields($organization),
+            'presetFields' => $industries->presetLeadFields($organization),
+            'usesPresetFields' => $industries->leadFields($organization) == $industries->presetLeadFields($organization),
+            'types' => IndustryService::FIELD_TYPES,
+            'vocabulary' => $industries->vocabulary($organization),
+            'presetVocabulary' => $industries->platformVocabulary($industries->industryKey($organization)),
+            'rules' => $rules,
+            'library' => $industries->intentSignalLibrary($organization, $rules->keys()->all()),
+        ]);
+    }
+
+    public function updateBusinessIndustry(Request $request, Organization $organization, IndustryService $industries): RedirectResponse
+    {
+        $data = $request->validate(['industry' => ['required', 'string', Rule::in(array_keys($industries->industries()))]]);
+
+        $organization->update(['industry' => $data['industry']]);
+
+        return back()->with('success', 'Industry set to ' . $industries->industries()[$data['industry']] . '. Fields, wording and intent signals follow it until customised.');
+    }
+
+    public function updateBusinessFields(Request $request, Organization $organization, IndustryService $industries): RedirectResponse
+    {
+        $fields = $this->fieldRows($request);
+
+        $industries->saveLeadFields($organization, $fields);
+
+        return back()->with('success', count($fields) . ' lead fields saved for ' . $organization->name . '.');
+    }
+
+    public function updateBusinessVocabulary(Request $request, Organization $organization, IndustryService $industries): RedirectResponse
+    {
+        $data = $request->validate([
+            'booking' => ['required', 'string', 'max:40'],
+            'payment' => ['required', 'string', 'max:40'],
+            'customer' => ['nullable', 'string', 'max:40'],
+        ]);
+
+        $industries->saveVocabulary($organization, [
+            'booking' => $data['booking'],
+            'payment' => $data['payment'],
+            'payment_long' => $data['payment'],
+            'customer' => $data['customer'] ?? null,
+        ]);
+
+        return back()->with('success', 'Wording saved for ' . $organization->name . '.');
+    }
+
+    public function updateBusinessSignals(Request $request, Organization $organization, IntentSignalService $signals): RedirectResponse
+    {
+        $owner = IndustryController::ownerOf($organization);
+        abort_unless($owner, 422, 'This organisation has no admin user yet.');
+
+        $data = $request->validate([
+            'points' => ['nullable', 'array'],
+            'points.*' => ['nullable', 'integer', 'min:-100', 'max:100'],
+            'enabled' => ['nullable', 'array'],
+            'enabled.*' => ['string'],
+            'labels' => ['nullable', 'array'],
+            'labels.*' => ['nullable', 'string', 'max:80'],
+            'remove' => ['nullable', 'array'],
+            'remove.*' => ['string'],
+        ]);
+
+        $signals->updateRules($owner, $data['points'] ?? [], $data['enabled'] ?? [], $data['labels'] ?? [], $data['remove'] ?? []);
+
+        return back()->with('success', 'Intent signals saved for ' . $organization->name . '.');
+    }
+
+    public function addBusinessSignal(Request $request, Organization $organization, IntentSignalService $signals, IndustryService $industries): RedirectResponse
+    {
+        $owner = IndustryController::ownerOf($organization);
+        abort_unless($owner, 422, 'This organisation has no admin user yet.');
+
+        $data = $request->validate([
+            'key' => ['nullable', 'string', 'max:64'],
+            'label' => ['nullable', 'string', 'max:80'],
+            'points' => ['nullable', 'integer', 'min:-100', 'max:100'],
+        ]);
+
+        $key = (string) ($data['key'] ?? '');
+        $known = $key !== '' && array_key_exists($key, $industries->intentSignalLibrary($organization, $signals->rules($owner)->keys()->all()));
+        $label = trim((string) ($data['label'] ?? ''));
+
+        if (! $known && $label === '') {
+            return back()->with('error', 'Pick a signal from the list or type a name for a custom one.');
+        }
+
+        $rule = $signals->addRule($owner, $label, (int) ($data['points'] ?? 0), $known ? $key : null);
+
+        return back()->with('success', '"' . $rule->label . '" added to ' . $organization->name . "'s intent signals.");
+    }
+
+    public function removeBusinessSignal(Request $request, Organization $organization, IntentScoringRule $rule, IntentSignalService $signals): RedirectResponse
+    {
+        $owner = IndustryController::ownerOf($organization);
+        abort_unless($owner && (int) $rule->user_id === (int) $owner->id, 404);
+
+        $signals->removeRule($owner, $rule);
+
+        return back()->with('success', 'Signal removed for ' . $organization->name . '.');
+    }
+
+    /** Put the organisation back on its industry's current fields, wording and signals. */
+    public function applyBusinessPreset(Organization $organization, IndustryService $industries, IntentSignalService $signals): RedirectResponse
+    {
+        $industries->resetLeadFields($organization);
+
+        $settings = is_array($organization->settings) ? $organization->settings : [];
+        unset($settings['labels'], $settings['intent_signals_hidden']);
+        $organization->forceFill(['settings' => $settings])->save();
+
+        if ($owner = IndustryController::ownerOf($organization)) {
+            IntentScoringRule::where('user_id', $owner->id)->delete();
+            $signals->syncDefaults($owner);
+        }
+
+        return back()->with('success', $organization->name . ' now uses the ' . $industries->industryLabel($organization) . ' preset for fields, wording and intent signals.');
+    }
+
+    /** Normalise the fields[i][…] rows submitted by the editor. */
+    protected function fieldRows(Request $request): array
+    {
+        $fields = [];
+
+        foreach (array_values((array) $request->input('fields', [])) as $row) {
+            if (is_array($row)) {
+                $fields[] = [
+                    'key' => $row['key'] ?? null,
+                    'label' => $row['label'] ?? '',
+                    'type' => $row['type'] ?? 'text',
+                    'options' => isset($row['options']) && is_string($row['options']) ? preg_split('/\s*,\s*/', trim($row['options']), -1, PREG_SPLIT_NO_EMPTY) : [],
+                    'required' => ! empty($row['required']),
+                    'core' => ! empty($row['core']),
+                ];
+            }
+        }
+
+        return $fields;
+    }
+
     public function toggleStatus(Organization $organization): RedirectResponse
     {
         $organization->update(['is_active' => !$organization->is_active]);

@@ -4,6 +4,7 @@ use App\Http\Controllers\SuperAdmin\AnnouncementController;
 use App\Http\Controllers\SuperAdmin\AuthController;
 use App\Http\Controllers\SuperAdmin\BlogController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
+use App\Http\Controllers\SuperAdmin\IndustryController;
 use App\Http\Controllers\SuperAdmin\InvoiceController;
 use App\Http\Controllers\SuperAdmin\ModuleController;
 use App\Http\Controllers\SuperAdmin\OrganizationController;
@@ -51,6 +52,14 @@ Route::middleware('super.admin')->group(function () {
     Route::get('/organizations/create', [OrganizationController::class, 'create'])->name('super.organizations.create');
     Route::post('/organizations', [OrganizationController::class, 'store'])->name('super.organizations.store');
     Route::get('/organizations/{organization}', [OrganizationController::class, 'show'])->name('super.organizations.show');
+    Route::get('/organizations/{organization}/business', [OrganizationController::class, 'business'])->name('super.organizations.business');
+    Route::put('/organizations/{organization}/business/industry', [OrganizationController::class, 'updateBusinessIndustry'])->name('super.organizations.business.industry');
+    Route::put('/organizations/{organization}/business/fields', [OrganizationController::class, 'updateBusinessFields'])->name('super.organizations.business.fields');
+    Route::put('/organizations/{organization}/business/vocabulary', [OrganizationController::class, 'updateBusinessVocabulary'])->name('super.organizations.business.vocabulary');
+    Route::put('/organizations/{organization}/business/signals', [OrganizationController::class, 'updateBusinessSignals'])->name('super.organizations.business.signals');
+    Route::post('/organizations/{organization}/business/signals', [OrganizationController::class, 'addBusinessSignal'])->name('super.organizations.business.signals.store');
+    Route::delete('/organizations/{organization}/business/signals/{rule}', [OrganizationController::class, 'removeBusinessSignal'])->name('super.organizations.business.signals.destroy');
+    Route::post('/organizations/{organization}/business/apply-preset', [OrganizationController::class, 'applyBusinessPreset'])->name('super.organizations.business.apply-preset');
     Route::patch('/organizations/{organization}/toggle', [OrganizationController::class, 'toggleStatus'])->name('super.organizations.toggle');
     Route::patch('/organizations/{organization}/plan', [OrganizationController::class, 'changePlan'])->name('super.organizations.change-plan');
     Route::patch('/organizations/{organization}/addons/{addon}', [OrganizationController::class, 'toggleAddon'])->name('super.organizations.toggle-addon');
@@ -112,6 +121,12 @@ Route::middleware('super.admin')->group(function () {
     Route::post('/signup-automations/{signupAutomation}/test', [SignupAutomationController::class, 'test'])->name('super.signup-automations.test');
 
     // Platform settings: the Meta app behind WhatsApp, lead sync and ads management
+    // Industries & fields: platform-wide defaults per industry (wording, lead fields, intent signals)
+    Route::get('/industries', [IndustryController::class, 'index'])->name('super.industries.index');
+    Route::get('/industries/{industry}/edit', [IndustryController::class, 'edit'])->name('super.industries.edit');
+    Route::put('/industries/{industry}', [IndustryController::class, 'update'])->name('super.industries.update');
+    Route::post('/industries/{industry}/reset', [IndustryController::class, 'reset'])->name('super.industries.reset');
+
     Route::get('/platform-settings', [PlatformSettingsController::class, 'index'])->name('super.platform-settings.index');
     Route::post('/platform-settings/meta', [PlatformSettingsController::class, 'updateMeta'])->name('super.platform-settings.update-meta');
     Route::post('/platform-settings/meta/test', [PlatformSettingsController::class, 'testMeta'])->name('super.platform-settings.test-meta');
