@@ -3,12 +3,33 @@
 namespace App\Observers;
 
 use App\Models\Lead;
+use App\Models\PipelineStage;
 use App\Services\JunkShieldService;
+use App\Services\ReferralService;
 use Illuminate\Support\Facades\Schema;
 
 /** Screens every new lead through the Junk Shield before reps see it. */
 class LeadObserver
 {
+    /** Deal just won → thank the customer with their personal referral link. */
+    public function updated(Lead $lead): void
+    {
+        if (! $lead->wasChanged('pipeline_stage_id') || ! Schema::hasTable('referrals')) {
+            return;
+        }
+
+        $won = $lead->stage?->is_won || PipelineStage::find($lead->pipeline_stage_id)?->is_won;
+        $wasWon = PipelineStage::find($lead->getOriginal('pipeline_stage_id'))?->is_won;
+
+        if ($won && ! $wasWon) {
+            try {
+                app(ReferralService::class)->onLeadWon($lead);
+            } catch (\Throwable $e) {
+                \Log::warning('Referral thank-you skipped for lead ' . $lead->id . ': ' . $e->getMessage());
+            }
+        }
+    }
+
     public function created(Lead $lead): void
     {
         if (! Schema::hasColumn('leads', 'is_junk')) {

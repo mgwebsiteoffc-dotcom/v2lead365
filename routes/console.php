@@ -14,6 +14,8 @@ Schedule::command('leadflow:mark-overdue')->dailyAt('09:00');
 Schedule::command('leadflow:cleanup')->weekly();
 Schedule::command('ads:doctor --health')->hourly();
 Schedule::command('ads:doctor')->dailyAt('06:00');
+// Booking reminders (−24h / −2h), no-show recovery and unpaid-token reminders.
+Schedule::command('bookings:run')->everyFifteenMinutes()->withoutOverlapping();
 
 Schedule::command('leadflow:run-automations')->everyThirtyMinutes();
 

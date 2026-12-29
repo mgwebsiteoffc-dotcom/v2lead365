@@ -297,6 +297,8 @@ class BillingController extends Controller
             'subscription.cancelled' => $this->handleSubscriptionCancelled($payload),
             'payment.captured', 'order.paid' => $this->handlePaymentCaptured($payload),
             'payment.failed' => $this->handlePaymentFailed($payload),
+            'payment_link.paid', 'payment_link.failed', 'payment_link.cancelled', 'payment_link.expired'
+                => app(\App\Services\BookingService::class)->handlePaymentWebhook($event, $payload),
             default => Log::info("Unhandled Razorpay event: {$event}"),
         };
 

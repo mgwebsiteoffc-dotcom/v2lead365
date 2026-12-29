@@ -478,6 +478,44 @@ class MetaConversionsApiService
     }
 
     /**
+     * Purchase / booking-token event for one lead (prototype V3: "Paid → Won CAPI
+     * Purchase — teaches Meta what buyers look like"). Uses the lead's pixel.
+     */
+    public function sendPurchaseEvent(Lead $lead, float $value, string $currency = 'INR'): bool
+    {
+        $organizationId = (int) $lead->organization_id;
+        $pixelSetting = $this->getPixelSetting($organizationId);
+
+        if (! $pixelSetting || ! $pixelSetting->capi_enabled) {
+            return false;
+        }
+
+        $leadSetting = MetaPixelSetting::forLead($lead) ?? $pixelSetting;
+        $token = $leadSetting->getDecryptedAccessToken() ?: $pixelSetting->getDecryptedAccessToken();
+        $customData = $this->buildCustomData($lead, 'Purchase');
+        $customData['value'] = round($value, 2);
+        $customData['currency'] = $currency;
+
+        $event = MetaConversionEvent::create([
+            'organization_id' => $organizationId,
+            'lead_id' => $lead->id,
+            'event_name' => 'Purchase',
+            'event_id' => MetaConversionEvent::generateEventId('Purchase', $lead->id, 'booking'),
+            'pixel_id' => $leadSetting->pixel_id,
+            'dataset_id' => $leadSetting->dataset_id,
+            'user_data' => $this->buildUserData($lead),
+            'custom_data' => $customData,
+            'action_source' => 'system_generated',
+            'value' => $value,
+            'currency' => $currency,
+            'status' => 'pending',
+            'event_time' => now(),
+        ]);
+
+        return $this->dispatch($event, $token, $leadSetting->test_event_code);
+    }
+
+    /**
      * Get CAPI statistics for dashboard
      */
     public function getStats(int $organizationId): array

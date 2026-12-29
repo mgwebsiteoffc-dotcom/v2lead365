@@ -31,7 +31,19 @@ class WhatsappLeadCaptureService
         ?string $clickCode = null
     ): ?Lead {
         try {
-            return $this->captureLead($account, $contact, $message, $messageData, $clickCode);
+            $lead = $this->captureLead($account, $contact, $message, $messageData, $clickCode);
+
+            // Prototype V3 referral engine: "Ref: SHARMA4821" in the first message (or Meta's
+            // referral.source_id from a wa.me link) attributes the lead to the referring customer.
+            if ($lead) {
+                $code = app(\App\Services\ReferralService::class)->codeFromMessage((string) $message->content, is_array($messageData['referral'] ?? null) ? $messageData['referral'] : []);
+
+                if ($code) {
+                    app(\App\Services\ReferralService::class)->applyToLead($lead, $code);
+                }
+            }
+
+            return $lead;
         } catch (Throwable $exception) {
             Log::channel('whatsapp')->warning('Could not create or update CRM lead from WhatsApp enquiry', [
                 'account_id' => $account->id,

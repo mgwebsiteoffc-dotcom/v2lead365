@@ -263,6 +263,43 @@ class RazorpayService
     /**
      * Create or get customer
      */
+    /**
+     * Customer-facing payment link (booking token / fee) — Razorpay Payment Links.
+     * https://razorpay.com/docs/api/payment-links/
+     */
+    public function createPaymentLink(array $data): array
+    {
+        $amount = (int) ($data['amount'] ?? 0);
+        $amount = $amount >= 100 ? $amount : $amount * 100; // accept rupees or paise
+
+        $callbackUrl = $data['callback_url'] ?? route('bookings.payment-thanks');
+        $appName = (string) config('app.name', 'Lead365');
+
+        return $this->request('POST', '/payment_links', [
+            'amount' => $amount,
+            'currency' => $data['currency'] ?? 'INR',
+            'accept_partial' => false,
+            'reference_id' => Str::substr((string) ($data['reference_id'] ?? 'link_' . Str::random(8)), 0, 40),
+            'description' => Str::limit((string) ($data['description'] ?? 'Payment'), 240, ''),
+            'customer' => array_filter([
+                'name' => $data['customer']['name'] ?? null,
+                'contact' => $data['customer']['contact'] ?? null,
+                'email' => $data['customer']['email'] ?? null,
+            ]),
+            'notify' => ['sms' => true, 'email' => ! empty($data['customer']['email'] ?? null), 'whatsapp' => true],
+            'reminder_enabled' => true,
+            'notes' => array_map('strval', array_slice($data['notes'] ?? [], 0, 15)),
+            'callback_url' => $callbackUrl,
+            'callback_method' => 'get',
+            'options' => [
+                'checkout' => [
+                    'name' => $appName,
+                    'options' => ['color' => '#059669'],
+                ],
+            ],
+        ]);
+    }
+
     public function createCustomer(Organization $org): array
     {
         return $this->request('POST', '/customers', [

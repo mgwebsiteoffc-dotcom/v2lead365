@@ -23,6 +23,7 @@ class Lead extends Model
         'city',
         'state',
         'source',
+        'referred_by_lead_id',
         'source_campaign',
         'source_adset',
         'source_ad',
@@ -86,6 +87,23 @@ class Lead extends Model
         return $this->hasMany(\App\Models\LeadSignal::class);
     }
 
+    public function bookings()
+    {
+        return $this->hasMany(\App\Models\Booking::class);
+    }
+
+    /** Referral links this (won) lead hands out. */
+    public function referrals()
+    {
+        return $this->hasMany(\App\Models\Referral::class);
+    }
+
+    /** The customer whose referral link brought this lead in. */
+    public function referredBy()
+    {
+        return $this->belongsTo(self::class, 'referred_by_lead_id');
+    }
+
     public function stage(): BelongsTo
     {
         return $this->belongsTo(PipelineStage::class, 'pipeline_stage_id');
@@ -126,6 +144,7 @@ class Lead extends Model
         return match($this->source) {
             'meta_ad' => 'Meta Ad',
             'google_ad' => 'Google Ad',
+            'referral' => 'Referral',
             'whatsapp' => 'WhatsApp Enquiry',
             'magicbricks' => 'MagicBricks',
             'justdial' => 'JustDial',
@@ -148,6 +167,7 @@ class Lead extends Model
             'meta_ad', 'facebook_ad', 'instagram_ad' => 'facebook',
             'google_ad' => 'search',
             'whatsapp' => 'message-circle',
+            'referral' => 'user-plus',
             'magicbricks' => 'building',
             'justdial' => 'book-open',
             'entry_popup', 'exit_popup', 'floating_widget' => '',

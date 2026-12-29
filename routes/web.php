@@ -20,6 +20,8 @@ use App\Http\Controllers\UtmTrackerController;
 use App\Http\Controllers\WhatsappAdCampaignController;
 use App\Http\Controllers\WhatsappBusinessController;
 use App\Http\Controllers\WhatsappFlowController;
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\Public\ReferralRedirectController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
@@ -35,6 +37,10 @@ use Illuminate\Support\Facades\Route;
 
 // Tracked WhatsApp click-to-chat links (public redirect, attribution is matched from the first inbound message)
 Route::get('/wa/{slug}', WhatsappClickRedirectController::class)->name('whatsapp-click.redirect');
+// Referral links (lead365.in/r/CODE) → counted, then forwarded to the workspace's WhatsApp with the code prefilled.
+Route::get('/r/{code}', ReferralRedirectController::class)->name('referral.redirect');
+// Customer returns here after paying a booking token on the Razorpay hosted page.
+Route::get('/bookings/payment-thanks', [BookingController::class, 'paymentThanks'])->name('bookings.payment-thanks');
 
 // Language switcher
 Route::get('/lang/{locale}', function (string $locale) {
@@ -364,6 +370,21 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/{flow}/deprecate', [WhatsappFlowController::class, 'deprecate'])->name('deprecate');
         Route::post('/{flow}/send-test', [WhatsappFlowController::class, 'sendTest'])->name('sendTest');
         Route::post('/{flow}/duplicate', [WhatsappFlowController::class, 'duplicateEditable'])->name('duplicateEditable');
+    });
+
+    // Bookings, EMI & Payments + Referral engine (prototype V3): one-tap slots, reminders,
+    // no-show recovery, Razorpay token links with auto-reminders, referral links after Won.
+    Route::middleware(['role:admin,manager', 'module:bookings'])->prefix('bookings')->name('bookings.')->group(function () {
+        Route::get('/', [BookingController::class, 'index'])->name('index');
+        Route::get('/slots', [BookingController::class, 'slots'])->name('slots');
+        Route::post('/', [BookingController::class, 'store'])->name('store');
+        Route::put('/settings', [BookingController::class, 'updateSettings'])->name('settings');
+        Route::post('/referrals', [BookingController::class, 'referrals'])->name('referrals');
+        Route::post('/simulate', [BookingController::class, 'simulate'])->name('simulate');
+        Route::post('/{booking}/reschedule', [BookingController::class, 'reschedule'])->name('reschedule');
+        Route::post('/{booking}/cancel', [BookingController::class, 'cancel'])->name('cancel');
+        Route::post('/{booking}/status', [BookingController::class, 'status'])->name('status');
+        Route::post('/{booking}/payment', [BookingController::class, 'payment'])->name('payment');
     });
 
     // Follow-ups

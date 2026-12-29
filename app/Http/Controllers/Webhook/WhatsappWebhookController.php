@@ -18,6 +18,7 @@ use App\Models\MessageTemplate;
 use App\Models\WhatsappAccount;
 use App\Models\WhatsappFlow;
 use App\Models\WhatsappFlowResponse;
+use App\Services\BookingService;
 use App\Services\IntentSignalService;
 use App\Services\AutomationEngine;
 use App\Services\CallBillingService;
@@ -378,10 +379,10 @@ class WhatsappWebhookController extends Controller
         // Prototype V3: a completed flow is an intent signal (+15 "EMI / price flow
         // completed") on the matching lead, and the structured answers go into the
         // lead timeline so reps see what the customer chose without retyping.
-        $this->recordFlowCompletionSignal($account, $flow, $from, $responseJson);
+        $this->handleFlowCompletion($account, $flow, $contact, $from, $responseJson);
     }
 
-    protected function recordFlowCompletionSignal(WhatsappAccount $account, WhatsappFlow $flow, string $from, array $responseJson): void
+    protected function handleFlowCompletion(WhatsappAccount $account, WhatsappFlow $flow, Contact $contact, string $from, array $responseJson): void
     {
         try {
             $owner = $account->user_id ? \App\Models\User::find($account->user_id) : null;
@@ -399,6 +400,11 @@ class WhatsappWebhookController extends Controller
 
             if (! $lead) {
                 return;
+            }
+
+            // Visit / demo / trial flows create the booking straight away (reminders follow).
+            if (\Illuminate\Support\Schema::hasTable('bookings') && isset($responseJson['visit_date'], $responseJson['visit_slot'])) {
+                app(BookingService::class)->fromFlowResponse($flow, $responseJson, $contact, $lead, $account);
             }
 
             unset($responseJson['flow_token']);

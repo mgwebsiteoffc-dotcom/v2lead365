@@ -78,6 +78,21 @@ class Organization extends Model
         return $this->hasMany(MetaIntegration::class);
     }
 
+    public function bookingSetting(): HasOne
+    {
+        return $this->hasOne(\App\Models\BookingSetting::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(\App\Models\Booking::class);
+    }
+
+    public function referrals(): HasMany
+    {
+        return $this->hasMany(\App\Models\Referral::class);
+    }
+
     public function wallet(): HasOne
     {
         return $this->hasOne(Wallet::class);
