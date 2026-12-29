@@ -12,6 +12,8 @@ Artisan::command('inspire', function () {
 Schedule::command('leadflow:send-reminders')->everyFifteenMinutes();
 Schedule::command('leadflow:mark-overdue')->dailyAt('09:00');
 Schedule::command('leadflow:cleanup')->weekly();
+Schedule::command('ads:doctor --health')->hourly();
+Schedule::command('ads:doctor')->dailyAt('06:00');
 
 Schedule::command('leadflow:run-automations')->everyThirtyMinutes();
 

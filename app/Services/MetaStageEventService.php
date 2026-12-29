@@ -96,6 +96,44 @@ class MetaStageEventService
     }
 
     /**
+     * Send a non-stage signal to Meta for a lead — e.g. "QualifiedLead" when the
+     * AI score crosses the owner's hot threshold, or "LeadSpam" when the junk
+     * shield blocks it (a negative signal so Meta learns who not to find).
+     * Uses the lead's stage for the payload; skipped when CAPI is off.
+     */
+    public function sendSignalEvent(Lead $lead, string $eventName): ?MetaConversionEvent
+    {
+        $stage = $lead->stage ?? PipelineStage::where('organization_id', $lead->organization_id)->orderBy('position')->first();
+
+        if (! $stage) {
+            return null;
+        }
+
+        $pixelSetting = MetaPixelSetting::forLead($lead);
+
+        if (! $pixelSetting || ! $pixelSetting->capi_enabled) {
+            return null;
+        }
+
+        $accessToken = $pixelSetting->getDecryptedAccessToken();
+
+        if (! $accessToken) {
+            return null;
+        }
+
+        if ($eventName === 'QualifiedLead' && $this->alreadySent($lead, $eventName)) {
+            return null;
+        }
+
+        return $this->buildAndSendEvent(lead: $lead, stage: $stage, eventName: $eventName, pixelSetting: $pixelSetting, accessToken: $accessToken);
+    }
+
+    protected function alreadySent(Lead $lead, string $eventName): bool
+    {
+        return MetaConversionEvent::where('lead_id', $lead->id)->where('event_name', $eventName)->where('status', '!=', 'failed')->exists();
+    }
+
+    /**
      * Build event payload and send to Meta
      */
     protected function buildAndSendEvent(

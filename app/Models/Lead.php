@@ -58,8 +58,7 @@ class Lead extends Model
         'ip_address',
         'lead_score',
         'score_reasons',
-        'scored_at',
-    ];
+        'scored_at', 'is_junk', 'junk_reason', 'duplicate_of_lead_id', 'nurture_only'];
 
     protected $casts = [
         'custom_fields' => 'array',
@@ -72,11 +71,19 @@ class Lead extends Model
         'is_archived' => 'boolean',
         'deal_value' => 'decimal:2',
         'meta_events_sent' => 'array',
+        'is_junk' => 'boolean',
+        'nurture_only' => 'boolean',
     ];
 
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
+    }
+
+    /** Intent signals logged for this lead (clicks, downloads, replies…). */
+    public function signals()
+    {
+        return $this->hasMany(\App\Models\LeadSignal::class);
     }
 
     public function stage(): BelongsTo

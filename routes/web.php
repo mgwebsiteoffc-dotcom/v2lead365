@@ -230,6 +230,17 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/ai-qualification/simulate', [App\Http\Controllers\AiQualificationController::class, 'simulate'])->name('ai-qualification.simulate');
     });
 
+    Route::middleware(['role:admin,manager', 'module:ads-doctor'])->group(function () {
+        Route::get('/ads-doctor', [App\Http\Controllers\AdsDoctorController::class, 'index'])->name('ads-doctor.index');
+        Route::post('/ads-doctor/check', [App\Http\Controllers\AdsDoctorController::class, 'runCheck'])->name('ads-doctor.check');
+        Route::post('/ads-doctor/rescreen', [App\Http\Controllers\AdsDoctorController::class, 'rescreen'])->name('ads-doctor.rescreen');
+        Route::put('/ads-doctor/settings', [App\Http\Controllers\AdsDoctorController::class, 'updateSettings'])->name('ads-doctor.settings');
+        Route::post('/ads-doctor/audiences/{audience}/toggle', [App\Http\Controllers\AdsDoctorController::class, 'toggleAudience'])->name('ads-doctor.audiences.toggle');
+        Route::post('/ads-doctor/audiences/sync', [App\Http\Controllers\AdsDoctorController::class, 'syncAudiences'])->name('ads-doctor.audiences.sync');
+        Route::post('/ads-doctor/report', [App\Http\Controllers\AdsDoctorController::class, 'generateReport'])->name('ads-doctor.report');
+        Route::post('/ads-doctor/report/{report}/apply/{index}', [App\Http\Controllers\AdsDoctorController::class, 'applyFix'])->name('ads-doctor.report.apply');
+    });
+
     Route::middleware(['role:admin,manager', 'module:speed-to-lead'])->group(function () {
         Route::get('/speed-to-lead', [App\Http\Controllers\SpeedToLeadController::class, 'index'])->name('speed-to-lead.index');
         Route::put('/speed-to-lead', [App\Http\Controllers\SpeedToLeadController::class, 'updateSettings'])->name('speed-to-lead.update');
