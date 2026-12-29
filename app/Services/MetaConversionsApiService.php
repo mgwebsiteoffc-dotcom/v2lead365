@@ -18,7 +18,7 @@ class MetaConversionsApiService
 
     public function __construct()
     {
-        $this->apiVersion = config('leadflow.meta.api_version', 'v19.0');
+        $this->apiVersion = config('leadflow.meta.api_version', 'v27.0');
         $this->baseUrl = config('leadflow.meta.base_url', 'https://graph.facebook.com');
     }
 
@@ -61,7 +61,7 @@ class MetaConversionsApiService
         $eventTime = $options['event_time'] ?? now()->timestamp;
         $eventId = MetaConversionEvent::generateEventId($eventName, $lead->id);
 
-        $userData = $this->buildUserData($lead);
+        $userData = MetaPayloadBuilder::userData($lead);
         $customData = $this->buildCustomData($lead, $eventName, $options);
 
         // Create event record
@@ -76,7 +76,7 @@ class MetaConversionsApiService
             'custom_data' => $customData,
             'action_source' => $options['action_source'] ?? 'system_generated',
             'value' => $options['value'] ?? $lead->deal_value,
-            'currency' => 'INR',
+            'currency' => MetaPayloadBuilder::defaultCurrency(),
             'status' => 'pending',
             'event_time' => now()->setTimestamp($eventTime),
         ]);
@@ -92,7 +92,100 @@ class MetaConversionsApiService
      */
     public function buildUserDataPublic(Lead $lead): array
     {
-        return $this->buildUserData($lead);
+        return MetaPayloadBuilder::userData($lead);
+    }
+
+    /** Meta accepts up to 1000 events per request. */
+    public const MAX_EVENTS_PER_REQUEST = 1000;
+
+    /**
+     * Send already-created MetaConversionEvent rows in batches of up to 1000 per
+     * HTTP call (Meta's per-request limit). All events must target the same
+     * dataset/token. Returns ['sent' => n, 'failed' => n].
+     */
+    public function dispatchBatch(iterable $events, string $accessToken, ?string $testEventCode = null): array
+    {
+        $sent = 0;
+        $failed = 0;
+
+        foreach (collect($events)->chunk(self::MAX_EVENTS_PER_REQUEST) as $chunk) {
+            $first = $chunk->first();
+
+            $endpoint = $first->dataset_id
+                ? "/{$first->dataset_id}/events"
+                : "/{$first->pixel_id}/events";
+
+            $payload = [
+                'data' => $chunk->map(fn (MetaConversionEvent $e) => $this->eventPayload($e))->values()->all(),
+                'access_token' => $accessToken,
+            ];
+
+            if ($testEventCode) {
+                $payload['test_event_code'] = $testEventCode;
+            }
+
+            try {
+                $response = Http::timeout(60)->post("{$this->baseUrl}/{$this->apiVersion}{$endpoint}", $payload);
+
+                if ($response->successful()) {
+                    $body = $response->json();
+                    $chunk->each(fn (MetaConversionEvent $e) => $e->update([
+                        'status' => 'sent',
+                        'meta_response' => $body,
+                        'sent_at' => now(),
+                        'error_message' => null,
+                    ]));
+                    $sent += $chunk->count();
+                    continue;
+                }
+
+                $body = $response->json();
+                $errorMsg = $body['error']['message'] ?? 'Unknown Meta API error';
+                $chunk->each(fn (MetaConversionEvent $e) => $e->update([
+                    'status' => 'failed',
+                    'meta_response' => $body,
+                    'error_message' => "[{$body['error']['code']}] {$errorMsg}",
+                ]));
+                $failed += $chunk->count();
+            } catch (\Exception $e) {
+                $chunk->each(fn (MetaConversionEvent $e) => $e->update([
+                    'status' => 'failed',
+                    'error_message' => $e->getMessage(),
+                ]));
+                $failed += $chunk->count();
+            }
+        }
+
+        return ['sent' => $sent, 'failed' => $failed];
+    }
+
+    /**
+     * The per-event payload posted to Meta (shared by dispatch() and dispatchBatch()).
+     */
+    protected function eventPayload(MetaConversionEvent $event): array
+    {
+        $eventPayload = [
+            'event_name' => $event->event_name,
+            'event_time' => $event->event_time?->timestamp ?? now()->timestamp,
+            'event_id' => $event->event_id,
+            'action_source' => $event->action_source,
+            'user_data' => $event->user_data ?? [],
+        ];
+
+        if (!empty($event->custom_data)) {
+            $eventPayload['custom_data'] = $event->custom_data;
+        }
+
+        if ($event->event_source_url && $event->action_source === 'website') {
+            $eventPayload['event_source_url'] = $event->event_source_url;
+        }
+
+        // Click-to-WhatsApp events must declare their messaging channel (Meta 2026).
+        if ($event->action_source === 'business_messaging') {
+            $eventPayload['messaging_channel'] = 'whatsapp';
+        }
+
+        return $eventPayload;
     }
 
     /**
@@ -155,21 +248,7 @@ class MetaConversionsApiService
         $event->increment('retry_count');
 
         // Build the event payload
-        $eventPayload = [
-            'event_name' => $event->event_name,
-            'event_time' => $event->event_time?->timestamp ?? now()->timestamp,
-            'event_id' => $event->event_id,
-            'action_source' => $event->action_source,
-            'user_data' => $event->user_data ?? [],
-        ];
-
-        if (!empty($event->custom_data)) {
-            $eventPayload['custom_data'] = $event->custom_data;
-        }
-
-        if ($event->event_source_url) {
-            $eventPayload['event_source_url'] = $event->event_source_url;
-        }
+        $eventPayload = $this->eventPayload($event);
 
         // API payload
         $payload = [
@@ -245,52 +324,6 @@ class MetaConversionsApiService
     }
 
     /**
-     * Build hashed user data from lead (required by Meta)
-     */
-    protected function buildUserData(Lead $lead): array
-    {
-        $userData = [];
-
-        // Hash PII data (SHA-256, lowercase, trimmed)
-        if (!empty($lead->email)) {
-            $userData['em'] = [$this->hash($lead->email)];
-        }
-
-        if (!empty($lead->phone)) {
-            // Add Indian country code if not present
-            $phone = $lead->phone;
-            if (!str_starts_with($phone, '+')) {
-                $phone = '91' . ltrim($phone, '0');
-            }
-            $userData['ph'] = [$this->hash($phone)];
-        }
-
-        if (!empty($lead->name)) {
-            $nameParts = explode(' ', trim($lead->name), 2);
-            $userData['fn'] = [$this->hash(strtolower($nameParts[0]))];
-            if (isset($nameParts[1])) {
-                $userData['ln'] = [$this->hash(strtolower($nameParts[1]))];
-            }
-        }
-
-        if (!empty($lead->city)) {
-            $userData['ct'] = [$this->hash(strtolower(str_replace(' ', '', $lead->city)))];
-        }
-
-        if (!empty($lead->state)) {
-            $userData['st'] = [$this->hash(strtolower(str_replace(' ', '', $lead->state)))];
-        }
-
-        // Country code (India)
-        $userData['country'] = [$this->hash('in')];
-
-        // External ID (our lead ID)
-        $userData['external_id'] = [$this->hash('lead_' . $lead->id)];
-
-        return $userData;
-    }
-
-    /**
      * Build custom data for the event
      */
     protected function buildCustomData(
@@ -299,7 +332,7 @@ class MetaConversionsApiService
         array $options = []
     ): array {
         $customData = [
-            'currency' => 'INR',
+            'currency' => MetaPayloadBuilder::defaultCurrency(),
         ];
 
         // Value (deal amount for purchase events)
@@ -308,7 +341,7 @@ class MetaConversionsApiService
             $customData['value'] = (float) $value;
         }
 
-        // Event-specific custom data
+        // Event-specific custom data (only fields Meta documents for each event)
         switch ($eventName) {
             case 'Purchase':
                 $customData['value'] = (float) ($value ?? 0);
@@ -316,10 +349,10 @@ class MetaConversionsApiService
                 break;
 
             case 'Lead':
-                $customData['lead_id'] = $lead->id;
-                $customData['source'] = $lead->source;
-                if ($lead->source_campaign) {
-                    $customData['campaign'] = $lead->source_campaign;
+                // Meta lead-ads ID (15-17 digits) — do NOT send our internal id here.
+                $metaLeadId = MetaPayloadBuilder::normalizeMetaLeadId($lead->meta_lead_id);
+                if ($metaLeadId !== null) {
+                    $customData['lead_id'] = $metaLeadId;
                 }
                 break;
 
@@ -336,16 +369,11 @@ class MetaConversionsApiService
                 break;
         }
 
-        // Add custom fields from lead
-        if ($lead->custom_fields) {
-            foreach ($lead->custom_fields as $key => $val) {
-                if (!empty($val) && is_string($val)) {
-                    $customData[$key] = $val;
-                }
-            }
-        }
+        // Conversions API for CRM: tell Meta these events originate in a CRM
+        $customData['event_source'] = 'crm';
+        $customData['lead_event_source'] = MetaPayloadBuilder::crmName();
 
-        // Merge any extra options
+        // Merge any extra options (controller may pass order_id, content_name, …)
         foreach ($options['custom_data'] ?? [] as $k => $v) {
             $customData[$k] = $v;
         }
@@ -354,23 +382,16 @@ class MetaConversionsApiService
     }
 
     /**
-     * Check for duplicate events (within 24 hours)
+     * Check for duplicate events (Meta deduplicates on event_name + event_id
+     * for 48 hours, so we mirror that window at app level).
      */
     protected function isDuplicate(int $leadId, string $eventName): bool
     {
         return MetaConversionEvent::where('lead_id', $leadId)
             ->where('event_name', $eventName)
             ->where('status', 'sent')
-            ->where('created_at', '>=', now()->subHours(24))
+            ->where('created_at', '>=', now()->subHours(48))
             ->exists();
-    }
-
-    /**
-     * SHA-256 hash for PII data (required by Meta)
-     */
-    protected function hash(string $value): string
-    {
-        return hash('sha256', strtolower(trim($value)));
     }
 
     /**
@@ -444,10 +465,12 @@ class MetaConversionsApiService
 
         $accessToken = $pixelSetting->getDecryptedAccessToken();
 
+        // Group events by dataset so each group can go out in one batched call.
+        $groups = [];
+
         foreach ($leads as $lead) {
             // Per-page Pixel override (falls back to the org setting)
             $leadSetting = MetaPixelSetting::forLead($lead) ?? $pixelSetting;
-            $leadToken = $leadSetting->getDecryptedAccessToken() ?: $accessToken;
 
             $event = MetaConversionEvent::create([
                 'organization_id' => $organizationId,
@@ -456,22 +479,28 @@ class MetaConversionsApiService
                 'event_id' => MetaConversionEvent::generateEventId($eventName, $lead->id, 'retarget'),
                 'pixel_id' => $leadSetting->pixel_id,
                 'dataset_id' => $leadSetting->dataset_id,
-                'user_data' => $this->buildUserData($lead),
+                'user_data' => MetaPayloadBuilder::userData($lead),
                 'custom_data' => $this->buildCustomData($lead, $eventName),
                 'action_source' => 'system_generated',
                 'value' => $lead->deal_value,
-                'currency' => 'INR',
+                'currency' => MetaPayloadBuilder::defaultCurrency(),
                 'status' => 'pending',
                 'event_time' => now(),
             ]);
 
-            $success = $this->dispatch($event, $leadToken, $leadSetting->test_event_code);
+            $key = $leadSetting->dataset_id ?: ('px_' . $leadSetting->pixel_id);
+            $groups[$key] ??= [
+                'token' => $leadSetting->getDecryptedAccessToken() ?: $accessToken,
+                'test_code' => $leadSetting->test_event_code,
+                'events' => [],
+            ];
+            $groups[$key]['events'][] = $event;
+        }
 
-            if ($success) {
-                $sent++;
-            } else {
-                $failed++;
-            }
+        foreach ($groups as $group) {
+            $result = $this->dispatchBatch($group['events'], $group['token'], $group['test_code']);
+            $sent += $result['sent'];
+            $failed += $result['failed'];
         }
 
         return ['sent' => $sent, 'skipped' => $skipped, 'failed' => $failed];
@@ -481,8 +510,9 @@ class MetaConversionsApiService
      * Purchase / booking-token event for one lead (prototype V3: "Paid → Won CAPI
      * Purchase — teaches Meta what buyers look like"). Uses the lead's pixel.
      */
-    public function sendPurchaseEvent(Lead $lead, float $value, string $currency = 'INR'): bool
+    public function sendPurchaseEvent(Lead $lead, float $value, ?string $currency = null): bool
     {
+        $currency ??= MetaPayloadBuilder::defaultCurrency();
         $organizationId = (int) $lead->organization_id;
         $pixelSetting = $this->getPixelSetting($organizationId);
 
@@ -503,7 +533,7 @@ class MetaConversionsApiService
             'event_id' => MetaConversionEvent::generateEventId('Purchase', $lead->id, 'booking'),
             'pixel_id' => $leadSetting->pixel_id,
             'dataset_id' => $leadSetting->dataset_id,
-            'user_data' => $this->buildUserData($lead),
+            'user_data' => MetaPayloadBuilder::userData($lead),
             'custom_data' => $customData,
             'action_source' => 'system_generated',
             'value' => $value,
@@ -572,6 +602,14 @@ class MetaConversionsApiService
 
         $retried = 0;
         foreach ($failedEvents as $event) {
+            // Meta rejects events older than 7 days — mark them permanently skipped
+            // instead of burning retries on calls that can never succeed.
+            $eventTime = $event->event_time ?? $event->created_at;
+            if ($eventTime && $eventTime->lt(now()->subDays(MetaPayloadBuilder::MAX_EVENT_AGE_DAYS))) {
+                $event->update(['status' => 'failed', 'error_message' => 'Skipped: event_time is older than 7 days (Meta limit).']);
+                continue;
+            }
+
             // Retry with the credentials of the Page the lead came from
             $eventSetting = $event->lead ? (MetaPixelSetting::forLead($event->lead) ?? $pixelSetting) : $pixelSetting;
             $eventToken = $eventSetting->getDecryptedAccessToken() ?: $accessToken;

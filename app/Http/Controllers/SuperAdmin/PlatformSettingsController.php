@@ -32,7 +32,7 @@ class PlatformSettingsController extends Controller
             'app_id' => (string) config('leadflow.meta.app_id', ''),
             'app_secret_set' => filled(config('leadflow.meta.app_secret')),
             'api_url' => (string) config('whatify.whatsapp.api_url', 'https://graph.facebook.com'),
-            'api_version' => (string) config('leadflow.meta.api_version', 'v21.0'),
+            'api_version' => (string) config('leadflow.meta.api_version', 'v27.0'),
             'verify_token' => (string) config('leadflow.meta.verify_token', ''),
             'embedded_config_id' => (string) config('leadflow.meta.embedded_config_id', ''),
             'login_config_id' => (string) config('leadflow.meta.login_config_id', ''),
@@ -85,7 +85,7 @@ class PlatformSettingsController extends Controller
             'app_id.regex' => 'The App ID is a number (Meta App Dashboard → App settings → Basic).',
             'embedded_config_id.regex' => 'The Embedded Signup configuration id is a number (App Dashboard → WhatsApp → Configuration).',
             'login_config_id.regex' => 'The login configuration id is a number (App Dashboard → Facebook Login for Business → Settings).',
-            'api_version.regex' => 'Use the Graph API version format, e.g. v21.0.',
+            'api_version.regex' => 'Use the Graph API version format, e.g. v27.0.',
             'whatsapp_scopes.regex' => 'Permissions only: letters, numbers, commas and spaces.',
             'ads_scopes.regex' => 'Permissions only: letters, numbers, commas and spaces.',
             'embedded_scopes.regex' => 'Permissions only: letters, numbers, commas and spaces.',
@@ -143,7 +143,7 @@ class PlatformSettingsController extends Controller
         }
 
         $baseUrl = rtrim((string) config('whatify.whatsapp.api_url', 'https://graph.facebook.com'), '/');
-        $version = (string) config('leadflow.meta.api_version', 'v21.0');
+        $version = (string) config('leadflow.meta.api_version', 'v27.0');
 
         try {
             $token = Http::timeout(15)->get($baseUrl . '/oauth/access_token', [

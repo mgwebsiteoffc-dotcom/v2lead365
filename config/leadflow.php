@@ -5,8 +5,17 @@ return [
         'app_id' => env('META_APP_ID'),
         'app_secret' => env('META_APP_SECRET'),
         'verify_token' => env('META_VERIFY_TOKEN'),
-        'api_version' => env('META_API_VERSION') ?: 'v21.0',
+        // Graph API v21.0 is removed by Meta on 21 Jan 2027 (v24.0 on 10 Nov 2026).
+        // v27.0 is the current release (Nov 2026). Override with META_API_VERSION if needed.
+        'api_version' => env('META_API_VERSION') ?: 'v27.0',
         'base_url' => 'https://graph.facebook.com',
+        // Conversions API for CRM defaults. Country is the ISO-3166 alpha-2 code used
+        // for phone normalisation + user_data.country when a lead has none; currency
+        // is sent with every value. crm_name is what Events Manager shows as the
+        // event source (custom_data.lead_event_source).
+        'default_country' => env('META_DEFAULT_COUNTRY') ?: 'IN',
+        'default_currency' => env('META_DEFAULT_CURRENCY') ?: 'INR',
+        'crm_name' => env('META_CRM_NAME') ?: 'Lead365',
         // Required when the Meta app uses "Facebook Login for Business".
         // Without it the OAuth dialog lets the user pick a Page but the
         // resulting token carries no Page access, so /me/accounts is empty.

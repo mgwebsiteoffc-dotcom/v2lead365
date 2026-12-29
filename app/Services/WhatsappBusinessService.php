@@ -79,7 +79,7 @@ class WhatsappBusinessService extends MetaService
             'app_id' => $appId ?: null,
             'config_id' => $configId ?: null,
             'scopes' => array_values(array_filter((array) config('leadflow.meta.embedded_scopes', []))),
-            'version' => (string) (config('leadflow.meta.api_version', 'v21.0') ?: 'v21.0'),
+            'version' => (string) (config('leadflow.meta.api_version', 'v27.0') ?: 'v27.0'),
         ];
     }
 

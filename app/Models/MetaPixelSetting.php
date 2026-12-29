@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MetaPixelSetting extends Model
 {
@@ -37,6 +38,12 @@ class MetaPixelSetting extends Model
     public function metaIntegration(): BelongsTo
     {
         return $this->belongsTo(MetaIntegration::class);
+    }
+
+    /** Conversion events recorded against this organization's settings. */
+    public function events(): HasMany
+    {
+        return $this->hasMany(MetaConversionEvent::class, 'organization_id', 'organization_id');
     }
 
     /**

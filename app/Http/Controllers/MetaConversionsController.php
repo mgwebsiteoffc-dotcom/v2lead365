@@ -9,6 +9,7 @@ use App\Models\MetaIntegration;
 use App\Models\MetaPagePixel;
 use App\Models\MetaPixelSetting;
 use App\Services\MetaConversionsApiService;
+use App\Services\MetaPayloadBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,6 +29,11 @@ class MetaConversionsController extends Controller
         $orgId = $this->organizationId();
 
         $pixelSetting = MetaPixelSetting::where('organization_id', $orgId)->first();
+
+        // Step 4 of the setup checklist: has Meta accepted at least one event?
+        $isTested = $pixelSetting
+            && MetaConversionEvent::where('organization_id', $orgId)->where('status', 'sent')->exists();
+
         $stats = $this->capiService->getStats($orgId);
 
         $recentEvents = MetaConversionEvent::where('organization_id', $orgId)
@@ -53,7 +59,7 @@ class MetaConversionsController extends Controller
         return view('meta-conversions.index', compact(
             'pixelSetting', 'stats', 'recentEvents',
             'stages', 'standardEvents', 'metaEvents',
-            'pages', 'pagePixels'
+            'pages', 'pagePixels', 'isTested'
         ));
     }
 
@@ -131,17 +137,43 @@ class MetaConversionsController extends Controller
         $orgId = $this->organizationId();
         $data = $request->except(['_token', 'access_token']);
 
+        // IDs are often pasted with spaces / a full URL — keep only the number.
+        foreach (['pixel_id', 'dataset_id'] as $key) {
+            if (!empty($data[$key])) {
+                $data[$key] = preg_replace('/\D/', '', (string) $data[$key]) ?: null;
+            }
+        }
+
         // Only update access token if provided
         if ($request->filled('access_token')) {
-            $data['access_token'] = encrypt($request->access_token);
+            $data['access_token'] = encrypt(trim($request->access_token));
         }
+
+        $existing = MetaPixelSetting::where('organization_id', $orgId)->first();
+
+        // Guard: CAPI can only be switched on once a Dataset/Pixel and a token exist,
+        // otherwise every stage change would fail with "no credentials" in the logs.
+        if (!empty($data['capi_enabled'])) {
+            $hasTarget = !empty($data['dataset_id']) || !empty($data['pixel_id'])
+                || !empty($existing?->dataset_id) || !empty($existing?->pixel_id);
+            $hasToken = !empty($data['access_token']) || !empty($existing?->access_token);
+
+            if (!$hasTarget || !$hasToken) {
+                return back()->withInput()
+                    ->withErrors(['error' => 'Add your Dataset ID and access token before enabling the Conversions API.']);
+            }
+        }
+
+        // Unchecked checkboxes never arrive in the request — store them as false.
+        $data['capi_enabled'] = $request->boolean('capi_enabled');
+        $data['dedup_enabled'] = $request->has('dedup_enabled');
 
         MetaPixelSetting::updateOrCreate(
             ['organization_id' => $orgId],
             $data
         );
 
-        return back()->with('success', 'CAPI settings saved successfully.');
+        return back()->with('success', 'Conversions API settings saved.');
     }
 
     /**
@@ -167,44 +199,51 @@ class MetaConversionsController extends Controller
             ], 422);
         }
 
-        // Send a test event
-        $testLead = Lead::where('organization_id', $orgId)
-            ->whereNotNull('phone')
-            ->latest()
-            ->first();
+        // Synthetic test event — works even before any lead exists in the CRM.
+        // A Test Event Code is REQUIRED so the synthetic event lands in Meta's
+        // Test Events tab and never pollutes the org's real conversion data.
+        $testEventCode = $pixelSetting->test_event_code ?: $request->input('test_event_code');
 
-        if (!$testLead) {
+        if (!$testEventCode) {
             return response()->json([
                 'success' => false,
-                'message' => 'No leads found to test with. Please add at least one lead first.',
+                'message' => 'Add a Test Event Code first (Events Manager → your Dataset → Test Events tab), then click Send test event again. Without it the test would count as a real conversion.',
             ], 422);
         }
 
-        // Create test event
+        $eventId = 'test_' . now()->timestamp . '_' . rand(1000, 9999);
+
         $event = MetaConversionEvent::create([
             'organization_id' => $orgId,
-            'lead_id' => $testLead->id,
+            'lead_id' => null,
             'event_name' => 'Lead',
-            'event_id' => 'test_' . now()->timestamp . '_' . rand(1000, 9999),
+            'event_id' => $eventId,
             'pixel_id' => $pixelSetting->pixel_id,
             'dataset_id' => $pixelSetting->dataset_id,
-            'user_data' => $this->capiService->buildUserDataPublic($testLead),
-            'custom_data' => ['test' => true],
+            'user_data' => [
+                'em' => [MetaPayloadBuilder::hash('test_' . $orgId . '@example.com')],
+                'ph' => [MetaPayloadBuilder::hash('+919000000000')],
+                'country' => [MetaPayloadBuilder::hash(MetaPayloadBuilder::defaultCountry())],
+                'external_id' => [MetaPayloadBuilder::hash('capi_test_' . $orgId)],
+                'client_ip_address' => $request->ip(),
+                'client_user_agent' => (string) $request->userAgent(),
+            ],
+            'custom_data' => [
+                'currency' => MetaPayloadBuilder::defaultCurrency(),
+                'event_source' => 'crm',
+                'lead_event_source' => MetaPayloadBuilder::crmName(),
+            ],
             'action_source' => 'system_generated',
             'status' => 'pending',
             'event_time' => now(),
         ]);
 
-        $success = $this->capiService->dispatch(
-            $event,
-            $accessToken,
-            $pixelSetting->test_event_code
-        );
+        $success = $this->capiService->dispatch($event, $accessToken, $testEventCode);
 
         return response()->json([
             'success' => $success,
             'message' => $success
-                ? ' Test event sent successfully! Check Events Manager in Meta Business Suite.'
+                ? 'Test event sent. Open Events Manager → your Dataset → Test Events tab and paste the test event code to see it (status should read "Appropriate"). It can take ~20 seconds to appear.'
                 : ' Test failed: ' . ($event->fresh()->error_message ?? 'Unknown error'),
             'event_id' => $event->event_id,
             'fbtrace_id' => $event->fresh()->meta_response['fbtrace_id'] ?? null,

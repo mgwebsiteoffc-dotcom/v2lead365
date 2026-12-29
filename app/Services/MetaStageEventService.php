@@ -16,7 +16,7 @@ class MetaStageEventService
 
     public function __construct()
     {
-        $this->apiVersion = config('leadflow.meta.api_version', 'v19.0');
+        $this->apiVersion = config('leadflow.meta.api_version', 'v27.0');
         $this->baseUrl = config('leadflow.meta.base_url', 'https://graph.facebook.com');
     }
 
@@ -152,8 +152,8 @@ class MetaStageEventService
             ? 0
             : $stage->calculateEventValue($lead->deal_value);
 
-        // Build user data (hashed PII)
-        $userData = $this->buildUserData($lead);
+        // Build user data (hashed PII + lead_id/fbc/fbp) via the shared builder
+        $userData = MetaPayloadBuilder::userData($lead);
 
         // Build custom data
         $customData = $this->buildCustomData($lead, $stage, $eventName, $eventValue, $oldStage);
@@ -175,7 +175,7 @@ class MetaStageEventService
             'event_source_url' => $lead->landing_page_url,
             'action_source' => $actionSource,
             'value' => $eventValue,
-            'currency' => 'INR',
+            'currency' => MetaPayloadBuilder::defaultCurrency(),
             'status' => 'pending',
             'event_quality' => $stage->event_quality,
             'is_auto_triggered' => true,
@@ -214,8 +214,13 @@ class MetaStageEventService
             $eventPayload['custom_data'] = $event->custom_data;
         }
 
-        if ($event->event_source_url) {
+        if ($event->event_source_url && $event->action_source === 'website') {
             $eventPayload['event_source_url'] = $event->event_source_url;
+        }
+
+        // Click-to-WhatsApp events must declare their messaging channel (Meta 2026).
+        if ($event->action_source === 'business_messaging') {
+            $eventPayload['messaging_channel'] = 'whatsapp';
         }
 
         $apiPayload = [
@@ -289,55 +294,6 @@ class MetaStageEventService
     }
 
     /**
-     * Build hashed user data from lead
-     */
-    protected function buildUserData(Lead $lead): array
-    {
-        $userData = [];
-
-        if (!empty($lead->email)) {
-            $userData['em'] = [$this->hash($lead->email)];
-        }
-
-        if (!empty($lead->phone)) {
-            $phone = $lead->phone;
-            if (!str_starts_with($phone, '+') && !str_starts_with($phone, '91')) {
-                $phone = '91' . ltrim($phone, '0');
-            }
-            $userData['ph'] = [$this->hash($phone)];
-        }
-
-        if (!empty($lead->name)) {
-            $parts = explode(' ', trim($lead->name), 2);
-            $userData['fn'] = [$this->hash(strtolower($parts[0]))];
-            if (isset($parts[1])) {
-                $userData['ln'] = [$this->hash(strtolower($parts[1]))];
-            }
-        }
-
-        if (!empty($lead->city)) {
-            $userData['ct'] = [$this->hash(strtolower(str_replace(' ', '', $lead->city)))];
-        }
-
-        if (!empty($lead->state)) {
-            $userData['st'] = [$this->hash(strtolower(str_replace(' ', '', $lead->state)))];
-        }
-
-        $userData['country'] = [$this->hash('in')];
-        $userData['external_id'] = [$this->hash('leadflow_' . $lead->id)];
-
-        // Add Facebook click tracking data (crucial for matching)
-        $trackingData = $lead->getMetaTrackingData();
-
-        if (!empty($trackingData['fbc'])) $userData['fbc'] = $trackingData['fbc'];
-        if (!empty($trackingData['fbp'])) $userData['fbp'] = $trackingData['fbp'];
-        if (!empty($trackingData['client_ip_address'])) $userData['client_ip_address'] = $trackingData['client_ip_address'];
-        if (!empty($trackingData['client_user_agent'])) $userData['client_user_agent'] = $trackingData['client_user_agent'];
-
-        return $userData;
-    }
-
-    /**
      * Build custom data for the event
      */
     protected function buildCustomData(
@@ -348,9 +304,12 @@ class MetaStageEventService
         ?PipelineStage $oldStage = null
     ): array {
         $customData = [
-            'currency' => 'INR',
+            'currency' => MetaPayloadBuilder::defaultCurrency(),
             'content_name' => $stage->name,
             'content_category' => $lead->organization?->industry ?? 'other',
+            // Conversions API for CRM: tell Meta this event came from a CRM
+            'event_source' => 'crm',
+            'lead_event_source' => MetaPayloadBuilder::crmName(),
         ];
 
         if ($eventValue > 0) {
@@ -360,7 +319,7 @@ class MetaStageEventService
         // Event-specific data
         switch ($eventName) {
             case 'Lead':
-                $customData['lead_event_source'] = $lead->source;
+                $customData['content_name'] = $lead->source_campaign ?: ('Lead · ' . MetaPayloadBuilder::crmName());
                 if ($lead->source_campaign) {
                     $customData['content_name'] = $lead->source_campaign;
                 }
@@ -425,22 +384,26 @@ class MetaStageEventService
      */
     protected function determineActionSource(Lead $lead): string
     {
+        // Click-to-WhatsApp ad leads are business-messaging events (Meta 2026).
+        if (MetaPayloadBuilder::isWhatsAppLead($lead)) {
+            return 'business_messaging';
+        }
+
         return match ($lead->source) {
             'meta_ad', 'facebook_ad', 'instagram_ad' => 'website',
             'lead_form', 'entry_popup', 'exit_popup', 'floating_widget' => 'website',
             'manual' => 'other',
-            'import' => 'system_generated',
-            'api' => 'system_generated',
             default => 'system_generated',
         };
     }
 
     /**
-     * SHA-256 hash for PII
+     * Meta rejects events older than 7 days. Returns the timestamp to send, or
+     * null when the stage change is too old to be uploaded.
      */
-    protected function hash(string $value): string
+    public static function isEventTimeAcceptable(\DateTimeInterface $eventTime): bool
     {
-        return hash('sha256', strtolower(trim($value)));
+        return $eventTime->getTimestamp() >= now()->subDays(MetaPayloadBuilder::MAX_EVENT_AGE_DAYS)->timestamp;
     }
 
     /**
@@ -473,6 +436,12 @@ class MetaStageEventService
 
         foreach ($leads as $lead) {
             if ($lead->hasMetaEventSent($stage->meta_event_name)) {
+                $skipped++;
+                continue;
+            }
+
+            // Meta rejects events older than 7 days — do not create failed rows for them.
+            if (!self::isEventTimeAcceptable($lead->updated_at ?? $lead->created_at)) {
                 $skipped++;
                 continue;
             }

@@ -28,7 +28,7 @@ class MetaAudienceService
     public function __construct()
     {
         $this->baseUrl = rtrim(config('leadflow.meta.base_url', 'https://graph.facebook.com'), '/');
-        $this->version = config('leadflow.meta.api_version', 'v21.0');
+        $this->version = config('leadflow.meta.api_version', 'v27.0');
     }
 
     /** Make sure the default audience rows exist for an owner. */

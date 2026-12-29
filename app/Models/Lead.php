@@ -240,14 +240,10 @@ class Lead extends Model
      */
     public function getMetaTrackingData(): array
     {
-        $data = [];
+        $userData = \App\Services\MetaPayloadBuilder::userData($this);
+        $keys = ['fbc', 'fbp', 'client_ip_address', 'client_user_agent'];
 
-        if ($this->fbclid) $data['fbc'] = $this->fbc ?? 'fb.1.' . now()->timestamp . '.' . $this->fbclid;
-        if ($this->fbp) $data['fbp'] = $this->fbp;
-        if ($this->ip_address) $data['client_ip_address'] = $this->ip_address;
-        if ($this->user_agent) $data['client_user_agent'] = $this->user_agent;
-
-        return $data;
+        return array_intersect_key($userData, array_flip($keys));
     }
 
     /**

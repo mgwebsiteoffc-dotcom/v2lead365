@@ -25,7 +25,7 @@ class MetaService
     public function __construct()
     {
         $this->baseUrl = config('leadflow.meta.base_url', 'https://graph.facebook.com');
-        $this->apiVersion = config('leadflow.meta.api_version', 'v21.0');
+        $this->apiVersion = config('leadflow.meta.api_version', 'v27.0');
         $this->appId = config('leadflow.meta.app_id', '');
         $this->appSecret = config('leadflow.meta.app_secret', '');
         $this->loginConfigId = config('leadflow.meta.login_config_id') ?: null;

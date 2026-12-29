@@ -15,7 +15,7 @@ return [
 
     'whatsapp' => [
         'api_url' => env('WHATSAPP_API_URL', 'https://graph.facebook.com'),
-        'api_version' => env('WHATSAPP_API_VERSION', 'v21.0'),
+        'api_version' => env('WHATSAPP_API_VERSION', 'v27.0'),
         'app_id' => env('WHATSAPP_APP_ID') ?: env('META_APP_ID'),
         'app_secret' => env('WHATSAPP_APP_SECRET') ?: env('META_APP_SECRET'),
         // Embedded Signup configuration id (App Dashboard → WhatsApp → Configuration)

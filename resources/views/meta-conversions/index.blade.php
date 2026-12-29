@@ -8,42 +8,67 @@
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100"><x-icon name="target" class="h-6 w-6" /></div>
             <div>
                 <h2 class="page-title">Meta Conversions API (CAPI)</h2>
-                <p class="text-sm text-gray-500">Send conversion signals to Meta for better ad optimization</p>
+                <p class="text-sm text-gray-500">Send lead and sale signals from your CRM to Meta so ads find more people like your customers.</p>
             </div>
         </div>
     </div>
 
-    <!-- What is CAPI Banner -->
-    @if(!$pixelSetting || !$pixelSetting->capi_enabled)
-        <div class="card p-6 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-1">
-                    <h3 class="font-bold text-blue-900 mb-2"><x-icon name="rocket" class="h-4 w-4 inline" /> Why Enable Conversions API?</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-blue-700">
-                        @foreach([
-                            ['wallet', 'Lower cost per lead by 20-40%'],
-                            ['target', 'Better audience targeting quality'],
-                            ['chart', 'Bypass iOS14 tracking restrictions'],
-                            ['sync', 'Auto-send signals when lead progresses'],
-                            ['chart', 'Tell Meta which leads became customers'],
-                            ['shield-check', 'Works even with ad blockers'],
-                        ] as [$icon, $benefit])
-                            <div class="flex items-center gap-2">
-                                <span>{{ $icon }}</span>
-                                <span>{{ $benefit }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-                <div class="flex-shrink-0 flex items-center">
-                    <div class="text-center">
-                        <p class="text-4xl font-bold text-blue-800">40%</p>
-                        <p class="text-sm text-blue-600">Avg CPL reduction</p>
-                    </div>
-                </div>
+    @php
+        $hasDataset = filled($pixelSetting?->dataset_id) || filled($pixelSetting?->pixel_id);
+        $hasToken = filled($pixelSetting?->access_token);
+        $isEnabled = (bool) $pixelSetting?->capi_enabled;
+        $isTested = (bool) ($isTested ?? false);
+        $stepsDone = ($hasDataset ? 1 : 0) + ($hasToken ? 1 : 0) + ($isEnabled ? 1 : 0) + ($isTested ? 1 : 0);
+    @endphp
+
+    <!-- Guided setup: 4 steps, each lights up as the admin completes it -->
+    <div class="card p-5 mb-6{{ $stepsDone === 4 ? ' bg-green-50/60 border-green-200' : '' }}">
+        <div class="flex items-center justify-between gap-4 mb-4">
+            <div>
+                <h3 class="font-semibold text-gray-800">
+                    @if($stepsDone === 4)
+                        <x-icon name="check-circle" class="h-5 w-5 inline text-green-600" /> You're connected — events are flowing to Meta
+                    @elseif($stepsDone === 0)
+                        <x-icon name="rocket" class="h-5 w-5 inline text-blue-600" /> Set up in 4 quick steps
+                    @else
+                        <x-icon name="rocket" class="h-5 w-5 inline text-blue-600" /> Setup: {{ $stepsDone }} of 4 done
+                    @endif
+                </h3>
+                <p class="text-xs text-gray-500 mt-0.5">
+                    Meta's 2026 best practice is to run the <strong>Meta Pixel on your website and the Conversions API from your CRM together</strong> —
+                    both send the same <code>event_id</code> so Meta counts each conversion once. No coding needed here: paste two values and switch it on.
+                </p>
             </div>
+            <span class="text-2xl font-bold {{ $stepsDone === 4 ? 'text-green-600' : 'text-blue-600' }}">{{ $stepsDone }}/4</span>
         </div>
-    @endif
+
+        <ol class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            @foreach([
+                ['done' => $hasDataset, 'title' => '1 · Dataset ID', 'body' => $hasDataset ? 'Saved: ' . ($pixelSetting->dataset_id ?: $pixelSetting->pixel_id) : 'Copy the number from Events Manager → your Dataset → Settings.'],
+                ['done' => $hasToken, 'title' => '2 · Access token', 'body' => $hasToken ? 'Token saved (encrypted).' : 'Events Manager → Dataset → Conversions API → Generate access token.'],
+                ['done' => $isEnabled, 'title' => '3 · Switch on', 'body' => $isEnabled ? 'Events fire automatically as leads move stages.' : 'Tick "Enable Conversions API" and save.'],
+                ['done' => $isTested, 'title' => '4 · Test & go live', 'body' => $isTested ? 'A test event was accepted by Meta.' : 'Add a Test Event Code, click Send test event, then remove the code.'],
+            ] as $step)
+                <li class="rounded-xl border p-3 {{ $step['done'] ? 'border-green-200 bg-white' : 'border-gray-200 bg-gray-50' }}">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 {{ $step['done'] ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-500' }}">
+                            @if($step['done'])
+                                <x-icon name="check" class="h-3.5 w-3.5" />
+                            @endif
+                        </span>
+                        <span class="text-sm font-semibold {{ $step['done'] ? 'text-gray-800' : 'text-gray-600' }}">{{ $step['title'] }}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed">{{ $step['body'] }}</p>
+                </li>
+            @endforeach
+        </ol>
+
+        @if($isEnabled && $hasToken && !$isTested)
+            <p class="mt-3 text-xs text-amber-700"><x-icon name="alert-triangle" class="h-4 w-4 inline" />
+                Not tested yet. Paste a <strong>Test Event Code</strong> (Events Manager → Test Events) in the form below and click <strong>Send test event</strong> — it works even with no leads yet.
+            </p>
+        @endif
+    </div>
 
     <!-- Stats (if enabled) -->
     @if($pixelSetting && $pixelSetting->capi_enabled)
@@ -87,9 +112,10 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Settings Form -->
         <div class="lg:col-span-2 space-y-6">
-            <!-- Pixel Configuration -->
+            <!-- Connection settings -->
             <div class="card p-6">
-                <h3 class="font-semibold text-gray-800 mb-4"><x-icon name="settings" class="h-4 w-4 inline" /> Pixel Configuration</h3>
+                <h3 class="font-semibold text-gray-800 mb-1"><x-icon name="settings" class="h-4 w-4 inline" /> Connection settings</h3>
+                <p class="text-xs text-gray-500 mb-4">Both values come from the same place: <a href="https://business.facebook.com/events_manager" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Meta Events Manager → your Dataset</a>. Need a Dataset first? Create one and choose "Connect via Conversions API".</p>
 
                 <form method="POST" action="{{ route('capi.save-settings') }}">
                     @csrf
@@ -98,7 +124,7 @@
                     <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl mb-4">
                         <div>
                             <p class="font-medium text-gray-700">Enable Conversions API</p>
-                            <p class="text-xs text-gray-400 mt-0.5">Automatically send events to Meta when leads progress</p>
+                            <p class="text-xs text-gray-500 mt-0.5">Sends a signal to Meta every time a lead moves to a mapped stage. Keep your Meta Pixel on the website too — they work as a pair.</p>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" name="capi_enabled" value="1" class="sr-only peer"
@@ -108,59 +134,58 @@
                     </div>
 
                     <div class="space-y-4">
-                        <!-- Pixel ID -->
+                        <!-- Dataset ID (primary) -->
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Meta Pixel ID
-                                <a href="https://business.facebook.com/events_manager" target="_blank" class="text-blue-500 text-xs ml-1">Find it →</a>
-                            </label>
-                            <input type="text" name="pixel_id" value="{{ $pixelSetting?->pixel_id }}"
-                                   class="input-field" placeholder="123456789012345">
-                            <p class="text-xs text-gray-400 mt-0.5">Found in Meta Events Manager</p>
-                        </div>
-
-                        <!-- Dataset ID (alternative to pixel) -->
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Dataset ID (optional)
-                                <span class="text-xs text-gray-400">Use this OR Pixel ID</span>
+                                Dataset ID <span class="text-red-500">*</span>
+                                <a href="https://business.facebook.com/events_manager" target="_blank" rel="noopener" class="text-blue-500 text-xs ml-1">Where is it? →</a>
                             </label>
                             <input type="text" name="dataset_id" value="{{ $pixelSetting?->dataset_id }}"
-                                   class="input-field" placeholder="987654321098765">
+                                   class="input-field" placeholder="e.g. 123456789012345" inputmode="numeric">
+                            <p class="text-xs text-gray-500 mt-0.5">The long number at the top of your Dataset in Events Manager. If you only have a Pixel ID, paste it in the field below instead.</p>
                         </div>
+
+                        <!-- Pixel ID (legacy / alternative) -->
+                        <details class="group">
+                            <summary class="cursor-pointer text-sm text-gray-600 hover:text-gray-800 select-none">I only have a Pixel ID (older setups)</summary>
+                            <div class="mt-3">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Meta Pixel ID <span class="text-xs text-gray-400">(optional — used when no Dataset ID is set)</span></label>
+                                <input type="text" name="pixel_id" value="{{ $pixelSetting?->pixel_id }}"
+                                       class="input-field" placeholder="123456789012345" inputmode="numeric">
+                            </div>
+                        </details>
 
                         <!-- Access Token -->
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                CAPI Access Token
-                                <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/get-started" target="_blank" class="text-blue-500 text-xs ml-1">How to get →</a>
+                                Access token <span class="text-red-500">*</span>
+                                <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/get-started" target="_blank" rel="noopener" class="text-blue-500 text-xs ml-1">How to generate →</a>
                             </label>
-                            <input type="password" name="access_token"
-                                   class="input-field"
-                                   placeholder="{{ $pixelSetting?->access_token ? '••••••••••••••••' : 'Paste your access token here' }}">
+                            <input type="password" name="access_token" autocomplete="new-password"
+                                   class="input-field font-mono text-sm"
+                                   placeholder="{{ $pixelSetting?->access_token ? '•••••••••••••••• (saved — leave blank to keep)' : 'Paste the access token you generated' }}">
                             @if($pixelSetting?->access_token)
-                                <p class="text-xs text-green-600 mt-0.5"><x-icon name="check" class="h-4 w-4 inline" /> Token saved (leave blank to keep existing)</p>
+                                <p class="text-xs text-green-700 mt-0.5"><x-icon name="check" class="h-4 w-4 inline" /> Token saved (stored encrypted). Leave blank to keep the existing one.</p>
                             @else
-                                <p class="text-xs text-gray-400 mt-0.5">Generate from Meta Events Manager → Settings → Conversions API</p>
+                                <p class="text-xs text-gray-500 mt-0.5">In Events Manager: Dataset → Settings → Conversions API → <em>Generate access token</em>. Copy the whole string.</p>
                             @endif
                         </div>
 
                         <!-- Test Event Code -->
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">
-                                Test Event Code
-                                <span class="text-xs text-gray-400">(optional — for testing only)</span>
+                                Test event code <span class="text-xs text-gray-400">(only while testing)</span>
                             </label>
                             <input type="text" name="test_event_code" value="{{ $pixelSetting?->test_event_code }}"
                                    class="input-field" placeholder="TEST12345">
-                            <p class="text-xs text-gray-400 mt-0.5">Found in Events Manager → Test Events tab. Remove before going live.</p>
+                            <p class="text-xs text-gray-500 mt-0.5">Events Manager → <strong>Test Events</strong> tab → copy the code, click <strong>Send test event</strong> below, and watch it appear there. <strong>Remove the code before going live</strong> — while it's set, real events are routed to the test tab only.</p>
                         </div>
 
                         <!-- Dedup -->
                         <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                             <div>
-                                <p class="text-sm font-medium text-gray-700">Event Deduplication</p>
-                                <p class="text-xs text-gray-400">Prevent duplicate events within 24 hours</p>
+                                <p class="text-sm font-medium text-gray-700">Deduplicate events</p>
+                                <p class="text-xs text-gray-500">Meta merges identical events (same <code>event_id</code>) from the Pixel and this API within 48 hours, so a conversion is never counted twice. Recommended: on.</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="dedup_enabled" value="1" class="sr-only peer"
@@ -170,13 +195,14 @@
                         </div>
                     </div>
 
-                    <div class="mt-4 pt-4 border-t flex gap-3">
-                        <button type="submit" class="btn-primary btn-sm">Save Settings</button>
-                        @if($pixelSetting && $pixelSetting->pixel_id)
-                            <button type="button" id="test-capi-btn"
-                                    class="btn-secondary btn-sm flex items-center gap-1">
-                                <x-icon name="sliders" class="h-4 w-4 inline" /> Test Connection
-                            </button>
+                    <div class="mt-4 pt-4 border-t flex flex-wrap items-center gap-3">
+                        <button type="submit" class="btn-primary btn-sm">Save settings</button>
+                        <button type="button" id="test-capi-btn"
+                                class="btn-secondary btn-sm flex items-center gap-1">
+                            <x-icon name="sliders" class="h-4 w-4 inline" /> Send test event
+                        </button>
+                        @if($pixelSetting && !$pixelSetting->capi_enabled)
+                            <span class="text-xs text-gray-400">Tip: save first, then send a test event.</span>
                         @endif
                     </div>
 
@@ -353,7 +379,7 @@
                     </div>
 
                     <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4 text-xs text-yellow-700">
-                        <x-icon name="alert-triangle" class="h-4 w-4 inline" /> This will send events for all matching leads. Use filters to target specific groups. Events are deduplicated (same event won't be sent twice within 24h).
+                        <x-icon name="alert-triangle" class="h-4 w-4 inline" /> This will send events for all matching leads. Use filters to target specific groups. Leads whose last update is more than 7 days old are skipped (Meta rejects older events). Events are deduplicated (same event won't be sent twice within 24h).
                     </div>
 
                     <button type="submit" class="btn-primary btn-sm"
@@ -378,9 +404,10 @@
                             </button>
                         </form>
                     @endif
-                    <button id="test-capi-btn-2" class="w-full btn-sm btn-secondary text-xs">
-                        <x-icon name="sliders" class="h-4 w-4 inline" /> Send Test Event
-                    </button>
+                    <a href="#test-capi-btn" class="w-full btn-sm btn-secondary text-xs inline-flex items-center justify-center"
+                       onclick="event.preventDefault(); document.getElementById('test-capi-btn')?.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(() => document.getElementById('test-capi-btn')?.focus(), 400);">
+                        <x-icon name="sliders" class="h-4 w-4 inline" /> Send a test event
+                    </a>
                 </div>
             </div>
 
@@ -418,33 +445,40 @@
 
             <!-- Setup Guide -->
             <div class="card p-5">
-                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="book-open" class="h-4 w-4 inline" /> Setup Guide</h3>
+                <h3 class="font-semibold text-gray-800 mb-3"><x-icon name="book-open" class="h-4 w-4 inline" /> How it works</h3>
                 <ol class="space-y-3 text-xs text-gray-600">
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">1</span>
-                        <span>Go to <a href="https://business.facebook.com/events_manager" target="_blank" class="text-blue-500 underline">Meta Events Manager</a></span>
+                        <span><strong>Pixel + API together.</strong> Keep the Meta Pixel on your landing pages. When the Pixel and this API both send an event with the same <code>event_id</code>, Meta counts it once.</span>
                     </li>
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">2</span>
-                        <span>Select your Pixel → Settings</span>
+                        <span><strong>Every stage change = one event.</strong> Map stages below (e.g. New → <code>Lead</code>, Demo booked → <code>Schedule</code>, Won → <code>Purchase</code>). The event is sent the moment the lead moves, with that real timestamp.</span>
                     </li>
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">3</span>
-                        <span>Under "Conversions API" → Generate Access Token</span>
+                        <span><strong>Best match quality.</strong> Leads from Meta lead ads are matched by their Meta lead ID. For every other lead we send a hashed email, phone, name, city, country and the Facebook click/browser IDs captured on your form — the more of these a lead has, the higher its Event Match Quality in Events Manager.</span>
                     </li>
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">4</span>
-                        <span>Copy your Pixel ID and Access Token here</span>
+                        <span><strong>7-day rule.</strong> Meta only accepts events up to 7 days old. Events are sent instantly, so this only matters for retries and bulk uploads of old leads — those are skipped automatically.</span>
                     </li>
                     <li class="flex gap-2">
                         <span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs">5</span>
-                        <span>Enable CAPI and test with Test Event Code</span>
-                    </li>
-                    <li class="flex gap-2">
-                        <span class="w-5 h-5 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold flex-shrink-0 text-xs"><x-icon name="check" class="h-4 w-4" /></span>
-                        <span>Events auto-fire as leads progress through pipeline!</span>
+                        <span><strong>Check quality.</strong> Events Manager → your Dataset → <em>Diagnostics</em> shows Event Match Quality. Aim for 6+; add email/phone fields to your forms if it is lower.</span>
                     </li>
                 </ol>
+            </div>
+
+            <!-- Good to know -->
+            <div class="card p-5">
+                <h3 class="font-semibold text-gray-800 mb-2"><x-icon name="shield-check" class="h-4 w-4 inline" /> Good to know</h3>
+                <ul class="space-y-2 text-xs text-gray-600">
+                    <li class="flex gap-2"><x-icon name="check" class="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" /><span>Use a <strong>System User token</strong> with <code>ads_management</code> on the Dataset — it never expires, unlike a User token.</span></li>
+                    <li class="flex gap-2"><x-icon name="check" class="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" /><span>Running ads for a different brand or Page? Set a Pixel per Page under <em>Pixel per Facebook Page</em>.</span></li>
+                    <li class="flex gap-2"><x-icon name="check" class="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" /><span>Optimising for <em>conversion leads</em> (people who reach a later stage) needs roughly 200 leads/month with 1–40% reaching that stage within 28 days.</span></li>
+                    <li class="flex gap-2"><x-icon name="check" class="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" /><span>Click-to-WhatsApp ad leads are sent as <code>business_messaging</code> events with the WhatsApp thread ID.</span></li>
+                </ul>
             </div>
         </div>
     </div>
@@ -473,43 +507,49 @@
 
     @push('scripts')
     <script>
-        // Test CAPI button
-        ['test-capi-btn', 'test-capi-btn-2'].forEach(id => {
-            const btn = document.getElementById(id);
-            if (btn) {
-                btn.addEventListener('click', async function() {
-                    btn.textContent = 'Testing...';
-                    btn.disabled = true;
+        // Send test event (works before any lead exists — uses a synthetic test user)
+        (() => {
+            const btn = document.getElementById('test-capi-btn');
+            if (!btn) return;
+            const original = btn.innerHTML;
+            const resultDiv = () => document.getElementById('test-result');
 
-                    try {
-                        const response = await fetch('{{ route("capi.test") }}', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                                'Accept': 'application/json',
-                            },
-                        });
+            const show = (ok, message) => {
+                const el = resultDiv();
+                if (el) {
+                    el.className = `mt-3 p-3 rounded-lg text-sm ${ok ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`;
+                    el.textContent = message;
+                    el.classList.remove('hidden');
+                } else {
+                    alert(message);
+                }
+            };
 
-                        const data = await response.json();
+            btn.addEventListener('click', async () => {
+                btn.disabled = true;
+                btn.innerHTML = '<svg class="h-4 w-4 inline animate-spin" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z"/></svg> Sending…';
 
-                        const resultDiv = document.getElementById('test-result');
-                        if (resultDiv) {
-                            resultDiv.className = `mt-3 p-3 rounded-lg text-sm ${data.success ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`;
-                            resultDiv.textContent = data.message;
-                            resultDiv.classList.remove('hidden');
-                        } else {
-                            alert(data.message);
-                        }
-                    } catch (err) {
-                        alert('Network error. Please try again.');
-                    } finally {
-                        btn.textContent = 'Test Connection';
-                        btn.disabled = false;
-                    }
-                });
-            }
-        });
+                try {
+                    const response = await fetch('{{ route("capi.test") }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            'Accept': 'application/json',
+                        },
+                        body: JSON.stringify({ test_event_code: document.querySelector('[name="test_event_code"]')?.value ?? '' }),
+                    });
+
+                    const data = await response.json();
+                    show(!!data.success, data.message);
+                } catch (err) {
+                    show(false, 'Network error — please try again.');
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = original;
+                }
+            });
+        })();
     </script>
     @endpush
 </x-app-layout>
