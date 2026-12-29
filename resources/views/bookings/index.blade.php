@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot:title>Bookings, EMI &amp; Payments</x-slot:title>
+    <x-slot:title>Bookings &amp; Payments</x-slot:title>
 
     @php
         $statusTone = \App\Models\Booking::STATUS_TONE;
@@ -11,27 +11,27 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar-check" class="h-4 w-4 inline text-blue-600" /> Bookings, EMI &amp; Payments</h2>
-            <p class="text-gray-500 text-sm">Let the lead book, calculate and pay — inside WhatsApp, without a phone call. Every step removes one drop-off point.</p>
+            <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar-check" class="h-4 w-4 inline text-blue-600" /> Bookings &amp; Payments</h2>
+            <p class="text-gray-500 text-sm">Let the customer book and pay — inside WhatsApp, without a phone call. Wording follows your industry (<b>{{ $industryLabel }}</b>): a booking is a “{{ $vocabulary['booking'] }}” and the upfront payment a “{{ $vocabulary['payment'] }}” — change both under Booking rules.</p>
         </div>
         <div class="flex items-center gap-2">
             <form method="POST" action="{{ route('bookings.simulate') }}" class="inline">@csrf<button class="btn-secondary btn-sm"><x-icon name="play" class="h-4 w-4 inline" /> Simulate booking</button></form>
-            <a href="{{ route('whatsapp.flows.index') }}" class="btn-secondary btn-sm"><x-icon name="workflow" class="h-4 w-4 inline" /> Visit-booking Flow</a>
+            <a href="{{ route('whatsapp.flows.index') }}" class="btn-secondary btn-sm"><x-icon name="workflow" class="h-4 w-4 inline" /> {{ $vocabulary['booking'] }} Flow</a>
         </div>
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
         <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Upcoming</p><p class="text-2xl font-bold text-gray-800 mt-1">{{ $stats['upcoming'] }}</p><p class="text-[11px] text-gray-500">{{ $stats['week'] }} this week</p></div>
         <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">No-shows this month</p><p class="text-2xl font-bold text-gray-800 mt-1">{{ $stats['no_shows'] }}</p><p class="text-[11px] text-gray-500">recovery message goes out automatically</p></div>
-        <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Tokens pending</p><p class="text-2xl font-bold text-gray-800 mt-1">₹{{ number_format($stats['pending_amount'], 0) }}</p><p class="text-[11px] text-gray-500">reminder on day 1 and day 3</p></div>
-        <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Tokens paid</p><p class="text-2xl font-bold text-emerald-700 mt-1">₹{{ number_format($stats['paid_amount'], 0) }}</p><p class="text-[11px] text-gray-500">paid → stage update + CAPI Purchase</p></div>
+        <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ \Illuminate\Support\Str::plural($vocabulary['payment']) }} pending</p><p class="text-2xl font-bold text-gray-800 mt-1">₹{{ number_format($stats['pending_amount'], 0) }}</p><p class="text-[11px] text-gray-500">reminder on day 1 and day 3</p></div>
+        <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">{{ \Illuminate\Support\Str::plural($vocabulary['payment']) }} paid</p><p class="text-2xl font-bold text-emerald-700 mt-1">₹{{ number_format($stats['paid_amount'], 0) }}</p><p class="text-[11px] text-gray-500">paid → stage update + CAPI Purchase</p></div>
         <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Referral links</p><p class="text-2xl font-bold text-gray-800 mt-1">{{ $referralLinks->count() }}</p><p class="text-[11px] text-gray-500">{{ $referralLinks->sum('clicks') }} clicks · {{ $referralLinks->sum('leads_count') }} leads</p></div>
     </div>
 
     @if (! $razorpayReady)
         <div class="card p-4 mb-6 flex items-start gap-3 border-amber-200 bg-amber-50">
             <x-icon name="info" class="h-5 w-5 text-amber-600 mt-0.5" />
-            <p class="text-sm text-amber-800">Razorpay keys are not configured on this workspace, so token payment links cannot be created. Add the key id and secret in superadmin Platform Settings to switch on “Pay to confirm”.</p>
+            <p class="text-sm text-amber-800">Razorpay keys are not configured on this workspace, so {{ $vocabulary['payment_lower'] }} payment links cannot be created. Add the key id and secret in superadmin Platform Settings to switch on “Pay to confirm”.</p>
         </div>
     @endif
 
@@ -97,7 +97,7 @@
                 @if ($settings->token_amount > 0)
                     <label class="flex items-center gap-2 text-sm text-gray-700" x-show="askPayment">
                         <input type="checkbox" name="request_payment" value="1" x-model="requestPayment" class="rounded border-gray-300">
-                        Ask for the token of ₹{{ number_format((float) $settings->token_amount, 0) }} (payment link on WhatsApp, auto-reminders until paid)
+                        Ask for the {{ $vocabulary['payment_lower'] }} of ₹{{ number_format((float) $settings->token_amount, 0) }} (payment link on WhatsApp, auto-reminders until paid)
                     </label>
                 @endif
                 <button type="submit" class="btn-primary btn-sm w-full justify-center"><x-icon name="check" class="h-4 w-4 inline" /> Confirm booking</button>
@@ -111,7 +111,7 @@
                 <span class="badge bg-blue-50 text-blue-700">{{ $upcoming->total() }} scheduled</span>
             </div>
             @if ($upcoming->isEmpty())
-                <p class="px-5 py-10 text-center text-sm text-gray-500">Nothing scheduled yet. Book a slot on the left, or send the Visit Booking flow from WhatsApp Flows.</p>
+                <p class="px-5 py-10 text-center text-sm text-gray-500">Nothing scheduled yet. Book a slot on the left, or send the {{ $vocabulary['booking'] }} flow from WhatsApp Flows.</p>
             @else
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
@@ -120,7 +120,7 @@
                             <th class="px-5 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
                             <th class="px-5 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rep</th>
                             <th class="px-5 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                            <th class="px-5 py-3 text-left text-xs font-medium text-gray-500 uppercase">Token</th>
+                            <th class="px-5 py-3 text-left text-xs font-medium text-gray-500 uppercase">{{ $vocabulary['payment'] }}</th>
                             <th class="px-5 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
                         </tr>
                     </thead>
@@ -135,7 +135,7 @@
                                 <td class="px-5 py-3 text-right">
                                     <div class="flex flex-wrap justify-end gap-2">
                                         @if ($razorpayReady && $booking->payment_status !== 'paid')
-                                            <form method="POST" action="{{ route('bookings.payment', $booking) }}">@csrf<button class="btn-secondary btn-sm" title="Send a Razorpay payment link on WhatsApp">Token link</button></form>
+                                            <form method="POST" action="{{ route('bookings.payment', $booking) }}">@csrf<button class="btn-secondary btn-sm" title="Send a Razorpay payment link on WhatsApp">{{ $vocabulary['payment'] }} link</button></form>
                                         @endif
                                         <form method="POST" action="{{ route('bookings.status', $booking) }}">@csrf<input type="hidden" name="status" value="completed"><button class="btn-secondary btn-sm">Done</button></form>
                                         <form method="POST" action="{{ route('bookings.status', $booking) }}">@csrf<input type="hidden" name="status" value="no_show"><button class="btn-secondary btn-sm">No-show</button></form>
@@ -203,12 +203,25 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Confirmation message</label><textarea name="confirmation_message" rows="3" class="w-full rounded-md border-gray-300 text-sm px-3 py-2" placeholder="Hi {name}, your visit is booked for {date} at {time}.">{{ $settings->confirmation_message }}</textarea></div>
-                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Reminder message</label><textarea name="reminder_message" rows="3" class="w-full rounded-md border-gray-300 text-sm px-3 py-2" placeholder="Reminder: {name}, your visit is on {date} at {time}.">{{ $settings->reminder_message }}</textarea></div>
+                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Confirmation message</label><textarea name="confirmation_message" rows="3" class="w-full rounded-md border-gray-300 text-sm px-3 py-2" placeholder="Hi {name}, your {booking} is booked for {date} at {time}.">{{ $settings->confirmation_message }}</textarea></div>
+                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Reminder message</label><textarea name="reminder_message" rows="3" class="w-full rounded-md border-gray-300 text-sm px-3 py-2" placeholder="Reminder: {name}, your {booking} is on {date} at {time}.">{{ $settings->reminder_message }}</textarea></div>
+                </div>
+                <p class="text-[11px] text-gray-400 -mt-2">Placeholders: {name} {date} {time} {amount} {booking} (“{{ $vocabulary['booking_lower'] }}”) {payment} (“{{ $vocabulary['payment_lower'] }}”).</p>
+                <div class="grid grid-cols-2 gap-3 rounded-lg border border-blue-100 bg-blue-50/60 p-3">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-600 mb-1" for="label_booking">What do you call a booking?</label>
+                        <input type="text" id="label_booking" name="label_booking" value="{{ old('label_booking', $vocabulary['booking']) }}" maxlength="40" placeholder="{{ config('leadflow.industry_vocabulary.other.booking') }}" class="w-full rounded-md border-gray-300 text-sm px-3 py-2 bg-white">
+                        <p class="mt-1 text-[11px] text-gray-500">Industry default for {{ $industryLabel }}: {{ config('leadflow.industry_vocabulary.' . $organization->industry . '.booking') ?? config('leadflow.industry_vocabulary.other.booking') }}</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-600 mb-1" for="label_payment">What do you call the upfront payment?</label>
+                        <input type="text" id="label_payment" name="label_payment" value="{{ old('label_payment', $vocabulary['payment']) }}" maxlength="40" placeholder="{{ config('leadflow.industry_vocabulary.other.payment') }}" class="w-full rounded-md border-gray-300 text-sm px-3 py-2 bg-white">
+                        <p class="mt-1 text-[11px] text-gray-500">Industry default for {{ $industryLabel }}: {{ config('leadflow.industry_vocabulary.' . $organization->industry . '.payment') ?? config('leadflow.industry_vocabulary.other.payment') }}</p>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div><label class="block text-xs font-medium text-gray-600 mb-1">Reminder template name <span class="text-gray-400">(approved WhatsApp template, for reminders outside the 24h window)</span></label><input type="text" name="reminder_template" value="{{ $settings->reminder_template }}" class="w-full rounded-md border-gray-300 text-sm px-3 py-2" placeholder="booking_reminder"></div>
-                    <div><label class="block text-xs font-medium text-gray-600 mb-1">Token amount (₹) — 0 = no payment</label><input type="number" name="token_amount" value="{{ $settings->token_amount }}" min="0" step="1" class="w-full rounded-md border-gray-300 text-sm px-3 py-2"></div>
+                    <div><label class="block text-xs font-medium text-gray-600 mb-1">{{ $vocabulary['payment_long'] }} (₹) — 0 = no payment</label><input type="number" name="token_amount" value="{{ $settings->token_amount }}" min="0" step="1" class="w-full rounded-md border-gray-300 text-sm px-3 py-2"></div>
                 </div>
                 <div class="flex items-center justify-between">
                     <label class="flex items-center gap-2 text-sm text-gray-700"><input type="checkbox" name="allow_reschedule" value="1" {{ $settings->allow_reschedule ? 'checked' : '' }} class="rounded border-gray-300"> Allow reschedule</label>

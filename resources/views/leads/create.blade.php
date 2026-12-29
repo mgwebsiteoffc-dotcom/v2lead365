@@ -131,6 +131,8 @@
                         </div>
                     </div>
 
+                    @include('leads.partials.business-fields')
+
                     <!-- Notes -->
                     <div>
                         <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Notes</label>

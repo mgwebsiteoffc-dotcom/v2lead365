@@ -123,9 +123,11 @@ class HotLeadController extends Controller
             'lead_form' => 'Lead Form', 'entry_popup' => 'Entry Popup', 'exit_popup' => 'Exit Popup', 'manual' => 'Manual', 'import' => 'Imported',
         ];
 
+        $aiReady = app(\App\Services\AiProviderService::class)->isConfigured();
+
         return view('leads.hot', compact(
             'paginator', 'counts', 'selected', 'timeline', 'windowOpen', 'lastInboundAt',
-            'stages', 'sources', 'label', 'waitingOnly', 'search', 'source', 'restricted'
+            'stages', 'sources', 'label', 'waitingOnly', 'search', 'source', 'restricted', 'aiReady'
         ));
     }
 

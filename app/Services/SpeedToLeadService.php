@@ -159,14 +159,60 @@ class SpeedToLeadService
             $this->notify($rep, '🔥 Hot lead waiting', "{$lead->name} is hot (score " . (int) ($lead->lead_score ?? 0) . ") and needs a reply now.", $lead);
         }
 
-        // Accelerated timings for the live simulation; real minutes otherwise.
-        $m2 = $simulated ? 12 : (int) $settings->manager_minutes * 60;
-        $m3 = $simulated ? 30 : (int) $settings->owner_minutes * 60;
+        // Delayed jobs only work with a real queue worker. With the default
+        // `sync` driver Laravel ignores ->delay() and escalates the whole ladder
+        // at once, so those installations rely on tick() (called whenever the
+        // ladder is polled or the page is opened) instead.
+        if (config('queue.default') !== 'sync') {
+            [$m2, $m3] = $this->delays($event, $settings);
 
-        EscalateHotLeadJob::dispatch($event, 2)->delay(now()->addSeconds($m2))->onQueue('default');
-        EscalateHotLeadJob::dispatch($event, 3)->delay(now()->addSeconds($m3))->onQueue('default');
+            EscalateHotLeadJob::dispatch($event, 2)->delay(now()->addSeconds($m2))->onQueue('default');
+            EscalateHotLeadJob::dispatch($event, 3)->delay(now()->addSeconds($m3))->onQueue('default');
+        }
 
         return $event;
+    }
+
+    /** @return array{0: int, 1: int} seconds until the manager / owner step */
+    protected function delays(EscalationEvent $event, EscalationSetting $settings): array
+    {
+        // Accelerated timings (12 s / 30 s) for the live simulation; real minutes otherwise.
+        return $event->simulated
+            ? [12, 30]
+            : [max(1, (int) $settings->manager_minutes) * 60, max(1, (int) $settings->owner_minutes) * 60];
+    }
+
+    /**
+     * Advance a waiting event to the steps that are due by now. Safe to call
+     * repeatedly: escalate() ignores levels already reached.
+     */
+    public function tick(?EscalationEvent $event): void
+    {
+        if (! $event || $event->status !== 'waiting' || ! $event->rep_notified_at) {
+            return;
+        }
+
+        $owner = $event->user_id ? User::find($event->user_id) : null;
+
+        if (! $owner) {
+            return;
+        }
+
+        [$m2, $m3] = $this->delays($event, $this->settings($owner));
+        $elapsed = now()->getTimestamp() - $event->rep_notified_at->getTimestamp();
+
+        if ($elapsed >= $m3) {
+            $this->escalate($event, 2);
+            $this->escalate($event->fresh(), 3);
+        } elseif ($elapsed >= $m2) {
+            $this->escalate($event, 2);
+        }
+    }
+
+    /** Catch up every waiting event of an organisation (page load / poll). */
+    public function tickAll(int $ownerId): void
+    {
+        EscalationEvent::where('user_id', $ownerId)->where('status', 'waiting')->get()->each(fn ($e) => $this->tick($e));
     }
 
     public function escalate(?EscalationEvent $event, int $level): void

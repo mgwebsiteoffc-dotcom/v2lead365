@@ -20,3 +20,14 @@ Retargeting Audiences, Intent Signals, Referrals & New Channels, Billing & AI Cr
 | Intent Signals | **Built (batch 1)** — signal log, editable rules, feed, simulator; folded into lead scoring. Previously partial: `LeadScoringService` scores; no signal log / rule editor | `lead_signals` table, rule settings, timeline feed |
 | Referrals & New Channels | **Referral engine built (batch 5)** — see Bookings row. Channels: JustDial/MagicBricks mappers, Google Ads lead-form ingestion + offline conversions, Google lead forms surfaced in the ads module (batch 8) | — |
 | Billing & AI Credits | **Different model**: wallet (BYOK flat fee / token markup) | Decision needed: keep wallet vs credits |
+
+## Multi-industry SaaS pass (2026-12-29, task 35)
+
+| Area | What changed |
+|---|---|
+| AI providers | `AiProviderService` picks the first configured platform provider (Gemini → OpenRouter → ChatGPT/OpenAI, preferred order editable by the super admin). Hot-lead drafts, AI qualification, WhatsApp auto-replies, knowledge retrieval (OpenAI embeddings when Gemini is absent), call transcription (Gemini or Whisper) and summaries all go through it. `GeminiService` no longer crashes when `GEMINI_API_KEY` is unset; every AI page shows a "purchase a subscription / contact Lead365" banner instead. |
+| Super admin → Platform settings | New "AI providers" card: Gemini / OpenRouter / ChatGPT keys + models, preferred chat provider, transcription provider, support link, per-provider test button. Keys are written to `.env` (masked inputs, never re-displayed). |
+| Speed-to-lead | Simulation no longer escalates instantly on the `sync` queue driver: `SpeedToLeadService::tick()` advances ladders by elapsed time when polled / on page load; delayed jobs are only dispatched when a real queue is configured. |
+| Follow-ups | `$emptyIcon` crash fixed (match + range logic moved to the controller). |
+| Industry layer | `IndustryService` + `config/leadflow.php`: `industry_vocabulary` (what a booking / upfront payment / customer is called), `lead_field_presets` (13 industries), `intent_signal_library` + per-industry `intent_signal_presets`. Org admins edit all of it in **Settings → Business fields** (lead fields editor, wording, apply-industry-preset); intent signals get a library picker + custom signals on the Intent signals page; AI qualification starts with the industry's question set (new starters for automobile, weddings, home services, B2B/agency, e-commerce, insurance, restaurants, general). |
+| Bookings | Page renamed "Bookings & Payments"; every label, WhatsApp message and reminder uses the organisation's vocabulary (`{booking}`, `{payment}` placeholders). |

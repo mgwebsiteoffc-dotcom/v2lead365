@@ -78,7 +78,7 @@ class AiKnowledgeService
 
         $source->chunks()->delete();
 
-        $embeddings = $this->gemini->embedBatch($chunks);
+        $embeddings = app(AiProviderService::class)->embedBatch($chunks);
 
         $billedTokens = 0;
 

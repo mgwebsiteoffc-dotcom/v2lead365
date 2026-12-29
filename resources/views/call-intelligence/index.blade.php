@@ -32,10 +32,11 @@
         <div class="card p-4"><p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Needs attention</p><p class="text-2xl font-bold {{ $stats['failed'] > 0 ? 'text-amber-600' : 'text-gray-800' }} mt-1">{{ $stats['failed'] }}</p><p class="text-[11px] text-gray-500">failed or without a recording</p></div>
     </div>
 
-    @if (! $geminiReady)
-        <div class="card p-4 mb-6 flex items-start gap-3 border-amber-200 bg-amber-50">
-            <x-icon name="info" class="h-5 w-5 text-amber-600 mt-0.5" />
-            <p class="text-sm text-amber-800">Transcription and summaries run on Gemini. No platform Gemini key is configured (GEMINI_API_KEY) — analysis still works for workspaces whose AI agent uses its own Gemini key.</p>
+    @if (! $aiReady)
+        <div class="card p-4 mb-6 flex flex-col sm:flex-row sm:items-center gap-3 border-amber-200 bg-amber-50">
+            <x-icon name="info" class="h-5 w-5 text-amber-600 shrink-0" />
+            <p class="text-sm text-amber-800 flex-1">AI is not enabled on this Lead365 installation yet. Call transcription and summaries need an AI provider key (Gemini, OpenRouter or ChatGPT) configured by the platform team. Purchase a subscription with AI or contact the Lead365 team to enable it.</p>
+            <a href="{{ config('whatify.ai.support_url', '#') }}" class="btn-secondary btn-sm shrink-0">Contact Lead365</a>
         </div>
     @endif
 

@@ -222,7 +222,7 @@
                         @if($lead->custom_fields)
                             @foreach($lead->custom_fields as $key => $value)
                                 <div class="border-b border-gray-100 pb-2">
-                                    <dt class="text-xs font-medium text-gray-500">{{ ucwords(str_replace('_', ' ', $key)) }}</dt>
+                                    <dt class="text-xs font-medium text-gray-500">{{ $fieldLabels[$key] ?? ucwords(str_replace('_', ' ', $key)) }}</dt>
                                     <dd class="mt-0.5 break-words text-sm text-gray-800">{{ is_array($value) ? implode(', ', $value) : $value }}</dd>
                                 </div>
                             @endforeach

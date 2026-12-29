@@ -3,6 +3,7 @@
     $tabs = [['settings.index', 'Profile', 'user']];
     if ($isAdmin) {
         $tabs[] = ['settings.team', 'Team', 'users'];
+        $tabs[] = ['settings.fields', 'Business fields', 'layers'];
         $tabs[] = ['settings.access', 'Team access', 'shield-check'];
         $tabs[] = ['settings.billing', 'Billing', 'wallet'];
     }

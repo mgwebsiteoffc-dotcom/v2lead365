@@ -109,6 +109,8 @@
                         </div>
                     </div>
 
+                    @include('leads.partials.business-fields')
+
                     <div>
                         <label for="notes" class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
                         <textarea name="notes" id="notes" rows="3" class="input-field">{{ old('notes', $lead->notes) }}</textarea>

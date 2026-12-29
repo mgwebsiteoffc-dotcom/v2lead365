@@ -34,6 +34,8 @@ class LeadRequest extends FormRequest
             'tags.*' => ['string', 'max:50'],
             'lost_reason' => ['nullable', 'string', 'max:255'],
             'next_follow_up_at' => ['nullable', 'date', 'after:now'],
+            'custom_fields' => ['nullable', 'array'],
+            'custom_fields.*' => ['nullable', 'string', 'max:2000'],
         ];
 
         // Require at least phone or email

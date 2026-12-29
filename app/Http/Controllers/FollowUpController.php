@@ -73,7 +73,22 @@ class FollowUpController extends Controller
             ->paginate(25)
             ->withQueryString();
 
-        return view('follow-ups.index', compact('followUps', 'filter', 'dateFrom', 'dateTo'));
+        // Empty-state copy per filter (kept out of the Blade template: list destructuring
+        // inside a @php block is fragile across Blade/PHP versions).
+        $rangeLabel = $dateFrom && $dateTo
+            ? ($dateFrom->isSameDay($dateTo) ? $dateFrom->format('d M Y') : $dateFrom->format('d M Y') . ' – ' . $dateTo->format('d M Y'))
+            : ($dateFrom ? 'from ' . $dateFrom->format('d M Y') : ($dateTo ? 'up to ' . $dateTo->format('d M Y') : ''));
+        [$emptyIcon, $emptyTitle] = match ($filter) {
+            'overdue' => ['sparkles', 'No overdue follow-ups'],
+            'completed' => ['inbox', 'No completed follow-ups yet'],
+            'today' => ['calendar', 'No follow-ups for today'],
+            'range' => ['calendar', 'No follow-ups ' . $rangeLabel],
+            default => ['calendar', 'No upcoming follow-ups'],
+        };
+
+        $rangeClass = $filter === 'range' ? 'border-blue-500 ring-1 ring-blue-500' : '';
+
+        return view('follow-ups.index', compact('followUps', 'filter', 'dateFrom', 'dateTo', 'rangeLabel', 'emptyIcon', 'emptyTitle', 'rangeClass'));
     }
 
     protected function parseDate(?string $value): ?\Illuminate\Support\Carbon

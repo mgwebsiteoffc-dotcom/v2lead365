@@ -8,16 +8,22 @@ use Illuminate\Support\Facades\Log;
 class GeminiService
 {
     protected string $apiUrl;
-    protected string $apiKey;
+    protected ?string $apiKey;
     protected string $embeddingModel;
     protected string $generationModel;
 
     public function __construct()
     {
-        $this->apiUrl = config('whatify.gemini.api_url');
-        $this->apiKey = config('whatify.gemini.api_key');
-        $this->embeddingModel = config('whatify.gemini.embedding_model');
-        $this->generationModel = config('whatify.gemini.generation_model');
+        $this->apiUrl = (string) (config('whatify.gemini.api_url') ?: 'https://generativelanguage.googleapis.com/v1beta');
+        $this->apiKey = filled($key = config('whatify.gemini.api_key')) ? (string) $key : null;
+        $this->embeddingModel = (string) (config('whatify.gemini.embedding_model') ?: 'text-embedding-004');
+        $this->generationModel = (string) (config('whatify.gemini.generation_model') ?: 'gemini-2.0-flash');
+    }
+
+    /** A Gemini key is configured (platform or override). */
+    public function hasKey(?string $override = null): bool
+    {
+        return filled($override ?: $this->apiKey);
     }
 
     // ──────────────────────────────────
@@ -258,8 +264,14 @@ class GeminiService
     // ──────────────────────────────────
     protected function sendRequest(string $url, array $payload, ?string $apiKeyOverride = null, int $timeout = 30): array
     {
+        $key = $apiKeyOverride ?: $this->apiKey;
+
+        if (! filled($key)) {
+            return ['success' => false, 'error_message' => 'Gemini is not configured (no GEMINI_API_KEY). Add it in Platform Settings → AI providers.', 'data' => null];
+        }
+
         try {
-            $response = Http::withHeaders(['x-goog-api-key' => $apiKeyOverride ?: $this->apiKey])
+            $response = Http::withHeaders(['x-goog-api-key' => $key])
                 ->timeout($timeout)
                 ->retry(2, 1000)
                 ->post($url, $payload);

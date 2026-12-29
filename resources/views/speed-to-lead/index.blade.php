@@ -29,13 +29,13 @@
 
     <div class="grid lg:grid-cols-2 gap-6 mb-6"
          x-data="{
-            eventId: null, level: 0, status: 'idle', rep: null, leadId: {{ $leads->first()?->id ?? 0 }}, busy: false, timer: null, startedAt: null, elapsed: 0,
+            eventId: null, level: 0, status: 'idle', rep: null, leadId: {{ $leads->first()?->id ?? 0 }}, busy: false, timer: null, startedAt: null, elapsed: 0, errorMsg: '',''
             start() {
                 if (!this.leadId || this.busy) return;
                 this.busy = true; this.stop();
                 fetch('{{ route('speed-to-lead.simulate') }}', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify({ lead_id: this.leadId }) })
                 .then(r => r.json().then(data => ({ ok: r.ok, data })))
-                .then(({ ok, data }) => { if (!ok) { this.status = 'error'; return; } this.eventId = data.event.id; this.apply(data.event); this.startedAt = Date.now(); this.timer = setInterval(() => { this.elapsed = Math.round((Date.now() - this.startedAt) / 1000); this.poll(); }, 3000); })
+                .then(({ ok, data }) => { if (!ok) { this.status = 'error'; this.errorMsg = data.error || 'The simulation could not start.'; return; } this.eventId = data.event.id; this.apply(data.event); this.startedAt = Date.now(); this.timer = setInterval(() => { this.elapsed = Math.round((Date.now() - this.startedAt) / 1000); this.poll(); }, 3000); })
                 .finally(() => { this.busy = false; });
             },
             poll() {
@@ -48,7 +48,7 @@
                 fetch('{{ url('speed-to-lead/events') }}/' + this.eventId + '/resolve', { method: 'POST', headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content, 'Accept': 'application/json' } }).then(r => r.json()).then(d => this.apply(d.event));
             },
             stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
-            reset() { this.stop(); this.eventId = null; this.level = 0; this.status = 'idle'; this.rep = null; this.elapsed = 0; }
+            reset() { this.stop(); this.eventId = null; this.level = 0; this.status = 'idle'; this.rep = null; this.elapsed = 0; this.errorMsg = ''; }
          }">
         {{-- Ladder --}}
         <div class="card p-5">
@@ -95,11 +95,16 @@
                     <span x-show="status === 'waiting'" x-cloak>Waiting for <b x-text="rep || 'a rep'"></b> to reply…</span>
                     <span x-show="status === 'resolved'" x-cloak class="text-emerald-700 font-medium">✓ Rep replied — ladder stopped.</span>
                     <span x-show="status === 'breached'" x-cloak class="text-red-600 font-medium">⚠ Breached the {{ $settings->owner_minutes }}-minute SLA — owner alerted.</span>
-                    <span x-show="status === 'error'" x-cloak class="text-red-600">Could not start the simulation.</span>
+                    <span x-show="status === 'error'" x-cloak class="text-red-600" x-text="errorMsg"></span>
                 </p>
                 <button type="button" @click="replyNow()" class="btn-secondary btn-sm whitespace-nowrap" x-show="status === 'waiting'" x-cloak>✓ Rep replies now</button>
             </div>
-            <p class="text-[11px] text-gray-400 mt-3">In production the steps run at the minutes configured on the right; each step writes to the event log below and notifies real users.</p>
+            <p class="text-[11px] text-gray-400 mt-3">The simulation runs on a clock: manager alert at 0:12 and owner alert at 0:30 (accelerated). In production the steps run at the minutes configured on the right; each step writes to the event log below and notifies real users.</p>
+            @if ($reps->isEmpty())
+                <p class="mt-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800">No team members yet, so no rep can be assigned — the ladder alerts the manager and owner directly. Add reps under @auth('web') @if(auth()->user()->role === 'admin')<a href="{{ route('settings.team') }}" class="underline font-medium">Settings → Team</a>@else Settings → Team (admin)@endif @endauth to see assignment and re-offering in action.</p>
+            @else
+                <p class="mt-2 rounded-lg bg-gray-50 border border-gray-200 px-3 py-2 text-xs text-gray-600">Reps who can take this lead: {{ $reps->pluck('name')->implode(', ') }}.</p>
+            @endif
         </div>
 
         {{-- Settings --}}

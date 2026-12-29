@@ -13,6 +13,8 @@
         $leadUrl = fn ($lead) => route('leads.hot', $filters + ['lead' => $lead->id]);
     @endphp
 
+    @include('partials.ai-not-enabled', ['aiFeature' => 'AI-drafted replies and lead scoring'])
+
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>

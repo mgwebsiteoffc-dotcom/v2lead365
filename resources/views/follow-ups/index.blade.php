@@ -24,7 +24,6 @@
         </div>
 
         <form method="GET" action="{{ route('follow-ups.index') }}" class="flex items-center gap-2 md:ml-auto">
-            @php($rangeClass = $filter === 'range' ? 'border-blue-500 ring-1 ring-blue-500' : '')
             <input type="date" name="date_from" value="{{ $dateFrom?->format('Y-m-d') }}" title="From"
                    class="input-field text-sm py-2 {{ $rangeClass }}">
             <span class="text-xs text-gray-400">to</span>
@@ -39,9 +38,6 @@
         </form>
     </div>
 
-    @php($rangeLabel = $dateFrom && $dateTo
-        ? ($dateFrom->isSameDay($dateTo) ? $dateFrom->format('d M Y') : $dateFrom->format('d M Y') . ' – ' . $dateTo->format('d M Y'))
-        : ($dateFrom ? 'from ' . $dateFrom->format('d M Y') : ($dateTo ? 'up to ' . $dateTo->format('d M Y') : '')))
     @if($filter === 'range')
         <p class="text-sm text-gray-500 mb-4">
             Showing follow-ups <span class="font-medium text-gray-700">{{ $rangeLabel }}</span>
@@ -49,15 +45,6 @@
     @endif
 
     <!-- Follow-ups List -->
-    @php
-        [$emptyIcon, $emptyTitle] = match($filter) {
-            'overdue' => ['sparkles', 'No overdue follow-ups'],
-            'completed' => ['inbox', 'No completed follow-ups yet'],
-            'today' => ['calendar', 'No follow-ups for today'],
-            'range' => ['calendar', 'No follow-ups ' . $rangeLabel],
-            default => ['calendar', 'No upcoming follow-ups'],
-        };
-    @endphp
     <div class="space-y-3">
         @forelse($followUps as $followUp)
             <div class="card p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3

@@ -10,6 +10,7 @@ use App\Models\Conversation;
 use App\Models\WhatsappAccount;
 use App\Services\AiAutoresponderService;
 use App\Services\AiBillingService;
+use App\Services\AiProviderService;
 use App\Services\AiRetrievalService;
 use App\Services\GeminiService;
 use App\Services\OpenRouterService;
@@ -28,7 +29,7 @@ class AiAgentController extends Controller
 
         $hasAiAgentAccess = $owner->getActiveSubscription()?->plan?->ai_agents ?? false;
 
-        return view('ai-agents.index', compact('agents', 'hasAiAgentAccess'));
+        return view('ai-agents.index', compact('agents', 'hasAiAgentAccess', 'aiReady') + ['aiReady' => app(AiProviderService::class)->isConfigured()]);
     }
 
     public function create()
@@ -72,7 +73,7 @@ class AiAgentController extends Controller
         $useOwnKey = $provider === 'gemini' && $request->boolean('use_own_key');
 
         if ($useOwnKey && empty($validated['gemini_api_key'])) {
-            return back()->withErrors(['gemini_api_key' => 'Add your Gemini API key, or switch to the platform\'s built-in key.'])->withInput();
+            return back()->withErrors(['gemini_api_key' => 'Add your own Gemini API key, or switch to the platform\'s built-in AI.'])->withInput();
         }
 
         $agent = AiAgent::create([
@@ -140,7 +141,7 @@ class AiAgentController extends Controller
         }
 
         if ($useOwnKey && empty($validated['gemini_api_key']) && !$aiAgent->gemini_api_key) {
-            return back()->withErrors(['gemini_api_key' => 'Add your Gemini API key, or switch to the platform\'s built-in key.'])->withInput();
+            return back()->withErrors(['gemini_api_key' => 'Add your own Gemini API key, or switch to the platform\'s built-in AI.'])->withInput();
         }
 
         $aiAgent->update([
@@ -281,7 +282,7 @@ class AiAgentController extends Controller
         return back()->with('success', 'Knowledge source removed.');
     }
 
-    public function testReply(Request $request, AiAgent $aiAgent, AiRetrievalService $retrieval, GeminiService $gemini, OpenRouterService $openRouter, AiBillingService $billing)
+    public function testReply(Request $request, AiAgent $aiAgent, AiRetrievalService $retrieval, AiProviderService $aiProvider, OpenRouterService $openRouter, AiBillingService $billing)
     {
         $owner = auth()->user()->getBusinessOwner() ?? auth()->user();
         abort_if($aiAgent->user_id !== $owner->id, 403);
@@ -332,7 +333,7 @@ class AiAgentController extends Controller
                 (float) $aiAgent->temperature
             );
         } else {
-            $result = $gemini->generateReply(
+            $result = $aiProvider->generateReply(
                 $aiAgent->system_prompt ?? 'You are a helpful customer support assistant.',
                 $chunks->toArray(),
                 [],
@@ -341,6 +342,10 @@ class AiAgentController extends Controller
                 $usesOwnGeminiKey ? $aiAgent->gemini_api_key : null,
                 $aiAgent->gemini_model
             );
+        }
+
+        if (! $usesOpenRouter && ! $usesOwnGeminiKey && ! ($result['success'] ?? false) && ($result['provider'] ?? '') === 'none') {
+            return response()->json(['reply' => AiProviderService::NOT_CONFIGURED, 'handed_off' => true, 'not_configured' => true], 422);
         }
 
         if (!$result['success'] || !$result['text'] || trim($result['text']) === 'I_DONT_KNOW') {

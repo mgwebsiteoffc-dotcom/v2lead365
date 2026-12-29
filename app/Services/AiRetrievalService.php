@@ -8,7 +8,7 @@ use Illuminate\Support\Collection;
 
 class AiRetrievalService
 {
-    public function __construct(protected GeminiService $gemini) {}
+    public function __construct(protected GeminiService $gemini, protected AiProviderService $aiProvider) {}
 
     /**
      * Two-stage retrieval: a MySQL FULLTEXT match narrows the
@@ -24,6 +24,8 @@ class AiRetrievalService
             ->limit(200)
             ->get();
 
+        $matchedByText = $candidates->isNotEmpty();
+
         if ($candidates->isEmpty()) {
             $candidates = AiKnowledgeChunk::where('ai_agent_id', $agent->id)
                 ->limit(200)
@@ -34,20 +36,32 @@ class AiRetrievalService
             return collect();
         }
 
-        $queryEmbedding = $this->gemini->embedText($query);
-
-        if (empty($queryEmbedding)) {
-            return collect();
-        }
+        // Embeddings come from whichever provider the platform has (Gemini or OpenAI).
+        // Chunks embedded with a different model have a different vector length, so
+        // they are scored by the keyword match instead of by cosine similarity.
+        $queryEmbedding = $this->aiProvider->embedBatch([$query])[0] ?? [];
 
         return $candidates
-            ->map(function (AiKnowledgeChunk $chunk) use ($queryEmbedding) {
-                $chunk->relevance_score = $this->cosineSimilarity($queryEmbedding, $chunk->embedding ?? []);
+            ->map(function (AiKnowledgeChunk $chunk) use ($queryEmbedding, $matchedByText) {
+                $chunk->relevance_score = $this->score($queryEmbedding, $chunk->embedding ?? [], $matchedByText);
+
                 return $chunk;
             })
             ->sortByDesc('relevance_score')
+            ->filter(fn ($chunk) => $chunk->relevance_score >= (float) config('whatify.gemini.min_relevance_score', 0.55))
             ->take($topK)
             ->values();
+    }
+
+    protected function score(array $queryEmbedding, array $chunkEmbedding, bool $matchedByText): float
+    {
+        if ($queryEmbedding !== [] && count($chunkEmbedding) === count($queryEmbedding)) {
+            return $this->cosineSimilarity($queryEmbedding, $chunkEmbedding);
+        }
+
+        // No usable vectors (no embedding key, or chunks embedded by another model):
+        // a keyword hit is a reasonable 0.6, anything else is noise.
+        return $matchedByText ? 0.6 : 0.0;
     }
 
     protected function cosineSimilarity(array $a, array $b): float

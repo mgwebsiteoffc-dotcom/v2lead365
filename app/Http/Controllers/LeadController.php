@@ -81,7 +81,31 @@ class LeadController extends Controller
 
         $teamMembers = $this->getVisibleLeadTeamMembers();
 
-        return view('leads.create', compact('stages', 'teamMembers'));
+        return view('leads.create', compact('stages', 'teamMembers') + $this->businessFieldVariables());
+    }
+
+    /** Drop blank business-field values so custom_fields only holds what was typed. */
+    protected function cleanBusinessFields(array $data): array
+    {
+        if (array_key_exists('custom_fields', $data)) {
+            $data['custom_fields'] = is_array($data['custom_fields'])
+                ? array_filter($data['custom_fields'], fn ($v) => is_string($v) && trim($v) !== '')
+                : [];
+        }
+
+        return $data;
+    }
+
+    /** Extra lead fields configured for this organisation (Settings → Business fields). */
+    protected function businessFieldVariables(): array
+    {
+        $organization = $this->organizationId() ? \App\Models\Organization::find($this->organizationId()) : null;
+        $industries = app(\App\Services\IndustryService::class);
+
+        return [
+            'businessFields' => $industries->customLeadFields($organization),
+            'fieldLabels' => $industries->leadFieldLabels($organization),
+        ];
     }
 
     /**
@@ -92,6 +116,7 @@ class LeadController extends Controller
         try {
             $data = $request->validated();
             $data['source'] = $data['source'] ?? 'manual';
+            $data = $this->cleanBusinessFields($data);
             $this->validateAssignedUserSelection($data['assigned_to'] ?? null);
 
             if ($this->isRestrictedLeadRole() && array_key_exists('assigned_to', $data)) {
@@ -137,7 +162,7 @@ class LeadController extends Controller
 
         $teamMembers = $this->getVisibleLeadTeamMembers();
 
-        return view('leads.show', compact('lead', 'stages', 'teamMembers'));
+        return view('leads.show', compact('lead', 'stages', 'teamMembers') + ['fieldLabels' => $this->businessFieldVariables()['fieldLabels']]);
     }
 
     /**
@@ -153,7 +178,7 @@ class LeadController extends Controller
 
         $teamMembers = $this->getVisibleLeadTeamMembers();
 
-        return view('leads.edit', compact('lead', 'stages', 'teamMembers'));
+        return view('leads.edit', compact('lead', 'stages', 'teamMembers') + $this->businessFieldVariables());
     }
 
     /**
@@ -164,7 +189,7 @@ class LeadController extends Controller
         $this->authorizeLeadAccess($lead);
         $this->autoAssignToAgentIfUnassigned($lead);
 
-        $data = $request->validated();
+        $data = $this->cleanBusinessFields($request->validated());
         if ($this->isRestrictedLeadRole()) {
             unset($data['assigned_to']); // agents can't change the assignee
         } else {

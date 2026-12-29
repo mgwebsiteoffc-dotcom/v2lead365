@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Services\AiProviderService;
 use App\Services\WhatsappBusinessService;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\RedirectResponse;
@@ -40,8 +41,25 @@ class PlatformSettingsController extends Controller
             'embedded_scopes' => implode(', ', (array) config('leadflow.meta.embedded_scopes', [])),
         ];
 
+        $aiProvider = app(\App\Services\AiProviderService::class);
+        $ai = [
+            'gemini_key_set' => filled(config('whatify.gemini.api_key')),
+            'gemini_generation_model' => (string) config('whatify.gemini.generation_model', 'gemini-2.0-flash'),
+            'gemini_embedding_model' => (string) config('whatify.gemini.embedding_model', 'text-embedding-004'),
+            'openrouter_key_set' => filled(config('whatify.openrouter.api_key')),
+            'openrouter_model' => (string) config('whatify.openrouter.default_model', 'openai/gpt-4o-mini'),
+            'openai_key_set' => filled(config('whatify.openai.api_key')),
+            'openai_model' => (string) config('whatify.openai.chat_model', 'gpt-4o-mini'),
+            'openai_transcription_model' => (string) config('whatify.openai.transcription_model', 'whisper-1'),
+            'chat_provider' => (string) (config('whatify.ai.chat_provider', 'gemini') ?: 'gemini'),
+            'transcription_provider' => (string) (config('whatify.ai.transcription_provider', 'auto') ?: 'auto'),
+            'support_url' => (string) config('whatify.ai.support_url', ''),
+            'availability' => $aiProvider->availability(),
+        ];
+
         return view('super-admin.platform-settings.index', [
             'settings' => $settings,
+            'ai' => $ai,
             'embedded' => app(WhatsappBusinessService::class)->embeddedSignupConfig(),
             'webhookUrl' => url('/api/webhook/whatsapp'),
             'metaWebhookUrl' => url('/webhook/meta'),
@@ -157,6 +175,166 @@ class PlatformSettingsController extends Controller
 
             return back()->with('error', 'Could not reach Meta: ' . $e->getMessage());
         }
+    }
+
+    /** Save the platform AI provider keys (Gemini / OpenRouter / ChatGPT). */
+    public function updateAi(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'gemini_api_key' => ['nullable', 'string', 'max:300'],
+            'gemini_generation_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
+            'gemini_embedding_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
+            'openrouter_api_key' => ['nullable', 'string', 'max:300'],
+            'openrouter_model' => ['nullable', 'string', 'max:120', 'regex:/^[a-zA-Z0-9._:\-/]+$/'],
+            'openai_api_key' => ['nullable', 'string', 'max:300'],
+            'openai_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
+            'openai_transcription_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
+            'chat_provider' => ['required', 'in:gemini,openrouter,openai'],
+            'transcription_provider' => ['required', 'in:auto,gemini,openai'],
+            'support_url' => ['nullable', 'url', 'max:300'],
+        ], [
+            'support_url.url' => 'Enter a full link, e.g. https://lead365.in/pricing',
+        ]);
+
+        if (!is_writable(app()->environmentFilePath())) {
+            return back()->with('error', 'The .env file is not writable by the web server, so the AI keys could not be saved.');
+        }
+
+        // A secret is only replaced when a new one is typed in (never by the mask or a blank field).
+        $env = [];
+
+        foreach ([
+            'GEMINI_API_KEY' => $data['gemini_api_key'] ?? '',
+            'OPENROUTER_API_KEY' => $data['openrouter_api_key'] ?? '',
+            'OPENAI_API_KEY' => $data['openai_api_key'] ?? '',
+        ] as $envKey => $value) {
+            $value = trim((string) $value);
+
+            if ($value !== '' && $value !== self::MASK) {
+                $env[$envKey] = $value;
+            }
+        }
+
+        $env['GEMINI_GENERATION_MODEL'] = filled($data['gemini_generation_model'] ?? '') ? (string) $data['gemini_generation_model'] : 'gemini-2.0-flash';
+        $env['GEMINI_EMBEDDING_MODEL'] = filled($data['gemini_embedding_model'] ?? '') ? (string) $data['gemini_embedding_model'] : 'text-embedding-004';
+        $env['OPENROUTER_DEFAULT_MODEL'] = filled($data['openrouter_model'] ?? '') ? (string) $data['openrouter_model'] : 'openai/gpt-4o-mini';
+        $env['OPENAI_CHAT_MODEL'] = filled($data['openai_model'] ?? '') ? (string) $data['openai_model'] : 'gpt-4o-mini';
+        $env['OPENAI_TRANSCRIPTION_MODEL'] = filled($data['openai_transcription_model'] ?? '') ? (string) $data['openai_transcription_model'] : 'whisper-1';
+        $env['AI_CHAT_PROVIDER'] = (string) $data['chat_provider'];
+        $env['AI_TRANSCRIPTION_PROVIDER'] = (string) $data['transcription_provider'];
+        $env['AI_SUPPORT_URL'] = (string) ($data['support_url'] ?? '');
+
+        $this->updateEnv($env);
+        Artisan::call('config:clear');
+
+        return back()->with('success', app(AiProviderService::class)->isConfigured()
+            ? 'AI providers saved. AI features are now available to every organisation.'
+            : 'AI providers saved, but no provider key is set yet — organisations will see the "purchase a subscription or contact Lead365" notice.');
+    }
+
+    /** Live check of one provider key (the values already saved in .env). */
+    public function testAi(Request $request): RedirectResponse
+    {
+        $provider = (string) $request->validate(['provider' => ['required', 'in:gemini,openrouter,openai']])['provider'];
+
+        try {
+            [$status, $message] = match ($provider) {
+                'openrouter' => $this->probeOpenRouter(),
+                'openai' => $this->probeOpenAi(),
+                default => $this->probeGemini(),
+            };
+        } catch (Throwable $e) {
+            Log::error('Platform settings: AI provider test failed', ['provider' => $provider, 'exception' => $e->getMessage()]);
+
+            return back()->with('error', 'Could not reach ' . ucfirst($provider) . ': ' . $e->getMessage());
+        }
+
+        return back()->with($status, $message);
+    }
+
+    /** @return array{0: string, 1: string} */
+    private function probeGemini(): array
+    {
+        $key = (string) config('whatify.gemini.api_key', '');
+
+        if ($key === '') {
+            return ['error', 'Save the Gemini API key first, then test it.'];
+        }
+
+        $model = (string) (config('whatify.gemini.generation_model') ?: 'gemini-2.0-flash');
+        $baseUrl = rtrim((string) config('whatify.gemini.api_url', 'https://generativelanguage.googleapis.com/v1beta'), '/');
+        $response = Http::timeout(20)->withHeaders(['x-goog-api-key' => $key])
+            ->post($baseUrl . '/models/' . $model . ':generateContent', [
+                'contents' => [['parts' => [['text' => 'Reply with the single word OK.']]]],
+            ]);
+
+        if (! $response->successful()) {
+            return ['error', 'Gemini rejected the key: ' . $this->aiError($response)];
+        }
+
+        return ['success', 'Gemini is working — model ' . $model . ' answered the test message.'];
+    }
+
+    /** @return array{0: string, 1: string} */
+    private function probeOpenRouter(): array
+    {
+        $key = (string) config('whatify.openrouter.api_key', '');
+
+        if ($key === '') {
+            return ['error', 'Save the OpenRouter API key first, then test it.'];
+        }
+
+        $model = (string) (config('whatify.openrouter.default_model') ?: 'openai/gpt-4o-mini');
+        $response = Http::timeout(20)->withToken($key)
+            ->withHeaders(['HTTP-Referer' => url('/'), 'X-Title' => 'Lead365'])
+            ->post(rtrim((string) config('whatify.openrouter.api_url', 'https://openrouter.ai/api/v1'), '/') . '/chat/completions', [
+                'model' => $model,
+                'messages' => [['role' => 'user', 'content' => 'Reply with the single word OK.']],
+                'max_tokens' => 5,
+            ]);
+
+        if (! $response->successful()) {
+            return ['error', 'OpenRouter returned an error: ' . $this->aiError($response)];
+        }
+
+        return ['success', 'OpenRouter is working — model ' . $model . ' answered the test message.'];
+    }
+
+    /** @return array{0: string, 1: string} */
+    private function probeOpenAi(): array
+    {
+        $key = (string) config('whatify.openai.api_key', '');
+
+        if ($key === '') {
+            return ['error', 'Save the OpenAI (ChatGPT) API key first, then test it.'];
+        }
+
+        $model = (string) (config('whatify.openai.chat_model') ?: 'gpt-4o-mini');
+        $response = Http::timeout(20)->withToken($key)
+            ->post(rtrim((string) config('whatify.openai.api_url', 'https://api.openai.com/v1'), '/') . '/chat/completions', [
+                'model' => $model,
+                'messages' => [['role' => 'user', 'content' => 'Reply with the single word OK.']],
+                'max_tokens' => 5,
+            ]);
+
+        if (! $response->successful()) {
+            return ['error', 'OpenAI returned an error: ' . $this->aiError($response)];
+        }
+
+        return ['success', 'ChatGPT (OpenAI) is working — model ' . $model . ' answered the test message.'];
+    }
+
+    private function aiError(Response $response): string
+    {
+        $body = $response->json();
+
+        $detail = $body['error']['message'] ?? $body['error'] ?? $body['message'] ?? null;
+
+        if (is_array($detail)) {
+            $detail = $detail['message'] ?? json_encode($detail);
+        }
+
+        return (string) ($detail ?: ('HTTP ' . $response->status()));
     }
 
     /** "a, b ,c" → "a,b,c" (what the config explodes). */

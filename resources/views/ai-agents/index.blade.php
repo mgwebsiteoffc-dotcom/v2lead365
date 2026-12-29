@@ -4,8 +4,9 @@
 
 @section('content')
 <div class="space-y-6">
+    @include('partials.ai-not-enabled', ['aiFeature' => 'AI agents and knowledge-base answers'])
     <div class="flex justify-between items-center">
-        <p class="text-sm text-gray-500">Gemini-powered agents that auto-reply to WhatsApp conversations using your own content.</p>
+        <p class="text-sm text-gray-500">AI agents that auto-reply to WhatsApp conversations using your own content — powered by the AI provider Lead365 has enabled (Gemini, OpenRouter or ChatGPT), or your own key.</p>
         @if($hasAiAgentAccess)
             <a href="{{ route('ai-agents.create') }}" class="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm font-medium hover:bg-emerald-700">
                 <i class="fas fa-plus mr-2"></i>New AI Agent

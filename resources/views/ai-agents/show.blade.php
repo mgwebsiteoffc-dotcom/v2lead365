@@ -83,7 +83,7 @@
                     <div class="space-y-2">
                         <label class="flex items-start gap-2 text-xs text-gray-700 border rounded-md p-2.5 cursor-pointer" :class="useOwnKey === '0' ? 'border-emerald-400 bg-emerald-50' : 'border-gray-200'">
                             <input type="radio" name="use_own_key" value="0" x-model="useOwnKey" class="mt-0.5">
-                            <span>Use the platform's built-in Gemini API <span class="text-gray-400">— billed per token + markup (same as today)</span></span>
+                            <span>Use the platform's built-in AI (configured by Lead365: Gemini, OpenRouter or ChatGPT) <span class="text-gray-400">— billed per token + markup</span></span>
                         </label>
                         <label class="flex items-start gap-2 text-xs text-gray-700 border rounded-md p-2.5 cursor-pointer" :class="useOwnKey === '1' ? 'border-emerald-400 bg-emerald-50' : 'border-gray-200'">
                             <input type="radio" name="use_own_key" value="1" x-model="useOwnKey" class="mt-0.5">

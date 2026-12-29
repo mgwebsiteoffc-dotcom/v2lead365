@@ -30,6 +30,7 @@ class CallIntelligenceService
 
     public function __construct(
         protected GeminiService $gemini,
+        protected AiProviderService $aiProvider,
         protected AiBillingService $billing,
     ) {}
 
@@ -127,7 +128,7 @@ class CallIntelligenceService
                 [$audio, $mime] = $this->download($callLog->recording_url);
 
                 $transcript->update(['status' => 'transcribing']);
-                $result = $this->gemini->transcribe($audio, $mime, $settings->language, $ownKey ? $apiKey : null, $model);
+                $result = $this->aiProvider->transcribe($audio, $mime, $settings->language, $ownKey ? $apiKey : null, $model);
 
                 if (! ($result['success'] ?? false) || empty($result['text'])) {
                     return $this->fail($transcript, $result['error_message'] ?? 'Transcription returned nothing');
@@ -277,7 +278,9 @@ class CallIntelligenceService
             . '"budget_mentioned": string or null, "timeline_mentioned": string or null. '
             . "Watched terms: {$keywordList}. {$leadContext}";
 
-        $result = $this->gemini->completeJson($system, "Transcript:\n" . Str::limit($transcript, 24000), $apiKey, $model);
+        $result = $apiKey
+            ? $this->gemini->completeJson($system, "Transcript:\n" . Str::limit($transcript, 24000), $apiKey, $model)
+            : $this->aiProvider->completeJson($system, "Transcript:\n" . Str::limit($transcript, 24000));
 
         if (! ($result['success'] ?? false)) {
             throw new \RuntimeException('AI summary failed — ' . ($result['error_message'] ?? 'no response'));

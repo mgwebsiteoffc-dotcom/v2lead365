@@ -28,7 +28,14 @@ class BookingService
         protected MessageService $messages,
         protected RazorpayService $razorpay,
         protected IntentSignalService $signals,
+        protected IndustryService $industries,
     ) {}
+
+    /** Industry wording for the booking's organisation ("Site visit" / "Token" …). */
+    public function vocabulary(Booking $booking): array
+    {
+        return $this->industries->vocabulary($booking->organization);
+    }
 
     public function settings(Organization $organization): BookingSetting
     {
@@ -164,7 +171,7 @@ class BookingService
         $this->logLeadActivity($booking, 'Booking created: ' . $booking->slot_at->format('D, d M Y g:i A') . ' (' . $booking->source . ')');
 
         if ($lead && Schema::hasTable('lead_signals')) {
-            $this->signals->record($lead, 'visit_booked', 'Booked ' . $booking->slot_at->format('D, d M g:i A'), ['booking_id' => $booking->id]);
+            $this->signals->record($lead, 'visit_booked', ucfirst($this->vocabulary($booking)['booking']) . ' booked ' . $booking->slot_at->format('D, d M g:i A'), ['booking_id' => $booking->id]);
         }
 
         return $booking->refresh();
@@ -212,7 +219,7 @@ class BookingService
     public function sendConfirmation(Booking $booking, ?string $overrideText = null): bool
     {
         $settings = $this->settings($booking->organization);
-        $text = $overrideText ?? ($settings->confirmation_message ?: 'Hi {name}, your visit is booked for {date} at {time}. Reply here to reschedule or cancel.');
+        $text = $overrideText ?? ($settings->confirmation_message ?: 'Hi {name}, your {booking} is booked for {date} at {time}. Reply here to reschedule or cancel.');
         $text = $this->interpolate($text, $booking);
 
         return $this->notify($booking, $text);
@@ -246,7 +253,7 @@ class BookingService
                     continue;
                 }
 
-                $text = $this->interpolate($settings->reminder_message ?: 'Reminder: {name}, your visit is on {date} at {time}. Reply R to reschedule or C to cancel.', $booking);
+                $text = $this->interpolate($settings->reminder_message ?: 'Reminder: {name}, your {booking} is on {date} at {time}. Reply R to reschedule or C to cancel.', $booking);
                 $this->notify($booking, $text, $settings->reminder_template);
 
                 $done[$offset] = now()->toDateTimeString();
@@ -315,7 +322,7 @@ class BookingService
             }
 
             $link = $booking->meta['payment_url'] ?? null;
-            $this->notify($booking, 'Hi {name}, your token of {amount} is still pending. Pay here to confirm your visit on {date} at {time}: ' . $link);
+            $this->notify($booking, 'Hi {name}, your {payment} of {amount} is still pending. Pay here to confirm your {booking} on {date} at {time}: ' . $link);
             $this->logLeadActivity($booking, 'Payment reminder ' . ($sent + 1) . ' sent');
 
             $booking->update([
@@ -339,7 +346,7 @@ class BookingService
                 'amount' => (int) round($amount * 100),
                 'currency' => $settings->currency ?: 'INR',
                 'reference_id' => 'booking_' . $booking->id . '_' . Str::lower(Str::random(4)),
-                'description' => 'Token for ' . $booking->slot_at->format('d M Y g:i A'),
+                'description' => $this->vocabulary($booking)['payment_long'] . ' for ' . $booking->slot_at->format('d M Y g:i A'),
                 'customer' => ['name' => $booking->name, 'contact' => '+91' . $booking->phone],
                 'notes' => ['booking_id' => $booking->id, 'organization_id' => $booking->organization_id],
                 'callback_url' => route('bookings.payment-thanks'),
@@ -356,7 +363,7 @@ class BookingService
                 'meta' => $meta,
             ]);
 
-            $text = $this->interpolate('Hi {name}, confirm your visit on {date} at {time} by paying the token of {amount}: ' . ($link['short_url'] ?? ''), $booking);
+            $text = $this->interpolate('Hi {name}, confirm your {booking} on {date} at {time} by paying the {payment} of {amount}: ' . ($link['short_url'] ?? ''), $booking);
             $this->notify($booking, $text);
             $this->logLeadActivity($booking, 'Payment link sent (₹' . number_format($amount, 2) . ')');
         } catch (\Throwable $e) {
@@ -380,10 +387,10 @@ class BookingService
         if ($event === 'payment_link.paid') {
             $amount = isset($entity['amount_paid']) ? $entity['amount_paid'] / 100 : $booking->payment_amount;
             $booking->update(['payment_status' => 'paid', 'paid_at' => now(), 'payment_amount' => $amount, 'status' => 'confirmed', 'next_payment_reminder_at' => null]);
-            $this->logLeadActivity($booking, 'Token paid (₹' . number_format((float) $amount, 2) . ') via payment link');
+            $settings = $this->settings($booking->organization);
+            $this->logLeadActivity($booking, $this->vocabulary($booking)['payment'] . ' paid (' . ($settings->currency === 'INR' ? '₹' : $settings->currency . ' ') . number_format((float) $amount, 2) . ') via payment link');
 
             $lead = $booking->lead;
-            $settings = $this->settings($booking->organization);
 
             if ($lead && $settings->paid_stage_id && Schema::hasTable('pipeline_stages')) {
                 app(LeadService::class)->moveLeadToStage($lead, (int) $settings->paid_stage_id);
@@ -397,7 +404,7 @@ class BookingService
                 }
             }
 
-            $this->notify($booking, 'Thank you {name}, we have received your token of {amount}. Your visit on {date} at {time} is confirmed.');
+            $this->notify($booking, 'Thank you {name}, we have received your {payment} of {amount}. Your {booking} on {date} at {time} is confirmed.');
         } elseif (in_array($event, ['payment_link.failed', 'payment_link.cancelled', 'payment_link.expired'], true)) {
             $booking->update(['payment_status' => $event === 'payment_link.failed' ? 'failed' : 'expired', 'next_payment_reminder_at' => null]);
             $this->logLeadActivity($booking, 'Payment link ' . str_replace('payment_link.', '', $event));
@@ -460,11 +467,17 @@ class BookingService
     {
         $settings = $this->settings($booking->organization);
 
+        $vocabulary = $this->vocabulary($booking);
+
         return strtr($text, [
             '{name}' => $booking->name,
             '{date}' => $booking->slot_at->format('D, d M Y'),
             '{time}' => $booking->slot_at->format('g:i A'),
             '{amount}' => ($settings->currency === 'INR' ? '₹' : $settings->currency . ' ') . number_format((float) ($booking->payment_amount ?: $settings->token_amount), 2),
+            '{booking}' => $vocabulary['booking_lower'],
+            '{payment}' => $vocabulary['payment_lower'],
+            '{Booking}' => $vocabulary['booking'],
+            '{Payment}' => $vocabulary['payment'],
         ]);
     }
 

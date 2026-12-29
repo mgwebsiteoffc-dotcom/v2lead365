@@ -57,7 +57,27 @@ return [
 
     'openrouter' => [
         'api_url' => env('OPENROUTER_API_URL', 'https://openrouter.ai/api/v1'),
+        'api_key' => env('OPENROUTER_API_KEY'),
         'default_model' => env('OPENROUTER_DEFAULT_MODEL', 'openai/gpt-4o-mini'),
+    ],
+
+    // OpenAI (ChatGPT) — chat completions + Whisper transcription. Managed by the
+    // super admin (Platform Settings → AI providers) or via the environment.
+    'openai' => [
+        'api_url' => env('OPENAI_API_URL', 'https://api.openai.com/v1'),
+        'api_key' => env('OPENAI_API_KEY'),
+        'chat_model' => env('OPENAI_CHAT_MODEL', 'gpt-4o-mini'),
+        'transcription_model' => env('OPENAI_TRANSCRIPTION_MODEL', 'whisper-1'),
+        'embedding_model' => env('OPENAI_EMBEDDING_MODEL', 'text-embedding-3-small'),
+    ],
+
+    // Which platform provider is used when an organisation has no AI key of its own.
+    // chat: gemini | openrouter | openai  — falls through to the first one that has a key.
+    // transcription: auto | gemini | openai
+    'ai' => [
+        'chat_provider' => env('AI_CHAT_PROVIDER', 'gemini'),
+        'transcription_provider' => env('AI_TRANSCRIPTION_PROVIDER', 'auto'),
+        'support_url' => env('AI_SUPPORT_URL', null),
     ],
 
     // Flat platform fee per AI reply when the customer uses their own API key.

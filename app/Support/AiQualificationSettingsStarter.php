@@ -33,13 +33,75 @@ class AiQualificationSettingsStarter
         ['type' => 'text', 'question' => 'Any symptoms or reports we should know about?', 'options' => null],
     ];
 
+    public const AUTOMOBILE = [
+        ['type' => 'choice', 'question' => 'Which model are you interested in?', 'options' => ['Hatchback', 'Sedan', 'SUV', 'Not sure yet']],
+        ['type' => 'choice', 'question' => 'Are you financing or paying outright?', 'options' => ['Financing', 'Outright', 'Need EMI details']],
+        ['type' => 'choice', 'question' => 'Would you like to book a test drive?', 'options' => ['Yes, this week', 'Yes, next week', 'Call me first']],
+    ];
+
+    public const WEDDING = [
+        ['type' => 'choice', 'question' => 'What are you planning?', 'options' => ['Wedding', 'Engagement', 'Birthday', 'Corporate event']],
+        ['type' => 'text', 'question' => 'What is the event date and city?', 'options' => null],
+        ['type' => 'choice', 'question' => 'Approximate guest count?', 'options' => ['Under 100', '100 – 300', '300 – 500', '500+']],
+        ['type' => 'choice', 'question' => 'Would you like a consultation call this week?', 'options' => ['Yes', 'Call me first']],
+    ];
+
+    public const HOME_SERVICES = [
+        ['type' => 'choice', 'question' => 'Which service do you need?', 'options' => ['Cleaning', 'Pest control', 'Plumbing', 'Electrical', 'Appliance repair']],
+        ['type' => 'text', 'question' => 'What is the address and a preferred date?', 'options' => null],
+        ['type' => 'choice', 'question' => 'How urgent is it?', 'options' => ['Today', 'This week', 'Anytime']],
+    ];
+
+    public const B2B = [
+        ['type' => 'choice', 'question' => 'What are you looking for help with?', 'options' => ['Website', 'Marketing', 'Consulting', 'Staffing', 'Something else']],
+        ['type' => 'text', 'question' => 'Tell us a little about your company and the requirement.', 'options' => null],
+        ['type' => 'choice', 'question' => 'What is your timeline?', 'options' => ['Immediately', 'This month', 'This quarter', 'Exploring']],
+        ['type' => 'choice', 'question' => 'Would you like a discovery call?', 'options' => ['Yes', 'Send a proposal first']],
+    ];
+
+    public const ECOMMERCE = [
+        ['type' => 'text', 'question' => 'Which product are you interested in?', 'options' => null],
+        ['type' => 'choice', 'question' => 'What do you need help with?', 'options' => ['Price / offer', 'Size or variant', 'Delivery', 'Bulk order']],
+        ['type' => 'choice', 'question' => 'When do you want it delivered?', 'options' => ['Today', 'This week', 'Anytime']],
+    ];
+
+    public const INSURANCE = [
+        ['type' => 'choice', 'question' => 'Which policy are you looking for?', 'options' => ['Term life', 'Health', 'Motor', 'Travel', 'Investment']],
+        ['type' => 'text', 'question' => 'What is your age and annual income (for a quote)?', 'options' => null],
+        ['type' => 'choice', 'question' => 'When are you planning to buy?', 'options' => ['This week', 'This month', 'Comparing options']],
+    ];
+
+    public const RESTAURANT = [
+        ['type' => 'choice', 'question' => 'What would you like to do?', 'options' => ['Book a table', 'Order takeaway', 'Plan an event']],
+        ['type' => 'text', 'question' => 'For how many guests, and when?', 'options' => null],
+    ];
+
+    public const GENERAL = [
+        ['type' => 'text', 'question' => 'What are you looking for?', 'options' => null],
+        ['type' => 'choice', 'question' => 'When do you need it?', 'options' => ['Immediately', 'This week', 'This month', 'Exploring']],
+        ['type' => 'choice', 'question' => 'Would you like a call back from our team?', 'options' => ['Yes, now', 'Yes, later today', 'Just send details']],
+    ];
+
+    /** Industry key (config leadflow.industries) → question set. */
+    public const BY_INDUSTRY = [
+        'real_estate' => self::REAL_ESTATE,
+        'coaching' => self::COACHING,
+        'gym_fitness' => self::FITNESS,
+        'fitness' => self::FITNESS,
+        'healthcare' => self::HEALTHCARE,
+        'automobile' => self::AUTOMOBILE,
+        'wedding_events' => self::WEDDING,
+        'home_services' => self::HOME_SERVICES,
+        'b2b_services' => self::B2B,
+        'digital_agency' => self::B2B,
+        'ecommerce' => self::ECOMMERCE,
+        'insurance' => self::INSURANCE,
+        'restaurant' => self::RESTAURANT,
+        'other' => self::GENERAL,
+    ];
+
     public static function for(string $key): ?array
     {
-        return [
-            'real_estate' => self::REAL_ESTATE,
-            'coaching' => self::COACHING,
-            'fitness' => self::FITNESS,
-            'healthcare' => self::HEALTHCARE,
-        ][$key] ?? null;
+        return self::BY_INDUSTRY[$key] ?? null;
     }
 }

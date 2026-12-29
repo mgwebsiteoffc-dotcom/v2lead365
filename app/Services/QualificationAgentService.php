@@ -23,6 +23,7 @@ class QualificationAgentService
     public function __construct(
         protected AiRetrievalService $retrieval,
         protected GeminiService $gemini,
+        protected AiProviderService $aiProvider,
         protected AiBillingService $billing,
     ) {}
 
@@ -45,7 +46,12 @@ class QualificationAgentService
         }
 
         if ($settings->questions()->count() === 0) {
-            foreach (AiQualificationSettings::DEFAULT_QUESTIONS as $i => $q) {
+            // New organisations start with the question set for their industry.
+            $organization = $owner->organization_id ? \App\Models\Organization::find($owner->organization_id) : null;
+            $starterKey = $organization ? (app(IndustryService::class)->industryKey($organization)) : 'other';
+            $questions = \App\Support\AiQualificationSettingsStarter::for($starterKey) ?? AiQualificationSettings::DEFAULT_QUESTIONS;
+
+            foreach ($questions as $i => $q) {
                 AiQualificationQuestion::create([
                     'ai_qualification_setting_id' => $settings->id,
                     'type' => $q['type'],
@@ -145,8 +151,12 @@ PROMPT;
         }
 
         $result = $agent
-            ? $this->gemini->generateReply($this->systemPrompt($settings), $chunks->toArray(), [], $message, 0.4)
-            : ['success' => false, 'text' => null];
+            ? $this->aiProvider->generateReply($this->systemPrompt($settings), $chunks->toArray(), [], $message, 0.4)
+            : ['success' => false, 'text' => null, 'provider' => 'none'];
+
+        if (! ($result['success'] ?? false) && ($result['provider'] ?? '') === 'none') {
+            return ['ok' => false, 'reply' => null, 'error' => AiProviderService::NOT_CONFIGURED, 'handed_off' => false, 'score' => 0, 'signals' => [], 'cost' => 0.0];
+        }
 
         $cost = 0.0;
 

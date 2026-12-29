@@ -13,9 +13,15 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
             <h2 class="text-xl font-bold text-gray-800"><x-icon name="trending-up" class="h-4 w-4 inline text-blue-600" /> Intent signals</h2>
-            <p class="text-gray-500 text-sm">Every click, download and reply moves the lead's score — and reps see why. Change the points anytime; they apply to every lead instantly.</p>
+            <p class="text-gray-500 text-sm">Every click, download and reply moves the lead's score — and reps see why. Change the names and points anytime; add the signals your business cares about.</p>
         </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-50 border border-gray-200 px-3 py-1 text-xs text-gray-600 whitespace-nowrap">
+            <x-icon name="layers" class="h-4 w-4 text-gray-400" /> Industry preset: <b class="text-gray-800">{{ $industryLabel }}</b>
+        </span>
     </div>
+
+    @if(session('success'))<div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">{{ session('success') }}</div>@endif
+    @if(session('error'))<div class="mb-4 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">{{ session('error') }}</div>@endif
 
     {{-- Summary --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
@@ -81,31 +87,69 @@
     </div>
 
     <div class="grid lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 space-y-6">
         {{-- Rules --}}
-        <form method="POST" action="{{ route('intent-signals.rules.update') }}" class="lg:col-span-3 card overflow-hidden">
+        <form method="POST" action="{{ route('intent-signals.rules.update') }}" class="card overflow-hidden">
             @csrf
             @method('PUT')
             <div class="px-5 py-4 border-b border-gray-100">
-                <h3 class="text-base font-semibold text-gray-800">Scoring rules <span class="text-xs font-normal text-gray-400">(owner-editable)</span></h3>
-                <p class="text-gray-500 text-sm">Negative signals protect reps from junk. Changes apply to every lead the next time it is scored.</p>
+                <h3 class="text-base font-semibold text-gray-800">Scoring rules <span class="text-xs font-normal text-gray-400">(editable per business)</span></h3>
+                <p class="text-gray-500 text-sm">These started from the <b>{{ $industryLabel }}</b> preset. Rename them, change the points, switch them off or remove the ones that do not apply. Changes apply to every lead the next time it is scored.</p>
             </div>
             <table class="min-w-full text-sm">
-                <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500"><tr><th class="px-5 py-3 text-left">Event</th><th class="px-3 py-3 text-left w-28">Points</th><th class="px-5 py-3 text-left w-20">On</th></tr></thead>
+                <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500"><tr><th class="px-5 py-3 text-left">Signal</th><th class="px-3 py-3 text-left w-28">Points</th><th class="px-3 py-3 text-left w-16">On</th><th class="px-3 py-3 w-12"></th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @foreach ($rules as $rule)
-                        <tr>
-                            <td class="px-5 py-3 text-gray-800">{{ $rule->label }}</td>
+                        <tr class="{{ $rule->enabled ? '' : 'bg-gray-50' }}">
+                            <td class="px-5 py-3">
+                                <input type="text" name="labels[{{ $rule->key }}]" value="{{ old('labels.'.$rule->key, $rule->label) }}" class="w-full rounded-md border-gray-200 text-sm text-gray-800 focus:border-blue-500 focus:ring-blue-500 {{ $rule->enabled ? '' : 'text-gray-400' }}" maxlength="80">
+                                <p class="mt-1 text-[11px] text-gray-400"><span class="font-mono">{{ $rule->key }}</span>@if($libraryDescriptions[$rule->key] ?? null) · {{ $libraryDescriptions[$rule->key] }}@elseif($rule->isCustom()) · custom signal@endif</p>
+                            </td>
                             <td class="px-3 py-3"><input type="number" name="points[{{ $rule->key }}]" value="{{ old('points.'.$rule->key, $rule->points) }}" class="w-24 rounded-lg border-gray-300 text-sm"></td>
-                            <td class="px-5 py-3"><input type="checkbox" name="enabled[]" value="{{ $rule->key }}" {{ $rule->enabled ? 'checked' : '' }} class="h-4 w-4 rounded border-gray-300 text-blue-600"></td>
+                            <td class="px-3 py-3"><input type="checkbox" name="enabled[]" value="{{ $rule->key }}" {{ $rule->enabled ? 'checked' : '' }} class="h-4 w-4 rounded border-gray-300 text-blue-600"></td>
+                            <td class="px-3 py-3 text-right">
+                                <button type="submit" name="remove[]" value="{{ $rule->key }}" title="Remove this signal" class="text-gray-300 hover:text-red-600" onclick="return confirm('Remove this signal? You can add it back from the library below.')" ><x-icon name="trash" class="h-4 w-4" /></button>
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
-            <div class="px-5 py-4 border-t border-gray-100 flex items-center justify-between">
-                <p class="text-xs text-gray-400">Website signals come from the Lead365 pixel; WhatsApp signals from link clicks in chat.</p>
+            <div class="px-5 py-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                <p class="text-xs text-gray-400">Website signals come from the Lead365 pixel; WhatsApp signals from link clicks, flow replies and the AI assistant.</p>
                 <button type="submit" class="btn-primary btn-sm">Save rules</button>
             </div>
         </form>
+
+        {{-- Add a signal --}}
+        <form method="POST" action="{{ route('intent-signals.rules.store') }}" class="card p-5">
+            @csrf
+            <h3 class="text-base font-semibold text-gray-800">Add a signal</h3>
+            <p class="text-gray-500 text-sm mb-4">Pick one from the {{ $industryLabel }} library, or type your own (for example "Attended open house" or "Asked for home delivery").</p>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-[1fr_1fr_6rem_auto] md:items-end">
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">From the library</label>
+                    <select name="key" class="w-full rounded-lg border-gray-300 text-sm">
+                        <option value="">— Custom signal —</option>
+                        @foreach ($library as $key => [$label, $points, $description])
+                            <option value="{{ $key }}">{{ $label }} ({{ $points >= 0 ? '+' : '' }}{{ $points }}){{ $description ? ' — ' . \Illuminate\Support\Str::limit($description, 60) : '' }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Or a new name</label>
+                    <input type="text" name="label" value="{{ old('label') }}" maxlength="80" placeholder="e.g. Attended open house" class="w-full rounded-lg border-gray-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 mb-1">Points</label>
+                    <input type="number" name="points" value="{{ old('points', 10) }}" min="-100" max="100" class="w-full rounded-lg border-gray-300 text-sm">
+                </div>
+                <button type="submit" class="btn-secondary btn-sm justify-center inline-flex items-center gap-1.5"><x-icon name="plus" class="h-4 w-4" /> Add signal</button>
+            </div>
+            @if ($library->isEmpty())
+                <p class="mt-3 text-xs text-gray-400">Every library signal for {{ $industryLabel }} is already in your list — add your own above.</p>
+            @endif
+        </form>
+        </div>
 
         {{-- Live feed --}}
         <div class="lg:col-span-2 card p-5">

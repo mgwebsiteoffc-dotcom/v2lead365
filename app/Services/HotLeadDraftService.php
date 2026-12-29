@@ -25,6 +25,7 @@ class HotLeadDraftService
     public function __construct(
         protected GeminiService $gemini,
         protected OpenRouterService $openRouter,
+        protected AiProviderService $aiProvider,
         protected WalletService $wallet,
     ) {}
 
@@ -75,23 +76,16 @@ class HotLeadDraftService
                 $history,
                 $lastInbound,
                 0.5
-            );
+            ) + ['provider' => 'openrouter'];
         } else {
             $apiKey = $agent && $agent->usesOwnGeminiKey() ? (string) $agent->gemini_api_key : null;
             $byok = $apiKey !== null;
 
-            if (! $byok && empty(config('whatify.gemini.api_key'))) {
-                return $this->fail('AI drafting is not set up yet. Add an AI agent with a Gemini key for this WhatsApp number, or set GEMINI_API_KEY for the platform.');
-            }
+            $result = $this->aiProvider->complete($systemPrompt, $history, $lastInbound, 0.5, $apiKey, $agent?->gemini_model);
 
-            $result = $this->gemini->complete(
-                $systemPrompt,
-                $history,
-                $lastInbound,
-                0.5,
-                $apiKey,
-                $agent?->gemini_model
-            );
+            if (! $byok && ! ($result['success'] ?? false) && ($result['provider'] ?? '') === 'none') {
+                return $this->fail(AiProviderService::NOT_CONFIGURED);
+            }
         }
 
         $text = $this->clean($result['text'] ?? null);

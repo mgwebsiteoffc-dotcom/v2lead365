@@ -14,6 +14,7 @@ class AiAutoresponderService
     public function __construct(
         protected GeminiService $gemini,
         protected OpenRouterService $openRouter,
+        protected AiProviderService $aiProvider,
         protected AiRetrievalService $retrieval,
         protected AiBillingService $billing,
         protected MessageService $messageService,
@@ -87,9 +88,9 @@ class AiAutoresponderService
                 $history,
                 $query,
                 (float) $agent->temperature
-            );
+            ) + ['provider' => 'openrouter'];
         } else {
-            $result = $this->gemini->generateReply(
+            $result = $this->aiProvider->generateReply(
                 $agent->system_prompt ?? 'You are a helpful customer support assistant.',
                 $chunks->toArray(),
                 $history,
@@ -98,6 +99,12 @@ class AiAutoresponderService
                 $usesOwnGeminiKey ? $agent->gemini_api_key : null,
                 $agent->gemini_model
             );
+
+            if (! $usesOwnGeminiKey && ! ($result['success'] ?? false) && ($result['provider'] ?? '') === 'none') {
+                // No platform AI key — hand off to a human instead of failing silently.
+                $this->handOff($agent, $conversation, $inboundMessage, $chunks, $user, $account, $contact);
+                return;
+            }
         }
 
         if (!$result['success'] || !$result['text'] || trim($result['text']) === 'I_DONT_KNOW') {

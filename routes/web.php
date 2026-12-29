@@ -265,6 +265,8 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::get('/intent-signals', [App\Http\Controllers\IntentSignalController::class, 'index'])->name('intent-signals.index');
         Route::put('/intent-signals/rules', [App\Http\Controllers\IntentSignalController::class, 'updateRules'])->name('intent-signals.rules.update');
         Route::post('/intent-signals/simulate', [App\Http\Controllers\IntentSignalController::class, 'simulate'])->name('intent-signals.simulate');
+        Route::post('/intent-signals/rules', [App\Http\Controllers\IntentSignalController::class, 'storeRule'])->name('intent-signals.rules.store');
+        Route::delete('/intent-signals/rules/{rule}', [App\Http\Controllers\IntentSignalController::class, 'destroyRule'])->name('intent-signals.rules.destroy');
     });
 
     // Import
@@ -449,6 +451,10 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::middleware('role:admin')->group(function () {
             // Team
             Route::get('/team', [App\Http\Controllers\SettingsController::class, 'team'])->name('settings.team');
+            Route::get('/fields', [App\Http\Controllers\SettingsController::class, 'fields'])->name('settings.fields');
+            Route::put('/fields', [App\Http\Controllers\SettingsController::class, 'updateFields'])->name('settings.fields.update');
+            Route::post('/fields/reset', [App\Http\Controllers\SettingsController::class, 'resetFields'])->name('settings.fields.reset');
+            Route::put('/vocabulary', [App\Http\Controllers\SettingsController::class, 'updateVocabulary'])->name('settings.vocabulary');
             Route::get('/access', [App\Http\Controllers\SettingsController::class, 'access'])->name('settings.access');
             Route::post('/access', [App\Http\Controllers\SettingsController::class, 'updateAccess'])->name('settings.update-access');
             Route::post('/team', [App\Http\Controllers\SettingsController::class, 'inviteMember'])->name('settings.invite-member');

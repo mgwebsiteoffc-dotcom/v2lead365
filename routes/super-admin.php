@@ -115,6 +115,8 @@ Route::middleware('super.admin')->group(function () {
     Route::get('/platform-settings', [PlatformSettingsController::class, 'index'])->name('super.platform-settings.index');
     Route::post('/platform-settings/meta', [PlatformSettingsController::class, 'updateMeta'])->name('super.platform-settings.update-meta');
     Route::post('/platform-settings/meta/test', [PlatformSettingsController::class, 'testMeta'])->name('super.platform-settings.test-meta');
+    Route::post('/platform-settings/ai', [PlatformSettingsController::class, 'updateAi'])->name('super.platform-settings.update-ai');
+    Route::post('/platform-settings/ai/test', [PlatformSettingsController::class, 'testAi'])->name('super.platform-settings.test-ai');
 
     // WhatsApp Automation (templates, pricing, org wallets)
     Route::get('/whatsapp-automation', [WhatsappAutomationController::class, 'index'])->name('super.whatsapp-automation.index');

@@ -34,6 +34,9 @@ class SpeedToLeadController extends Controller
             ->limit(10)
             ->get();
 
+        // Catch up ladders whose next step is due (needed on the sync queue driver).
+        $this->routing->tickAll($owner->id);
+
         $events = EscalationEvent::where('user_id', $owner->id)->latest()->limit(15)->get();
 
         return view('speed-to-lead.index', [
@@ -147,7 +150,7 @@ class SpeedToLeadController extends Controller
         $event = $this->routing->start($lead, null, true);
 
         if (! $event) {
-            return response()->json(['ok' => false, 'error' => 'Could not start the simulation — no owner or reps for this lead.'], 422);
+            return response()->json(['ok' => false, 'error' => 'Could not start the simulation — this lead has no organisation owner.'], 422);
         }
 
         return response()->json(['ok' => true, 'event' => $this->eventPayload($event->fresh())]);
@@ -166,6 +169,9 @@ class SpeedToLeadController extends Controller
     {
         abort_if($event->user_id !== $this->owner()->id, 403);
 
+        // The sync queue driver cannot delay jobs — escalate here when due.
+        $this->routing->tick($event->fresh());
+
         return response()->json(['event' => $this->eventPayload($event->fresh())]);
     }
 
@@ -181,6 +187,9 @@ class SpeedToLeadController extends Controller
             'manager_notified_at' => $event->manager_notified_at?->toIso8601String(),
             'owner_notified_at' => $event->owner_notified_at?->toIso8601String(),
             'resolved_at' => $event->resolved_at?->toIso8601String(),
+            'simulated' => (bool) $event->simulated,
+            'manager_in' => $event->simulated ? 12 : max(1, (int) $this->routing->settings($this->owner())->manager_minutes) * 60,
+            'owner_in' => $event->simulated ? 30 : max(1, (int) $this->routing->settings($this->owner())->owner_minutes) * 60,
         ];
     }
 

@@ -9,16 +9,18 @@ use App\Models\PipelineStage;
 use App\Models\Referral;
 use App\Models\User;
 use App\Services\BookingService;
+use App\Services\IndustryService;
 use App\Services\ReferralService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
-/** Bookings, EMI & Payments + Referral engine (prototype V3). */
+/** Bookings & Payments + Referral engine (prototype V3) — wording follows the organisation's industry. */
 class BookingController extends Controller
 {
     public function __construct(
         protected BookingService $bookings,
         protected ReferralService $referrals,
+        protected IndustryService $industries,
     ) {}
 
     public function index(Request $request)
@@ -62,8 +64,10 @@ class BookingController extends Controller
 
         $slots = $this->bookings->slots($organization, $date, $rep);
         $razorpayReady = (bool) config('leadflow.razorpay.key') && (bool) config('leadflow.razorpay.secret');
+        $vocabulary = $this->industries->vocabulary($organization);
+        $industryLabel = $this->industries->industryLabel($organization);
 
-        return view('bookings.index', compact('organization', 'settings', 'date', 'rep', 'slots', 'upcoming', 'recent', 'stats', 'reps', 'leads', 'stages', 'referralLinks', 'wonLeads', 'razorpayReady'));
+        return view('bookings.index', compact('organization', 'settings', 'date', 'rep', 'slots', 'upcoming', 'recent', 'stats', 'reps', 'leads', 'stages', 'referralLinks', 'wonLeads', 'razorpayReady', 'vocabulary', 'industryLabel'));
     }
 
     public function slots(Request $request)
@@ -159,11 +163,21 @@ class BookingController extends Controller
             'token_amount' => 'nullable|numeric|min:0',
             'currency' => 'nullable|string|max:8',
             'paid_stage_id' => 'nullable|integer',
+            'label_booking' => 'nullable|string|max:40',
+            'label_payment' => 'nullable|string|max:40',
         ]);
 
         $this->bookings->updateSettings($organization, $data + ['allow_reschedule' => $request->boolean('allow_reschedule')]);
 
-        return back()->with('success', 'Booking settings saved.');
+        if ($request->has('label_booking') || $request->has('label_payment')) {
+            $this->industries->saveVocabulary($organization, array_filter([
+                'booking' => $data['label_booking'] ?? null,
+                'payment' => $data['label_payment'] ?? null,
+                'payment_long' => $data['label_payment'] ?? null,
+            ], fn ($v) => $v !== null && trim((string) $v) !== ''));
+        }
+
+        return back()->with('success', 'Booking settings saved. Wording follows your business: ' . $this->industries->vocabulary($organization)['booking'] . ' · ' . $this->industries->vocabulary($organization)['payment'] . '.');
     }
 
     /** Create referral links: for one won lead, or for every won lead without one. */
@@ -208,7 +222,7 @@ class BookingController extends Controller
 
         $plan = collect($settings->reminders ?? ['-24h', '-2h'])->map(fn ($offset) => $offset . ' → ' . $slotAt->copy()->subMinutes(\App\Models\BookingSetting::offsetToMinutes($offset))->format('D, d M g:i A'));
 
-        return back()->with('success', 'Simulated: booked ' . $booking->slot_at->format('D, d M Y g:i A') . '. Reminders at ' . $plan->implode(', ') . ', then no-show recovery if the visit is missed.');
+        return back()->with('success', 'Simulated: booked ' . $booking->slot_at->format('D, d M Y g:i A') . '. Reminders at ' . $plan->implode(', ') . ', then no-show recovery if the ' . $this->industries->vocabulary($organization)['booking_lower'] . ' is missed.');
     }
 
     /** Customer lands here after paying on the Razorpay hosted page. */

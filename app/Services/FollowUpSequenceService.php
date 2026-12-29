@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Smart Follow-ups (prototype V3): multi-day WhatsApp sequences that chase quiet
  * leads — reworded on every send, stopped instantly on reply, opt-out or stage
- * change. Presets: New Lead — No Reply, Visit No-Show Recovery, Old Lead Revival,
+ * change. Presets: New Lead — No Reply, Appointment No-Show Recovery, Old Lead Revival,
  * Missed Call (DNP).
  */
 class FollowUpSequenceService
@@ -30,13 +30,13 @@ class FollowUpSequenceService
             'trigger' => 'lead_created',
             'steps' => [
                 ['offset' => 0, 'kind' => 'intro', 'label' => 'D0 · Intro', 'message' => "Hi {name}, thanks for reaching out to {business}! So I can share the right options — what are you looking for and when do you plan to decide?"],
-                ['offset' => 1440, 'kind' => 'nudge', 'label' => 'D1 · Nudge', 'ai_reword' => true, 'message' => "Hi {name}, following up from yesterday — we have ready-to-visit options this week. Want me to send the price list?"],
-                ['offset' => 4320, 'kind' => 'proof', 'label' => 'D3 · Social proof', 'message' => "Hi {name}, this week 6 families visited and 2 booked. Shall I reserve a slot for you this weekend?", 'options' => ['Book Visit', 'Send Price']],
+                ['offset' => 1440, 'kind' => 'nudge', 'label' => 'D1 · Nudge', 'ai_reword' => true, 'message' => "Hi {name}, following up from yesterday — we have good options available this week. Want me to send the details and price list?"],
+                ['offset' => 4320, 'kind' => 'proof', 'label' => 'D3 · Social proof', 'message' => "Hi {name}, this week 6 customers booked with us and 2 confirmed. Shall I reserve a slot for you this week?", 'options' => ['Book a slot', 'Send price']],
                 ['offset' => 10080, 'kind' => 'breakup', 'label' => 'D7 · Breakup', 'message' => "Hi {name}, should I close your enquiry for now? Reply YES to keep it open, NO to close."],
             ],
         ],
         'no_show_recovery' => [
-            'name' => 'Visit / Demo No-Show Recovery',
+            'name' => 'Appointment / Visit No-Show Recovery',
             'description' => 'Trigger: a booking is marked no-show. +2h gentle check-in, +1d fresh slots, +3d close the loop.',
             'trigger' => 'booking_no_show',
             'steps' => [

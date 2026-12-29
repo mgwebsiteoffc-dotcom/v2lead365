@@ -40,9 +40,9 @@ class CallIntelligenceController extends Controller
         ];
 
         $insights = $this->intelligence->insights($organization);
-        $geminiReady = (bool) config('whatify.gemini.api_key');
+        $aiReady = app(\App\Services\AiProviderService::class)->isConfigured();
 
-        return view('call-intelligence.index', compact('organization', 'settings', 'rows', 'filter', 'stats', 'insights', 'geminiReady'));
+        return view('call-intelligence.index', compact('organization', 'settings', 'rows', 'filter', 'stats', 'insights', 'aiReady'));
     }
 
     /** JSON for the transcript drawer. */

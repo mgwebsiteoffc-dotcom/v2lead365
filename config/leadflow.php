@@ -206,7 +206,7 @@ return [
         // Sales & engagement
         'ai-qualification' => ['label' => 'AI Qualification', 'group' => 'sales', 'icon' => 'sparkles', 'description' => 'Teach the AI your business: knowledge base, qualification questions, tone and handover, with a live simulator.', 'roles' => ['admin', 'manager'], 'nav' => ['ai-qualification.index', 'AI Agent'], 'status' => 'live'],
         'ads-doctor' => ['label' => 'Ads Doctor & Retargeting', 'group' => 'sales', 'icon' => 'shield', 'description' => 'Lead sync health monitor, junk shield, anti-waste audience exclusion, retargeting audiences and a weekly diagnosis that cuts ad spend waste.', 'roles' => ['admin', 'manager'], 'nav' => ['ads-doctor.index', 'Ads Doctor & Retargeting'], 'status' => 'live'],
-        'bookings' => ['label' => 'Bookings, EMI & Payments', 'group' => 'sales', 'icon' => 'calendar-check', 'description' => 'One-tap booking inside WhatsApp, reminders and no-show recovery, token / fee payment links with auto-reminders, and referral links after every won deal.', 'roles' => ['admin', 'manager'], 'nav' => ['bookings.index', 'Bookings & Payments'], 'status' => 'live'],
+        'bookings' => ['label' => 'Bookings & Payments', 'group' => 'sales', 'icon' => 'calendar-check', 'description' => 'One-tap booking inside WhatsApp, reminders and no-show recovery, advance / fee payment links with auto-reminders, and referral links after every won deal.', 'roles' => ['admin', 'manager'], 'nav' => ['bookings.index', 'Bookings & Payments'], 'status' => 'live'],
         'speed-to-lead' => ['label' => 'Speed-to-Lead & Routing', 'group' => 'sales', 'icon' => 'clock', 'description' => 'Escalation ladder from AI reply to rep, manager and owner, with smart assignment rules and team availability.', 'roles' => ['admin', 'manager'], 'nav' => ['speed-to-lead.index', 'Speed-to-Lead & Routing'], 'status' => 'live'],
         'intent-signals' => ['label' => 'Intent Signals', 'group' => 'sales', 'icon' => 'trending-up', 'description' => 'Every click, download and reply moves the lead score — with an editable rule book and a signal feed.', 'roles' => ['admin', 'manager'], 'nav' => ['intent-signals.index', 'Intent Signals'], 'status' => 'live'],
         'leads' => ['label' => 'Lead Management', 'group' => 'sales', 'icon' => 'users', 'description' => 'Capture, track, assign, follow up and nurture leads through your pipeline.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['leads.index', 'Leads'], 'status' => 'live'],
@@ -214,7 +214,7 @@ return [
         'call-intelligence' => ['label' => 'Call Intelligence', 'group' => 'sales', 'icon' => 'mic', 'description' => 'Every recorded call becomes a transcript, an AI summary, commitments, objections and the next action — automatically.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['call-intelligence.index', 'Call Intelligence'], 'status' => 'live'],
         'calls' => ['label' => 'Call Tracking & Analyzer', 'group' => 'sales', 'icon' => 'phone', 'description' => 'Virtual numbers, call logs, recordings and call performance reports.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['calls.index', 'Call Tracking'], 'status' => 'live'],
         'call-recording' => ['label' => 'Call Recording (Android)', 'group' => 'sales', 'icon' => 'phone-call', 'description' => 'The Lead365 Android app auto-detects call recordings and attaches them to the lead.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => null, 'status' => 'app'],
-        'whatsapp-flows' => ['label' => 'WhatsApp Flows', 'group' => 'messaging', 'icon' => 'workflow', 'description' => 'Native Meta forms inside WhatsApp — EMI calculator, visit booking and price configurator built from a starter library, with responses captured as leads.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp.flows.index', 'WhatsApp Flows'], 'status' => 'live'],
+        'whatsapp-flows' => ['label' => 'WhatsApp Flows', 'group' => 'messaging', 'icon' => 'workflow', 'description' => 'Native Meta forms inside WhatsApp — booking, price / EMI and eligibility forms built from a starter library, with responses captured as leads.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp.flows.index', 'WhatsApp Flows'], 'status' => 'live'],
         'whatsapp-lead-capture' => ['label' => 'WhatsApp Lead Capture', 'group' => 'sales', 'icon' => 'whatsapp', 'description' => 'Every WhatsApp conversation becomes a lead automatically.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp-business.index', 'WhatsApp Inbox'], 'status' => 'live'],
         'whatsapp-ads' => ['label' => 'Campaign & Channels · WhatsApp Ads', 'group' => 'sales', 'icon' => 'megaphone', 'description' => 'Click-to-WhatsApp campaigns built, published and monitored from the dashboard.', 'roles' => ['admin', 'manager'], 'nav' => ['whatsapp-ads.index', 'WhatsApp Campaigns'], 'status' => 'live'],
         'campaigns' => ['label' => 'Campaigns · Email, SMS & WhatsApp', 'group' => 'sales', 'icon' => 'send', 'description' => 'One message to a segment of leads over email, WhatsApp or SMS.', 'roles' => ['admin', 'manager'], 'nav' => ['campaigns.index', 'Bulk Campaigns'], 'status' => 'live'],
@@ -308,6 +308,203 @@ return [
         'insurance' => 'Insurance / Finance',
         'restaurant' => 'Restaurant / Food',
         'other' => 'Other',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Industry vocabulary
+    |--------------------------------------------------------------------------
+    | What a business calls its appointments and upfront payments. Driven by
+    | Organization.industry; an organisation admin can override the wording in
+    | Settings → Business fields (stored in organizations.settings.industry).
+    */
+    'industry_vocabulary' => [
+        'real_estate' => ['booking' => 'Site visit', 'payment' => 'Token', 'payment_long' => 'Token amount', 'customer' => 'Buyer'],
+        'automobile' => ['booking' => 'Test drive', 'payment' => 'Booking amount', 'payment_long' => 'Booking amount', 'customer' => 'Buyer'],
+        'healthcare' => ['booking' => 'Appointment', 'payment' => 'Consultation fee', 'payment_long' => 'Consultation fee', 'customer' => 'Patient'],
+        'gym_fitness' => ['booking' => 'Trial session', 'payment' => 'Joining fee', 'payment_long' => 'Joining fee', 'customer' => 'Member'],
+        'coaching' => ['booking' => 'Demo class', 'payment' => 'Registration fee', 'payment_long' => 'Registration fee', 'customer' => 'Student'],
+        'wedding_events' => ['booking' => 'Consultation', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Client'],
+        'home_services' => ['booking' => 'Service visit', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Customer'],
+        'ecommerce' => ['booking' => 'Consultation', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Customer'],
+        'b2b_services' => ['booking' => 'Meeting', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Client'],
+        'digital_agency' => ['booking' => 'Discovery call', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Client'],
+        'insurance' => ['booking' => 'Appointment', 'payment' => 'Premium', 'payment_long' => 'Premium amount', 'customer' => 'Customer'],
+        'restaurant' => ['booking' => 'Table reservation', 'payment' => 'Advance', 'payment_long' => 'Advance amount', 'customer' => 'Guest'],
+        'other' => ['booking' => 'Appointment', 'payment' => 'Booking amount', 'payment_long' => 'Booking amount', 'customer' => 'Customer'],
+    ],
+
+    /*
+    | Default lead fields per industry. Each field: key, label, type
+    | (text | number | select | date | textarea | email | tel), options (for
+    | select), required. Admins change, add, remove and reorder these in
+    | Settings → Business fields; the result lives in organizations.settings.
+    */
+    'lead_field_presets' => [
+        '*' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'preferred_time', 'label' => 'Best time to call', 'type' => 'select', 'options' => ['Morning', 'Afternoon', 'Evening'], 'required' => false],
+            ['key' => 'message', 'label' => 'What the customer wants', 'type' => 'textarea', 'options' => [], 'required' => false],
+        ],
+        'real_estate' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'property_type', 'label' => 'Property type', 'type' => 'select', 'options' => ['Flat / Apartment', 'Plot', 'Villa', 'Office', 'Shop', 'Other'], 'required' => false],
+            ['key' => 'bhk', 'label' => 'BHK / Size', 'type' => 'select', 'options' => ['1 BHK', '2 BHK', '3 BHK', '4+ BHK'], 'required' => false],
+            ['key' => 'budget', 'label' => 'Budget', 'type' => 'select', 'options' => ['Under ₹50 Lakh', '₹50 Lakh – 1 Cr', '₹1 – 2 Cr', 'Above ₹2 Cr'], 'required' => false],
+            ['key' => 'purpose', 'label' => 'Buying for', 'type' => 'select', 'options' => ['Self use', 'Investment'], 'required' => false],
+            ['key' => 'timeline', 'label' => 'When do you plan to buy', 'type' => 'select', 'options' => ['Immediately', 'Within 3 months', 'Within 6 months', 'Exploring'], 'required' => false],
+        ],
+        'coaching' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'course', 'label' => 'Course interested in', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'class_mode', 'label' => 'Class mode', 'type' => 'select', 'options' => ['Online', 'Offline', 'Hybrid'], 'required' => false],
+            ['key' => 'qualification', 'label' => 'Current qualification', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'batch_time', 'label' => 'Preferred batch time', 'type' => 'select', 'options' => ['Morning', 'Afternoon', 'Evening', 'Weekend'], 'required' => false],
+        ],
+        'healthcare' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'concern', 'label' => 'Concern / reason for visit', 'type' => 'textarea', 'options' => [], 'required' => false],
+            ['key' => 'doctor', 'label' => 'Preferred doctor', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'appointment_date', 'label' => 'Preferred date', 'type' => 'date', 'options' => [], 'required' => false],
+            ['key' => 'patient_name', 'label' => 'Patient name', 'type' => 'text', 'options' => [], 'required' => false],
+        ],
+        'gym_fitness' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'goal', 'label' => 'Fitness goal', 'type' => 'select', 'options' => ['Weight loss', 'Muscle gain', 'General fitness', 'Cross-fit'], 'required' => false],
+            ['key' => 'plan', 'label' => 'Plan interested in', 'type' => 'select', 'options' => ['Monthly', 'Quarterly', 'Annual'], 'required' => false],
+            ['key' => 'trial_date', 'label' => 'Preferred trial date', 'type' => 'date', 'options' => [], 'required' => false],
+        ],
+        'wedding_events' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'event_type', 'label' => 'Event type', 'type' => 'select', 'options' => ['Wedding', 'Engagement', 'Birthday', 'Corporate', 'Other'], 'required' => false],
+            ['key' => 'event_date', 'label' => 'Event date', 'type' => 'date', 'options' => [], 'required' => false],
+            ['key' => 'guests', 'label' => 'Guest count', 'type' => 'number', 'options' => [], 'required' => false],
+            ['key' => 'budget', 'label' => 'Budget', 'type' => 'select', 'options' => ['Under ₹1 Lakh', '₹1 – 5 Lakh', '₹5 – 15 Lakh', 'Above ₹15 Lakh'], 'required' => false],
+        ],
+        'home_services' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'service', 'label' => 'Service needed', 'type' => 'select', 'options' => ['Cleaning', 'Pest control', 'Plumbing', 'Electrical', 'Appliance repair', 'Other'], 'required' => false],
+            ['key' => 'service_date', 'label' => 'Preferred date', 'type' => 'date', 'options' => [], 'required' => false],
+            ['key' => 'address', 'label' => 'Service address', 'type' => 'textarea', 'options' => [], 'required' => false],
+        ],
+        'ecommerce' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'product', 'label' => 'Product interested in', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'size_variant', 'label' => 'Size / variant', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'quantity', 'label' => 'Quantity', 'type' => 'number', 'options' => [], 'required' => false],
+        ],
+        'b2b_services' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'company', 'label' => 'Company', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'designation', 'label' => 'Designation', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'team_size', 'label' => 'Team size', 'type' => 'select', 'options' => ['1 – 10', '11 – 50', '51 – 200', '200+'], 'required' => false],
+            ['key' => 'requirement', 'label' => 'Requirement', 'type' => 'textarea', 'options' => [], 'required' => false],
+        ],
+        'digital_agency' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'company', 'label' => 'Company / brand', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'service_needed', 'label' => 'Service needed', 'type' => 'select', 'options' => ['Website', 'SEO', 'Social media', 'Ads', 'Branding', 'Other'], 'required' => false],
+            ['key' => 'website', 'label' => 'Current website', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'monthly_budget', 'label' => 'Monthly budget', 'type' => 'select', 'options' => ['Under ₹25k', '₹25k – 1 Lakh', '₹1 – 5 Lakh', 'Above ₹5 Lakh'], 'required' => false],
+        ],
+        'automobile' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'model', 'label' => 'Model interested in', 'type' => 'text', 'options' => [], 'required' => false],
+            ['key' => 'fuel', 'label' => 'Fuel type', 'type' => 'select', 'options' => ['Petrol', 'Diesel', 'Electric', 'Any'], 'required' => false],
+            ['key' => 'exchange', 'label' => 'Exchange old vehicle', 'type' => 'select', 'options' => ['Yes', 'No'], 'required' => false],
+            ['key' => 'test_drive_date', 'label' => 'Preferred test-drive date', 'type' => 'date', 'options' => [], 'required' => false],
+        ],
+        'insurance' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'product', 'label' => 'Product', 'type' => 'select', 'options' => ['Term life', 'Health', 'Motor', 'Travel', 'Investment'], 'required' => false],
+            ['key' => 'age', 'label' => 'Age', 'type' => 'number', 'options' => [], 'required' => false],
+            ['key' => 'annual_income', 'label' => 'Annual income', 'type' => 'select', 'options' => ['Under ₹5 Lakh', '₹5 – 10 Lakh', '₹10 – 25 Lakh', 'Above ₹25 Lakh'], 'required' => false],
+        ],
+        'restaurant' => [
+            ['key' => 'phone', 'label' => 'Phone', 'type' => 'tel', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'email', 'label' => 'Email', 'type' => 'email', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'city', 'label' => 'City', 'type' => 'text', 'options' => [], 'required' => false, 'core' => true],
+            ['key' => 'guests', 'label' => 'Guests', 'type' => 'number', 'options' => [], 'required' => false],
+            ['key' => 'reservation_date', 'label' => 'Date', 'type' => 'date', 'options' => [], 'required' => false],
+            ['key' => 'reservation_time', 'label' => 'Time', 'type' => 'select', 'options' => ['Lunch', 'Dinner'], 'required' => false],
+            ['key' => 'occasion', 'label' => 'Occasion', 'type' => 'text', 'options' => [], 'required' => false],
+        ],
+    ],
+
+    /*
+    | Intent signal library. key => [label, default points, description, industries]
+    | ('*' = every industry). Keys used by the app (brochure_clicked, visit_booked,
+    | budget_stated …) keep their key but get industry-neutral labels.
+    */
+    'intent_signal_library' => [
+        'pricing_page_viewed' => ['Pricing page viewed', 10, 'Visitor opened the pricing / packages page on the website.', '*'],
+        'pricing_revisit' => ['Pricing page revisit (2nd visit in 24h)', 10, 'Same visitor came back to pricing within a day.', '*'],
+        'brochure_clicked' => ['Brochure / catalogue opened', 10, 'Opened the brochure, catalogue or services PDF.', '*'],
+        'price_list_downloaded' => ['Price list / rate card downloaded', 15, 'Downloaded the price list or rate card.', '*'],
+        'video_watched' => ['Video watched 80%+', 15, 'Watched most of a product, tour or explainer video.', '*'],
+        'flow_completed' => ['Qualifying flow completed', 15, 'Answered a WhatsApp flow (price, EMI, quote or eligibility).', '*'],
+        'visit_booked' => ['Appointment / visit booked', 15, 'Booked a slot — site visit, test drive, demo class or consultation.', '*'],
+        'budget_stated' => ['Budget stated in AI chat', 25, 'Told the AI assistant a budget or price range.', '*'],
+        'breakup_reply' => ['Replied after breakup message', 20, 'Answered the \"Shall I close this?\" message — still interested.', '*'],
+        'quote_requested' => ['Quote / estimate requested', 20, 'Asked for a price or estimate.', ['real_estate', 'home_services', 'b2b_services', 'digital_agency', 'wedding_events', 'automobile']],
+        'appointment_requested' => ['Appointment requested', 20, 'Asked to meet, consult or get a call back.', ['healthcare', 'home_services', 'insurance', 'gym_fitness', 'coaching']],
+        'demo_requested' => ['Demo / consultation requested', 20, 'Asked for a demo, trial or discovery call.', ['coaching', 'b2b_services', 'digital_agency', 'home_services']],
+        'site_visit_requested' => ['Site visit requested', 25, 'Asked to visit a property or project.', ['real_estate']],
+        'emi_calculator_used' => ['EMI calculator used', 15, 'Used the EMI or loan calculator.', ['real_estate', 'automobile', 'insurance']],
+        'test_drive_requested' => ['Test drive requested', 25, 'Asked for a test drive.', ['automobile']],
+        'plan_compared' => ['Plans / packages compared', 15, 'Compared two or more plans or packages.', ['coaching', 'gym_fitness', 'insurance', 'b2b_services', 'digital_agency']],
+        'trial_requested' => ['Free trial requested', 20, 'Asked for a free trial or demo session.', ['gym_fitness', 'coaching', 'digital_agency']],
+        'cart_abandoned' => ['Cart abandoned', 10, 'Added to cart but did not check out.', ['ecommerce']],
+        'wishlist_added' => ['Added to wishlist / enquiry', 5, 'Saved a product for later.', ['ecommerce']],
+        'menu_viewed' => ['Menu viewed', 5, 'Looked at the menu.', ['restaurant']],
+        'table_reserved' => ['Table reserved', 15, 'Reserved a table or asked for a booking.', ['restaurant']],
+        'policy_compared' => ['Policies compared', 15, 'Compared insurance plans.', ['insurance']],
+        'out_of_area' => ['Outside service area', -20, 'The lead is in a city or area the business does not serve.', '*'],
+        'invalid_number' => ['Wrong / invalid number', -40, 'The phone number is invalid or unreachable.', '*'],
+        'not_interested' => ['Said "not interested"', -30, 'Explicitly said they are not interested.', '*'],
+        'opt_out' => ['Asked to stop messages', -50, 'Replied STOP / asked not to be contacted.', '*'],
+    ],
+
+    /* Industry presets: which library signals an organisation starts with (order matters). */
+    'intent_signal_presets' => [
+        '*' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'price_list_downloaded', 'video_watched', 'flow_completed', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'real_estate' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'price_list_downloaded', 'video_watched', 'emi_calculator_used', 'site_visit_requested', 'visit_booked', 'budget_stated', 'quote_requested', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'automobile' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'price_list_downloaded', 'video_watched', 'emi_calculator_used', 'test_drive_requested', 'visit_booked', 'budget_stated', 'quote_requested', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'healthcare' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'appointment_requested', 'visit_booked', 'breakup_reply', 'invalid_number', 'opt_out'],
+        'gym_fitness' => ['pricing_page_viewed', 'pricing_revisit', 'plan_compared', 'trial_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'coaching' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'plan_compared', 'demo_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'wedding_events' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'appointment_requested', 'visit_booked', 'budget_stated', 'quote_requested', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'home_services' => ['pricing_page_viewed', 'pricing_revisit', 'flow_completed', 'quote_requested', 'appointment_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'ecommerce' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'cart_abandoned', 'wishlist_added', 'flow_completed', 'budget_stated', 'breakup_reply', 'invalid_number', 'opt_out'],
+        'b2b_services' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'plan_compared', 'quote_requested', 'demo_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'digital_agency' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'plan_compared', 'quote_requested', 'demo_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'insurance' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'policy_compared', 'appointment_requested', 'visit_booked', 'budget_stated', 'breakup_reply', 'invalid_number', 'opt_out'],
+        'restaurant' => ['pricing_page_viewed', 'menu_viewed', 'flow_completed', 'table_reserved', 'visit_booked', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
+        'other' => ['pricing_page_viewed', 'pricing_revisit', 'brochure_clicked', 'video_watched', 'flow_completed', 'visit_booked', 'budget_stated', 'breakup_reply', 'out_of_area', 'invalid_number', 'opt_out'],
     ],
 
     'pipeline_templates' => [

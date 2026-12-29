@@ -9,6 +9,8 @@ use App\Models\AiKnowledgeSource;
 use App\Models\AiQualificationQuestion;
 use App\Models\Lead;
 use App\Models\User;
+use App\Services\AiProviderService;
+use App\Services\IndustryService;
 use App\Services\QualificationAgentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -35,18 +37,20 @@ class AiQualificationController extends Controller
             ->when($owner->organization_id, fn ($q) => $q->where('organization_id', $owner->organization_id))
             ->latest()->limit(8)->get();
 
+        $organization = $owner->organization_id ? \App\Models\Organization::find($owner->organization_id) : null;
+
         return view('ai-qualification.index', [
+            'aiReady' => app(AiProviderService::class)->isConfigured(),
+            'industryKey' => app(IndustryService::class)->industryKey($organization),
             'settings' => $settings,
             'sources' => $sources,
             'knowledge' => $this->qualification->knowledgeSummary($owner),
             'recentLeads' => $recentLeads,
             'tab' => $request->query('tab', 'qualification'),
-            'starters' => [
-                'real_estate' => ['label' => 'Real Estate', 'questions' => AiQualificationSettingsStarter::REAL_ESTATE],
-                'coaching' => ['label' => 'Coaching / EdTech', 'questions' => AiQualificationSettingsStarter::COACHING],
-                'fitness' => ['label' => 'Gym / Fitness', 'questions' => AiQualificationSettingsStarter::FITNESS],
-                'healthcare' => ['label' => 'Clinic / Healthcare', 'questions' => AiQualificationSettingsStarter::HEALTHCARE],
-            ],
+            'starters' => collect(array_keys(config('leadflow.industries')))
+                ->filter(fn ($key) => AiQualificationSettingsStarter::for($key) !== null)
+                ->mapWithKeys(fn ($key) => [$key => ['label' => config('leadflow.industries.' . $key), 'questions' => AiQualificationSettingsStarter::for($key)]])
+                ->all(),
         ]);
     }
 

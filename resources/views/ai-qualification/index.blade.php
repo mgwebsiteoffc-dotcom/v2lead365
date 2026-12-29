@@ -17,6 +17,8 @@
         };
     @endphp
 
+    @include('partials.ai-not-enabled', ['aiFeature' => 'AI qualification replies, scoring and the simulator'])
+
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
             <h2 class="text-xl font-bold text-gray-800"><x-icon name="sparkles" class="h-4 w-4 inline text-blue-600" /> AI Agent — Qualification settings</h2>
@@ -221,12 +223,12 @@
             <div class="lg:col-span-2 space-y-4">
                 <div class="card p-5">
                     <h3 class="text-base font-semibold text-gray-800 mb-1">Starters</h3>
-                    <p class="text-gray-500 text-sm mb-3">Replace the questions with a set for your industry, then edit the wording.</p>
+                    <p class="text-gray-500 text-sm mb-3">Replace the questions with a set for your industry, then edit the wording. New businesses start with their own industry's set automatically.</p>
                     <div class="grid grid-cols-2 gap-2">
                         @foreach ($starters as $key => $s)
                             <form method="POST" action="{{ route('ai-qualification.starter', $key) }}" class="contents">@csrf
-                                <button type="submit" class="p-3 rounded-xl border border-gray-200 text-left hover:border-blue-300 transition-colors" onclick="return confirm('Replace the current questions with the {{ $s['label'] }} set?')">
-                                    <b class="block text-sm font-semibold text-gray-800">{{ $s['label'] }}</b>
+                                <button type="submit" class="p-3 rounded-xl border text-left transition-colors {{ $key === $industryKey ? 'border-blue-300 bg-blue-50 hover:border-blue-400' : 'border-gray-200 hover:border-blue-300' }}" onclick="return confirm('Replace the current questions with the {{ $s['label'] }} set?')">
+                                    <b class="block text-sm font-semibold text-gray-800">{{ $s['label'] }}@if ($key === $industryKey) <span class="ml-1 badge bg-blue-100 text-blue-700">your industry</span>@endif</b>
                                     <small class="text-xs text-gray-500">{{ count($s['questions']) }} questions</small>
                                 </button>
                             </form>

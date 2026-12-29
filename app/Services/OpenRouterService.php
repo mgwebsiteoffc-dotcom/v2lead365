@@ -110,7 +110,8 @@ class OpenRouterService
         string $systemPrompt,
         array $conversationHistory,
         string $lastMessage,
-        float $temperature = 0.5
+        float $temperature = 0.5,
+        bool $json = false
     ): array {
         $messages = [['role' => 'system', 'content' => $systemPrompt]];
         $lastRole = null;
@@ -134,11 +135,17 @@ class OpenRouterService
         }
         $push('user', $lastMessage);
 
-        $result = $this->sendRequest($apiKey, [
+        $payload = [
             'model' => $model,
             'messages' => $messages,
             'temperature' => $temperature,
-        ]);
+        ];
+
+        if ($json) {
+            $payload['response_format'] = ['type' => 'json_object'];
+        }
+
+        $result = $this->sendRequest($apiKey, $payload);
 
         if (! $result['success']) {
             return ['success' => false, 'text' => null, 'prompt_tokens' => 0, 'completion_tokens' => 0];

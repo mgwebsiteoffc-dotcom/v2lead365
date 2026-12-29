@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Organization;
 use App\Models\PipelineStage;
 use App\Models\User;
+use App\Services\IndustryService;
 use App\Services\OrganizationSetupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -166,6 +167,97 @@ class SettingsController extends Controller
         }
 
         return back()->with('success', 'Team access saved. Each member now sees only the modules you selected.');
+    }
+
+    /** Business fields: the lead fields this organisation fills in (industry preset + own fields) and its wording. */
+    public function fields(): View
+    {
+        $organization = $this->organization();
+        $industries = app(IndustryService::class);
+
+        return view('settings.fields', [
+            'organization' => $organization,
+            'fields' => $industries->leadFields($organization),
+            'preset' => $industries->presetLeadFields($organization),
+            'isPreset' => $industries->leadFields($organization) == $industries->presetLeadFields($organization),
+            'types' => IndustryService::FIELD_TYPES,
+            'industryLabel' => $industries->industryLabel($organization),
+            'industries' => config('leadflow.industries'),
+            'vocabulary' => $industries->vocabulary($organization),
+        ]);
+    }
+
+    public function updateFields(Request $request): RedirectResponse
+    {
+        $organization = $this->organization();
+        $industries = app(IndustryService::class);
+
+        $fields = [];
+        $rows = $request->input('fields', []);
+
+        if (is_array($rows)) {
+            uasort($rows, fn ($a, $b) => (int) ($a['_order'] ?? 0) <=> (int) ($b['_order'] ?? 0));
+
+            foreach ($rows as $row) {
+                if (is_array($row)) {
+                    $fields[] = [
+                        'key' => $row['key'] ?? null,
+                        'label' => $row['label'] ?? '',
+                        'type' => $row['type'] ?? 'text',
+                        'options' => isset($row['options']) && is_string($row['options']) ? preg_split('/\s*,\s*/', trim($row['options']), -1, PREG_SPLIT_NO_EMPTY) : [],
+                        'required' => ! empty($row['required']),
+                        'core' => ! empty($row['core']),
+                    ];
+                }
+            }
+        }
+
+        // Core fields (phone / email / city) can be renamed or reordered but never lost.
+        $core = [];
+        foreach ($industries->presetLeadFields($organization) as $field) {
+            if (! empty($field['core'])) {
+                $core[$field['key']] = $field;
+            }
+        }
+
+        $fields = array_values(array_filter($industries->normaliseFields($fields), fn ($f) => ! empty($f['core']) || trim($f['label']) !== ''));
+
+        foreach ($core as $key => $field) {
+            if (! in_array($key, array_column($fields, 'key'), true)) {
+                $fields[] = $field;
+            }
+        }
+
+        $industries->saveLeadFields($organization, $fields);
+
+        return back()->with('success', count($fields) . ' lead fields saved. New leads and the lead form now use these fields.');
+    }
+
+    public function resetFields(): RedirectResponse
+    {
+        $organization = $this->organization();
+        app(IndustryService::class)->resetLeadFields($organization);
+
+        return back()->with('success', 'Lead fields reset to the ' . app(IndustryService::class)->industryLabel($organization) . ' preset.');
+    }
+
+    /** Wording: what the business calls a booking and the upfront payment. */
+    public function updateVocabulary(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'booking' => 'required|string|max:40',
+            'payment' => 'required|string|max:40',
+            'customer' => 'nullable|string|max:40',
+        ]);
+
+        app(IndustryService::class)->saveVocabulary($this->organization(), [
+            'booking' => $request->input('booking'),
+            'payment' => $request->input('payment'),
+            'payment_long' => $request->input('payment'),
+            'customer' => $request->input('customer') ?: null,
+        ]);
+
+        return back()->with('success', 'Wording saved. Bookings, WhatsApp messages and reminders now say “' . $request->input('booking') . '” and “' . $request->input('payment') . '”.');
     }
 
     /**
