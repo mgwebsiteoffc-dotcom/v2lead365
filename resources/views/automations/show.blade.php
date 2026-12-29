@@ -192,9 +192,9 @@
                     @foreach($recentLogs as $log)
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-3 text-sm">
-                                <a href="{{ route('contacts.show', $log->contact_id) }}" class="text-emerald-600 hover:underline">
+                                <span class="text-gray-800">
                                     {{ $log->contact?->name ?? $log->contact?->phone ?? 'Unknown' }}
-                                </a>
+                                </span>
                             </td>
                             <td class="px-6 py-3">
                                 <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium

@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -70,6 +72,152 @@ class User extends Authenticatable
     public function followUps(): HasMany
     {
         return $this->hasMany(FollowUp::class);
+    }
+
+    // --------------------------------------------------------------------
+    // Business ownership, team and plan helpers used across the messaging,
+    // campaign, contact and inbox modules.
+    // --------------------------------------------------------------------
+
+    public function team(): HasOne
+    {
+        return $this->hasOne(Team::class, 'user_id');
+    }
+
+    public function whatsappAccounts(): HasMany
+    {
+        return $this->hasMany(WhatsappAccount::class);
+    }
+
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
+    }
+
+    public function walletTransactions(): HasManyThrough
+    {
+        return $this->hasManyThrough(WalletTransaction::class, Wallet::class, 'organization_id', 'wallet_id', 'organization_id', 'id');
+    }
+
+    /**
+     * The user whose WhatsApp numbers, contacts and wallet this member works
+     * under. Admins and managers own their data; an agent works under the owner
+     * of the team they belong to, or under the organisation's admin.
+     */
+    public function getBusinessOwner(): ?self
+    {
+        if ($this->isManager()) {
+            return $this;
+        }
+
+        $membership = TeamMember::where('member_user_id', $this->id)
+            ->where('status', 'active')
+            ->orderByDesc('id')
+            ->first();
+
+        if ($membership) {
+            $owner = Team::find($membership->team_id)?->owner;
+            if ($owner) {
+                return $owner;
+            }
+        }
+
+        $admin = $this->organization_id
+            ? self::where('organization_id', $this->organization_id)->where('role', 'admin')->where('is_active', true)->orderBy('id')->first()
+            : null;
+
+        return $admin ?? $this;
+    }
+
+    public function canManageAllConversations(): bool
+    {
+        return $this->isManager();
+    }
+
+    public function isAgent(): bool
+    {
+        return $this->role === 'agent';
+    }
+
+    /**
+     * The organisation's active subscription. When no subscription row exists
+     * (plans are admin-managed from the organisation's plan key), one is built
+     * from that plan so plan gates such as shared_inbox or ai_agents still work.
+     */
+    public function getActiveSubscription(): ?Subscription
+    {
+        $organization = $this->organization;
+
+        if (! $organization) {
+            return null;
+        }
+
+        $subscription = Subscription::where('organization_id', $organization->id)
+            ->where('status', 'active')
+            ->orderByDesc('id')
+            ->first();
+
+        if ($subscription) {
+            return $subscription;
+        }
+
+        $plan = $organization->planModel();
+
+        if (! $plan) {
+            return null;
+        }
+
+        return (new Subscription)->forceFill([
+            'organization_id' => $organization->id,
+            'user_id' => $this->id,
+            'subscription_plan_id' => $plan->id,
+            'status' => 'active',
+        ])->setRelation('plan', $plan);
+    }
+
+    /**
+     * Plan limit check: true when the plan sets no limit for the feature, or
+     * when usage this month is still below it. Unknown features are allowed.
+     */
+    public function canUseFeature(string $feature): bool
+    {
+        $plan = $this->getActiveSubscription()?->plan;
+        $limit = $plan ? $plan->{$feature} : null;
+
+        if ($limit === null || $limit === '' || (int) $limit === -1) {
+            return true;
+        }
+
+        $used = $this->featureUsage($feature);
+
+        return $used === null || $used < (int) $limit;
+    }
+
+    protected function featureUsage(string $feature): ?int
+    {
+        $ownerId = $this->getBusinessOwner()?->id ?? $this->id;
+        $organizationId = $this->organization_id;
+
+        return match ($feature) {
+            'messages_per_month' => Message::where('user_id', $ownerId)
+                ->whereYear('created_at', now()->year)
+                ->whereMonth('created_at', now()->month)
+                ->count(),
+            'contacts_limit' => Contact::where('user_id', $ownerId)->count(),
+            'leads_limit' => $organizationId ? Lead::where('organization_id', $organizationId)->count() : null,
+            'users_limit' => $organizationId ? self::where('organization_id', $organizationId)->count() : null,
+            default => null,
+        };
     }
 
     /**

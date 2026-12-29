@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Services;
+use App\Models\MetaIntegration;
+use Illuminate\Support\Facades\Log;
 
 use App\Models\Business;
 use App\Models\User;
@@ -37,6 +39,36 @@ class WhatsappBusinessService extends MetaService
      *
      * @return array{enabled: bool, app_id: ?string, config_id: ?string, scopes: string[], version: string}
      */
+    // ------------------------------------------------------------------
+    // Meta helpers the WhatsApp controller also needs. They live on
+    // MetaService; delegate so one dependency serves the whole page.
+    // ------------------------------------------------------------------
+
+    public function getActiveIntegration(int $organizationId): ?MetaIntegration
+    {
+        return app(MetaService::class)->getActiveIntegration($organizationId);
+    }
+
+    public function getUserAccessToken(MetaIntegration $integration): ?string
+    {
+        return app(MetaService::class)->getUserAccessToken($integration);
+    }
+
+    public function getLongLivedToken(string $shortToken): ?array
+    {
+        return app(MetaService::class)->getLongLivedToken($shortToken);
+    }
+
+    public function getUserPages(string $accessToken): array
+    {
+        return app(MetaService::class)->getUserPages($accessToken);
+    }
+
+    public function log(string $level, string $message, array $context = []): void
+    {
+        Log::channel('whatsapp')->log($level, $message, $context);
+    }
+
     public function embeddedSignupConfig(): array
     {
         $appId = config('leadflow.meta.app_id') ?: config('whatify.whatsapp.app_id');

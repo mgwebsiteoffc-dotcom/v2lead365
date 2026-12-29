@@ -3224,14 +3224,14 @@ body.ld-marketing-body .ld-site .eyebrow::before { background:#C9F158 !important
     --ws-ink-3:#1C3F34;
     --ws-muted:#5A6B64;
     --ws-paper:#FFFFFF;
-    --ws-soft:#F4F6F2;
+    --ws-soft:#F5F7F1;
     --ws-white:#FFFFFF;
     --ws-line:#E6E9E3;
     --ws-line-dark:rgba(246,244,236,.14);
     --ws-lime:#C9F158;
     --ws-lime-2:#E4FBA8;
     --ws-green:#25D366;
-    --ws-green-deep:#128C7E;
+    --ws-green-deep:#0E5C48;
     --ws-radius:22px;
     --ws-shadow:0 30px 70px -46px rgba(11,31,26,.45);
     background:var(--ws-paper);
@@ -3278,6 +3278,7 @@ body.ld-marketing-body .ld-site .eyebrow::before { background:#C9F158 !important
 .ws-hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center; }
 .ws-badge { display:inline-flex; align-items:center; gap:9px; padding:7px 14px; border-radius:999px; background:#fff; border:1px solid var(--ws-line); font-size:12.5px; font-weight:700; color:var(--ws-ink-2); }
 .ws-dot { width:8px; height:8px; border-radius:999px; background:var(--ws-green); box-shadow:0 0 0 4px rgba(37,211,102,.22); }
+.ws-hero h1 em { background:linear-gradient(transparent 64%, var(--ws-lime) 64%); padding:0 .06em; border-radius:3px; }
 .ws-hero h1 { margin-top:22px; font-size:clamp(40px, 5.2vw, 68px); font-weight:800; letter-spacing:-.045em; line-height:1; text-wrap:balance; }
 .ws-hero-sub { margin-top:22px; max-width:560px; font-size:17.5px; line-height:1.6; color:var(--ws-muted); }
 .ws-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }

@@ -45,6 +45,29 @@ class WalletService
         return $this->availableBalance($organization) >= $amount;
     }
 
+    /** Make sure the organization behind a user has a wallet row (signup, first login). */
+    public function createWallet(User $user): Wallet
+    {
+        return $this->walletFor($user->organization ?? abort(422, 'User has no organization.'));
+    }
+
+    /**
+     * Credit (or refund) a user's organization wallet. Extra arguments some
+     * callers pass (gateway, payment id, metadata) are kept on the transaction
+     * description so nothing is silently dropped.
+     *
+     * @param  mixed  ...$meta
+     */
+    public function credit(User $user, float $amount, string $description, string ...$meta): WalletTransaction
+    {
+        $organization = $user->organization ?? abort(422, 'User has no organization.');
+
+        $notes = array_filter($meta, fn ($value) => is_scalar($value) && $value !== '' && $value !== null);
+        $fullDescription = $notes ? $description . ' (' . implode(', ', array_map('strval', $notes)) . ')' : $description;
+
+        return $this->adjust($organization, 'credit', $amount, $fullDescription, $user->id);
+    }
+
     /**
      * Price of one message for a user's organization. The plan's own rate wins
      * over the platform default (whatify.message_cost.{category}); 0 means the
