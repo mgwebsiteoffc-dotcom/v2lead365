@@ -1,4 +1,25 @@
 @php
+    // Kraya-style navigation: two mega menus (Features, Industries) + plain links + one CTA.
+    $featureLinks = [
+        ['icon' => 'sparkles', 'label' => 'AI Qualification', 'desc' => 'Qualifies every lead instantly through tailored conversations', 'url' => route('website.feature', 'ai-qualification')],
+        ['icon' => 'pipeline', 'label' => 'Lead Management', 'desc' => 'Segment, prioritise and move leads through your pipeline', 'url' => route('website.feature', 'visual-pipeline')],
+        ['icon' => 'workflow', 'label' => 'Auto Follow-ups', 'desc' => 'Engage leads with timely and personalised messages', 'url' => route('website.feature', 'automations')],
+        ['icon' => 'send', 'label' => 'WhatsApp Campaigns', 'desc' => 'Bulk WhatsApp, email and SMS campaigns in one place', 'url' => route('website.feature', 'bulk-campaigns')],
+        ['icon' => 'megaphone', 'label' => 'WhatsApp Ads', 'desc' => 'Click-to-WhatsApp ads that open a conversation', 'url' => route('website.feature', 'click-to-whatsapp-ads')],
+        ['icon' => 'form', 'label' => 'Lead Capture', 'desc' => 'Forms, popups and widgets that store leads instantly', 'url' => route('website.feature', 'form-builder')],
+        ['icon' => 'facebook', 'label' => 'Meta Lead Ads', 'desc' => 'Facebook & Instagram leads synced in real time', 'url' => route('website.feature', 'meta-lead-ads')],
+        ['icon' => 'check-circle', 'label' => 'Tasks & Projects', 'desc' => 'Assign, remind and close work without leaving the CRM', 'url' => route('website.feature', 'task-management')],
+    ];
+    $industryLinks = [
+        ['icon' => 'home', 'label' => 'Real Estate', 'desc' => 'Capture, qualify and close property leads faster', 'url' => route('website.industry', 'real_estate')],
+        ['icon' => 'graduation-cap', 'label' => 'Education & Coaching', 'desc' => 'Turn enquiries into enrolled students', 'url' => route('website.industry', 'coaching')],
+        ['icon' => 'heart-pulse', 'label' => 'Healthcare & Clinics', 'desc' => 'Respond to patient enquiries in minutes', 'url' => route('website.industry', 'healthcare')],
+        ['icon' => 'shopping-bag', 'label' => 'D2C & E-commerce', 'desc' => 'Recover carts and confirm orders on WhatsApp', 'url' => route('website.industry', 'ecommerce')],
+        ['icon' => 'briefcase', 'label' => 'B2B Services', 'desc' => 'Qualify and nurture high-intent business leads', 'url' => route('website.industry', 'b2b_services')],
+        ['icon' => 'target', 'label' => 'Use Cases', 'desc' => 'Lead follow-up, reminders, campaigns and more', 'url' => route('website.use-cases')],
+        ['icon' => 'pin', 'label' => 'CRM for your city', 'desc' => 'Delhi NCR, Mumbai, Bengaluru and beyond', 'url' => route('website.cities')],
+        ['icon' => 'grid', 'label' => 'All Industries', 'desc' => 'See every industry Lead365 is built for', 'url' => route('website.industries')],
+    ];
     $resourceLinks = [
         ['label' => 'WhatsApp workflows', 'url' => route('website.whatsapp-automations.index'), 'icon' => 'workflow'],
         ['label' => 'Free tools', 'url' => route('website.free-tools.index'), 'icon' => 'sparkles'],
@@ -9,139 +30,110 @@
         ['label' => 'About Lead365', 'url' => route('website.about')],
         ['label' => 'Careers', 'url' => route('website.careers')],
         ['label' => 'Contact', 'url' => route('website.contact')],
-        ['label' => 'Cities', 'url' => route('website.cities')],
     ];
-    $productLinks = [
-        ['icon' => 'facebook', 'label' => 'Meta Lead Ads sync', 'desc' => 'Facebook & Instagram leads flow in, in real time.', 'url' => route('website.feature', 'meta-lead-ads')],
-        ['icon' => 'grid', 'label' => 'Modules & dashboard', 'desc' => 'Industry presets, switch modules on or off, one box per module.', 'url' => route('website.feature', 'modular-workspace')],
-        ['icon' => 'popup', 'label' => 'Popups & widgets', 'desc' => 'Popups, floating buttons and slide-ins for your site.', 'url' => route('website.feature', 'website-popups')],
-        ['icon' => 'form', 'label' => 'Form builder', 'desc' => 'Share forms by link, QR code, WhatsApp or embed.', 'url' => route('website.feature', 'form-builder')],
-        ['icon' => 'pipeline', 'label' => 'Visual pipeline', 'desc' => 'Drag-and-drop stages built for your industry.', 'url' => route('website.feature', 'visual-pipeline')],
-        ['icon' => 'workflow', 'label' => 'Automations', 'desc' => 'Auto-replies, round-robin assignment, follow-ups.', 'url' => route('website.feature', 'automations')],
-        ['icon' => 'cloud', 'label' => 'Conversions API', 'desc' => 'Tell Meta which leads became customers.', 'url' => route('website.feature', 'conversions-api')],
-    ];
-    $solutionLinks = [
-        ['icon' => 'home', 'label' => 'Real estate', 'url' => route('website.industry', 'real_estate')],
-        ['icon' => 'graduation-cap', 'label' => 'Education & coaching', 'url' => route('website.industry', 'coaching')],
-        ['icon' => 'heart-pulse', 'label' => 'Healthcare & clinics', 'url' => route('website.industry', 'healthcare')],
-        ['icon' => 'shopping-bag', 'label' => 'D2C & e-commerce', 'url' => route('website.industry', 'ecommerce')],
-        ['icon' => 'briefcase', 'label' => 'B2B services', 'url' => route('website.industry', 'b2b_services')],
-        ['icon' => 'pin', 'label' => 'CRM for your city', 'url' => route('website.cities')],
-    ];
-    $productTourUrl = route('website.home') . '#lead-flow';
 @endphp
 
-<div class="ld-site ld-nav-shell">
+<div class="ld-site ld-nav-shell kr-nav">
     <header class="ld-header" id="ldHeader">
         <div class="ld-nav-wrap">
             <a class="ld-brand" href="{{ route('website.home') }}" aria-label="Lead365 home">
                 <img src="{{ asset('images/logo.png') }}" alt="Lead365" width="176" height="48">
             </a>
 
-            <nav class="ld-main-nav" aria-label="Main navigation">
-                <details class="ld-nav-dropdown ld-nav-mega-wrap">
-                    <summary class="ld-nav-link {{ request()->routeIs('website.features', 'website.whatsapp-automations.*', 'website.free-tools.*') ? 'is-active' : '' }}">
-                        Product <span class="ld-chevron" aria-hidden="true"></span>
-                    </summary>
-                    <div class="ld-nav-mega">
-                        <div class="ld-nav-mega-grid">
-                            @foreach($productLinks as $item)
-                                <a class="ld-nav-mega-item" href="{{ $item['url'] }}">
-                                    <i aria-hidden="true"><x-icon :name="$item['icon']" :size="17"/></i>
+            <nav class="ld-main-nav kr-nav-links" aria-label="Main navigation">
+                {{-- Features mega menu --}}
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                    <button type="button" class="ld-nav-link kr-nav-link {{ request()->routeIs('website.features', 'website.feature', 'website.whatsapp-automations.*', 'website.free-tools.*') ? 'is-active' : '' }}"
+                            :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
+                        Features <span class="ld-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="kr-mega" x-show="open" x-cloak
+                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                        <div class="kr-mega-grid">
+                            @foreach ($featureLinks as $item)
+                                <a class="kr-mega-item" href="{{ $item['url'] }}">
+                                    <i aria-hidden="true"><x-icon :name="$item['icon']" :size="19"/></i>
                                     <span><b>{{ $item['label'] }}</b><small>{{ $item['desc'] }}</small></span>
                                 </a>
                             @endforeach
                         </div>
-                        <div class="ld-nav-mega-more">
-                            <span>Also inside</span>
-                            <a href="{{ route('website.feature', 'invoices-quotations') }}">Invoices &amp; quotations</a>
-                            <a href="{{ route('website.feature', 'task-management') }}">Tasks &amp; projects</a>
-                            <a href="{{ route('website.feature', 'payroll') }}">Payroll &amp; HR</a>
-                            <a href="{{ route('website.features') }}">All features</a>
+                        <div class="kr-mega-foot">
+                            <a href="{{ route('website.features') }}">All 23 features <x-icon name="arrow-right" :size="13"/></a>
+                            <a href="{{ route('website.contact') }}">Book a free demo <x-icon name="arrow-right" :size="13"/></a>
                         </div>
-                        <a class="ld-nav-mega-feature" href="{{ $productTourUrl }}">
-                            <span class="ld-nav-mega-play" aria-hidden="true"><x-icon name="play" :size="12"/></span>
-                            <b>See Lead365 in 2 minutes</b>
-                            <small>How leads move from capture to follow-up.</small>
-                        </a>
                     </div>
-                </details>
+                </div>
 
-                <details class="ld-nav-dropdown ld-nav-mega-wrap">
-                    <summary class="ld-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry', 'website.city', 'website.cities') ? 'is-active' : '' }}">
-                        Solutions <span class="ld-chevron" aria-hidden="true"></span>
-                    </summary>
-                    <div class="ld-nav-mega ld-nav-mega-slim">
-                        <div class="ld-nav-mega-grid">
-                            @foreach($solutionLinks as $item)
-                                <a class="ld-nav-mega-item" href="{{ $item['url'] }}">
-                                    <i aria-hidden="true"><x-icon :name="$item['icon']" :size="17"/></i>
-                                    <span><b>{{ $item['label'] }}</b></span>
+                {{-- Industries mega menu --}}
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                    <button type="button" class="ld-nav-link kr-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry', 'website.city', 'website.cities') ? 'is-active' : '' }}"
+                            :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
+                        Industries <span class="ld-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="kr-mega" x-show="open" x-cloak
+                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                        <div class="kr-mega-grid">
+                            @foreach ($industryLinks as $item)
+                                <a class="kr-mega-item" href="{{ $item['url'] }}">
+                                    <i aria-hidden="true"><x-icon :name="$item['icon']" :size="19"/></i>
+                                    <span><b>{{ $item['label'] }}</b><small>{{ $item['desc'] }}</small></span>
                                 </a>
                             @endforeach
                         </div>
-                        <div class="ld-nav-mega-footer">
-                            <a href="{{ route('website.industries') }}">All industries <x-icon name="arrow-right" :size="13"/></a>
+                        <div class="kr-mega-foot">
+                            <a href="{{ route('website.reviews') }}">Customer stories <x-icon name="arrow-right" :size="13"/></a>
                             <a href="{{ route('website.use-cases') }}">All use cases <x-icon name="arrow-right" :size="13"/></a>
                         </div>
                     </div>
-                </details>
+                </div>
 
-                <a class="ld-nav-link {{ request()->routeIs('website.pricing') ? 'is-active' : '' }}" href="{{ route('website.pricing') }}">Pricing</a>
-                <a class="ld-nav-link {{ request()->routeIs('website.reviews') ? 'is-active' : '' }}" href="{{ route('website.reviews') }}">Customers</a>
-
-                <details class="ld-nav-dropdown">
-                    <summary class="ld-nav-link {{ request()->routeIs('website.free-tools.*', 'website.whatsapp-automations.*', 'website.help', 'blog.*') ? 'is-active' : '' }}">
-                        Resources <span class="ld-chevron" aria-hidden="true"></span>
-                    </summary>
-                    <div class="ld-nav-popover">
-                        @foreach($resourceLinks as $item)
-                            <a href="{{ $item['url'] }}"><x-icon :name="$item['icon']" :size="15"/> {{ $item['label'] }}</a>
-                        @endforeach
-                    </div>
-                </details>
+                <a class="ld-nav-link kr-nav-link {{ request()->routeIs('website.reviews') ? 'is-active' : '' }}" href="{{ route('website.reviews') }}">Customer Reviews</a>
+                <a class="ld-nav-link kr-nav-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}" href="{{ route('blog.index') }}">Blog</a>
+                <a class="ld-nav-link kr-nav-link {{ request()->routeIs('website.pricing') ? 'is-active' : '' }}" href="{{ route('website.pricing') }}">Pricing</a>
             </nav>
 
             <div class="ld-nav-actions">
-                <a class="ld-nav-phone" href="tel:+917275013628"><i aria-hidden="true"><x-icon name="phone-call" :size="14"/></i><span><small>Sales &amp; support</small>+91 72750 13628</span></a>
                 @auth
                     <a class="ld-login-link" href="{{ route('dashboard') }}">Dashboard</a>
                 @else
                     <a class="ld-login-link" href="{{ route('login') }}">Log in</a>
                 @endauth
-                <a class="ld-nav-cta" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="external-link" :size="14" /></a>
+                <a class="ld-nav-cta" href="{{ $trialUrl }}">{{ $trialCta }}</a>
 
                 <details class="ld-mobile-nav">
                     <summary aria-label="Toggle navigation menu"><span class="ld-menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
                     <nav class="ld-mobile-panel" aria-label="Mobile navigation">
-                        <a href="{{ route('website.features') }}">Product</a>
-                        @foreach($productLinks as $item)
+                        <span class="ld-mobile-label">Features</span>
+                        @foreach ($featureLinks as $item)
                             <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
                         @endforeach
                         <div class="ld-mobile-divider"></div>
-                        <a href="{{ route('website.use-cases') }}">Solutions</a>
-                        @foreach($solutionLinks as $item)
+                        <span class="ld-mobile-label">Industries</span>
+                        @foreach ($industryLinks as $item)
                             <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
                         @endforeach
                         <div class="ld-mobile-divider"></div>
+                        <a href="{{ route('website.reviews') }}">Customer Reviews</a>
+                        <a href="{{ route('blog.index') }}">Blog</a>
                         <a href="{{ route('website.pricing') }}">Pricing</a>
-                        <a href="{{ route('website.reviews') }}">Customers</a>
                         <div class="ld-mobile-divider"></div>
                         <span class="ld-mobile-label">Resources</span>
-                        @foreach($resourceLinks as $item)
+                        @foreach ($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+                        @endforeach
+                        <span class="ld-mobile-label">Company</span>
+                        @foreach ($companyLinks as $item)
                             <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
                         @endforeach
                         <div class="ld-mobile-divider"></div>
-                        <span class="ld-mobile-label">Company</span>
-                        @foreach($companyLinks as $item)
-                            <a class="ld-mobile-secondary" href="{{ $item['url'] }}">{{ $item['label'] }}</a>
-                        @endforeach
                         @auth
                             <a class="ld-mobile-secondary" href="{{ route('dashboard') }}">Dashboard</a>
                         @else
                             <a class="ld-mobile-secondary" href="{{ route('login') }}">Log in</a>
                         @endauth
-                        <a class="ld-nav-cta ld-mobile-cta" href="{{ $trialUrl }}">{{ $trialCta }} <x-icon name="external-link" :size="14" /></a>
+                        <a class="ld-nav-cta ld-mobile-cta" href="{{ $trialUrl }}">{{ $trialCta }}</a>
                         <a class="ld-mobile-phone" href="tel:+917275013628"><x-icon name="phone-call" :size="14"/> +91 72750 13628</a>
                     </nav>
                 </details>

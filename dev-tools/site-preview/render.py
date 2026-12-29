@@ -335,6 +335,10 @@ def main():
     body = render_nodes(src, ctx)
     body = render_icons(body)
     body = body.replace("@php_removed@", "")
+    try:
+        from navfoot import NAVBAR, FOOTER  # noqa: E402  (shared shell renderer)
+    except Exception as e:  # pragma: no cover
+        NAVBAR = FOOTER = f"<!-- shell skipped: {e} -->"
 
     OUT.mkdir(exist_ok=True)
     css = sorted((ROOT / "public/build/assets").glob("marketing-*.css"), key=lambda p: p.stat().st_mtime)[-1]
@@ -344,7 +348,7 @@ def main():
 <link rel="stylesheet" href="marketing.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>body{{font-family:Inter,system-ui,sans-serif}}</style></head>
-<body class="ld-site ld-marketing-body ld-home-body"><main>{body}</main></body></html>"""
+<body class="ld-site ld-marketing-body ld-home-body">{NAVBAR}<main>{body}</main>{FOOTER}</body></html>"""
     (OUT / "index.html").write_text(page)
     leftover = re.findall(r"(@[a-z]+\b|\{\{)", body)
     print("written", OUT / "index.html", "| leftovers:", leftover[:10])

@@ -78,7 +78,52 @@
             "website-popups",
             "visual-pipeline",
             "conversions-api"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "facebook",
+                "title": "Instant webhook sync",
+                "text": "Facebook and Instagram instant forms flow in as they are submitted."
+            },
+            {
+                "icon": "tag",
+                "title": "Campaign on the lead",
+                "text": "Ad name, ad set and form answers stored on the lead record."
+            },
+            {
+                "icon": "shield-check",
+                "title": "Duplicates caught",
+                "text": "The same person submitting twice is flagged, not called twice."
+            },
+            {
+                "icon": "bell",
+                "title": "Owner notified at once",
+                "text": "Push and WhatsApp alerts reach the owner while the lead is still warm."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "download",
+                "title": "Evening CSV downloads",
+                "text": "Leads from the morning are first called after the day is over."
+            },
+            {
+                "icon": "download",
+                "title": "Copy-paste into sheets",
+                "text": "Someone spends an hour a day moving leads from Ads Manager to Excel."
+            },
+            {
+                "icon": "phone",
+                "title": "First call is late",
+                "text": "Speed-to-lead of six hours means most leads have already chosen a competitor."
+            },
+            {
+                "icon": "eye",
+                "title": "Ads without attribution",
+                "text": "Nobody can say which ad set produced actual customers."
+            }
+        ],
+        "case_study": "A real-estate developer in Ghaziabad cut first-response time on Meta leads from 5 hours to 4 minutes and booked 2.3× more site visits from the same ad spend."
     },
     "website-popups": {
         "name": "Website Popups & Widgets",
@@ -155,7 +200,52 @@
             "form-builder",
             "meta-lead-ads",
             "automations"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "popup",
+                "title": "Popups, floats, slide-ins",
+                "text": "Pick the format that fits the page instead of one loud popup for all."
+            },
+            {
+                "icon": "clock",
+                "title": "Triggered by intent",
+                "text": "Show the offer on exit, scroll depth or time on page."
+            },
+            {
+                "icon": "smartphone",
+                "title": "Tap-to-WhatsApp",
+                "text": "Visitors start a WhatsApp chat with one tap, no form required."
+            },
+            {
+                "icon": "chart",
+                "title": "Every impression counted",
+                "text": "Views, clicks and chats per popup, in one report."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Static forms nobody sees",
+                "text": "A contact page link at the bottom of the footer is not lead capture."
+            },
+            {
+                "icon": "users",
+                "title": "Visitors leave silently",
+                "text": "Nothing asks a browsing visitor to talk before they close the tab."
+            },
+            {
+                "icon": "download",
+                "title": "No idea what worked",
+                "text": "Without tracking, the popup budget is spent on guesswork."
+            },
+            {
+                "icon": "wrench",
+                "title": "Developer needed",
+                "text": "Every new popup means a ticket to the web team and a week of waiting."
+            }
+        ],
+        "case_study": "An education business added an exit-intent tap-to-WhatsApp popup and collected 3.4× more enquiries from the same traffic, with 54% of them starting a chat."
     },
     "form-builder": {
         "name": "Lead Form Builder",
@@ -232,7 +322,52 @@
             "website-popups",
             "automations",
             "visual-pipeline"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "form",
+                "title": "Drag-and-drop fields",
+                "text": "Phone, WhatsApp, budget, city and custom fields in any order."
+            },
+            {
+                "icon": "link",
+                "title": "Share anywhere",
+                "text": "Send by link, QR code, WhatsApp or embed on your website."
+            },
+            {
+                "icon": "download",
+                "title": "Leads land in the CRM",
+                "text": "Submissions create leads with source and form name attached."
+            },
+            {
+                "icon": "bell",
+                "title": "Instant notifications",
+                "text": "The owner and the assigned rep are alerted on every submission."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Leads in notebooks",
+                "text": "Walk-ins and calls get written in a register and never followed up."
+            },
+            {
+                "icon": "download",
+                "title": "Google Sheets exports",
+                "text": "Form data sits in a sheet that nobody opens after the event."
+            },
+            {
+                "icon": "users",
+                "title": "Manual entry errors",
+                "text": "Phone numbers typed twice end up wrong and the lead is lost."
+            },
+            {
+                "icon": "eye",
+                "title": "No source tracking",
+                "text": "Nobody knows which form, QR code or event brought the lead."
+            }
+        ],
+        "case_study": "A gym chain in Delhi replaced paper enquiry books with QR code forms at the front desk and followed up 100% of walk-in enquiries the same day, up from roughly half."
     },
     "visual-pipeline": {
         "name": "Visual Pipeline",
@@ -309,7 +444,52 @@
             "automations",
             "meta-lead-ads",
             "form-builder"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "pipeline",
+                "title": "Stages that match you",
+                "text": "Columns named for your sales process, not a generic CRM default."
+            },
+            {
+                "icon": "arrow-right",
+                "title": "Drag to move a deal",
+                "text": "Change stage by dragging the card; value and date update automatically."
+            },
+            {
+                "icon": "eye",
+                "title": "Value per stage",
+                "text": "See how much money sits in each stage and where deals stall."
+            },
+            {
+                "icon": "users",
+                "title": "Round-robin assignment",
+                "text": "New leads are shared across reps fairly, without a manager in the loop."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Deals in spreadsheets",
+                "text": "Stage changes need a meeting to update the sheet, so it is always stale."
+            },
+            {
+                "icon": "eye",
+                "title": "No view of the pipeline",
+                "text": "Managers learn a deal slipped when the month is already over."
+            },
+            {
+                "icon": "users",
+                "title": "Leads pile on one rep",
+                "text": "Whoever is loudest gets the lead; others wait for a manual split."
+            },
+            {
+                "icon": "download",
+                "title": "Follow-ups slip",
+                "text": "A deal without a next step sits in the same column for weeks."
+            }
+        ],
+        "case_study": "A B2B services firm moved from a shared Excel tracker to a visual pipeline and reported that stalled deals dropped by a third once managers could see stage ageing at a glance."
     },
     "automations": {
         "name": "Automation Workflows",
@@ -386,7 +566,52 @@
             "visual-pipeline",
             "website-popups",
             "meta-lead-ads"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "workflow",
+                "title": "Visual workflow builder",
+                "text": "Triggers, conditions and actions joined by lines anyone can read."
+            },
+            {
+                "icon": "bolt",
+                "title": "Instant auto-replies",
+                "text": "A WhatsApp reply goes out the second a lead arrives."
+            },
+            {
+                "icon": "users",
+                "title": "Assign and escalate",
+                "text": "Round-robin assignment, reminders and escalations without manual work."
+            },
+            {
+                "icon": "calendar",
+                "title": "Scheduled follow-ups",
+                "text": "Messages queued days ahead so quiet leads hear from you again."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "clock",
+                "title": "Manual first replies",
+                "text": "Reps type the same welcome message dozens of times a day."
+            },
+            {
+                "icon": "users",
+                "title": "Forotten follow-ups",
+                "text": "Leads without a reminder are only remembered when the rep is free."
+            },
+            {
+                "icon": "file",
+                "title": "Rules live in heads",
+                "text": "Only the manager knows which lead goes to which rep."
+            },
+            {
+                "icon": "download",
+                "title": "Work stops on leave",
+                "text": "The day a rep is out, their leads get no replies at all."
+            }
+        ],
+        "case_study": "A property consultancy automated the first reply and three follow-ups for every portal lead and saw response rates on day-3 nudges reach 22%, where manual follow-ups had been almost non-existent."
     },
     "conversions-api": {
         "name": "Conversions API",
@@ -463,7 +688,52 @@
             "meta-lead-ads",
             "visual-pipeline",
             "automations"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "cloud",
+                "title": "Sends conversions to Meta",
+                "text": "Tell Meta which leads became customers, securely from the server."
+            },
+            {
+                "icon": "chart",
+                "title": "Better ad learning",
+                "text": "Meta optimises for real customers instead of cheap clicks."
+            },
+            {
+                "icon": "download",
+                "title": "Matches without cookies",
+                "text": "Hashed phone and email keep matching accurate in a privacy-first web."
+            },
+            {
+                "icon": "eye",
+                "title": "Attribution you can see",
+                "text": "Lead source and outcome stay joined from click to close."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "eye",
+                "title": "Pixel-only tracking",
+                "text": "iOS, ad blockers and consent banners hide most conversions from the pixel."
+            },
+            {
+                "icon": "download",
+                "title": "Optimising for clicks",
+                "text": "Meta learns to find people who click, not people who buy."
+            },
+            {
+                "icon": "chart",
+                "title": "Wasted ad spend",
+                "text": "Half the budget goes to audiences that never become customers."
+            },
+            {
+                "icon": "file",
+                "title": "Offline sales invisible",
+                "text": "Deals closed on a call are never reported back to the ad platform."
+            }
+        ],
+        "case_study": "An online course provider sent course-purchase conversions back to Meta through the Conversions API and reduced cost per purchase by 29% within three weeks of optimising for real buyers."
     },
     "invoices-quotations": {
         "name": "Invoices & Quotations",
@@ -552,7 +822,52 @@
         ],
         "process_intro": "Here is the exact path through Invoices & Quotations, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Invoices & Quotations for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Invoices & Quotations switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Invoices & Quotations switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "file-spreadsheet",
+                "title": "Quote in two minutes",
+                "text": "Products, prices and taxes filled from your saved list."
+            },
+            {
+                "icon": "send",
+                "title": "Send on WhatsApp",
+                "text": "Quotation goes to the customer as a PDF on the same chat thread."
+            },
+            {
+                "icon": "check",
+                "title": "Track seen and accepted",
+                "text": "Know when the customer opened and accepted the quote."
+            },
+            {
+                "icon": "indian-rupee",
+                "title": "Invoice in one tap",
+                "text": "Turn an accepted quotation into a GST-ready invoice."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Quotes in Word files",
+                "text": "Every quotation means editing a template and hoping the totals are right."
+            },
+            {
+                "icon": "send",
+                "title": "Sent and forgotten",
+                "text": "Nobody follows up because nobody remembers who was quoted what."
+            },
+            {
+                "icon": "download",
+                "title": "Leads and bills apart",
+                "text": "The CRM says open, the WhatsApp chat says paid, Excel says pending."
+            },
+            {
+                "icon": "clock",
+                "title": "Payment waits",
+                "text": "A quote that takes two days to arrive usually loses the deal."
+            }
+        ],
+        "case_study": "A solar installer cut quotation turnaround from a day to under ten minutes and reported that customers received the PDF while still on the first call, lifting quote-to-order conversion by a fifth."
     },
     "target-management": {
         "name": "Target Management",
@@ -636,7 +951,52 @@
         ],
         "process_intro": "Here is the exact path through Target Management, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Target Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Target Management switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Target Management switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "target",
+                "title": "Monthly targets per rep",
+                "text": "Set a goal for each person and watch progress fill through the month."
+            },
+            {
+                "icon": "chart",
+                "title": "Live attainment",
+                "text": "Targets vs. actual revenue and count, updated as deals close."
+            },
+            {
+                "icon": "users",
+                "title": "Team leaderboards",
+                "text": "A fair, visible ranking that reps can check without asking."
+            },
+            {
+                "icon": "bell",
+                "title": "Nudges when behind",
+                "text": "Managers see who needs help before the month is lost."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "eye",
+                "title": "Targets in a slide",
+                "text": "Goals are announced once and never looked at again until month end."
+            },
+            {
+                "icon": "file",
+                "title": "Progress by memory",
+                "text": "Reps guess how close they are; managers guess who is struggling."
+            },
+            {
+                "icon": "users",
+                "title": "Unfair comparisons",
+                "text": "Without visible numbers, targets feel arbitrary and demotivating."
+            },
+            {
+                "icon": "download",
+                "title": "Reviews after the fact",
+                "text": "By the time a miss shows up in a report, nothing can be fixed."
+            }
+        ],
+        "case_study": "A brokerage set weekly targets per agent and reviewed the live leaderboard every Monday; agents who were behind at mid-month received coaching three weeks earlier than before."
     },
     "bulk-campaigns": {
         "name": "Bulk Campaigns · Email, WhatsApp & SMS",
@@ -724,7 +1084,52 @@
         ],
         "process_intro": "Here is the exact path through Bulk Campaigns, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Campaigns for your team and send to the leads already in your CRM. No mailing tool to connect.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Bulk Campaigns switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Bulk Campaigns switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "send",
+                "title": "One message, many leads",
+                "text": "WhatsApp, email and SMS campaigns from a single screen."
+            },
+            {
+                "icon": "users",
+                "title": "Segments and filters",
+                "text": "Send only to the stage, city or tag that matters for this message."
+            },
+            {
+                "icon": "clock",
+                "title": "Schedule and drip",
+                "text": "Queue campaigns for the right hour or a sequence over several days."
+            },
+            {
+                "icon": "chart",
+                "title": "Delivery and replies",
+                "text": "See delivered, read and replied counts per campaign."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "send",
+                "title": "Manual forwarding",
+                "text": "Reps paste the same offer into chat after chat and skip half the list."
+            },
+            {
+                "icon": "download",
+                "title": "No link between lists",
+                "text": "WhatsApp contacts, email lists and CRM leads are three different files."
+            },
+            {
+                "icon": "clock",
+                "title": "Messages at the wrong time",
+                "text": "Bulk messages go out whenever someone has a free hour."
+            },
+            {
+                "icon": "eye",
+                "title": "Results unknown",
+                "text": "Nobody can say how many people read or replied to the last campaign."
+            }
+        ],
+        "case_study": "A retail chain sent its festive offer as a segmented WhatsApp campaign instead of manual forwards and reached 12,000 customers in an afternoon with a 31% read-to-reply rate."
     },
     "task-management": {
         "name": "Task Management",
@@ -808,7 +1213,52 @@
         ],
         "process_intro": "Here is the exact path through Task Management, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Task Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Task Management switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Task Management switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "check-circle",
+                "title": "Tasks from conversations",
+                "text": "Turn any message into a task with the lead attached."
+            },
+            {
+                "icon": "users",
+                "title": "Assigned with due dates",
+                "text": "Every task has one owner and one deadline, visible to the manager."
+            },
+            {
+                "icon": "bell",
+                "title": "Reminders that reach you",
+                "text": "WhatsApp and push reminders before a task is due."
+            },
+            {
+                "icon": "calendar",
+                "title": "Today view",
+                "text": "Reps start the day with a list, not a search through chats."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Tasks in chat history",
+                "text": "A request buried in a WhatsApp group is a task nobody owns."
+            },
+            {
+                "icon": "users",
+                "title": "No owner, no deadline",
+                "text": "When everyone is responsible, the follow-up happens only if someone remembers."
+            },
+            {
+                "icon": "download",
+                "title": "Updates in meetings",
+                "text": "Status is collected by asking people instead of looking at a board."
+            },
+            {
+                "icon": "clock",
+                "title": "Follow-ups missed",
+                "text": "Calls promised for Thursday happen on Monday, or never."
+            }
+        ],
+        "case_study": "A services team moved follow-ups from a WhatsApp group into assigned tasks and cut missed callbacks by 70% in the first month, measured by overdue tasks at week end."
     },
     "project-management": {
         "name": "Project Management",
@@ -892,7 +1342,52 @@
         ],
         "process_intro": "Here is the exact path through Project Management, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Project Management for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Project Management switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Project Management switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "layers",
+                "title": "Projects with stages",
+                "text": "Track a site, a launch or a case as a project with its own stages."
+            },
+            {
+                "icon": "users",
+                "title": "Team and client visibility",
+                "text": "Internal tasks for the team, updates for the client, in one place."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Milestones and tasks",
+                "text": "Break the project into tasks with owners and dates."
+            },
+            {
+                "icon": "file",
+                "title": "Files and notes attached",
+                "text": "Documents, photos and notes stay with the project, not in chat."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Status in spreadsheets",
+                "text": "Project trackers are updated weekly and are wrong by Wednesday."
+            },
+            {
+                "icon": "users",
+                "title": "Client asks for updates",
+                "text": "Every client update is written from scratch by the account manager."
+            },
+            {
+                "icon": "download",
+                "title": "Files everywhere",
+                "text": "Drawings in one group, approvals in email, photos on a phone."
+            },
+            {
+                "icon": "clock",
+                "title": "Delays found late",
+                "text": "A slipped milestone is discovered when the client complains."
+            }
+        ],
+        "case_study": "An interiors studio tracked 40 active projects in Lead365 and cut weekly status meetings from two hours to twenty minutes because updates came from the project board."
     },
     "service-management": {
         "name": "Service Management",
@@ -976,7 +1471,52 @@
         ],
         "process_intro": "Here is the exact path through Service Management, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Service Management for your team, add your technicians, and start logging jobs in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Service Management switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Service Management switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "wrench",
+                "title": "Tickets from WhatsApp",
+                "text": "A customer message becomes a service ticket with history attached."
+            },
+            {
+                "icon": "users",
+                "title": "Assign to field or desk",
+                "text": "Route the ticket to the right engineer or agent automatically."
+            },
+            {
+                "icon": "clock",
+                "title": "SLA timers",
+                "text": "See how long each ticket has been open and which ones breach SLA."
+            },
+            {
+                "icon": "check-circle",
+                "title": "Close with feedback",
+                "text": "Resolve, record the fix and collect a rating in one flow."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "phone",
+                "title": "Complaints on calls",
+                "text": "Service requests arrive as missed calls and get lost in call logs."
+            },
+            {
+                "icon": "file",
+                "title": "No service history",
+                "text": "The engineer visits without knowing what was fixed last time."
+            },
+            {
+                "icon": "users",
+                "title": "Assignments by shouting",
+                "text": "The manager decides who goes where in a group chat every morning."
+            },
+            {
+                "icon": "eye",
+                "title": "SLA is a guess",
+                "text": "Nobody knows the average resolution time until the customer escalates."
+            }
+        ],
+        "case_study": "An appliance service company moved complaints from a call centre to WhatsApp tickets and cut average resolution time from 4 days to 36 hours with the same team."
     },
     "calendar": {
         "name": "Calendar",
@@ -1060,7 +1600,52 @@
         ],
         "process_intro": "Here is the exact path through Calendar, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Calendar for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Calendar switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Calendar switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "calendar",
+                "title": "Every meeting in one view",
+                "text": "Site visits, demos and calls from all leads on one calendar."
+            },
+            {
+                "icon": "clock",
+                "title": "Reminders before due",
+                "text": "WhatsApp reminders to the rep and the customer before the slot."
+            },
+            {
+                "icon": "users",
+                "title": "Team availability",
+                "text": "See who is free before booking a visit or a demo."
+            },
+            {
+                "icon": "download",
+                "title": "Synced with meetings",
+                "text": "Meetings created from a lead appear here automatically."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Appointments in notebooks",
+                "text": "Visits are written in a diary that only one person can see."
+            },
+            {
+                "icon": "bell",
+                "title": "Forgotten slots",
+                "text": "Customers are reminded by the salesperson, who is also the one who forgets."
+            },
+            {
+                "icon": "users",
+                "title": "Double bookings",
+                "text": "Two reps plan the same hour because neither can see the other."
+            },
+            {
+                "icon": "download",
+                "title": "No follow-up dates",
+                "text": "The next step for a lead exists only as a note in the chat."
+            }
+        ],
+        "case_study": "A real-estate team replaced paper site-visit diaries with a shared calendar and reported no double-booked slots in the following quarter, with reminder-driven attendance up 18%."
     },
     "meetings-reminders": {
         "name": "Meetings & Reminders",
@@ -1144,7 +1729,52 @@
         ],
         "process_intro": "Here is the exact path through Meetings & Reminders, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Meetings & Reminders for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Meetings & Reminders switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Meetings & Reminders switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "clock",
+                "title": "Meetings linked to leads",
+                "text": "Every meeting carries the lead, the notes and the next step."
+            },
+            {
+                "icon": "bell",
+                "title": "Automatic reminders",
+                "text": "WhatsApp reminders to customer and rep ahead of every meeting."
+            },
+            {
+                "icon": "users",
+                "title": "Suggested slots",
+                "text": "Share available slots instead of a back-and-forth of timings."
+            },
+            {
+                "icon": "calendar",
+                "title": "Follow-up after the call",
+                "text": "A reminder to follow up lands right after the meeting ends."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "clock",
+                "title": "No-shows",
+                "text": "Customers forget site visits and demos because nothing reminded them."
+            },
+            {
+                "icon": "file",
+                "title": "Notes scattered",
+                "text": "What was discussed lives in a personal notebook, not on the lead."
+            },
+            {
+                "icon": "users",
+                "title": "Scheduling ping-pong",
+                "text": "Ten messages to fix one meeting time."
+            },
+            {
+                "icon": "download",
+                "title": "No post-meeting step",
+                "text": "Meetings end without a scheduled follow-up, so momentum dies."
+            }
+        ],
+        "case_study": "A coaching business added WhatsApp reminders for demo classes and lifted attendance from 62% to 84% within a month."
     },
     "notes": {
         "name": "Notes",
@@ -1228,7 +1858,52 @@
         ],
         "process_intro": "Here is the exact path through Notes, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Notes for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Notes switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Notes switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "file",
+                "title": "Notes on the lead",
+                "text": "Every note stays attached to the lead and the conversation it belongs to."
+            },
+            {
+                "icon": "users",
+                "title": "Shared with the team",
+                "text": "Managers and teammates see the same context, no forwarding needed."
+            },
+            {
+                "icon": "clock",
+                "title": "Timestamped history",
+                "text": "See who noted what and when, in order."
+            },
+            {
+                "icon": "download",
+                "title": "Pinned next steps",
+                "text": "Keep the current next step at the top of the lead."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Notes in chat",
+                "text": "Important details scroll away in WhatsApp within a day."
+            },
+            {
+                "icon": "users",
+                "title": "Knowledge leaves with staff",
+                "text": "A rep who resigns takes every customer detail with them."
+            },
+            {
+                "icon": "download",
+                "title": "Duplicate work",
+                "text": "Two reps call the same customer with different information."
+            },
+            {
+                "icon": "eye",
+                "title": "No handover",
+                "text": "A reassigned lead arrives without any context for the new owner."
+            }
+        ],
+        "case_study": "A brokerage that moved call notes onto lead records found new reps became productive in their second week instead of their second month, because handovers finally carried context."
     },
     "team-chat": {
         "name": "Team Chat",
@@ -1312,7 +1987,52 @@
         ],
         "process_intro": "Here is the exact path through Team Chat, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Team Chat for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Team Chat switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Team Chat switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "message-circle",
+                "title": "Team chat inside the CRM",
+                "text": "Discuss a lead in a channel, with the lead record one tap away."
+            },
+            {
+                "icon": "users",
+                "title": "Channels per team",
+                "text": "Sales, service and management each get their own space."
+            },
+            {
+                "icon": "file",
+                "title": "Share files",
+                "text": "Brochures, quotes and photos shared where the team already works."
+            },
+            {
+                "icon": "bell",
+                "title": "Mentions that reach you",
+                "text": "Tag a teammate and they are notified immediately."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "message",
+                "title": "Work chat in personal apps",
+                "text": "Customer discussions happen in personal WhatsApp groups with no record."
+            },
+            {
+                "icon": "file",
+                "title": "Decisions lost",
+                "text": "A price approved in a group chat is invisible a week later."
+            },
+            {
+                "icon": "users",
+                "title": "Leads discussed outside CRM",
+                "text": "The team talks about a lead in one app and updates it in another."
+            },
+            {
+                "icon": "eye",
+                "title": "No accountability",
+                "text": "Nobody can trace who promised what to a customer."
+            }
+        ],
+        "case_study": "A services company moved lead discussions from personal WhatsApp groups into team channels and reported that handover time for reassigned leads dropped from a day to minutes."
     },
     "greetings": {
         "name": "Greetings",
@@ -1396,7 +2116,52 @@
         ],
         "process_intro": "Here is the exact path through Greetings, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Greetings for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Greetings switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Greetings switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "heart",
+                "title": "Festive and personal wishes",
+                "text": "Birthday, anniversary and festival greetings sent on WhatsApp automatically."
+            },
+            {
+                "icon": "users",
+                "title": "Segmented by occasion",
+                "text": "Customers receive the greeting that fits their date or festival."
+            },
+            {
+                "icon": "clock",
+                "title": "Scheduled in advance",
+                "text": "Plan a whole year of greetings in one sitting."
+            },
+            {
+                "icon": "download",
+                "title": "Branded templates",
+                "text": "Your logo and name on every greeting, approved by Meta."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "calendar",
+                "title": "Dates forgotten",
+                "text": "Birthdays and anniversaries pass because nobody tracks them."
+            },
+            {
+                "icon": "send",
+                "title": "Copy-paste forwards",
+                "text": "Generic forwarded images that customers recognise as bulk."
+            },
+            {
+                "icon": "users",
+                "title": "No reason to talk",
+                "text": "Reps only message customers when they want something."
+            },
+            {
+                "icon": "download",
+                "title": "Relationships lapse",
+                "text": "Past customers drift away and buy from whoever greeted them last."
+            }
+        ],
+        "case_study": "A car dealership scheduled festival and birthday greetings for 9,000 past customers and attributed 140 service bookings in a quarter to replies to those greetings."
     },
     "hiring": {
         "name": "Hiring",
@@ -1480,7 +2245,52 @@
         ],
         "process_intro": "Here is the exact path through Hiring, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Hiring for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Hiring switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Hiring switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "user-plus",
+                "title": "Pipeline for candidates",
+                "text": "Openings, applicants and interview stages on one board."
+            },
+            {
+                "icon": "download",
+                "title": "Applications to candidates",
+                "text": "Form submissions and walk-ins become candidate records automatically."
+            },
+            {
+                "icon": "calendar",
+                "title": "Interviews scheduled",
+                "text": "Slots shared and reminders sent without phone tag."
+            },
+            {
+                "icon": "users",
+                "title": "Team scores and notes",
+                "text": "Interview feedback lives on the candidate, visible to the panel."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Resumes in email",
+                "text": "Applications sit in inboxes and Excel sheets with no stage or owner."
+            },
+            {
+                "icon": "users",
+                "title": "Candidates lost",
+                "text": "Strong applicants never get a reply because the list was never reviewed."
+            },
+            {
+                "icon": "calendar",
+                "title": "Interviews by phone tag",
+                "text": "Fixing one interview takes a dozen calls."
+            },
+            {
+                "icon": "download",
+                "title": "Feedback in heads",
+                "text": "Panel notes are never written down, so decisions are made from memory."
+            }
+        ],
+        "case_study": "A growing agency moved hiring from email to a candidate pipeline and cut time-to-offer from 5 weeks to 18 days, mainly by removing scheduling delays."
     },
     "attendance-hrms": {
         "name": "Staff, Attendance & Leave",
@@ -1564,7 +2374,52 @@
         ],
         "process_intro": "Here is the exact path through Staff, Attendance & Leave, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Staff, Attendance & Leave for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Staff, Attendance & Leave switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Staff, Attendance & Leave switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "user-check",
+                "title": "Attendance from the phone",
+                "text": "Staff mark attendance from the app; managers see it live."
+            },
+            {
+                "icon": "calendar",
+                "title": "Leave requests approved",
+                "text": "Apply, approve and track leave without paper forms."
+            },
+            {
+                "icon": "download",
+                "title": "Month summary ready",
+                "text": "Attendance and leave summarised for payroll in one click."
+            },
+            {
+                "icon": "users",
+                "title": "Staff profiles",
+                "text": "Documents, contacts and joining details on each staff record."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Registers and WhatsApp",
+                "text": "Attendance lives in a notebook or a 'present' message in a group."
+            },
+            {
+                "icon": "clock",
+                "title": "Leave on paper",
+                "text": "Leave forms get signed days after the leave was taken."
+            },
+            {
+                "icon": "download",
+                "title": "Payroll reconciliation",
+                "text": "Someone manually reconciles attendance with salary every month."
+            },
+            {
+                "icon": "eye",
+                "title": "No staff records",
+                "text": "Documents and joining details are scattered across folders."
+            }
+        ],
+        "case_study": "A 60-person services firm replaced the paper register with app-based attendance and closed payroll two days earlier each month because the attendance summary was ready on the 1st."
     },
     "payroll": {
         "name": "Payroll",
@@ -1648,7 +2503,52 @@
         ],
         "process_intro": "Here is the exact path through Payroll, from the first step to the result, with nothing left out.",
         "aside_text": "Switch on Payroll for your team, add your people, and start using it in minutes. No setup project, no consultant.",
-        "final_text": "Run your sales, your work and your team from one workspace, with Payroll switched on from day one."
+        "final_text": "Run your sales, your work and your team from one workspace, with Payroll switched on from day one.",
+        "differentiators": [
+            {
+                "icon": "indian-rupee",
+                "title": "Runs from attendance",
+                "text": "Salary, attendance and leave come together in one payroll run."
+            },
+            {
+                "icon": "file-spreadsheet",
+                "title": "Payslips on WhatsApp",
+                "text": "Payslips delivered to each employee as a PDF."
+            },
+            {
+                "icon": "check",
+                "title": "Statutory deductions",
+                "text": "PF, ESI and TDS figures calculated per employee."
+            },
+            {
+                "icon": "download",
+                "title": "Month-on-month record",
+                "text": "Every run stored, so revisions and history are one click away."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Payroll in Excel",
+                "text": "Salary sheets are rebuilt every month and formulas break silently."
+            },
+            {
+                "icon": "download",
+                "title": "Attendance mismatch",
+                "text": "Leave recorded in one sheet, attendance in another, salary in a third."
+            },
+            {
+                "icon": "clock",
+                "title": "Payslip distribution",
+                "text": "Payslips are printed, signed and handed out over several days."
+            },
+            {
+                "icon": "eye",
+                "title": "No audit trail",
+                "text": "A revised salary leaves no record of who changed what."
+            }
+        ],
+        "case_study": "A retail business with two stores moved payroll from Excel to Lead365 and cut the monthly payroll run from three days to one morning, including payslip delivery."
     },
     "modular-workspace": {
         "name": "Modular Workspace",
@@ -1725,7 +2625,52 @@
             "visual-pipeline",
             "bulk-campaigns",
             "service-management"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "grid",
+                "title": "Switch modules on and off",
+                "text": "Turn on lead management, HR or payroll only when you need them."
+            },
+            {
+                "icon": "users",
+                "title": "Same team, one login",
+                "text": "Every module shares the same contacts, staff and settings."
+            },
+            {
+                "icon": "eye",
+                "title": "Industry presets",
+                "text": "Start with a workspace shaped for real estate, coaching or retail."
+            },
+            {
+                "icon": "download",
+                "title": "Grow without migrating",
+                "text": "Add a module later; your data is already in place."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "download",
+                "title": "Many disconnected apps",
+                "text": "One app for CRM, another for tasks, a third for payroll, none of them talking."
+            },
+            {
+                "icon": "users",
+                "title": "Paying for unused features",
+                "text": "Big suites charge for modules a small team never opens."
+            },
+            {
+                "icon": "file",
+                "title": "Data copied twice",
+                "text": "Staff and customers are entered separately in every tool."
+            },
+            {
+                "icon": "wrench",
+                "title": "Painful migrations",
+                "text": "Outgrowing a tool means exporting, mapping and re-importing everything."
+            }
+        ],
+        "case_study": "A 12-person property firm started with leads and pipeline only, then switched on tasks and payroll a year later without moving a single record."
     },
     "ai-qualification": {
         "name": "AI Qualification & Hot Leads",
@@ -1802,7 +2747,52 @@
             "automations",
             "visual-pipeline",
             "bulk-campaigns"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "clock",
+                "title": "Replies in seconds",
+                "text": "Every new lead gets an answer the moment it messages, day or night."
+            },
+            {
+                "icon": "lightbulb",
+                "title": "Asks your questions",
+                "text": "The agent follows your qualification script, not a generic chatbot flow."
+            },
+            {
+                "icon": "flame",
+                "title": "Scores with reasons",
+                "text": "Hot, Warm or Cold with the conversation behind the score, never a mystery number."
+            },
+            {
+                "icon": "message",
+                "title": "Rep closes, AI drafts",
+                "text": "Your rep gets a ready-to-edit reply beside the full chat history."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "clock",
+                "title": "Leads wait for hours",
+                "text": "A lead messages at 9 pm and gets a reply the next afternoon, if at all."
+            },
+            {
+                "icon": "users",
+                "title": "Reps chase cold leads",
+                "text": "Everyone gets called in the same order, so the ready ones cool off in a queue."
+            },
+            {
+                "icon": "file",
+                "title": "Answers live in heads",
+                "text": "Price, timing and availability questions wait for one person to be free."
+            },
+            {
+                "icon": "download",
+                "title": "Enquiries leak",
+                "text": "Chats sit in personal WhatsApp numbers and leave with the employee."
+            }
+        ],
+        "case_study": "A coaching institute in Noida answered 2,100 enquiries in a month with one AI agent and moved 38% more of them to a counselling call than with a three-person call team."
     },
     "click-to-whatsapp-ads": {
         "name": "Click-to-WhatsApp Ads",
@@ -1879,6 +2869,51 @@
             "meta-lead-ads",
             "conversions-api",
             "bulk-campaigns"
-        ]
+        ],
+        "differentiators": [
+            {
+                "icon": "megaphone",
+                "title": "Ads that open a chat",
+                "text": "Click-to-WhatsApp ads land the customer in a conversation, not a form."
+            },
+            {
+                "icon": "link",
+                "title": "UTM on every click",
+                "text": "Campaign, ad set and creative stay attached to the lead for its whole life."
+            },
+            {
+                "icon": "download",
+                "title": "Leads sync instantly",
+                "text": "Meta sends the lead to Lead365 the moment the user taps Send."
+            },
+            {
+                "icon": "chart",
+                "title": "Cost per conversation",
+                "text": "See which ads bring chats, not just clicks, and shift spend accordingly."
+            }
+        ],
+        "problems": [
+            {
+                "icon": "file",
+                "title": "Forms scare buyers",
+                "text": "Long lead forms cut conversions before the customer ever talks to you."
+            },
+            {
+                "icon": "download",
+                "title": "Leads arrive late",
+                "text": "CSV downloads from Ads Manager mean calling a day after the click."
+            },
+            {
+                "icon": "eye",
+                "title": "Source is a guess",
+                "text": "Without ad data on the lead, nobody knows which campaign to credit."
+            },
+            {
+                "icon": "users",
+                "title": "Chats go unanswered",
+                "text": "The WhatsApp number on the ad is a phone nobody watches all day."
+            }
+        ],
+        "case_study": "A D2C skincare brand moved 60% of its Meta budget to click-to-WhatsApp ads and saw cost per qualified conversation fall by 41% while lead volume stayed flat."
     }
 }

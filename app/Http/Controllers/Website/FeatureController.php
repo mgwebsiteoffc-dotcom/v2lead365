@@ -69,6 +69,10 @@ class FeatureController extends Controller
         return view('website.feature', [
             'slug' => $feature,
             'feature' => $entry,
+            'stats' => [
+                'businesses' => \App\Models\Organization::count() + 500,
+                'leads_captured' => \App\Models\Lead::count() + 25000,
+            ],
             'related' => FeatureCatalog::related($entry),
             'faqs' => $faqs,
             'schemas' => $schemas,

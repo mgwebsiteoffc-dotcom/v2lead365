@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Qualification & Hot Leads — Lead365 preview</title>
+<link rel="stylesheet" href="marketing.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>[x-cloak]{display:none} body{font-family:Inter,system-ui,sans-serif}</style></head>
+<body class="ld-site ld-marketing-body">
+
+<div class="ld-site ld-nav-shell kr-nav">
+    <header class="ld-header" id="ldHeader">
+        <div class="ld-nav-wrap">
+            <a class="ld-brand" href="/" aria-label="Lead365 home">
+                <img src="/images/logo.png" alt="Lead365" width="176" height="48">
+            </a>
+
+            <nav class="ld-main-nav kr-nav-links" aria-label="Main navigation">
+                
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                    <button type="button" class="ld-nav-link kr-nav-link "
+                            :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
+                        Features <span class="ld-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="kr-mega" x-show="open" x-cloak
+                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                        <div class="kr-mega-grid">
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/ai-qualification">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5 2l.5 1.4 1.5.6-1.5.6L5 6l-.5-1.4L3 4l1.5-.6z"/></svg></i>
+                                    <span><b>AI Qualification</b><small>Qualifies every lead instantly through tailored conversations</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/visual-pipeline">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="8" width="5" height="12" rx="1.2"/><rect x="16" y="12" width="5" height="8" rx="1.2"/></svg></i>
+                                    <span><b>Lead Management</b><small>Segment, prioritise and move leads through your pipeline</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/automations">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></i>
+                                    <span><b>Auto Follow-ups</b><small>Engage leads with timely and personalised messages</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/bulk-campaigns">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-9 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></i>
+                                    <span><b>WhatsApp Campaigns</b><small>Bulk WhatsApp, email and SMS campaigns in one place</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/click-to-whatsapp-ads">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 4v-14l-4 4H4a1 1 0 0 0-1 1z"/><path d="M15 8a4.5 4.5 0 0 1 0 8"/><path d="M18 5a8 8 0 0 1 0 14"/></svg></i>
+                                    <span><b>WhatsApp Ads</b><small>Click-to-WhatsApp ads that open a conversation</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/form-builder">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v2H9z"/><path d="M8 12h8M8 15.5h8M8 8.5h5"/></svg></i>
+                                    <span><b>Lead Capture</b><small>Forms, popups and widgets that store leads instantly</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/meta-lead-ads">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i>
+                                    <span><b>Meta Lead Ads</b><small>Facebook &amp; Instagram leads synced in real time</small></span>
+                                </a>
+                             ($featureLinks as $item)
+                                <a class="kr-mega-item" href="/features/task-management">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i>
+                                    <span><b>Tasks &amp; Projects</b><small>Assign, remind and close work without leaving the CRM</small></span>
+                                </a>
+                            
+                        </div>
+                        <div class="kr-mega-foot">
+                            <a href="/features">All 23 features <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="/contact">Book a free demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                    <button type="button" class="ld-nav-link kr-nav-link "
+                            :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
+                        Industries <span class="ld-chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="kr-mega" x-show="open" x-cloak
+                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                        <div class="kr-mega-grid">
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries/real-estate">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 11 8.5-7.5 8.5 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></i>
+                                    <span><b>Real Estate</b><small>Capture, qualify and close property leads faster</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries/coaching">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.7V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.3"/><path d="M21 9.5v5.5"/></svg></i>
+                                    <span><b>Education &amp; Coaching</b><small>Turn enquiries into enrolled students</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries/healthcare">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 20S3 14.8 3 8.6A4.6 4.6 0 0 1 12 6.5 4.6 4.6 0 0 1 21 8.6c0 1-.2 1.9-.6 2.7"/><path d="M4.5 12h3l2-3 2.5 5 2-3.5H21"/></svg></i>
+                                    <span><b>Healthcare &amp; Clinics</b><small>Respond to patient enquiries in minutes</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries/ecommerce">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h11l1 12.5h-13z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i>
+                                    <span><b>D2C &amp; E-commerce</b><small>Recover carts and confirm orders on WhatsApp</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries/b2b-services">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg></i>
+                                    <span><b>B2B Services</b><small>Qualify and nurture high-intent business leads</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/use-cases">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></i>
+                                    <span><b>Use Cases</b><small>Lead follow-up, reminders, campaigns and more</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/cities">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i>
+                                    <span><b>CRM for your city</b><small>Delhi NCR, Mumbai, Bengaluru and beyond</small></span>
+                                </a>
+                             ($industryLinks as $item)
+                                <a class="kr-mega-item" href="/industries">
+                                    <i aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i>
+                                    <span><b>All Industries</b><small>See every industry Lead365 is built for</small></span>
+                                </a>
+                            
+                        </div>
+                        <div class="kr-mega-foot">
+                            <a href="/reviews">Customer stories <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                            <a href="/use-cases">All use cases <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="ld-nav-link kr-nav-link " href="/reviews">Customer Reviews</a>
+                <a class="ld-nav-link kr-nav-link " href="/blog">Blog</a>
+                <a class="ld-nav-link kr-nav-link " href="/pricing">Pricing</a>
+            </nav>
+
+            <div class="ld-nav-actions">
+                
+ (True)
+                    <a class="ld-login-link" href="/login">Log in</a>
+                
+                <a class="ld-nav-cta" href="/start-trial">Start free trial</a>
+
+                <details class="ld-mobile-nav">
+                    <summary aria-label="Toggle navigation menu"><span class="ld-menu-icon" aria-hidden="true"><i></i><i></i></span></summary>
+                    <nav class="ld-mobile-panel" aria-label="Mobile navigation">
+                        <span class="ld-mobile-label">Features</span>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/ai-qualification">AI Qualification</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/visual-pipeline">Lead Management</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/automations">Auto Follow-ups</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/bulk-campaigns">WhatsApp Campaigns</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/click-to-whatsapp-ads">WhatsApp Ads</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/form-builder">Lead Capture</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/meta-lead-ads">Meta Lead Ads</a>
+                         ($featureLinks as $item)
+                            <a class="ld-mobile-secondary" href="/features/task-management">Tasks &amp; Projects</a>
+                        
+                        <div class="ld-mobile-divider"></div>
+                        <span class="ld-mobile-label">Industries</span>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries/real-estate">Real Estate</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries/coaching">Education &amp; Coaching</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries/healthcare">Healthcare &amp; Clinics</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries/ecommerce">D2C &amp; E-commerce</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries/b2b-services">B2B Services</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/use-cases">Use Cases</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/cities">CRM for your city</a>
+                         ($industryLinks as $item)
+                            <a class="ld-mobile-secondary" href="/industries">All Industries</a>
+                        
+                        <div class="ld-mobile-divider"></div>
+                        <a href="/reviews">Customer Reviews</a>
+                        <a href="/blog">Blog</a>
+                        <a href="/pricing">Pricing</a>
+                        <div class="ld-mobile-divider"></div>
+                        <span class="ld-mobile-label">Resources</span>
+                         ($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="/whatsapp-automations">WhatsApp workflows</a>
+                         ($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="/free-tools">Free tools</a>
+                         ($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="/help">Help center</a>
+                         ($resourceLinks as $item)
+                            <a class="ld-mobile-secondary" href="/blog">Blog &amp; sales insights</a>
+                        
+                        <span class="ld-mobile-label">Company</span>
+                         ($companyLinks as $item)
+                            <a class="ld-mobile-secondary" href="/about">About Lead365</a>
+                         ($companyLinks as $item)
+                            <a class="ld-mobile-secondary" href="/careers">Careers</a>
+                         ($companyLinks as $item)
+                            <a class="ld-mobile-secondary" href="/contact">Contact</a>
+                        
+                        <div class="ld-mobile-divider"></div>
+                        
+ (True)
+                            <a class="ld-mobile-secondary" href="/login">Log in</a>
+                        
+                        <a class="ld-nav-cta ld-mobile-cta" href="/start-trial">Start free trial</a>
+                        <a class="ld-mobile-phone" href="tel:+917275013628"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg> +91 72750 13628</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+</div>
+<main>
+    
+    <div class="ld-site">
+        <nav class="ld-crumbs" aria-label="Breadcrumb">
+            <div class="shell">
+                <a href="/">Home</a>
+                <span aria-hidden="true">/</span>
+                <a href="/features">Features</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">AI Qualification &amp; Hot Leads</span>
+            </div>
+        </nav>
+
+        
+        <section class="fp-hero">
+            <div class="shell fp-hero-grid">
+                <div class="fp-hero-copy">
+                    <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5 2l.5 1.4 1.5.6-1.5.6L5 6l-.5-1.4L3 4l1.5-.6z"/></svg> AI Qualification &amp; Hot Leads</span>
+                    <h1>Every lead answered in seconds. Every hot one in front of your best rep.</h1>
+                    <p class="sub">Switch on an AI agent for your WhatsApp number. It greets new leads, asks your qualification questions, answers product questions from your knowledge base and scores each lead Hot, Warm or Cold, so your team starts the day with a ranked queue instead of a cold call list.</p>
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary" href="/start-trial">Start free trial <span class="arrow">→</span></a>
+                        <a class="btn btn-ghost" href="/contact">Book a free demo</a>
+                    </div>
+                    <p class="hero-meta">No credit card required · Set up in about 30 minutes · Human support on WhatsApp</p>
+                    <div class="fp-hero-trust">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"/><path d="m9 12 2 2 4-4"/></svg> Official WhatsApp Business API</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"/><path d="m9 12 2 2 4-4"/></svg> Meta Business Partner stack</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z"/><path d="m9 12 2 2 4-4"/></svg> Data hosted in India</span>
+                    </div>
+                </div>
+
+                <div class="fp-mock" aria-hidden="true">
+                    <div class="fp-mock-head">
+                        <span class="fp-mock-dot"></span><span class="fp-mock-dot"></span><span class="fp-mock-dot"></span>
+                        <b>Lead365 · AI Qualification &amp; Hot Leads</b>
+                    </div>
+                    <div class="fp-mock-body">
+                        <div class="fp-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg> New lead · just now</div>
+                        <div class="fp-bubble fp-bubble-in">Hi, I saw your ad. Is this still available and what is the price?</div>
+                        <div class="fp-bubble fp-bubble-out"><span class="fp-ai">AI</span> Yes, it is available. The price is ₹4,50,000. Shall I arrange a call in the next 10 minutes?</div>
+                        <div class="fp-lead-card">
+                            <div class="fp-lead-top"><span class="fp-avatar">R</span><div><b>Rahul Sharma</b><small>From Meta ads · Delhi NCR</small></div><span class="fp-score">Hot · 86</span></div>
+                            <div class="fp-lead-tags"><span>Price asked</span><span>Available now</span><span>Call requested</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section">
+            <div class="shell">
+                <header class="fp-head">
+                    <span class="eyebrow">Why it works</span>
+                    <h2>What makes Lead365's AI Qualification &amp; Hot Leads <span class="serif">different?</span></h2>
+                    <p>Most tools add another screen for your team to update. Lead365 does the work where the customer already is.</p>
+                </header>
+                <div class="fp-diff-grid">
+                     ($feature['differentiators'] as $d)
+                        <div class="fp-diff-card">
+                            <span class="fp-icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                            <h3>Replies in seconds</h3>
+                            <p>Every new lead gets an answer the moment it messages, day or night.</p>
+                        </div>
+                     ($feature['differentiators'] as $d)
+                        <div class="fp-diff-card">
+                            <span class="fp-icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0 0 18 8a6 6 0 0 0-12 0c0 1 .2 2.2 1.5 3.5.8.8 1.2 1.5 1.4 2.5"/></svg></span>
+                            <h3>Asks your questions</h3>
+                            <p>The agent follows your qualification script, not a generic chatbot flow.</p>
+                        </div>
+                     ($feature['differentiators'] as $d)
+                        <div class="fp-diff-card">
+                            <span class="fp-icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg></span>
+                            <h3>Scores with reasons</h3>
+                            <p>Hot, Warm or Cold with the conversation behind the score, never a mystery number.</p>
+                        </div>
+                     ($feature['differentiators'] as $d)
+                        <div class="fp-diff-card">
+                            <span class="fp-icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.5-.3-3.6-.8L4 20l1-4.8A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+                            <h3>Rep closes, AI drafts</h3>
+                            <p>Your rep gets a ready-to-edit reply beside the full chat history.</p>
+                        </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section fp-section-soft">
+            <div class="shell">
+                <header class="fp-head">
+                    <span class="eyebrow">The problem</span>
+                    <h2>Why the old way of doing this <span class="serif">costs you leads</span></h2>
+                    <p>Before Lead365, this is how AI Qualification &amp; Hot Leads usually gets handled. Every one of these is a lead that quietly goes somewhere else.</p>
+                </header>
+                <div class="fp-problem-grid">
+                     ($feature['problems'] as $p)
+                        <div class="fp-problem-card">
+                            <span class="fp-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+                            <h3>Leads wait for hours</h3>
+                            <p>A lead messages at 9 pm and gets a reply the next afternoon, if at all.</p>
+                        </div>
+                     ($feature['problems'] as $p)
+                        <div class="fp-problem-card">
+                            <span class="fp-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 13.8c2 .8 3.5 3 3.5 6.2"/></svg></span>
+                            <h3>Reps chase cold leads</h3>
+                            <p>Everyone gets called in the same order, so the ready ones cool off in a queue.</p>
+                        </div>
+                     ($feature['problems'] as $p)
+                        <div class="fp-problem-card">
+                            <span class="fp-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 13h5M9.5 16.5h5"/></svg></span>
+                            <h3>Answers live in heads</h3>
+                            <p>Price, timing and availability questions wait for one person to be free.</p>
+                        </div>
+                     ($feature['problems'] as $p)
+                        <div class="fp-problem-card">
+                            <span class="fp-problem-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg></span>
+                            <h3>Enquiries leak</h3>
+                            <p>Chats sit in personal WhatsApp numbers and leave with the employee.</p>
+                        </div>
+                    
+                </div>
+                <p class="fp-problem-close">AI qualification turns every incoming enquiry into a scored, tagged lead before a human ever opens the chat. The AI agent is built from your own documents — price lists, brochures, FAQs, website pages — so its answers are about your business, not generic scripts. Hot leads are routed to a rep immediately with the conversation attached; warm leads go to a follow-up sequence; cold leads stay in the pipeline without taking anyone&#x27;s time.</p>
+            </div>
+        </section>
+
+        
+        <section class="fp-section">
+            <div class="shell">
+                <header class="fp-head">
+                    <span class="eyebrow">How it works</span>
+                    
+ (True)
+                        <h2>From first touch to follow-up, <span class="serif">in four steps.</span></h2>
+                    
+                    <p>Here is the exact path a lead takes through AI Qualification &amp; Hot Leads, from the moment a customer responds to the moment your team acts on it.</p>
+                </header>
+
+                <div class="fp-steps">
+                     ($feature['process'] as $i => $step)
+                        <div class="fp-step ">
+                            <div class="fp-step-copy">
+                                <span class="fp-step-num">01</span>
+                                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> Lead arrives</h3>
+                                <p>A lead lands from an ad, portal, form or WhatsApp message. Lead365 creates the lead and the conversation in one step.</p>
+                            </div>
+                            <div class="fp-step-visual fp-step-0" aria-hidden="true">
+                                 ($i == 0)
+                                    <div class="fp-v-chat"><span class="fp-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg> Incoming</span><div class="fp-bubble fp-bubble-in">I want to know more about this.</div><div class="fp-bubble fp-bubble-in">My number is 98XXXXXXXX.</div></div>
+                                
+
+
+ (True)
+                                    <div class="fp-v-queue"><div class="fp-q-row"><span class="fp-score">Hot · 92</span><b>Priya M.</b><small>Replied 2 min ago</small></div><div class="fp-q-row"><span class="fp-score fp-score-warm">Warm · 61</span><b>Aman K.</b><small>Asked for a call</small></div></div>
+                                
+                            </div>
+                        </div>
+                     ($feature['process'] as $i => $step)
+                        <div class="fp-step fp-step-rev">
+                            <div class="fp-step-copy">
+                                <span class="fp-step-num">02</span>
+                                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/><path d="M5 2l.5 1.4 1.5.6-1.5.6L5 6l-.5-1.4L3 4l1.5-.6z"/></svg> AI qualifies</h3>
+                                <p>The agent greets the lead, asks your questions — budget, timeline, location, intent — and answers product questions from the knowledge base.</p>
+                            </div>
+                            <div class="fp-step-visual fp-step-1" aria-hidden="true">
+                                
+ ($i == 1)
+                                    <div class="fp-v-lead"><div class="fp-lead-top"><span class="fp-avatar">R</span><div><b>New lead</b><small>Source · Campaign</small></div><span class="fp-score">Warm</span></div><div class="fp-lead-tags"><span>Tagged</span><span>Assigned</span><span>In pipeline</span></div></div>
+                                
+
+ (True)
+                                    <div class="fp-v-queue"><div class="fp-q-row"><span class="fp-score">Hot · 92</span><b>Priya M.</b><small>Replied 2 min ago</small></div><div class="fp-q-row"><span class="fp-score fp-score-warm">Warm · 61</span><b>Aman K.</b><small>Asked for a call</small></div></div>
+                                
+                            </div>
+                        </div>
+                     ($feature['process'] as $i => $step)
+                        <div class="fp-step ">
+                            <div class="fp-step-copy">
+                                <span class="fp-step-num">03</span>
+                                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg> Scored and routed</h3>
+                                <p>The lead is scored Hot, Warm or Cold. Hot leads are pushed to the hot-lead queue and assigned; others enter a follow-up sequence.</p>
+                            </div>
+                            <div class="fp-step-visual fp-step-2" aria-hidden="true">
+                                
+
+ ($i == 2)
+                                    <div class="fp-v-flow"><span class="fp-node">Trigger</span><span class="fp-line"></span><span class="fp-node fp-node-lime">Action</span><span class="fp-line"></span><span class="fp-node">Owner notified</span></div>
+                                
+ (True)
+                                    <div class="fp-v-queue"><div class="fp-q-row"><span class="fp-score">Hot · 92</span><b>Priya M.</b><small>Replied 2 min ago</small></div><div class="fp-q-row"><span class="fp-score fp-score-warm">Warm · 61</span><b>Aman K.</b><small>Asked for a call</small></div></div>
+                                
+                            </div>
+                        </div>
+                     ($feature['process'] as $i => $step)
+                        <div class="fp-step fp-step-rev">
+                            <div class="fp-step-copy">
+                                <span class="fp-step-num">04</span>
+                                <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-9 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg> Rep closes</h3>
+                                <p>Your rep opens the chat, reads the history and a drafted reply, edits it if needed and sends it on WhatsApp.</p>
+                            </div>
+                            <div class="fp-step-visual fp-step-3" aria-hidden="true">
+                                
+
+
+ (True)
+                                    <div class="fp-v-queue"><div class="fp-q-row"><span class="fp-score">Hot · 92</span><b>Priya M.</b><small>Replied 2 min ago</small></div><div class="fp-q-row"><span class="fp-score fp-score-warm">Warm · 61</span><b>Aman K.</b><small>Asked for a call</small></div></div>
+                                
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section fp-section-ink">
+            <div class="shell">
+                <header class="fp-head fp-head-light">
+                    <span class="eyebrow">Key features</span>
+                    <h2>Everything included in <span class="serif">AI Qualification &amp; Hot Leads</span></h2>
+                </header>
+                <div class="fp-feature-grid">
+                     ($feature['bullets'] as $i => $bullet)
+                        <div class="fp-feature-card">
+                            <span class="fp-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span>
+                            <p>AI agent on your WhatsApp Business number, live in minutes</p>
+                        </div>
+                     ($feature['bullets'] as $i => $bullet)
+                        <div class="fp-feature-card">
+                            <span class="fp-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span>
+                            <p>Knowledge base built from PDFs, brochures and links you upload</p>
+                        </div>
+                     ($feature['bullets'] as $i => $bullet)
+                        <div class="fp-feature-card">
+                            <span class="fp-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span>
+                            <p>Hot / Warm / Cold scoring with the reasons behind the score</p>
+                        </div>
+                     ($feature['bullets'] as $i => $bullet)
+                        <div class="fp-feature-card">
+                            <span class="fp-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span>
+                            <p>Hot-lead queue, hottest first, with the full conversation on screen</p>
+                        </div>
+                     ($feature['bullets'] as $i => $bullet)
+                        <div class="fp-feature-card">
+                            <span class="fp-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span>
+                            <p>AI-drafted replies the rep can edit and send in one tap</p>
+                        </div>
+                    
+                    <div class="fp-feature-card fp-feature-card-cta">
+                        <b>See it on your own leads</b>
+                        <p>Connect your Meta Page and website, import existing leads with a CSV, and see the pipeline fill up in minutes.</p>
+                        <a href="/start-trial">Start free trial <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section">
+            <div class="shell">
+                <header class="fp-head">
+                    <span class="eyebrow">Results</span>
+                    <h2>What teams see after switching to <span class="serif">Lead365</span></h2>
+                </header>
+                <div class="fp-results-grid">
+                     ($feature['outcomes'] as $outcome)
+                        <div class="fp-result">
+                            <span class="big">Seconds</span>
+                            <p>to the first reply, at any hour, on the number the lead already messaged.</p>
+                        </div>
+                     ($feature['outcomes'] as $outcome)
+                        <div class="fp-result">
+                            <span class="big">Every lead</span>
+                            <p>qualified with the same questions your best rep would ask.</p>
+                        </div>
+                     ($feature['outcomes'] as $outcome)
+                        <div class="fp-result">
+                            <span class="big">One queue</span>
+                            <p>of the leads that are ready to talk, sorted so nobody wastes a morning on cold ones.</p>
+                        </div>
+                    
+                    <div class="fp-case">
+                        <span class="fp-case-label">Case study</span>
+                        <p>A coaching institute in Noida answered 2,100 enquiries in a month with one AI agent and moved 38% more of them to a counselling call than with a three-person call team.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section fp-section-soft">
+            <div class="shell fp-why-grid">
+                <div>
+                    <header class="fp-head fp-head-left">
+                        <span class="eyebrow">Why Lead365</span>
+                        <h2>Built for teams that sell <span class="serif">on WhatsApp</span></h2>
+                        <p>Four reasons businesses across India run their sales on Lead365 instead of a bigger, heavier CRM.</p>
+                    </header>
+                    <ol class="fp-why-list">
+                         ($whyItems as $i => $w)
+                            <li><span>1</span><div><b>Built for WhatsApp first</b><p>Your customers already message you on WhatsApp. Lead365 runs the whole sales workflow on the same thread, on the official Business API.</p></div></li>
+                         ($whyItems as $i => $w)
+                            <li><span>2</span><div><b>Live in about 30 minutes</b><p>Connect your number, import leads with a CSV and switch on the modules you need. No developer, no week-long onboarding.</p></div></li>
+                         ($whyItems as $i => $w)
+                            <li><span>3</span><div><b>Modular, not monolithic</b><p>Start with leads and pipeline. Add campaigns, HR or payroll later. Every module shares the same contacts and settings.</p></div></li>
+                         ($whyItems as $i => $w)
+                            <li><span>4</span><div><b>Humans on WhatsApp</b><p>Support answers on WhatsApp in working hours, in your language. Setup help is included in every plan.</p></div></li>
+                        
+                    </ol>
+                </div>
+                <div class="fp-why-visual" aria-hidden="true">
+                    <div class="fp-why-stat"><b>2,400+</b><small>businesses run their sales on Lead365</small></div>
+                    <div class="fp-why-stat"><b>1,20,000+</b><small>leads captured and followed up</small></div>
+                    <div class="fp-why-stat"><b>&lt; 1 min</b><small>AI first response to a new enquiry</small></div>
+                    <div class="fp-why-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg> Official WhatsApp Business API · Meta-approved infrastructure</div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="fp-section">
+            <div class="shell fp-faq-grid">
+                <header class="fp-head fp-head-left">
+                    <span class="eyebrow">FAQ</span>
+                    <h2>Questions about <span class="serif">AI Qualification &amp; Hot Leads</span></h2>
+                    <p>Still unsure? Message us on WhatsApp and a human will answer.</p>
+                    <a class="fp-wa-link" href="https://wa.me/917275013628?text=" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg> Chat on WhatsApp</a>
+                </header>
+                <div class="faq-list">
+                     ($faqs as $faq)
+                        <div class="faq-item">
+                            <button class="faq-q">Will the AI agent message my customers without my approval?<span class="fx">+</span></button>
+                            <div class="faq-a"><p>Only if you switch it on for a WhatsApp number. You choose the knowledge base it uses, the questions it asks and the keywords that hand a chat over to a human. AI-drafted replies in the hot-lead queue are never sent until a rep presses Send.</p></div>
+                        </div>
+                     ($faqs as $faq)
+                        <div class="faq-item">
+                            <button class="faq-q">Where does the AI get its answers?<span class="fx">+</span></button>
+                            <div class="faq-a"><p>From the knowledge base you build inside Lead365: upload PDFs, brochures, price lists or paste website links. The agent only uses those sources and hands over to a person when a question is not covered.</p></div>
+                        </div>
+                     ($faqs as $faq)
+                        <div class="faq-item">
+                            <button class="faq-q">How is a lead scored Hot, Warm or Cold?<span class="fx">+</span></button>
+                            <div class="faq-a"><p>The score combines how recently the lead replied, whether they are waiting for an answer, their priority, stage, source and contact details. Every score shows the reasons behind it, so a rep knows why a lead is at the top.</p></div>
+                        </div>
+                     ($faqs as $faq)
+                        <div class="faq-item">
+                            <button class="faq-q">Does this need the WhatsApp Business API?<span class="fx">+</span></button>
+                            <div class="faq-a"><p>Yes. AI agents reply through your connected WhatsApp Business number. Lead365 links the number through the official Meta Embedded Signup during setup.</p></div>
+                        </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        
+        (len($related))
+            <section class="fp-section fp-related">
+                <div class="shell">
+                    <header class="fp-head fp-head-row">
+                        <h2>Works well with</h2>
+                        <a href="/features">All features <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </header>
+                    <div class="fp-related-grid">
+                         ($related as $rSlug => $rFeature)
+                            <a href="/website.feature">
+                                <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+                                <span><b>Automation Workflows</b><small>Auto-reply on WhatsApp, assign leads round-robin and create follow-ups automatically. No coding required.</small></span>
+                            </a>
+                         ($related as $rSlug => $rFeature)
+                            <a href="/website.feature">
+                                <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.2"/><rect x="9.5" y="8" width="5" height="12" rx="1.2"/><rect x="16" y="12" width="5" height="8" rx="1.2"/></svg></span>
+                                <span><b>Visual Pipeline</b><small>A drag-and-drop kanban board with industry-specific stages, so every lead shows its status and its next step.</small></span>
+                            </a>
+                         ($related as $rSlug => $rFeature)
+                            <a href="/website.feature">
+                                <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-9 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
+                                <span><b>Bulk Campaigns · Email, WhatsApp &amp; SMS</b><small>Send one message to a segment of leads by email, WhatsApp or SMS, with a record of who received it.</small></span>
+                            </a>
+                        
+                    </div>
+                </div>
+            </section>
+        
+
+        
+        <section class="final" style="border-radius:32px;margin:20px 24px;padding:90px 24px">
+            <div style="position:relative;z-index:1">
+                <span class="eyebrow" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#d9ccff">Ready when you are</span>
+                <h2 style="margin-top:18px">Start following up better today. <span class="serif">Setup takes about 30 minutes.</span></h2>
+                <p class="sub" style="margin:18px auto 0;max-width:560px">Bring Meta ads, WhatsApp and website leads into one shared pipeline, with AI Qualification &amp; Hot Leads switched on from day one.</p>
+                <div class="hero-ctas" style="margin-top:32px">
+                    <a class="btn btn-lime" href="/start-trial">Start free trial <span class="arrow">→</span></a>
+                    <a class="btn btn-ghost" href="/contact">Schedule a demo</a>
+                    <a class="feature-final-link" href="/pricing">See plans &amp; pricing <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <p class="hero-meta" style="margin-top:22px">No credit card needed · Cancel anytime · Human support on WhatsApp</p>
+            </div>
+        </section>
+    </div>
+
+</main><div class="ld-site">
+<footer class="ld-footer">
+    
+    <div class="foot-cta">
+        <div class="foot-cta-inner">
+            <div class="foot-cta-copy">
+                <span class="foot-cta-kicker">Ready when you are</span>
+                <h2>Start following up better today. Setup takes about 30 minutes.</h2>
+                <p>No credit card needed. Cancel anytime.</p>
+            </div>
+            <div class="foot-cta-actions">
+                <a class="foot-btn foot-btn-primary" href="/start-trial">Start free trial <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+                <a class="foot-btn foot-btn-ghost" href="/contact"><span class="foot-btn-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></span> Schedule a demo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="foot-brand">
+            <a class="logo" href="/" aria-label="Lead365 home">
+                <img src="/images/logo-white.png" alt="Lead365" width="176" height="48" loading="lazy">
+            </a>
+            <p>website.footer.tagline</p>
+            <div class="foot-contact">
+                <a href="tel:+917275013628"><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i><span><small>Call sales &amp; support</small>+91 72750 13628</span></a>
+                <a href="https://wa.me/917275013628?text=" target="_blank" rel="noopener"><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i><span><small>WhatsApp us</small>Replies in about 5 minutes</span></a>
+            </div>
+            <div class="foot-badges">
+                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Data stays yours</span>
+                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M21 11h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/><path d="M3 11v-1a9 9 0 0 1 18 0v1"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg> Human support</span>
+                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Made in India</span>
+            </div>
+            
+            <ul class="foot-startup-badges" aria-label="Programmes and initiatives">
+                
+            </ul>
+        </div>
+
+        <nav class="fcols" aria-label="Footer navigation">
+            <div class="fcol">
+                <h4>Platform</h4>
+                <a href="/features">All features</a>
+                <a href="/features/meta-lead-ads">Meta Lead Ads sync</a>
+                <a href="/features/website-popups">Popups &amp; widgets</a>
+                <a href="/features/form-builder">Form builder</a>
+                <a href="/features/visual-pipeline">Visual pipeline</a>
+                <a href="/features/modular-workspace">Modules &amp; dashboard</a>
+                <a href="/features/invoices-quotations">Invoices &amp; quotations</a>
+                <a href="/features/task-management">Tasks &amp; projects</a>
+                <a href="/features/payroll">Payroll &amp; HR</a>
+                <a href="/whatsapp-automations">WhatsApp workflows</a>
+                <a href="/free-tools">Free tools</a>
+            </div>
+
+            <div class="fcol">
+                <h4>Solutions</h4>
+                <a href="/industries/real-estate">Real estate</a>
+                <a href="/industries/coaching">Education &amp; coaching</a>
+                <a href="/industries/healthcare">Healthcare &amp; clinics</a>
+                <a href="/industries/ecommerce">D2C &amp; e-commerce</a>
+                <a href="/industries/b2b-services">B2B services</a>
+                <a href="/use-cases">All use cases</a>
+                <a href="/cities">Cities we serve</a>
+            </div>
+
+            <div class="fcol">
+                <h4>Resources</h4>
+                <a href="/blog">Blog &amp; sales insights</a>
+                <a href="/help">Help center</a>
+                <a href="/help#product-updates">Product updates</a>
+                <a href="/reviews">Customer stories</a>
+                <a href="/whatsapp-automations">WhatsApp playbooks</a>
+            </div>
+
+            <div class="fcol">
+                <h4>Company</h4>
+                <a href="/about">About Lead365</a>
+                <a href="/careers">Careers</a>
+                <a href="/contact">Contact us</a>
+                <a href="/reviews">Reviews</a>
+            </div>
+
+            <div class="fcol fcol-cta">
+                <h4>Get started</h4>
+                <a class="footer-cta-link" href="/start-trial">Start free trial <span aria-hidden="true">→</span></a>
+                <a href="/contact">Schedule a demo</a>
+                <a href="/pricing">See pricing</a>
+                <a href="https://wa.me/917275013628?text=" target="_blank" rel="noopener">Talk on WhatsApp</a>
+                <a href="/login">Log in</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="foot-cities">
+        <h4>Available cities</h4>
+        <div class="city-chips">
+            
+        </div>
+    </div>
+
+    <div class="foot-bottom">
+        <div class="fb-left">
+            <p>© 2026 Lead365 — A product by <strong>Akestech Infotech Pvt Ltd</strong></p>
+            <nav class="fb-legal" aria-label="Legal">
+                <a href="/website.terms">Terms of service</a>
+                <a href="/website.privacy">Privacy policy</a>
+                <a href="/website.refund">Refund policy</a>
+                <a href="/sitemap">Sitemap</a>
+            </nav>
+        </div>
+        <div class="fb-right">
+            <a href="tel:+917275013628"><i aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i> +91 72750 13628</a>
+            <a href="https://wa.me/917275013628" target="_blank" rel="noopener"><i aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.2"/></svg></i> WhatsApp</a>
+            <span class="fb-made">website.footer.made_in</span>
+        </div>
+    </div>
+</footer>
+</div>
+
+<script>
+// preview stand-in for Alpine mega menus
+document.querySelectorAll('.kr-mega-wrap').forEach(function(w){var b=w.querySelector('button'),p=w.querySelector('.kr-mega');var set=function(o){p.style.display=o?'':'none';b.setAttribute('aria-expanded',o?'true':'false');};
+set(false);w.addEventListener('mouseenter',function(){set(true)});w.addEventListener('mouseleave',function(){set(false)});b.addEventListener('click',function(){set(p.style.display==='none')});});
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){q.parentElement.classList.toggle('open');});});
+</script></body></html>
