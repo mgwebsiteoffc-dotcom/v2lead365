@@ -21,6 +21,7 @@ use App\Http\Controllers\WhatsappAdCampaignController;
 use App\Http\Controllers\WhatsappBusinessController;
 use App\Http\Controllers\WhatsappFlowController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\FollowUpSequenceController;
 use App\Http\Controllers\Public\ReferralRedirectController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
@@ -390,6 +391,14 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     // Follow-ups
     Route::middleware('module:follow-ups')->group(function () {
     Route::get('/follow-ups', [FollowUpController::class, 'index'])->name('follow-ups.index');
+    // Smart Follow-ups (prototype V3): multi-day WhatsApp sequences with a preset library.
+    Route::middleware('role:admin,manager')->prefix('follow-ups/sequences')->name('follow-ups.sequences.')->group(function () {
+        Route::get('/', [FollowUpSequenceController::class, 'index'])->name('index');
+        Route::post('/install', [FollowUpSequenceController::class, 'install'])->name('install');
+        Route::put('/{sequence}', [FollowUpSequenceController::class, 'update'])->name('update');
+        Route::post('/{sequence}/toggle', [FollowUpSequenceController::class, 'toggle'])->name('toggle');
+        Route::post('/{sequence}/revival', [FollowUpSequenceController::class, 'revival'])->name('revival');
+    });
     Route::post('/follow-ups', [FollowUpController::class, 'store'])->name('follow-ups.store');
     Route::patch('/follow-ups/{followUp}/done', [FollowUpController::class, 'markDone'])->name('follow-ups.mark-done');
     Route::patch('/follow-ups/{followUp}/reschedule', [FollowUpController::class, 'reschedule'])->name('follow-ups.reschedule');

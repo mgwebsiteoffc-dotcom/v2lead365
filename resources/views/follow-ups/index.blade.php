@@ -6,6 +6,9 @@
             <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-ups</h2>
             <p class="text-gray-500 text-sm">Manage your scheduled follow-ups</p>
         </div>
+        @if (auth()->user()->canAccessModule('follow-ups') && in_array(auth()->user()->role, ['admin', 'manager'], true))
+            <a href="{{ route('follow-ups.sequences.index') }}" class="btn-secondary btn-sm"><x-icon name="workflow" class="h-4 w-4 inline" /> Smart sequences</a>
+        @endif
     </div>
 
     <!-- Filter Tabs -->
@@ -15,7 +18,7 @@
                 <a href="{{ route('follow-ups.index', ['filter' => $key]) }}"
                    class="px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors
                           {{ $filter === $key ? 'bg-blue-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200' }}">
-                    <x-icon :name="$tabIcon" class="h-4 w-4 inline" /> <x-icon :name="$tabIcon" class="h-4 w-4 inline" /> {{ $label }}
+                    <x-icon :name="$tabIcon" class="h-4 w-4 inline" /> {{ $label }}
                 </a>
             @endforeach
         </div>

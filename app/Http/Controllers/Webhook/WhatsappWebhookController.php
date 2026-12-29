@@ -272,6 +272,11 @@ class WhatsappWebhookController extends Controller
 
             $this->triggerAutomations($account, $message);
 
+            // Smart Follow-ups: a reply (or opt-out) stops every running sequence for this lead.
+            if (\Illuminate\Support\Schema::hasTable('followup_sequence_enrollments')) {
+                app(\App\Services\FollowUpSequenceService::class)->stopOnReply($account->user_id, $from, (string) $message->content);
+            }
+
         } catch (\Exception $e) {
             Log::channel('whatsapp')->error('Incoming message processing failed', [
                 'trace_id' => $traceId,

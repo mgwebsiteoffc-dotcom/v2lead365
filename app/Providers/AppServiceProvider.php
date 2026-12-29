@@ -8,7 +8,11 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\View;
 use App\Models\SubscriptionPlan;
+use App\Models\CallLog;
+use App\Models\Lead;
 use App\Models\Organization;
+use App\Observers\CallLogObserver;
+use App\Observers\LeadObserver;
 use App\Models\User;
 use App\Services\LeadService;
 use App\Services\AutomationService;
@@ -27,6 +31,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useTailwind();
+
+        // Lead: Junk Shield on create, referral thank-you / sequence stop on Won.
+        Lead::observe(LeadObserver::class);
+        // Call logs: Missed Call (DNP) follow-up sequence.
+        CallLog::observe(CallLogObserver::class);
         $this->app->singleton(LeadService::class, function ($app) {
     return new LeadService($app->make(AutomationService::class), $app->make(WebhookService::class), $app->make(MetaConversionsApiService::class), $app->make(MetaStageEventService::class));
     

@@ -28,6 +28,14 @@ class LeadObserver
                 \Log::warning('Referral thank-you skipped for lead ' . $lead->id . ': ' . $e->getMessage());
             }
         }
+
+        // Won or lost → stop chasing the lead.
+        if (($won && ! $wasWon) || ($lead->stage?->is_lost && Schema::hasTable('followup_sequences'))) {
+            try {
+                app(\App\Services\FollowUpSequenceService::class)->stopForLead($lead, $won ? 'deal won' : 'deal lost');
+            } catch (\Throwable) {
+            }
+        }
     }
 
     public function created(Lead $lead): void
@@ -45,6 +53,15 @@ class LeadObserver
             app(JunkShieldService::class)->apply($lead);
         } catch (\Throwable $e) {
             \Log::warning('Junk Shield skipped for lead ' . $lead->id . ': ' . $e->getMessage());
+        }
+
+        // Smart Follow-ups: enrol in every active "New Lead — No Reply" sequence.
+        if (Schema::hasTable('followup_sequences')) {
+            try {
+                app(\App\Services\FollowUpSequenceService::class)->onLeadCreated($lead->fresh());
+            } catch (\Throwable $e) {
+                \Log::warning('Follow-up enrolment skipped for lead ' . $lead->id . ': ' . $e->getMessage());
+            }
         }
     }
 }

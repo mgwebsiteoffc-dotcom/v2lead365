@@ -274,9 +274,18 @@ class BookingService
 
         foreach ($bookings as $booking) {
             $booking->update(['status' => 'no_show']);
-            $this->logLeadActivity($booking, 'No-show — recovery message sent');
+            $this->logLeadActivity($booking, 'No-show marked');
 
-            $this->notify($booking, 'Hi {name}, we missed you at {time} today. Would you like to pick another slot? Reply with a day and time and we will confirm right away.');
+            // Smart Follow-ups "Visit No-Show Recovery" sequence takes over when installed;
+            // otherwise send the plain recovery message.
+            $enrolled = Schema::hasTable('followup_sequences')
+                ? app(FollowUpSequenceService::class)->onBookingNoShow($booking)
+                : 0;
+
+            if ($enrolled === 0) {
+                $this->notify($booking, 'Hi {name}, we missed you at {time} today. Would you like to pick another slot? Reply with a day and time and we will confirm right away.');
+            }
+
             $count++;
         }
 
