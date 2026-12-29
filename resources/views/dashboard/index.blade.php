@@ -82,7 +82,7 @@
                         </p>
                     </div>
                 </div>
-                <a href="{{ route('billing.plans') }}" class="px-4 py-2 bg-yellow-600 text-white rounded-md text-sm font-medium hover:bg-yellow-700">
+                <a href="{{ route('billing.index') }}" class="px-4 py-2 bg-yellow-600 text-white rounded-md text-sm font-medium hover:bg-yellow-700">
                     Upgrade Now
                 </a>
             </div>
@@ -143,7 +143,7 @@
 <div class="bg-white rounded-lg shadow p-6">
     <h3 class="text-base font-semibold text-gray-900 mb-3">Quick Actions</h3>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <a href="{{ route('wallet.recharge') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
+        <a href="{{ route('wallet.index') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-plus-circle text-2xl text-emerald-600"></i>
             <span class="text-sm font-medium text-gray-700">Recharge Wallet</span>
         </a>
@@ -151,13 +151,13 @@
             <i class="fas fa-paper-plane text-2xl text-blue-600"></i>
             <span class="text-sm font-medium text-gray-700">New Campaign</span>
         </a>
-        <a href="{{ route('contacts.create') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
+        <a href="{{ route('leads.create') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-user-plus text-2xl text-purple-600"></i>
-            <span class="text-sm font-medium text-gray-700">Add Contact</span>
+            <span class="text-sm font-medium text-gray-700">Add Lead</span>
         </a>
-        <a href="{{ route('contacts.import.form') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
+        <a href="{{ route('leads.import') }}" class="flex flex-col items-center gap-2 p-4 rounded-lg border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 transition-colors">
             <i class="fas fa-file-import text-2xl text-orange-600"></i>
-            <span class="text-sm font-medium text-gray-700">Import Contacts</span>
+            <span class="text-sm font-medium text-gray-700">Import Leads</span>
         </a>
     </div>
 </div>
