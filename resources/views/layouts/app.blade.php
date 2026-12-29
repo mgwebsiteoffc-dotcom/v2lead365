@@ -24,6 +24,12 @@
         }
     }
 
+    // Wallets are not modules, so they are added to the palette explicitly for the roles that can top up.
+    if (auth()->user()->isManager()) {
+        $commandItems[] = ['route' => 'ai-wallet.index', 'label' => 'AI Wallet', 'icon' => 'sparkles', 'group' => 'Billing', 'search' => 'ai wallet credits balance top up recharge'];
+        $commandItems[] = ['route' => 'wallet.index', 'label' => 'WhatsApp Wallet', 'icon' => 'wallet', 'group' => 'Billing', 'search' => 'whatsapp wallet balance top up recharge messages'];
+    }
+
     // The header shows the module you are inside (e.g. Lead Management); the page title stays in the page.
     $navTitle = $title ?? 'Lead365';
     foreach ((array) config('leadflow.menu_groups', []) as $group) {

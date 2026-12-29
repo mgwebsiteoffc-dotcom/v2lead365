@@ -337,7 +337,7 @@
                                 throw new Error(data.error || 'The AI could not write the description. Try again or use the template.');
                             }
                             this.$refs.jd.value = data.description;
-                            this.message = data.warning || (data.cost > 0 ? 'Written with AI. Cost ₹' + Number(data.cost).toFixed(2) + ' from your wallet. Edit anything you like.' : 'Written with AI. Edit anything you like.');
+                            this.message = data.warning || (data.cost > 0 ? 'Written with AI. Cost ₹' + Number(data.cost).toFixed(2) + ' from your AI wallet. Edit anything you like.' : 'Written with AI. Edit anything you like.');
                         } catch (err) {
                             this.message = err.message;
                             this.error = true;

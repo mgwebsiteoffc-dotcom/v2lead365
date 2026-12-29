@@ -7,7 +7,7 @@ use App\Models\JobPosting;
 use App\Models\StaffProfile;
 use App\Models\User;
 use App\Services\AiCreativeService;
-use App\Services\WalletService;
+use App\Services\AiWalletService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,9 +17,10 @@ use Illuminate\View\View;
 /** Hiring: open roles with a job description and a public apply link, then a simple candidate pipeline. */
 class HiringController extends ModuleController
 {
-    public function __construct(private readonly AiCreativeService $ai = new AiCreativeService(), private readonly WalletService $wallet = new WalletService())
-    {
-    }
+    public function __construct(
+        private readonly AiCreativeService $ai,
+        private readonly AiWalletService $aiWallet
+    ) {}
 
     public function index(Request $request, ?JobPosting $editingJob = null): View
     {
@@ -122,10 +123,10 @@ class HiringController extends ModuleController
         $cost = $this->ai->estimateCopyCost((int) $result['prompt_tokens'], (int) $result['completion_tokens']);
         $warning = null;
         if ($cost > 0) {
-            if (!$organization || !app(\App\Services\AiWalletService::class)->hasBalance($organization, $cost)) {
+            if (!$organization || !$this->aiWallet->hasBalance($organization, $cost)) {
                 $warning = 'Written, but your AI balance could not cover ₹' . number_format($cost, 2) . '. Top up your AI wallet (AI Wallet in the sidebar) to keep using AI writing.';
             } else {
-                app(\App\Services\AiWalletService::class)->debit($organization, $cost, 'ai_creative', 'AI job description — ' . Str::limit($data['title'], 60), ['provider' => 'gemini'], 'ai_creative');
+                $this->aiWallet->debit($organization, $cost, 'ai_creative', 'AI job description — ' . Str::limit($data['title'], 60), ['provider' => 'gemini'], 'ai_creative');
             }
         }
 
