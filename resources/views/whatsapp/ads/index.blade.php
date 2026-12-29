@@ -29,7 +29,7 @@
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    <x-icon name="megaphone" class="h-3.5 w-3.5" /> Meta ads · click to WhatsApp
+                    <x-icon name="megaphone" class="h-3.5 w-3.5" /> Ads · click to WhatsApp + Google lead forms
                 </div>
                 <h2 class="text-xl font-bold tracking-tight text-gray-900">WhatsApp campaigns</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
@@ -104,6 +104,51 @@
                     <p class="mt-1 text-xs text-gray-400">{{ $card['hint'] }}</p>
                 </div>
             @endforeach
+        </div>
+
+        {{-- ============================================================
+            GOOGLE LEAD-FORM ADS (next to WhatsApp campaigns)
+        ============================================================ --}}
+        <div class="card overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-900">Google lead-form ads</h3>
+                    <p class="text-xs text-gray-500">Leads from Google Ads lead forms land in the same pipeline as WhatsApp ads — by webhook and by the 15-minute sync.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $googleAds['connected'] ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600' }}">
+                        {{ $googleAds['connected'] ? 'Connected' . ($googleAds['account'] ? ' · ' . $googleAds['account'] : '') : 'Not connected' }}
+                    </span>
+                    @if ($googleAds['connected'])
+                        @if ($googleAds['sync_url'])
+                            <form method="post" action="{{ $googleAds['sync_url'] }}">
+                                @csrf
+                                <button type="submit" class="inline-flex items-center rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><x-icon name="sync" class="mr-1.5 h-3.5 w-3.5" /> Sync leads</button>
+                            </form>
+                        @endif
+                        <a href="{{ $googleAds['setup_url'] }}" class="inline-flex items-center rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"><x-icon name="search" class="mr-1.5 h-3.5 w-3.5" /> Google Ads settings</a>
+                    @else
+                        <a href="{{ $googleAds['setup_url'] }}" class="inline-flex items-center rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"><x-icon name="plug" class="mr-1.5 h-3.5 w-3.5" /> Connect Google Ads</a>
+                    @endif
+                </div>
+            </div>
+
+            @if ($googleAds['connected'])
+                <div class="grid gap-4 px-5 py-4 sm:grid-cols-3">
+                    <div><p class="text-xs font-medium text-gray-500">Lead forms synced</p><p class="mt-1 text-xl font-bold text-gray-900">{{ count($googleAds['forms']) }}</p><p class="text-xs text-gray-400">{{ collect($googleAds['forms'])->where('selected', true)->count() }} selected for import</p></div>
+                    <div><p class="text-xs font-medium text-gray-500">Google leads</p><p class="mt-1 text-xl font-bold text-gray-900">{{ number_format($googleAds['leads_total']) }}</p><p class="text-xs text-gray-400">{{ $googleAds['leads_month'] }} this month · {{ number_format($googleAds['synced']) }} via integration</p></div>
+                    <div><p class="text-xs font-medium text-gray-500">Last activity</p><p class="mt-1 text-sm font-semibold text-gray-900">{{ $googleAds['last_sync'] ? 'Sync ' . $googleAds['last_sync'] : 'No sync yet' }}</p><p class="text-xs text-gray-400">{{ $googleAds['last_webhook'] ? 'Webhook ' . $googleAds['last_webhook'] : 'Webhook waiting for the first submission' }}</p></div>
+                </div>
+                @if (count($googleAds['forms']) > 0)
+                    <div class="flex flex-wrap gap-1.5 border-t border-gray-100 px-5 py-3">
+                        @foreach ($googleAds['forms'] as $form)
+                            <span class="rounded-full px-2.5 py-1 text-xs {{ $form['selected'] ? 'bg-blue-50 text-blue-700' : 'bg-gray-50 text-gray-500' }}">{{ $form['name'] }} · {{ $form['leads'] }} lead{{ $form['leads'] === 1 ? '' : 's' }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            @else
+                <p class="px-5 py-4 text-sm text-gray-500">Connect Google Ads under Integrations to import lead-form submissions automatically. {{ $googleAds['configured'] ? '' : 'This server has no Google Ads OAuth configured yet — the super admin adds the client id, secret and developer token in Platform Settings.' }}</p>
+            @endif
         </div>
 
         {{-- ============================================================

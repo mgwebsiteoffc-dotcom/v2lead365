@@ -83,6 +83,30 @@ class WhatsappAdCampaignController extends Controller
 
         $readiness = $this->ads->readiness($organizationId, $this->whatsappPhone($organizationId));
 
+        // Google lead-form ads sit next to WhatsApp campaigns (prototype V3 "Ads & Campaigns"):
+        // connection status, the lead forms synced from the Google Ads account and the leads they produced.
+        $googleIntegration = \App\Models\GoogleAdsIntegration::where('organization_id', $organizationId)->where('is_active', true)->latest()->first();
+        $googleForms = collect($googleIntegration?->available_forms ?? [])->values();
+        $selectedFormIds = collect($googleIntegration?->selected_form_ids ?? [])->map(fn ($id) => (string) $id)->all();
+        $googleAds = [
+            'connected' => (bool) $googleIntegration,
+            'account' => $googleIntegration?->customer_name ?: ($googleIntegration?->customer_id ? 'Account ' . $googleIntegration->customer_id : null),
+            'configured' => app(\App\Services\GoogleAdsService::class)->isConfigured(),
+            'forms' => $googleForms->map(fn ($form) => [
+                'id' => (string) ($form['id'] ?? ''),
+                'name' => $form['name'] ?? $form['headline'] ?? 'Lead form',
+                'selected' => in_array((string) ($form['id'] ?? ''), $selectedFormIds, true),
+                'leads' => \App\Models\Lead::where('organization_id', $organizationId)->where('source', 'google_ad')->where('source_form_name', $form['name'] ?? $form['headline'] ?? 'Lead form')->count(),
+            ])->all(),
+            'leads_total' => \App\Models\Lead::where('organization_id', $organizationId)->where('source', 'google_ad')->count(),
+            'leads_month' => \App\Models\Lead::where('organization_id', $organizationId)->where('source', 'google_ad')->whereMonth('created_at', now()->month)->count(),
+            'synced' => (int) ($googleIntegration?->total_leads_synced ?? 0),
+            'last_sync' => $googleIntegration?->last_sync_at?->diffForHumans() ?? ($googleIntegration ? 'never' : null),
+            'last_webhook' => $googleIntegration?->last_webhook_at?->diffForHumans(),
+            'setup_url' => route('google-ads.index'),
+            'sync_url' => $googleIntegration?->hasAccountSelected() ? route('google-ads.sync') : null,
+        ];
+
         $lastSynced = MetaAdCampaign::query()
             ->where('organization_id', $organizationId)
             ->max('last_synced_at');
@@ -94,6 +118,7 @@ class WhatsappAdCampaignController extends Controller
             'lastSynced' => $lastSynced ? Carbon::parse($lastSynced) : null,
             'syncAllUrl' => route('whatsapp-ads.sync-all'),
             'createUrl' => route('whatsapp-ads.create'),
+            'googleAds' => $googleAds,
         ]);
     }
 
