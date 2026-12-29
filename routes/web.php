@@ -22,6 +22,7 @@ use App\Http\Controllers\WhatsappBusinessController;
 use App\Http\Controllers\WhatsappFlowController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\FollowUpSequenceController;
+use App\Http\Controllers\CallIntelligenceController;
 use App\Http\Controllers\Public\ReferralRedirectController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
@@ -483,6 +484,16 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     });
     
      // Call Tracking
+    // Call Intelligence (prototype V3): recording → transcript → AI summary, commitments, objections, next action.
+    Route::middleware(['role:admin,manager,agent', 'module:call-intelligence'])->prefix('call-intelligence')->name('call-intelligence.')->group(function () {
+        Route::get('/', [CallIntelligenceController::class, 'index'])->name('index');
+        Route::put('/settings', [CallIntelligenceController::class, 'updateSettings'])->name('settings');
+        Route::post('/process', [CallIntelligenceController::class, 'process'])->name('process');
+        Route::post('/backfill', [CallIntelligenceController::class, 'backfill'])->name('backfill');
+        Route::get('/{transcript}', [CallIntelligenceController::class, 'show'])->name('show');
+        Route::post('/{transcript}/retry', [CallIntelligenceController::class, 'retry'])->name('retry');
+    });
+
     Route::middleware('module:calls')->group(function () {
     Route::get('/calls', [App\Http\Controllers\CallController::class, 'index'])->name('calls.index');
     Route::post('/calls/log', [App\Http\Controllers\CallController::class, 'logCall'])->name('calls.log');

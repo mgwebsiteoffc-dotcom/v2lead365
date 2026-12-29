@@ -170,14 +170,97 @@ class GeminiService
         ];
     }
 
+    /**
+     * Transcribe a call recording with Gemini's native audio input (mp3 / wav /
+     * aac / ogg / flac, inline up to ~20 MB). Returns the verbatim transcript
+     * with "Agent:" / "Customer:" speaker labels when the model can tell them apart.
+     *
+     * @return array{success: bool, text: ?string, prompt_tokens: int, completion_tokens: int, error_message?: string}
+     */
+    public function transcribe(
+        string $audioBase64,
+        string $mimeType,
+        string $language = 'auto',
+        ?string $apiKeyOverride = null,
+        ?string $modelOverride = null
+    ): array {
+        $url = "{$this->apiUrl}/models/" . ($modelOverride ?: $this->generationModel) . ":generateContent";
+
+        $lang = $language === 'auto' ? 'the language(s) actually spoken' : $language;
+        $prompt = "Transcribe this sales phone call recording verbatim in {$lang}. "
+            . "Label every line with 'Agent:' (the salesperson) or 'Customer:'. "
+            . "Keep the original language (Hinglish stays Hinglish), do not translate, do not summarize. "
+            . "Output ONLY the transcript lines.";
+
+        $payload = [
+            'contents' => [[
+                'role' => 'user',
+                'parts' => [
+                    ['text' => $prompt],
+                    ['inline_data' => ['mime_type' => $mimeType, 'data' => $audioBase64]],
+                ],
+            ]],
+            'generationConfig' => ['temperature' => 0.1],
+        ];
+
+        $result = $this->sendRequest($url, $payload, $apiKeyOverride, 120);
+
+        if (! $result['success']) {
+            return ['success' => false, 'text' => null, 'prompt_tokens' => 0, 'completion_tokens' => 0, 'error_message' => $result['error_message'] ?? 'Transcription failed'];
+        }
+
+        $data = $result['data'];
+        $text = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+
+        return [
+            'success' => $text !== null && trim($text) !== '',
+            'text' => $text,
+            'prompt_tokens' => $data['usageMetadata']['promptTokenCount'] ?? 0,
+            'completion_tokens' => $data['usageMetadata']['candidatesTokenCount'] ?? 0,
+        ];
+    }
+
+    /**
+     * Free-form generation that must answer in JSON (responseMimeType set on the
+     * model side). Used by Call Intelligence for the structured call summary.
+     *
+     * @return array{success: bool, text: ?string, prompt_tokens: int, completion_tokens: int}
+     */
+    public function completeJson(string $systemPrompt, string $userMessage, ?string $apiKeyOverride = null, ?string $modelOverride = null): array
+    {
+        $url = "{$this->apiUrl}/models/" . ($modelOverride ?: $this->generationModel) . ":generateContent";
+
+        $payload = [
+            'system_instruction' => ['parts' => [['text' => $systemPrompt]]],
+            'contents' => [['role' => 'user', 'parts' => [['text' => $userMessage]]]],
+            'generationConfig' => ['temperature' => 0.2, 'responseMimeType' => 'application/json'],
+        ];
+
+        $result = $this->sendRequest($url, $payload, $apiKeyOverride, 60);
+
+        if (! $result['success']) {
+            return ['success' => false, 'text' => null, 'prompt_tokens' => 0, 'completion_tokens' => 0];
+        }
+
+        $data = $result['data'];
+        $text = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+
+        return [
+            'success' => $text !== null,
+            'text' => $text,
+            'prompt_tokens' => $data['usageMetadata']['promptTokenCount'] ?? 0,
+            'completion_tokens' => $data['usageMetadata']['candidatesTokenCount'] ?? 0,
+        ];
+    }
+
     // ──────────────────────────────────
     // PRIVATE HELPERS
     // ──────────────────────────────────
-    protected function sendRequest(string $url, array $payload, ?string $apiKeyOverride = null): array
+    protected function sendRequest(string $url, array $payload, ?string $apiKeyOverride = null, int $timeout = 30): array
     {
         try {
             $response = Http::withHeaders(['x-goog-api-key' => $apiKeyOverride ?: $this->apiKey])
-                ->timeout(30)
+                ->timeout($timeout)
                 ->retry(2, 1000)
                 ->post($url, $payload);
 

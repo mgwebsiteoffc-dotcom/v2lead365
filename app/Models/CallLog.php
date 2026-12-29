@@ -32,6 +32,11 @@ class CallLog extends Model
         'ended_at' => 'datetime',
     ];
 
+    public function transcript()
+    {
+        return $this->hasOne(\App\Models\CallTranscript::class);
+    }
+
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);

@@ -11,6 +11,15 @@ class CallLogObserver
 {
     public function saved(CallLog $callLog): void
     {
+        // Call Intelligence: analyse the recording when the workspace has auto-process on.
+        if (Schema::hasTable('call_transcripts') && $callLog->status === 'completed' && $callLog->recording_url && $callLog->organization_id) {
+            try {
+                app(\App\Services\CallIntelligenceService::class)->onCallLogSaved($callLog);
+            } catch (\Throwable $e) {
+                \Log::warning('Call Intelligence skipped for call log ' . $callLog->id . ': ' . $e->getMessage());
+            }
+        }
+
         if (! Schema::hasTable('followup_sequences') || ! $callLog->lead_id) {
             return;
         }
