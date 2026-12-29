@@ -6,7 +6,7 @@
     </a>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Logs: {{ $automation->name }}</h2>
+        <h2 class="page-title"><x-icon name="file-text" class="h-4 w-4 inline" /> Logs: {{ $automation->name }}</h2>
         <div class="flex items-center gap-3 mt-1 text-sm text-gray-500">
             <span><x-icon name="hash" class="h-4 w-4 inline" /> {{ number_format($automation->executions_count) }} total runs</span>
             @if($automation->last_executed_at)

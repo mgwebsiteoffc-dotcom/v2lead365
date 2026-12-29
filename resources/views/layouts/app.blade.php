@@ -60,7 +60,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-gray-50" x-data="{ sidebarOpen: false }">
+<body class="app-shell font-sans antialiased bg-gray-50 text-gray-800" x-data="{ sidebarOpen: false }">
 
     <div class="min-h-screen flex">
         <!-- Sidebar -->
@@ -72,39 +72,48 @@
             @include('layouts.partials.navbar')
 
             <!-- Page Content -->
-            <main class="flex-1 min-w-0 p-4 lg:p-6">
+            <main class="flex-1 min-w-0 p-4 sm:p-6 xl:p-8">
                 @if($pwaEligible)
                     @include('layouts.partials.pwa-install')
                 @endif
 
                 <!-- Flash Messages -->
                 @if(session('success'))
-                    <div class="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm"
-                         x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
-                        {{ session('success') }}
+                    <div class="alert alert-success" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                        <x-icon name="check-circle" class="h-4 w-4 text-green-600" />
+                        <span>{{ session('success') }}</span>
                     </div>
                 @endif
 
                 @if(session('error'))
-                    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm"
-                         x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 5000)">
-                        {{ session('error') }}
+                    <div class="alert alert-error" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)">
+                        <x-icon name="x-circle" class="h-4 w-4 text-red-600" />
+                        <span>{{ session('error') }}</span>
                     </div>
                 @endif
 
                 @if(session('warning'))
-                    <div class="mb-4 p-4 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-sm">
-                        {{ session('warning') }}
+                    <div class="alert alert-warning">
+                        <x-icon name="alert-triangle" class="h-4 w-4 text-amber-600" />
+                        <span>{{ session('warning') }}</span>
+                    </div>
+                @endif
+
+                @if(session('info'))
+                    <div class="alert alert-info">
+                        <x-icon name="info" class="h-4 w-4 text-blue-600" />
+                        <span>{{ session('info') }}</span>
                     </div>
                 @endif
 
                 @if($errors->any())
-                    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-sm">
-                        <ul class="list-disc list-inside text-red-700">
+                    <div class="alert alert-error">
+                        <x-icon name="x-circle" class="h-4 w-4 text-red-600" />
+                        <div>
                             @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
+                                <p>{{ $error }}</p>
                             @endforeach
-                        </ul>
+                        </div>
                     </div>
                 @endif
 

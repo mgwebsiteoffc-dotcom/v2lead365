@@ -11,7 +11,7 @@
     <div class="bg-white rounded-lg shadow p-6">
         <div class="flex justify-between items-start">
             <div>
-                <h2 class="text-xl font-bold text-gray-900">{{ $flow->name }}</h2>
+                <h2 class="page-title">{{ $flow->name }}</h2>
                 <p class="text-sm text-gray-500 mt-1">Meta Flow ID: {{ $flow->flow_id_meta ?? 'N/A' }}</p>
                 <p class="text-sm text-gray-500">Flow Token: <code class="bg-gray-100 px-2 py-0.5 rounded text-xs">{{ $flow->flow_token }}</code></p>
                 <p class="text-sm text-gray-500">Account: {{ $flow->whatsappAccount?->display_name ?? $flow->whatsappAccount?->phone_number }}</p>

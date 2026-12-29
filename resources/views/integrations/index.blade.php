@@ -2,7 +2,7 @@
     <x-slot:title>Integrations</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="flex items-center gap-2 text-xl font-bold text-gray-800"><x-icon name="plug" class="h-5 w-5 text-gray-400" /> Integrations &amp; API</h2>
+        <h2 class="page-title flex items-center gap-2"><x-icon name="plug" class="h-5 w-5 text-gray-400" /> Integrations &amp; API</h2>
         <p class="text-gray-500 text-sm">Connect LeadFlow with Zapier, Pabbly, and other tools via REST API</p>
     </div>
 

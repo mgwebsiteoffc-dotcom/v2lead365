@@ -3,7 +3,7 @@
         <div class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
             <div class="border-b border-gray-100 bg-gray-50 px-6 py-5">
                 <p class="text-xs font-semibold uppercase tracking-wide text-blue-700">We are hiring</p>
-                <h1 class="mt-1 text-2xl font-bold text-gray-900">{{ $job->title }}</h1>
+                <h1 class="page-title mt-1">{{ $job->title }}</h1>
                 @if ($job->department || $job->location || $job->employment_type || $job->salaryText())
                     <p class="mt-1 text-sm text-gray-500">{{ implode(' · ', array_filter([$job->department, $job->location, $job->employment_type, $job->salaryText() ?: null])) }}</p>
                 @endif

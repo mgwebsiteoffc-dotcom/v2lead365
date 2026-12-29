@@ -7,7 +7,7 @@
 
     <div class="max-w-3xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="hash" class="h-4 w-4 inline" /> Call Tracking Numbers</h2>
+            <h2 class="page-title"><x-icon name="hash" class="h-4 w-4 inline" /> Call Tracking Numbers</h2>
             <p class="text-gray-500 text-sm">Assign different phone numbers to different marketing channels to track which campaigns generate calls</p>
         </div>
 

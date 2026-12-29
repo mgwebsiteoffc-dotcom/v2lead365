@@ -59,7 +59,7 @@
 
     <!-- Announcements List -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
-        <div class="p-4 border-b border-gray-700">
+        <div class="p-5 border-b border-gray-700">
             <h3 class="font-semibold text-white"><x-icon name="file-text" class="h-4 w-4 inline" /> All Announcements ({{ $announcements->total() }})</h3>
         </div>
 

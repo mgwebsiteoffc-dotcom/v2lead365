@@ -4,7 +4,7 @@
     <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="workflow" class="h-4 w-4 inline" /> Pipeline View</h2>
+            <h2 class="page-title"><x-icon name="workflow" class="h-4 w-4 inline" /> Pipeline View</h2>
             <p class="text-gray-500 text-sm">Drag and drop leads between stages</p>
         </div>
         <div class="flex items-center gap-2">

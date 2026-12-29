@@ -61,7 +61,7 @@
         <!-- Sidebar -->
         <div class="space-y-4">
             <!-- Status -->
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="font-semibold text-white mb-3">Status</h3>
                 <form method="POST" action="{{ route('super.support.update-status', $ticket) }}">
                     @csrf @method('PATCH')
@@ -74,7 +74,7 @@
             </div>
 
             <!-- Assign -->
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="font-semibold text-white mb-3">Assign To</h3>
                 <form method="POST" action="{{ route('super.support.assign', $ticket) }}">
                     @csrf @method('PATCH')
@@ -88,7 +88,7 @@
             </div>
 
             <!-- Info -->
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="font-semibold text-white mb-3">Details</h3>
                 <div class="space-y-2 text-sm">
                     <div class="flex justify-between"><span class="text-gray-500">Priority</span><span class="text-gray-300 capitalize">{{ $ticket->priority }}</span></div>

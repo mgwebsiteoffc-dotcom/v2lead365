@@ -31,7 +31,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="megaphone" class="h-3.5 w-3.5" /> Ads · click to WhatsApp + Google lead forms
                 </div>
-                <h2 class="text-xl font-bold tracking-tight text-gray-900">WhatsApp campaigns</h2>
+                <h2 class="page-title">WhatsApp campaigns</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Create, publish and monitor click-to-WhatsApp ads without leaving Lead365. Each campaign is built on your connected Facebook Page and ad account,
                     sends customers straight into a WhatsApp chat with your business, and reports spend, clicks and conversations next to the leads it produced.

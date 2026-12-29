@@ -7,7 +7,7 @@
         </a>
 
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-2"><x-icon name="download" class="h-4 w-4 inline" /> Import Leads from CSV</h2>
+            <h2 class="page-title mb-2"><x-icon name="download" class="h-4 w-4 inline" /> Import Leads from CSV</h2>
             <p class="text-sm text-gray-500 mb-6">Upload a CSV file with your leads. We'll auto-detect columns.</p>
 
             <!-- Download Template -->

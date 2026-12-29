@@ -7,7 +7,7 @@
 
     <div class="max-w-2xl mx-auto">
         <div class="card p-6" x-data="formBuilder(@js($form->fields), @js($fieldTypes))">
-            <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Form — {{ $form->name }}</h2>
+            <h2 class="page-title mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Form — {{ $form->name }}</h2>
 
             <form method="POST" action="{{ route('forms.update', $form) }}">
                 @csrf @method('PUT')

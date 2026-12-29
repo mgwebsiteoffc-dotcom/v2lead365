@@ -14,7 +14,7 @@
                 <div class="h-20 w-20 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-3xl font-bold text-emerald-700">
                     {{ strtoupper(substr($contact->name ?? $contact->phone, 0, 1)) }}
                 </div>
-                <h2 class="mt-3 text-xl font-semibold text-gray-900">{{ $contact->name ?? 'Unknown' }}</h2>
+                <h2 class="page-title mt-3">{{ $contact->name ?? 'Unknown' }}</h2>
                 <p class="text-gray-500 font-mono">+{{ $contact->country_code }}{{ $contact->phone }}</p>
                 @if($contact->email)
                     <p class="text-gray-500 text-sm">{{ $contact->email }}</p>

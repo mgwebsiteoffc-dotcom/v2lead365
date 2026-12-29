@@ -3,7 +3,7 @@
 
     <div class="max-w-5xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
+            <h2 class="page-title">Settings</h2>
         </div>
 
         @include('settings.partials.nav')

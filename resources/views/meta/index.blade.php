@@ -4,7 +4,7 @@
     <div class="max-w-4xl mx-auto">
         <x-integration-tabs group="meta" />
         <div class="mb-6">
-            <h2 class="flex items-center gap-2 text-xl font-bold text-gray-800"><x-icon name="facebook" class="h-5 w-5 text-gray-400" /> Meta Integration</h2>
+            <h2 class="page-title flex items-center gap-2"><x-icon name="facebook" class="h-5 w-5 text-gray-400" /> Meta Integration</h2>
             <p class="text-gray-500 text-sm">One Meta app connection: Facebook Pages and lead forms (lead sync), your WhatsApp Business number (chats, click-to-WhatsApp ads) and ads management</p>
         </div>
 

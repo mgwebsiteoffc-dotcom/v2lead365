@@ -8,7 +8,7 @@
             <!-- Original ticket -->
             <div class="card p-6">
                 <div class="flex items-start justify-between gap-3 mb-2">
-                    <h2 class="text-lg font-bold text-gray-800">{{ $ticket->subject }}</h2>
+                    <h2 class="page-title">{{ $ticket->subject }}</h2>
                     <span class="badge {{ $ticket->status_badge }} flex-shrink-0">{{ ucfirst(str_replace('_', ' ', $ticket->status)) }}</span>
                 </div>
                 <p class="text-xs text-gray-400 mb-4">

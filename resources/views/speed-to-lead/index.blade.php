@@ -10,7 +10,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="clock" class="h-4 w-4 inline text-blue-600" /> Speed-to-Lead &amp; Smart Routing</h2>
+            <h2 class="page-title"><x-icon name="clock" class="h-4 w-4 inline text-blue-600" /> Speed-to-Lead &amp; Smart Routing</h2>
             <p class="text-gray-500 text-sm">The fastest business wins the lead. AI replies instantly — then an escalation ladder makes sure a human follows up before the lead's intent cools.</p>
         </div>
         <div class="flex items-center gap-2">

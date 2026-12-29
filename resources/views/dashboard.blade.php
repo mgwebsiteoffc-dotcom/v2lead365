@@ -64,7 +64,7 @@
     @endif
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800">
+        <h2 class="page-title">
             Good {{ now()->hour < 12 ? 'Morning' : (now()->hour < 17 ? 'Afternoon' : 'Evening') }},
             {{ auth()->user()->name }}! 
         </h2>

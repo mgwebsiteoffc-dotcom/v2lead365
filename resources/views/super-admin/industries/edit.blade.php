@@ -29,7 +29,7 @@
             @method('PUT')
 
             {{-- 1. Wording --}}
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="text-base font-semibold text-white">1. Wording</h3>
                 <p class="mt-1 text-xs text-gray-400">Used on bookings, payment links, WhatsApp confirmations and reminders. Placeholders like {booking} / {payment} pick these up automatically.</p>
                 <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -44,7 +44,7 @@
                         <p class="mt-1 text-[11px] text-gray-500">Built-in: {{ $builtIn['vocabulary']['payment'] ?? '—' }}</p>
                     </div>
                     <div>
-                        <label class="block text-xs text-gray-400 mb-1" for="customer">The customer is called <span class="text-gray-600">(optional)</span></label>
+                        <label class="block text-xs text-gray-400 mb-1" for="customer">The customer is called <span class="text-gray-500">(optional)</span></label>
                         <input type="text" id="customer" name="vocabulary[customer]" value="{{ old('vocabulary.customer', $editor['vocabulary']['customer'] ?? '') }}" maxlength="40" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
                         <p class="mt-1 text-[11px] text-gray-500">Built-in: {{ $builtIn['vocabulary']['customer'] ?? '—' }}</p>
                     </div>

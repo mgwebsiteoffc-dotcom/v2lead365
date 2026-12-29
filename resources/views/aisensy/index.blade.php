@@ -7,7 +7,7 @@
         <div class="flex items-center gap-3">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100"><x-icon name="message-circle" class="h-6 w-6" /></div>
             <div>
-                <h2 class="text-xl font-bold text-gray-800">AiSensy Integration</h2>
+                <h2 class="page-title">AiSensy Integration</h2>
                 <p class="text-sm text-gray-500">Send approved WhatsApp templates through AiSensy API Campaigns</p>
             </div>
         </div>

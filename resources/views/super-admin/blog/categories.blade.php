@@ -47,7 +47,7 @@
 
     {{-- Categories List --}}
     <div class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden">
-        <div class="p-4 border-b border-gray-700">
+        <div class="p-5 border-b border-gray-700">
             <h3 class="text-white font-semibold"><x-icon name="file-text" class="h-4 w-4 inline" /> All Categories ({{ $categories->count() }})</h3>
         </div>
 

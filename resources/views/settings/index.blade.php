@@ -7,7 +7,7 @@
         @endphp
 
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
+            <h2 class="page-title">Settings</h2>
             <p class="text-gray-500 text-sm">Manage your account and business settings</p>
         </div>
 

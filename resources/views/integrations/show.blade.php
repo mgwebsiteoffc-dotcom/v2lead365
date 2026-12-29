@@ -23,7 +23,7 @@
                     <i class="{{ $icon }} text-3xl" style="color: {{ $color }}"></i>
                 </div>
                 <div>
-                    <h2 class="text-xl font-bold text-gray-900">{{ $integration->name }}</h2>
+                    <h2 class="page-title">{{ $integration->name }}</h2>
                     <p class="text-sm text-gray-500">
                         @if($integration->config['shop_domain'] ?? null)
                             {{ $integration->config['shop_domain'] }}

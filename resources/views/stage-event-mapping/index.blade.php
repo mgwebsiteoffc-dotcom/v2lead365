@@ -7,7 +7,7 @@
         <div class="flex items-center gap-3 mb-2">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100"><x-icon name="link" class="h-6 w-6" /></div>
             <div>
-                <h2 class="text-xl font-bold text-gray-800">Stage → Meta Event Mapping</h2>
+                <h2 class="page-title">Stage → Meta Event Mapping</h2>
                 <p class="text-sm text-gray-500">Map your pipeline stages to Meta events for automatic ad optimization</p>
             </div>
         </div>

@@ -3,7 +3,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="file-text" class="h-4 w-4 inline" /> Lead Forms</h2>
+            <h2 class="page-title"><x-icon name="file-text" class="h-4 w-4 inline" /> Lead Forms</h2>
             <p class="text-gray-500 text-sm">Create forms to capture leads from anywhere</p>
         </div>
         <a href="{{ route('forms.create') }}" class="btn-primary btn-sm"><x-icon name="plus" class="h-4 w-4 inline" /> Create Form</a>

@@ -11,7 +11,7 @@
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="font-sans antialiased bg-gray-900 text-gray-100" x-data="{ sidebarOpen: false }">
+<body class="sa-shell font-sans antialiased bg-gray-900 text-gray-100" x-data="{ sidebarOpen: false }">
 
 <div class="min-h-screen flex">
     @include('super-admin.partials.sidebar')
@@ -19,16 +19,37 @@
     <div class="flex-1 lg:ml-64">
         @include('super-admin.partials.topbar')
 
-        <main class="p-6">
+        <main class="p-4 sm:p-6 xl:p-8">
             @if(session('success'))
-                <div class="mb-4 p-4 bg-green-900/30 border border-green-800 rounded-lg text-green-300 text-sm">{{ session('success') }}</div>
+                <div class="alert alert-success" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 6000)">
+                    <x-icon name="check-circle" class="h-4 w-4 text-green-400" />
+                    <span>{{ session('success') }}</span>
+                </div>
             @endif
             @if(session('error'))
-                <div class="mb-4 p-4 bg-red-900/30 border border-red-800 rounded-lg text-red-300 text-sm">{{ session('error') }}</div>
+                <div class="alert alert-error" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 8000)">
+                    <x-icon name="x-circle" class="h-4 w-4 text-red-400" />
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+            @if(session('warning'))
+                <div class="alert alert-warning">
+                    <x-icon name="alert-triangle" class="h-4 w-4 text-amber-400" />
+                    <span>{{ session('warning') }}</span>
+                </div>
+            @endif
+            @if(session('info'))
+                <div class="alert alert-info">
+                    <x-icon name="info" class="h-4 w-4 text-blue-400" />
+                    <span>{{ session('info') }}</span>
+                </div>
             @endif
             @if($errors->any())
-                <div class="mb-4 p-4 bg-red-900/30 border border-red-800 rounded-lg text-red-300 text-sm">
-                    @foreach($errors->all() as $error) <p>{{ $error }}</p> @endforeach
+                <div class="alert alert-error">
+                    <x-icon name="x-circle" class="h-4 w-4 text-red-400" />
+                    <div>
+                        @foreach($errors->all() as $error) <p>{{ $error }}</p> @endforeach
+                    </div>
                 </div>
             @endif
 

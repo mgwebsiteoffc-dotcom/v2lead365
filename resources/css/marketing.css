@@ -3645,3 +3645,350 @@ body.ld-marketing-body .ld-site h2 .serif{font-family:var(--sans);font-style:nor
 @media (max-width:1100px){
   .kr-nav .ld-login-link{display:none;}
 }
+
+
+/* ==========================================================================
+   Lead365 brand normalisation — inner marketing pages (2026-12)
+   --------------------------------------------------------------------------
+   The inner pages had inherited a purple token set from an earlier direction
+   and several "back to green" passes layered !important rules on top. This
+   block, kept LAST in the file:
+     (a) puts every inner page back on the Lead365 green / lime tokens and
+         re-skins the purple remnants (nav mega menu, footer, FAQ, sections);
+     (b) repairs the dark sections whose headings, accent words (.serif) and
+         kickers (.eyebrow) were forced to dark green by later !important
+         rules — they were dark-on-dark and effectively invisible;
+     (c) aligns the inner-page type scale with the homepage.
+   ========================================================================== */
+
+/* ---- (a) Brand tokens: same green / lime as the homepage ---- */
+body.ld-marketing-body .ld-site{
+  --green-950:#04231C;--green-900:#06382C;--green-800:#0A4A3A;--green-700:#0E5C48;
+  --lime:#C9F158;--lime-soft:#E4FBA8;--cream:#F6F4EC;--cream-2:#EFEDE2;--ink:#0B1F1A;--muted:#5A6B64;
+  --serif:var(--sans);
+}
+body.ld-marketing-body .ld-site .btn-primary{background:#0B1F1A;border-color:#0B1F1A;color:#fff;box-shadow:0 14px 30px -16px rgba(11,31,26,.6);}
+body.ld-marketing-body .ld-site .btn-primary:hover{background:#0A4A3A;border-color:#0A4A3A;box-shadow:0 18px 34px -16px rgba(11,31,26,.7);}
+body.ld-marketing-body .ld-site .btn-lime{background:#C9F158;color:#0B1F1A;border-color:#C9F158;}
+body.ld-marketing-body .ld-site .btn-lime:hover{background:#D6F86A;border-color:#D6F86A;}
+body.ld-marketing-body .ld-site .btn-ghost{color:#0B1F1A;border-color:rgba(11,31,26,.2);}
+body.ld-marketing-body .ld-site .eyebrow{color:#0E5C48;background:#F3F8E4;border-color:#DCE8B4;}
+body.ld-marketing-body .ld-site .eyebrow::before{background:#0E5C48;box-shadow:0 0 0 4px rgba(201,241,88,.35);}
+body.ld-marketing-body .ld-site .page-hero.on-dark .eyebrow{color:#0E5C48;background:#F3F8E4;border-color:#DCE8B4;}
+body.ld-marketing-body .ld-site .page-hero.on-dark .eyebrow::before{background:#C9F158;}
+body.ld-marketing-body .ld-site .why-text .w.accent.lit{color:#0E5C48;}
+
+/* Nav: mega menu, popovers, mobile panel */
+.ld-site .ld-nav-mega-item i{background:#F3F6EE;color:#0E5C48;}
+.ld-site .ld-nav-phone i{background:#F3F6EE;color:#0E5C48;}
+.ld-site .ld-nav-popover a:hover{background:#F4F6F2;color:#0B1F1A;}
+.ld-site .ld-nav-mega-play{background:#C9F158;color:#0B1F1A;}
+.ld-site .ld-nav-mega-footer a{color:#0E5C48;}
+.ld-site .ld-nav-mega-footer a:hover{color:#0B1F1A;}
+.ld-site .ld-nav-mega-feature:hover b{color:#C9F158;}
+.ld-site.ld-nav-shell .ld-mobile-nav>summary{border-color:#E3E8DC;background:#F6F8F2;}
+.ld-site.ld-nav-shell .ld-mobile-panel>a:not(.ld-nav-cta):hover{background:#F4F6F2;color:#0B1F1A;}
+.ld-site.ld-nav-shell .ld-mobile-panel .ld-mobile-secondary{color:#5A6B64!important;}
+.ld-site.ld-nav-shell .ld-mobile-label{color:#8A968F!important;}
+.ld-site.ld-nav-shell .ld-mobile-divider{border-color:#E6E9E3!important;}
+.ld-site.ld-nav-shell .ld-mobile-phone{border-color:#E3E8DC;color:#355249;}
+.ld-site.ld-nav-shell .ld-mobile-phone svg{color:#0E5C48;}
+
+/* Footer: lime accents, lime CTA pill */
+.ld-site .ld-footer .fcol .footer-cta-link{background:#C9F158;color:#0B1F1A!important;}
+.ld-site .ld-footer .foot-contact a i{color:#C9F158;}
+.ld-site .ld-footer .fb-right a i{color:#C9F158;}
+.ld-site .ld-footer .foot-btn-play{color:#0E5C48!important;}
+.ld-site .ld-footer .foot-cta-kicker{color:#C9F158;}
+
+/* Sections: green ink instead of purple ink; soft neutral bands */
+body.ld-marketing-body .ld-site .launch{background:linear-gradient(135deg,#04231C 0%,#0A4A3A 100%);}
+body.ld-marketing-body .ld-site .industries{background:linear-gradient(135deg,#04231C 0%,#06382C 100%);}
+.ld-marketing-body .ld-site .problem,.ld-marketing-body .ld-site .industries{background:#04231C;}
+.ld-marketing-body .ld-site .final{background:radial-gradient(ellipse at 50% 0%,rgba(201,241,88,.16),transparent 48%),#04231C;}
+body.ld-marketing-body .ld-site .price-card{background:#0B1F1A;border-color:#0B1F1A;}
+body.ld-marketing-body .ld-site .price-card::before{background:radial-gradient(circle,rgba(201,241,88,.2),rgba(0,0,0,0) 68%);}
+.ld-marketing-body .ld-site .stack-sec{background:#F5F7F1;}
+.ld-marketing-body .ld-site .faq-item{border-color:#E6E9E3;}
+.ld-marketing-body .ld-site .faq-q .fx{background:#F3F8E4;color:#0E5C48;}
+.ld-marketing-body .ld-site .faq-item.open .fx{background:#0B1F1A;color:#C9F158;}
+.ld-marketing-body .ld-site .industries .info-card .ico{background:rgba(201,241,88,.14)!important;color:#C9F158!important;}
+.ld-marketing-body .ld-site .industries .tag{color:#C9F158!important;}
+
+/* ---- (b) Dark sections: light headings, lime accent words and kickers ---- */
+body.ld-marketing-body .ld-site .problem h1,
+body.ld-marketing-body .ld-site .final h1,
+body.ld-marketing-body .ld-site .industries h1,
+body.ld-marketing-body .ld-site .launch h1,
+body.ld-marketing-body .ld-site .price-card h1,
+body.ld-marketing-body .ld-site .ld-footer h1,
+body.ld-marketing-body .ld-site .foot-cta h1,
+body.ld-marketing-body .ld-site .trial-summary h1,
+body.ld-marketing-body .ld-site .auth-side h1,
+body.ld-marketing-body .ld-site .mobile-menu h1,
+body.ld-marketing-body .ld-site .layer.l1 h1,
+body.ld-marketing-body .ld-site .layer.l2 h1,
+body.ld-marketing-body .ld-site .b.dark h1,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h1,
+body.ld-marketing-body .ld-site .fp-section-ink h1,
+body.ld-marketing-body .ld-site .fp-why-visual h1,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h1,
+body.ld-marketing-body .ld-site .problem h2,
+body.ld-marketing-body .ld-site .final h2,
+body.ld-marketing-body .ld-site .industries h2,
+body.ld-marketing-body .ld-site .launch h2,
+body.ld-marketing-body .ld-site .price-card h2,
+body.ld-marketing-body .ld-site .ld-footer h2,
+body.ld-marketing-body .ld-site .foot-cta h2,
+body.ld-marketing-body .ld-site .trial-summary h2,
+body.ld-marketing-body .ld-site .auth-side h2,
+body.ld-marketing-body .ld-site .mobile-menu h2,
+body.ld-marketing-body .ld-site .layer.l1 h2,
+body.ld-marketing-body .ld-site .layer.l2 h2,
+body.ld-marketing-body .ld-site .b.dark h2,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h2,
+body.ld-marketing-body .ld-site .fp-section-ink h2,
+body.ld-marketing-body .ld-site .fp-why-visual h2,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h2,
+body.ld-marketing-body .ld-site .problem h3,
+body.ld-marketing-body .ld-site .final h3,
+body.ld-marketing-body .ld-site .industries h3,
+body.ld-marketing-body .ld-site .launch h3,
+body.ld-marketing-body .ld-site .price-card h3,
+body.ld-marketing-body .ld-site .ld-footer h3,
+body.ld-marketing-body .ld-site .foot-cta h3,
+body.ld-marketing-body .ld-site .trial-summary h3,
+body.ld-marketing-body .ld-site .auth-side h3,
+body.ld-marketing-body .ld-site .mobile-menu h3,
+body.ld-marketing-body .ld-site .layer.l1 h3,
+body.ld-marketing-body .ld-site .layer.l2 h3,
+body.ld-marketing-body .ld-site .b.dark h3,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h3,
+body.ld-marketing-body .ld-site .fp-section-ink h3,
+body.ld-marketing-body .ld-site .fp-why-visual h3,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h3,
+body.ld-marketing-body .ld-site .problem h4,
+body.ld-marketing-body .ld-site .final h4,
+body.ld-marketing-body .ld-site .industries h4,
+body.ld-marketing-body .ld-site .launch h4,
+body.ld-marketing-body .ld-site .price-card h4,
+body.ld-marketing-body .ld-site .ld-footer h4,
+body.ld-marketing-body .ld-site .foot-cta h4,
+body.ld-marketing-body .ld-site .trial-summary h4,
+body.ld-marketing-body .ld-site .auth-side h4,
+body.ld-marketing-body .ld-site .mobile-menu h4,
+body.ld-marketing-body .ld-site .layer.l1 h4,
+body.ld-marketing-body .ld-site .layer.l2 h4,
+body.ld-marketing-body .ld-site .b.dark h4,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h4,
+body.ld-marketing-body .ld-site .fp-section-ink h4,
+body.ld-marketing-body .ld-site .fp-why-visual h4,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h4{
+  color:#fff !important;
+}
+body.ld-marketing-body .ld-site .problem h1 .serif,
+body.ld-marketing-body .ld-site .final h1 .serif,
+body.ld-marketing-body .ld-site .industries h1 .serif,
+body.ld-marketing-body .ld-site .launch h1 .serif,
+body.ld-marketing-body .ld-site .price-card h1 .serif,
+body.ld-marketing-body .ld-site .ld-footer h1 .serif,
+body.ld-marketing-body .ld-site .foot-cta h1 .serif,
+body.ld-marketing-body .ld-site .trial-summary h1 .serif,
+body.ld-marketing-body .ld-site .auth-side h1 .serif,
+body.ld-marketing-body .ld-site .mobile-menu h1 .serif,
+body.ld-marketing-body .ld-site .layer.l1 h1 .serif,
+body.ld-marketing-body .ld-site .layer.l2 h1 .serif,
+body.ld-marketing-body .ld-site .b.dark h1 .serif,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h1 .serif,
+body.ld-marketing-body .ld-site .fp-section-ink h1 .serif,
+body.ld-marketing-body .ld-site .fp-why-visual h1 .serif,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h1 .serif,
+body.ld-marketing-body .ld-site .problem h2 .serif,
+body.ld-marketing-body .ld-site .final h2 .serif,
+body.ld-marketing-body .ld-site .industries h2 .serif,
+body.ld-marketing-body .ld-site .launch h2 .serif,
+body.ld-marketing-body .ld-site .price-card h2 .serif,
+body.ld-marketing-body .ld-site .ld-footer h2 .serif,
+body.ld-marketing-body .ld-site .foot-cta h2 .serif,
+body.ld-marketing-body .ld-site .trial-summary h2 .serif,
+body.ld-marketing-body .ld-site .auth-side h2 .serif,
+body.ld-marketing-body .ld-site .mobile-menu h2 .serif,
+body.ld-marketing-body .ld-site .layer.l1 h2 .serif,
+body.ld-marketing-body .ld-site .layer.l2 h2 .serif,
+body.ld-marketing-body .ld-site .b.dark h2 .serif,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h2 .serif,
+body.ld-marketing-body .ld-site .fp-section-ink h2 .serif,
+body.ld-marketing-body .ld-site .fp-why-visual h2 .serif,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h2 .serif,
+body.ld-marketing-body .ld-site .problem h3 .serif,
+body.ld-marketing-body .ld-site .final h3 .serif,
+body.ld-marketing-body .ld-site .industries h3 .serif,
+body.ld-marketing-body .ld-site .launch h3 .serif,
+body.ld-marketing-body .ld-site .price-card h3 .serif,
+body.ld-marketing-body .ld-site .ld-footer h3 .serif,
+body.ld-marketing-body .ld-site .foot-cta h3 .serif,
+body.ld-marketing-body .ld-site .trial-summary h3 .serif,
+body.ld-marketing-body .ld-site .auth-side h3 .serif,
+body.ld-marketing-body .ld-site .mobile-menu h3 .serif,
+body.ld-marketing-body .ld-site .layer.l1 h3 .serif,
+body.ld-marketing-body .ld-site .layer.l2 h3 .serif,
+body.ld-marketing-body .ld-site .b.dark h3 .serif,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h3 .serif,
+body.ld-marketing-body .ld-site .fp-section-ink h3 .serif,
+body.ld-marketing-body .ld-site .fp-why-visual h3 .serif,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h3 .serif,
+body.ld-marketing-body .ld-site .problem h1 em,
+body.ld-marketing-body .ld-site .final h1 em,
+body.ld-marketing-body .ld-site .industries h1 em,
+body.ld-marketing-body .ld-site .launch h1 em,
+body.ld-marketing-body .ld-site .price-card h1 em,
+body.ld-marketing-body .ld-site .ld-footer h1 em,
+body.ld-marketing-body .ld-site .foot-cta h1 em,
+body.ld-marketing-body .ld-site .trial-summary h1 em,
+body.ld-marketing-body .ld-site .auth-side h1 em,
+body.ld-marketing-body .ld-site .mobile-menu h1 em,
+body.ld-marketing-body .ld-site .layer.l1 h1 em,
+body.ld-marketing-body .ld-site .layer.l2 h1 em,
+body.ld-marketing-body .ld-site .b.dark h1 em,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h1 em,
+body.ld-marketing-body .ld-site .fp-section-ink h1 em,
+body.ld-marketing-body .ld-site .fp-why-visual h1 em,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h1 em,
+body.ld-marketing-body .ld-site .problem h2 em,
+body.ld-marketing-body .ld-site .final h2 em,
+body.ld-marketing-body .ld-site .industries h2 em,
+body.ld-marketing-body .ld-site .launch h2 em,
+body.ld-marketing-body .ld-site .price-card h2 em,
+body.ld-marketing-body .ld-site .ld-footer h2 em,
+body.ld-marketing-body .ld-site .foot-cta h2 em,
+body.ld-marketing-body .ld-site .trial-summary h2 em,
+body.ld-marketing-body .ld-site .auth-side h2 em,
+body.ld-marketing-body .ld-site .mobile-menu h2 em,
+body.ld-marketing-body .ld-site .layer.l1 h2 em,
+body.ld-marketing-body .ld-site .layer.l2 h2 em,
+body.ld-marketing-body .ld-site .b.dark h2 em,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col h2 em,
+body.ld-marketing-body .ld-site .fp-section-ink h2 em,
+body.ld-marketing-body .ld-site .fp-why-visual h2 em,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature h2 em{
+  color:#C9F158 !important;
+}
+body.ld-marketing-body .ld-site .problem .eyebrow,
+body.ld-marketing-body .ld-site .final .eyebrow,
+body.ld-marketing-body .ld-site .industries .eyebrow,
+body.ld-marketing-body .ld-site .launch .eyebrow,
+body.ld-marketing-body .ld-site .price-card .eyebrow,
+body.ld-marketing-body .ld-site .ld-footer .eyebrow,
+body.ld-marketing-body .ld-site .foot-cta .eyebrow,
+body.ld-marketing-body .ld-site .trial-summary .eyebrow,
+body.ld-marketing-body .ld-site .auth-side .eyebrow,
+body.ld-marketing-body .ld-site .mobile-menu .eyebrow,
+body.ld-marketing-body .ld-site .layer.l1 .eyebrow,
+body.ld-marketing-body .ld-site .layer.l2 .eyebrow,
+body.ld-marketing-body .ld-site .b.dark .eyebrow,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col .eyebrow,
+body.ld-marketing-body .ld-site .fp-section-ink .eyebrow,
+body.ld-marketing-body .ld-site .fp-why-visual .eyebrow,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature .eyebrow,
+body.ld-marketing-body .ld-site .problem .kicker,
+body.ld-marketing-body .ld-site .final .kicker,
+body.ld-marketing-body .ld-site .industries .kicker,
+body.ld-marketing-body .ld-site .launch .kicker,
+body.ld-marketing-body .ld-site .price-card .kicker,
+body.ld-marketing-body .ld-site .ld-footer .kicker,
+body.ld-marketing-body .ld-site .foot-cta .kicker,
+body.ld-marketing-body .ld-site .trial-summary .kicker,
+body.ld-marketing-body .ld-site .auth-side .kicker,
+body.ld-marketing-body .ld-site .mobile-menu .kicker,
+body.ld-marketing-body .ld-site .layer.l1 .kicker,
+body.ld-marketing-body .ld-site .layer.l2 .kicker,
+body.ld-marketing-body .ld-site .b.dark .kicker,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col .kicker,
+body.ld-marketing-body .ld-site .fp-section-ink .kicker,
+body.ld-marketing-body .ld-site .fp-why-visual .kicker,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature .kicker{
+  color:#C9F158 !important;
+  background:rgba(201,241,88,.12) !important;
+  border-color:rgba(201,241,88,.35) !important;
+}
+body.ld-marketing-body .ld-site .problem .eyebrow::before,
+body.ld-marketing-body .ld-site .final .eyebrow::before,
+body.ld-marketing-body .ld-site .industries .eyebrow::before,
+body.ld-marketing-body .ld-site .launch .eyebrow::before,
+body.ld-marketing-body .ld-site .price-card .eyebrow::before,
+body.ld-marketing-body .ld-site .ld-footer .eyebrow::before,
+body.ld-marketing-body .ld-site .foot-cta .eyebrow::before,
+body.ld-marketing-body .ld-site .trial-summary .eyebrow::before,
+body.ld-marketing-body .ld-site .auth-side .eyebrow::before,
+body.ld-marketing-body .ld-site .mobile-menu .eyebrow::before,
+body.ld-marketing-body .ld-site .layer.l1 .eyebrow::before,
+body.ld-marketing-body .ld-site .layer.l2 .eyebrow::before,
+body.ld-marketing-body .ld-site .b.dark .eyebrow::before,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col .eyebrow::before,
+body.ld-marketing-body .ld-site .fp-section-ink .eyebrow::before,
+body.ld-marketing-body .ld-site .fp-why-visual .eyebrow::before,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature .eyebrow::before{
+  background:#C9F158 !important;
+  box-shadow:0 0 0 4px rgba(201,241,88,.2) !important;
+}
+body.ld-marketing-body .ld-site .problem p,
+body.ld-marketing-body .ld-site .final p,
+body.ld-marketing-body .ld-site .industries p,
+body.ld-marketing-body .ld-site .launch p,
+body.ld-marketing-body .ld-site .price-card p,
+body.ld-marketing-body .ld-site .ld-footer p,
+body.ld-marketing-body .ld-site .foot-cta p,
+body.ld-marketing-body .ld-site .trial-summary p,
+body.ld-marketing-body .ld-site .auth-side p,
+body.ld-marketing-body .ld-site .mobile-menu p,
+body.ld-marketing-body .ld-site .layer.l1 p,
+body.ld-marketing-body .ld-site .layer.l2 p,
+body.ld-marketing-body .ld-site .b.dark p,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col p,
+body.ld-marketing-body .ld-site .fp-section-ink p,
+body.ld-marketing-body .ld-site .fp-why-visual p,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature p,
+body.ld-marketing-body .ld-site .problem .sub,
+body.ld-marketing-body .ld-site .final .sub,
+body.ld-marketing-body .ld-site .industries .sub,
+body.ld-marketing-body .ld-site .launch .sub,
+body.ld-marketing-body .ld-site .price-card .sub,
+body.ld-marketing-body .ld-site .ld-footer .sub,
+body.ld-marketing-body .ld-site .foot-cta .sub,
+body.ld-marketing-body .ld-site .trial-summary .sub,
+body.ld-marketing-body .ld-site .auth-side .sub,
+body.ld-marketing-body .ld-site .mobile-menu .sub,
+body.ld-marketing-body .ld-site .layer.l1 .sub,
+body.ld-marketing-body .ld-site .layer.l2 .sub,
+body.ld-marketing-body .ld-site .b.dark .sub,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col .sub,
+body.ld-marketing-body .ld-site .fp-section-ink .sub,
+body.ld-marketing-body .ld-site .fp-why-visual .sub,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature .sub,
+body.ld-marketing-body .ld-site .problem li,
+body.ld-marketing-body .ld-site .final li,
+body.ld-marketing-body .ld-site .industries li,
+body.ld-marketing-body .ld-site .launch li,
+body.ld-marketing-body .ld-site .price-card li,
+body.ld-marketing-body .ld-site .ld-footer li,
+body.ld-marketing-body .ld-site .foot-cta li,
+body.ld-marketing-body .ld-site .trial-summary li,
+body.ld-marketing-body .ld-site .auth-side li,
+body.ld-marketing-body .ld-site .mobile-menu li,
+body.ld-marketing-body .ld-site .layer.l1 li,
+body.ld-marketing-body .ld-site .layer.l2 li,
+body.ld-marketing-body .ld-site .b.dark li,
+body.ld-marketing-body .ld-site .cmp-table thead th.hl-col li,
+body.ld-marketing-body .ld-site .fp-section-ink li,
+body.ld-marketing-body .ld-site .fp-why-visual li,
+body.ld-marketing-body .ld-site .nav-menu .nav-menu-feature li{
+  color:rgba(246,244,236,.74) !important;
+}
+
+/* ---- (c) Inner-page type scale, same as the homepage ---- */
+.ld-marketing-body .ld-site h1{font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:800;}
+.ld-marketing-body .ld-site h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:800;}
+.ld-marketing-body .ld-site h3{font-size:clamp(20px,2vw,24px);line-height:1.2;letter-spacing:-.02em;font-weight:700;color:var(--ink);}
+.ld-marketing-body .ld-site h4{font-size:17px;line-height:1.3;letter-spacing:-.01em;font-weight:700;color:var(--ink);}
+.ld-marketing-body .ld-site .sub{font-size:17px;line-height:1.6;}
+.ld-marketing-body .ld-site .page-hero .shell{max-width:820px;}

@@ -11,7 +11,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="workflow" class="h-4 w-4 inline text-blue-600" /> Smart Follow-ups</h2>
+            <h2 class="page-title"><x-icon name="workflow" class="h-4 w-4 inline text-blue-600" /> Smart Follow-ups</h2>
             <p class="text-gray-500 text-sm">Automated WhatsApp sequences that chase quiet leads for days — reworded on every send, stopped instantly on reply. No lead dies silently.</p>
         </div>
         <a href="{{ route('follow-ups.index') }}" class="btn-secondary btn-sm"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-ups</a>

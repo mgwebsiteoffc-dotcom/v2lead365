@@ -6,7 +6,7 @@
         <div class="mb-6 flex items-center gap-3">
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-50"><x-icon name="target" class="h-6 w-6" /></div>
             <div>
-                <h2 class="text-xl font-bold text-gray-800">Google Ads Offline Conversions</h2>
+                <h2 class="page-title">Google Ads Offline Conversions</h2>
                 <p class="text-sm text-gray-500">Tell Google which leads became qualified or won, so Smart Bidding finds more of them</p>
             </div>
         </div>

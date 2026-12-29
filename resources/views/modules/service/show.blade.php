@@ -103,7 +103,7 @@
         <div class="space-y-6 lg:col-span-2">
             @if ($job->description)
                 <div class="card p-5">
-                    <h2 class="mb-2 text-sm font-semibold text-gray-800">Details for the technician</h2>
+                    <h2 class="page-title mb-2 text-sm">Details for the technician</h2>
                     <p class="whitespace-pre-line text-sm text-gray-600">{{ $job->description }}</p>
                 </div>
             @endif

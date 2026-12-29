@@ -2,7 +2,7 @@
     <x-slot:title>AI Wallet</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800"><x-icon name="sparkles" class="h-4 w-4 inline" /> AI Wallet</h2>
+        <h2 class="page-title"><x-icon name="sparkles" class="h-4 w-4 inline" /> AI Wallet</h2>
         <p class="text-sm text-gray-500">Prepaid balance for every AI feature — hot-lead reply drafts, auto-replies, qualification, Call Intelligence, knowledge indexing and AI creative. Add money first; each usage is deducted and listed below.</p>
     </div>
 

@@ -7,7 +7,7 @@
         </a>
 
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-6"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Lead — {{ $lead->name }}</h2>
+            <h2 class="page-title mb-6"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Lead — {{ $lead->name }}</h2>
 
             <form method="POST" action="{{ route('leads.update', $lead) }}">
                 @csrf

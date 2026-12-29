@@ -3,7 +3,7 @@
 
     <div class="max-w-4xl mx-auto">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">Settings</h2>
+            <h2 class="page-title">Settings</h2>
         </div>
 
 

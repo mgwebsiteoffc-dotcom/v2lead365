@@ -14,7 +14,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="shield" class="h-4 w-4 inline text-blue-600" /> Ads Doctor &amp; Cost Saver</h2>
+            <h2 class="page-title"><x-icon name="shield" class="h-4 w-4 inline text-blue-600" /> Ads Doctor &amp; Cost Saver</h2>
             <p class="text-gray-500 text-sm">Stop wasting spend, not just capturing leads. Sync health, junk filtering, audience exclusion and a weekly AI report — so cost per qualified lead keeps falling.</p>
         </div>
         <div class="flex items-center gap-2">

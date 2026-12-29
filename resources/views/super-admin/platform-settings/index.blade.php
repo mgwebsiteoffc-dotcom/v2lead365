@@ -46,7 +46,7 @@
         {{-- AI providers --}}
         <form method="POST" action="{{ route('super.platform-settings.update-ai') }}" class="space-y-6 mb-8">
             @csrf
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <h3 class="text-base font-semibold text-white">AI providers — Gemini, OpenRouter &amp; ChatGPT</h3>
@@ -142,7 +142,7 @@
             @csrf
 
             {{-- 1. App credentials --}}
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="text-base font-semibold text-white">1. Meta app credentials</h3>
                 <p class="mt-1 text-xs text-gray-400">Meta App Dashboard → App settings → Basic. The same app must have the WhatsApp, Facebook Login for Business and Webhooks products.</p>
 
@@ -185,7 +185,7 @@
             </div>
 
             {{-- 2. Embedded Signup --}}
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="text-base font-semibold text-white">2. Embedded Signup — "Connect with Meta"</h3>
                 <p class="mt-1 text-xs text-gray-400">Meta App Dashboard → WhatsApp → Configuration. Create a configuration that asks for the permissions below and copy its Configuration ID here.</p>
 
@@ -220,7 +220,7 @@
             </div>
 
             {{-- 3. Facebook Login permissions --}}
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="text-base font-semibold text-white">3. Facebook Login permissions (Connect Facebook Page)</h3>
                 <p class="mt-1 text-xs text-gray-400">Used when an organisation connects only a Facebook Page. Page permissions are always requested; these add WhatsApp and ads permissions to the same login.</p>
 
@@ -240,7 +240,7 @@
             </div>
 
             {{-- 4. Webhooks --}}
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="text-base font-semibold text-white">4. Webhooks on the Meta app</h3>
                 <p class="mt-1 text-xs text-gray-400">Enter these in the App Dashboard once. Lead365 subscribes each Page and each WhatsApp number to them automatically.</p>
                 <dl class="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">

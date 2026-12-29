@@ -8,7 +8,7 @@
 
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h2 class="text-xl font-bold text-gray-800"><x-icon name="settings" class="h-4 w-4 inline" /> Manage Pipeline Stages</h2>
+                <h2 class="page-title"><x-icon name="settings" class="h-4 w-4 inline" /> Manage Pipeline Stages</h2>
                 <p class="text-gray-500 text-sm">Add, edit, reorder, or remove stages</p>
             </div>
         </div>

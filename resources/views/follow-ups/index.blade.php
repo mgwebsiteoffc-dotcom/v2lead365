@@ -3,7 +3,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-ups</h2>
+            <h2 class="page-title"><x-icon name="calendar" class="h-4 w-4 inline" /> Follow-ups</h2>
             <p class="text-gray-500 text-sm">Manage your scheduled follow-ups</p>
         </div>
         @if (auth()->user()->canAccessModule('follow-ups') && in_array(auth()->user()->role, ['admin', 'manager'], true))

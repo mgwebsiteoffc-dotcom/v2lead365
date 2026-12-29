@@ -44,7 +44,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                     <x-icon name="target" class="h-3.5 w-3.5" /> Lead attribution
                 </div>
-                <h2 class="text-2xl font-bold tracking-tight text-gray-900">UTM tracker</h2>
+                <h2 class="page-title">UTM tracker</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Every lead captured with <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">utm_*</code> parameters, grouped by source, medium, campaign, content and term —
                     with the won deals and revenue behind each channel. Click any value to drill in, or jump straight to the filtered lead list.

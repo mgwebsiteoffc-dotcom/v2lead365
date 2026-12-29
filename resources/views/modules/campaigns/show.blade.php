@@ -76,7 +76,7 @@
 
     <div class="card overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 py-3">
-            <h2 class="text-sm font-semibold text-gray-800">Recipients</h2>
+            <h2 class="page-title text-sm">Recipients</h2>
             <div class="flex flex-wrap gap-1.5">
                 @foreach (['' => 'All', 'pending' => 'Waiting', 'sent' => 'Sent', 'failed' => 'Failed'] as $value => $label)
                     <a href="{{ route('campaigns.show', array_merge(['campaign' => $campaign->id], $value ? ['status' => $value] : [])) }}"

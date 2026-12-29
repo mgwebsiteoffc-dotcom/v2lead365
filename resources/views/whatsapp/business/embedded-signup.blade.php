@@ -6,7 +6,7 @@
 
         <div class="card p-6">
             <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp Business number</a>
-            <h2 class="text-xl font-bold tracking-tight text-gray-900">Connect with Meta</h2>
+            <h2 class="page-title">Connect with Meta</h2>
             <p class="mt-1 text-sm leading-6 text-gray-500">
                 Meta's official Embedded Signup, one login for everything WhatsApp and ads need in Lead365: sign in to Facebook,
                 pick or create a WhatsApp Business Account, add a phone number and verify it with an OTP. Lead365 registers the

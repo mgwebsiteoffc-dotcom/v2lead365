@@ -265,7 +265,7 @@
 
         {{-- Sidebar --}}
         <div class="space-y-6">
-            <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+            <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                 <h3 class="font-semibold text-white mb-3">Details</h3>
                 <div class="space-y-2 text-sm">
                     @foreach ([
@@ -283,7 +283,7 @@
             </div>
 
             @if (! empty($leadsPerMonth))
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="font-semibold text-white mb-3">Leads per month</h3>
                     @php $maxLeads = max(1, max($leadsPerMonth)); @endphp
                     <div class="space-y-2">

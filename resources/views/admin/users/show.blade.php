@@ -15,7 +15,7 @@
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 </div>
                 <div>
-                    <h2 class="text-xl font-bold">{{ $user->name }}</h2>
+                    <h2 class="page-title">{{ $user->name }}</h2>
                     <p class="text-gray-500">{{ $user->email }} · {{ $user->phone }}</p>
                     <p class="text-xs text-gray-400">Joined {{ $user->created_at->format('M d, Y') }} · Last login {{ $user->last_login_at?->diffForHumans() ?? 'Never' }}</p>
                 </div>

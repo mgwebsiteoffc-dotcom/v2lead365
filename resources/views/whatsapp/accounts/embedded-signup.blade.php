@@ -13,7 +13,7 @@
                     <i class="fab fa-whatsapp text-3xl"></i>
                 </div>
                 <div>
-                    <h2 class="text-xl font-bold">Connect WhatsApp Business</h2>
+                    <h2 class="page-title">Connect WhatsApp Business</h2>
                     <p class="text-emerald-100 text-sm">One-click setup using your Facebook Business account</p>
                 </div>
             </div>

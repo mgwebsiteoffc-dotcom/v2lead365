@@ -126,7 +126,7 @@
             {{-- Sidebar --}}
             <div class="space-y-4">
                 {{-- Publish --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="text-white font-semibold mb-4"><x-icon name="upload" class="h-4 w-4 inline" /> Publish</h3>
                     <div class="space-y-3">
                         <div>
@@ -176,7 +176,7 @@
                 </div>
 
                 {{-- Featured Image --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="text-white font-semibold mb-3"><x-icon name="image" class="h-4 w-4 inline" /> Featured Image</h3>
 
                     @if($post->featured_image)
@@ -197,7 +197,7 @@
                 </div>
 
                 {{-- Post Info --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="text-white font-semibold mb-3"><x-icon name="info" class="h-4 w-4 inline" /> Post Info</h3>
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between">

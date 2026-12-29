@@ -16,7 +16,7 @@
                     <i class="fab fa-shopify text-3xl"></i>
                 </div>
                 <div>
-                    <h2 class="text-xl font-bold">Connect Your Shopify Store</h2>
+                    <h2 class="page-title">Connect Your Shopify Store</h2>
                     <p class="text-green-100 text-sm">One-click OAuth connection — no API keys needed</p>
                 </div>
             </div>

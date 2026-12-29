@@ -11,7 +11,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="calendar-check" class="h-4 w-4 inline text-blue-600" /> Bookings &amp; Payments</h2>
+            <h2 class="page-title"><x-icon name="calendar-check" class="h-4 w-4 inline text-blue-600" /> Bookings &amp; Payments</h2>
             <p class="text-gray-500 text-sm">Let the customer book and pay — inside WhatsApp, without a phone call. Wording follows your industry (<b>{{ $industryLabel }}</b>): a booking is a “{{ $vocabulary['booking'] }}” and the upfront payment a “{{ $vocabulary['payment'] }}” — change both under Booking rules.</p>
         </div>
         <div class="flex items-center gap-2">

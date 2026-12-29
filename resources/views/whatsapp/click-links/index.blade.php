@@ -21,7 +21,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="whatsapp" class="h-3.5 w-3.5" /> WhatsApp lead attribution
                 </div>
-                <h2 class="text-xl font-bold tracking-tight text-gray-900">Click-to-WhatsApp ads</h2>
+                <h2 class="page-title">Click-to-WhatsApp ads</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     Run native Meta click-to-WhatsApp ads or any tracked <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">wa.me</code> link. Every inbound chat is saved to your pipeline as a lead tagged
                     <strong class="text-gray-700">whatsapp</strong>, with the campaign, ad and UTM detail attached, so you can see which ads bring deals, not just chats.

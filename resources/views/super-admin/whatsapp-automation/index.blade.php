@@ -20,7 +20,7 @@
         @endif
 
         <!-- Billing settings -->
-        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 mb-6">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">
             <h3 class="font-semibold text-white mb-4">Billing Settings</h3>
             <form method="POST" action="{{ route('super.whatsapp-automation.update-settings') }}" class="flex flex-wrap items-end gap-4">
                 @csrf

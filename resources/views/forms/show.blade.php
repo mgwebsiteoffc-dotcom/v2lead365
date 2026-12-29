@@ -12,7 +12,7 @@
             <div class="card p-6">
                 <div class="flex items-start justify-between">
                     <div>
-                        <h2 class="text-xl font-bold text-gray-800">{{ $form->name }}</h2>
+                        <h2 class="page-title">{{ $form->name }}</h2>
                         @if($form->description)
                             <p class="text-gray-500 text-sm mt-1">{{ $form->description }}</p>
                         @endif

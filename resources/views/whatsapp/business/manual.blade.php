@@ -6,7 +6,7 @@
 
         <div class="card p-6">
             <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp Business number</a>
-            <h2 class="text-xl font-bold tracking-tight text-gray-900">Add a number manually</h2>
+            <h2 class="page-title">Add a number manually</h2>
             <p class="mt-1 text-sm leading-6 text-gray-500">
                 Use this when the number already exists in a WhatsApp Business Account (for example one created through another Meta app) and Facebook login cannot see it.
                 Copy the ids from <strong class="text-gray-700">Meta Business Suite → WhatsApp Manager</strong>: “Phone number ID” under Phone numbers and “WhatsApp Business Account ID” under Account info.

@@ -54,7 +54,7 @@
             </form>
         </div>
 
-        <p class="text-center text-gray-600 text-xs mt-4">Lead365 Super Admin Panel • Restricted Access</p>
+        <p class="text-center text-gray-400 text-xs mt-4">Lead365 Super Admin Panel • Restricted Access</p>
     </div>
 </body>
 </html>

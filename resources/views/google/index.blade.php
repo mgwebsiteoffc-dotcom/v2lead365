@@ -4,7 +4,7 @@
     <div class="max-w-4xl mx-auto">
         <x-integration-tabs group="google" />
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="search" class="h-4 w-4 inline" /> Google Ads Integration</h2>
+            <h2 class="page-title"><x-icon name="search" class="h-4 w-4 inline" /> Google Ads Integration</h2>
             <p class="text-gray-500 text-sm">Connect your Google Ads account, pick your lead forms and capture leads in real time</p>
         </div>
 

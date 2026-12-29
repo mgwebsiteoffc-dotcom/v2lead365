@@ -12,7 +12,7 @@
                 <i class="fas fa-handshake text-2xl"></i>
             </div>
             <div>
-                <h2 class="text-2xl font-bold">Become a Whatify Partner</h2>
+                <h2 class="page-title">Become a Whatify Partner</h2>
                 <p class="text-emerald-100">Earn 20% recurring commission on every referral</p>
             </div>
         </div>

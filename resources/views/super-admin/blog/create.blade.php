@@ -134,7 +134,7 @@
             {{-- Sidebar --}}
             <div class="space-y-4">
                 {{-- Publish Settings --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="text-white font-semibold mb-4"><x-icon name="upload" class="h-4 w-4 inline" /> Publish</h3>
                     <div class="space-y-3">
                         <div>
@@ -184,7 +184,7 @@
                 </div>
 
                 {{-- Image --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     <h3 class="text-white font-semibold mb-3"><x-icon name="image" class="h-4 w-4 inline" /> Featured Image</h3>
                     <input type="file" name="featured_image" accept="image/*"
                            class="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-gray-700 file:text-gray-300 hover:file:bg-gray-600">
@@ -197,7 +197,7 @@
                 </div>
 
                 {{-- SEO Checklist --}}
-                <div class="bg-gray-800 border border-gray-700 rounded-xl p-5" id="seo-checklist">
+                <div class="bg-gray-800 border border-gray-700 rounded-xl p-6" id="seo-checklist">
                     <h3 class="text-white font-semibold mb-3"><x-icon name="check-circle" class="h-4 w-4 inline" /> SEO/AEO Checklist</h3>
                     <div class="space-y-1.5 text-xs text-gray-400">
                         <p id="check-title"><x-icon name="square" class="h-4 w-4 inline" /> Title under 60 characters</p>

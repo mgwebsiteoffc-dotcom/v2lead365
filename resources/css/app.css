@@ -2,34 +2,336 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Lead365 design tokens
+ * ---------------------
+ * One visual language for every screen of the product:
+ *   .app-shell  — organisation workspace (light theme)   [layouts/app, guest, auth]
+ *   .sa-shell   — Lead365 super admin (dark theme)        [components/super-admin-layout]
+ * The public website (.ld-site) deliberately sits outside both and carries its own stylesheet.
+ *
+ * Type scale   body 14px · page title 20px/700 · section 16px/600 · table 14px · labels 12–14px
+ * Spacing      page padding 16 / 24 / 32 · page header → content 24 · card grid gap 24
+ * Radius       controls 8px · cards 12px · buttons 8px
+ * Colour       ink gray-900 · body gray-800 · muted gray-500 · lines gray-200 · accent blue-600
+ */
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    body {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    /* Headings: consistent weight and tracking everywhere; utilities still override size/colour. */
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+    }
+
+    .app-shell h1, .app-shell h2, .app-shell h3, .app-shell h4, .app-shell h5, .app-shell h6 {
+        color: #111827;
+    }
+
+    .app-shell h1 { font-size: 1.5rem; font-weight: 700; }
+    .app-shell h2 { font-size: 1.25rem; font-weight: 700; }
+    .app-shell h3 { font-size: 1rem; }
+    .app-shell h4 { font-size: 0.875rem; }
+
+    .sa-shell h1, .sa-shell h2, .sa-shell h3, .sa-shell h4, .sa-shell h5, .sa-shell h6 {
+        color: #ffffff;
+    }
+    .sa-shell h1 { font-size: 1.25rem; font-weight: 600; }
+    .sa-shell h2 { font-size: 1.125rem; font-weight: 600; }
+    .sa-shell h3 { font-size: 1rem; }
+    .sa-shell h4 { font-size: 0.875rem; }
+
+    /* Keyboard focus is always visible. */
+    .app-shell a:focus-visible,
+    .app-shell button:focus-visible,
+    .app-shell [role='button']:focus-visible,
+    .sa-shell a:focus-visible,
+    .sa-shell button:focus-visible,
+    .sa-shell [role='button']:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+
+    /* ---------- Data tables (light) ---------- */
+    .app-shell table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .app-shell thead th {
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #6b7280;
+        background: #f9fafb;
+        padding: 0.625rem 0.875rem;
+        border-bottom: 1px solid #e5e7eb;
+        vertical-align: middle;
+    }
+
+    .app-shell thead th:first-child { border-top-left-radius: 8px; }
+    .app-shell thead th:last-child { border-top-right-radius: 8px; }
+
+    .app-shell tbody td {
+        padding: 0.625rem 0.875rem;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.875rem;
+        color: #374151;
+        vertical-align: middle;
+    }
+
+    .app-shell tbody tr:last-child td { border-bottom: 0; }
+    .app-shell table:not(.table-plain) tbody tr:hover td { background: rgba(249, 250, 251, 0.7); }
+    .app-shell tfoot td {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #111827;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* ---------- Data tables (dark, super admin) ---------- */
+    .sa-shell table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .sa-shell thead th {
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #9ca3af;
+        background: #111827;
+        padding: 0.625rem 0.875rem;
+        border-bottom: 1px solid #374151;
+        vertical-align: middle;
+    }
+    .sa-shell tbody td {
+        padding: 0.625rem 0.875rem;
+        border-bottom: 1px solid #1f2937;
+        font-size: 0.875rem;
+        color: #d1d5db;
+        vertical-align: middle;
+    }
+    .sa-shell tbody tr:last-child td { border-bottom: 0; }
+    .sa-shell table:not(.table-plain) tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+    /* ---------- Form controls (light) ----------
+       :where() keeps this at (0,1,1) so Tailwind utilities and the website's own
+       input rules still win where they are applied. */
+    .app-shell input:where([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], [type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week'], [type='color']),
+    .app-shell select,
+    .app-shell textarea {
+        height: 2.5rem;
+        padding: 0 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: #ffffff;
+        color: #1f2937;
+        font-size: 0.875rem;
+        line-height: 1.25;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .app-shell textarea {
+        height: auto;
+        padding: 0.625rem 0.75rem;
+        line-height: 1.5;
+    }
+
+    .app-shell select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 2.25rem;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.625rem center;
+        background-size: 1rem;
+    }
+
+    .app-shell select[multiple] {
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        background-image: none;
+    }
+
+    .app-shell input:where([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], [type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']):focus,
+    .app-shell select:focus,
+    .app-shell textarea:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .app-shell input:where([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], [type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']):disabled,
+    .app-shell select:disabled,
+    .app-shell textarea:disabled {
+        background-color: #f9fafb;
+        color: #6b7280;
+        cursor: not-allowed;
+    }
+
+    .app-shell input::placeholder,
+    .app-shell textarea::placeholder { color: #9ca3af; opacity: 1; }
+
+    /* ---------- Form controls (dark, super admin) ---------- */
+    .sa-shell input:where([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], [type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']),
+    .sa-shell select,
+    .sa-shell textarea {
+        height: 2.5rem;
+        padding: 0 0.75rem;
+        border: 1px solid #374151;
+        border-radius: 0.5rem;
+        background-color: #111827;
+        color: #f3f4f6;
+        font-size: 0.875rem;
+        line-height: 1.25;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .sa-shell textarea { height: auto; padding: 0.625rem 0.75rem; line-height: 1.5; }
+    .sa-shell select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 2.25rem;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.625rem center;
+        background-size: 1rem;
+    }
+    .sa-shell select[multiple] { height: auto; padding: 0.5rem 0.75rem; background-image: none; }
+    .sa-shell input:where([type='text'], [type='email'], [type='password'], [type='search'], [type='tel'], [type='url'], [type='number'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']):focus,
+    .sa-shell select:focus,
+    .sa-shell textarea:focus {
+        outline: none;
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+    }
+    .sa-shell input::placeholder,
+    .sa-shell textarea::placeholder { color: #6b7280; opacity: 1; }
+    .sa-shell input[type='checkbox'],
+    .sa-shell input[type='radio'] { accent-color: #ef4444; }
+
+    /* Subtle, consistent scrollbars inside scroll areas. */
+    .app-shell ::-webkit-scrollbar,
+    .sa-shell ::-webkit-scrollbar { width: 10px; height: 10px; }
+    .app-shell ::-webkit-scrollbar-thumb,
+    .sa-shell ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.45); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+    .app-shell ::-webkit-scrollbar-thumb:hover,
+    .sa-shell ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.6); background-clip: padding-box; border: 2px solid transparent; }
+    .app-shell ::-webkit-scrollbar-track,
+    .sa-shell ::-webkit-scrollbar-track { background: transparent; }
+}
+
 @layer components {
+    /* ---------- Page structure ---------- */
+    .page-header {
+        @apply mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between;
+    }
+    .page-title {
+        @apply text-xl font-bold tracking-tight text-gray-900;
+    }
+    .page-subtitle {
+        @apply mt-1 text-sm text-gray-500;
+    }
+    .section-title {
+        @apply text-base font-semibold text-gray-800;
+    }
+    .sa-shell .page-title { @apply text-white; }
+    .sa-shell .page-subtitle { @apply text-gray-400; }
+    .sa-shell .section-title { @apply text-white; }
+
+    /* ---------- Buttons ---------- */
+    /* Each variant is self-contained: pages use `btn-primary` with or without `btn`. */
+    .btn {
+        @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    }
     .btn-primary {
-        @apply px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors duration-200;
+        @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-blue-600 text-white shadow-sm hover:bg-blue-700;
     }
     .btn-secondary {
-        @apply px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition-colors duration-200;
+        @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-gray-300 bg-white text-gray-700 shadow-sm hover:bg-gray-50;
     }
     .btn-danger {
-        @apply px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-xl transition-colors duration-200;
+        @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white shadow-sm hover:bg-red-700;
     }
     .btn-sm {
-        @apply px-3 py-1.5 text-sm rounded-lg;
+        @apply h-8 rounded-lg px-3 text-xs;
     }
+    .btn-lg {
+        @apply h-10 px-4 text-sm;
+    }
+    .btn-link {
+        @apply inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline;
+    }
+
+    /* ---------- Forms ---------- */
     .input-field {
-        @apply w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors;
+        @apply h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 shadow-sm placeholder:text-gray-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:bg-gray-50;
     }
+    textarea.input-field {
+        @apply h-auto py-2 leading-relaxed;
+    }
+    .form-label {
+        @apply mb-1.5 block text-sm font-medium text-gray-700;
+    }
+    .form-hint {
+        @apply mt-1.5 text-xs text-gray-500;
+    }
+    .sa-shell .input-field {
+        @apply border-gray-700 bg-gray-900 text-white placeholder:text-gray-500 focus:border-blue-400 focus:ring-blue-400/20;
+    }
+    .sa-shell .form-label { @apply text-gray-300; }
+    .sa-shell .form-hint { @apply text-gray-500; }
+
+    /* ---------- Surfaces ---------- */
     .card {
-        @apply bg-white rounded-xl border border-gray-100 shadow-sm;
+        @apply rounded-xl border border-gray-200/80 bg-white shadow-sm;
     }
+    .sa-shell .card {
+        @apply rounded-xl border border-gray-700 bg-gray-800 shadow-sm;
+    }
+
+    /* ---------- Status badges ---------- */
     .badge {
-        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+        @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
     }
-    .badge-blue { @apply bg-blue-100 text-blue-700; }
-    .badge-green { @apply bg-green-100 text-green-700; }
-    .badge-red { @apply bg-red-100 text-red-700; }
-    .badge-orange { @apply bg-orange-100 text-orange-700; }
+    .badge-blue { @apply bg-blue-50 text-blue-700; }
+    .badge-green { @apply bg-green-50 text-green-700; }
+    .badge-red { @apply bg-red-50 text-red-700; }
+    .badge-orange { @apply bg-orange-50 text-orange-700; }
     .badge-gray { @apply bg-gray-100 text-gray-700; }
-    .badge-purple { @apply bg-purple-100 text-purple-700; }
+    .badge-purple { @apply bg-purple-50 text-purple-700; }
+    .badge-yellow { @apply bg-yellow-50 text-yellow-800; }
+
+    /* ---------- Flash messages ---------- */
+    .alert {
+        @apply mb-4 flex items-start gap-3 rounded-lg border px-4 py-3 text-sm;
+    }
+    .alert > svg { @apply h-4 w-4 flex-shrink-0 mt-0.5; }
+    .alert-success { @apply border-green-200 bg-green-50 text-green-800; }
+    .alert-success > svg { @apply text-green-600; }
+    .alert-error { @apply border-red-200 bg-red-50 text-red-800; }
+    .alert-error > svg { @apply text-red-600; }
+    .alert-warning { @apply border-amber-200 bg-amber-50 text-amber-800; }
+    .alert-warning > svg { @apply text-amber-600; }
+    .alert-info { @apply border-blue-200 bg-blue-50 text-blue-800; }
+    .alert-info > svg { @apply text-blue-600; }
+
+    .sa-shell .alert-success { @apply border-green-800 bg-green-900/30 text-green-300; }
+    .sa-shell .alert-error { @apply border-red-800 bg-red-900/30 text-red-300; }
+    .sa-shell .alert-warning { @apply border-amber-800 bg-amber-900/30 text-amber-300; }
+    .sa-shell .alert-info { @apply border-blue-800 bg-blue-900/30 text-blue-300; }
 }
 
 /* Background pattern */

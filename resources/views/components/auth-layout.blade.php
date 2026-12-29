@@ -20,7 +20,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/marketing.css', 'resources/js/marketing.js'])
     @stack('styles')
 </head>
-<body class="ld-auth-body font-sans antialiased bg-slate-50 text-gray-800">
+<body class="app-shell ld-auth-body font-sans antialiased bg-slate-50 text-gray-800">
 
     @include('website.partials.navbar')
 

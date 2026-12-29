@@ -2,7 +2,7 @@
     <x-slot:title>WhatsApp Wallet</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-800"><x-icon name="wallet" class="h-4 w-4 inline" /> WhatsApp Wallet</h2>
+        <h2 class="page-title"><x-icon name="wallet" class="h-4 w-4 inline" /> WhatsApp Wallet</h2>
         <p class="text-sm text-gray-500">Balance used to bill the "Send WhatsApp" automation action. Recharge any time via Razorpay, or ask your Lead365 account manager for a manual top-up.</p>
     </div>
 

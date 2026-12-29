@@ -5,7 +5,7 @@
 
     <div class="max-w-2xl mx-auto" x-data="widgetEditor(@js($widget->config), @js($widget->trigger_settings))">
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Widget — {{ $widget->name }}</h2>
+            <h2 class="page-title mb-4"><x-icon name="edit" class="h-4 w-4 inline" /> Edit Widget — {{ $widget->name }}</h2>
             <form method="POST" action="{{ route('widgets.update', $widget) }}">
                 @csrf @method('PUT')
 

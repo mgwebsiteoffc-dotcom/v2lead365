@@ -32,10 +32,6 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <x-seo-head
         :title="$pageTitle"
         :description="$metaDescription ?: 'India\'s simplest CRM that auto-syncs Meta leads, captures visitors with popups & forms, and manages everything in a visual pipeline.'"

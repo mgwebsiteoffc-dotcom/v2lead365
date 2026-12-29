@@ -14,7 +14,7 @@
                     {{ strtoupper(substr($lead->name, 0, 2)) }}
                 </div>
                 <div class="min-w-0">
-                    <h2 class="text-xl font-bold text-gray-800">{{ $lead->name }}</h2>
+                    <h2 class="page-title">{{ $lead->name }}</h2>
                     <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                         @if($lead->phone)
                             <a href="tel:{{ $lead->phone }}" class="flex items-center gap-1 hover:text-blue-600">

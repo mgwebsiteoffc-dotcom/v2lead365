@@ -11,7 +11,7 @@
             <div class="card p-6">
                 <div class="flex items-start justify-between">
                     <div>
-                        <h2 class="text-xl font-bold text-gray-800">{{ $widget->name }}</h2>
+                        <h2 class="page-title">{{ $widget->name }}</h2>
                         <p class="text-gray-500 text-sm capitalize">{{ str_replace('_', ' ', $widget->type) }}</p>
                     </div>
                     <div class="flex items-center gap-2">

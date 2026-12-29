@@ -86,7 +86,7 @@
 
     <!-- Recent sends -->
     <div class="bg-gray-800 border border-gray-700 rounded-xl mt-8">
-        <div class="p-4 border-b border-gray-700">
+        <div class="p-5 border-b border-gray-700">
             <h3 class="font-semibold text-white">Recent sends</h3>
         </div>
         <div class="divide-y divide-gray-700">

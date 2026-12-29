@@ -22,7 +22,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="sparkles" class="h-4 w-4 inline text-blue-600" /> AI Agent — Qualification settings</h2>
+            <h2 class="page-title"><x-icon name="sparkles" class="h-4 w-4 inline text-blue-600" /> AI Agent — Qualification settings</h2>
             <p class="text-gray-500 text-sm">Teach the AI your business once. It chats with every new lead on WhatsApp in seconds, asks your questions and hands hot leads to your reps.</p>
         </div>
         <div class="flex items-center gap-2">

@@ -33,7 +33,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 space-y-6">
                 {{-- Industry --}}
-                <form method="POST" action="{{ route('super.organizations.business.industry', $organization) }}" class="bg-gray-800 border border-gray-700 rounded-xl p-5">
+                <form method="POST" action="{{ route('super.organizations.business.industry', $organization) }}" class="bg-gray-800 border border-gray-700 rounded-xl p-6">
                     @csrf @method('PUT')
                     <h3 class="text-base font-semibold text-white">Industry</h3>
                     <p class="mt-1 text-xs text-gray-400">Drives the default wording, lead fields and intent signals. Changing it does not overwrite what was customised below.</p>
@@ -178,7 +178,7 @@
                         <p class="mt-1 text-[11px] text-gray-500">{{ $industryLabel }} default: {{ $presetVocabulary['payment'] ?? '—' }}</p>
                     </div>
                     <div>
-                        <label class="block text-xs text-gray-400 mb-1" for="customer">The customer is called <span class="text-gray-600">(optional)</span></label>
+                        <label class="block text-xs text-gray-400 mb-1" for="customer">The customer is called <span class="text-gray-500">(optional)</span></label>
                         <input type="text" id="customer" name="customer" value="{{ old('customer', $vocabulary['customer']) }}" maxlength="40" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
                     </div>
                     <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg">Save wording</button>

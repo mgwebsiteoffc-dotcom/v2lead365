@@ -13,7 +13,7 @@
             <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-1 ring-inset ring-amber-200">
                 <x-icon name="lock" class="h-6 w-6" />
             </span>
-            <h2 class="mt-4 text-center text-xl font-bold text-gray-900">{{ $label }} isn't enabled on your plan</h2>
+            <h2 class="page-title mt-4 text-center">{{ $label }} isn't enabled on your plan</h2>
             <p class="mt-2 text-center text-sm leading-6 text-gray-500">
                 Your workspace is on the <strong class="text-gray-800">{{ ucfirst($organization->plan ?: 'free') }}</strong> plan.
                 Add {{ $label }} for <strong class="text-gray-900">{{ $price }}/month</strong> to create, publish and monitor click-to-WhatsApp ads from Lead365.

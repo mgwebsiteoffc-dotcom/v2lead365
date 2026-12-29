@@ -10,7 +10,7 @@
         <!-- Left: Builder -->
         <div class="space-y-6">
             <div class="card p-6">
-                <h2 class="text-lg font-bold text-gray-800 mb-4"><x-icon name="file-text" class="h-4 w-4 inline" /> Create Lead Form</h2>
+                <h2 class="page-title mb-4"><x-icon name="file-text" class="h-4 w-4 inline" /> Create Lead Form</h2>
 
                 <!-- Template Selection -->
                 <div class="mb-6">

@@ -33,7 +33,7 @@
                 <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
                     <x-icon name="whatsapp" class="h-3.5 w-3.5" /> Your own WhatsApp Business API number
                 </div>
-                <h2 class="text-xl font-bold tracking-tight text-gray-900">WhatsApp Business number (WABA)</h2>
+                <h2 class="page-title">WhatsApp Business number (WABA)</h2>
                 <p class="mt-1 max-w-3xl text-sm leading-6 text-gray-500">
                     This is the number click-to-WhatsApp ads, tracked <code class="rounded bg-gray-100 px-1 py-0.5 text-xs">wa.me</code> links and inbound chats use.
                     It is normally linked <strong class="text-gray-700">in the same step as connecting your Facebook Page</strong>; here you see what was found,

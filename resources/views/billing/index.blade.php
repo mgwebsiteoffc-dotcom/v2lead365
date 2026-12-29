@@ -2,7 +2,7 @@
     <x-slot:title>Billing & Plans</x-slot:title>
 
     <div class="mb-6">
-        <h2 class="flex items-center gap-2 text-xl font-bold text-gray-800"><x-icon name="wallet" class="h-5 w-5 text-blue-600" /> Billing &amp; Plans</h2>
+        <h2 class="page-title flex items-center gap-2"><x-icon name="wallet" class="h-5 w-5 text-blue-600" /> Billing &amp; Plans</h2>
         <p class="text-gray-500 text-sm">Manage your subscription and payment history</p>
     </div>
 

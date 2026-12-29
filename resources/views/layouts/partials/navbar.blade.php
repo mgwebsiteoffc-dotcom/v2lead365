@@ -7,7 +7,7 @@
     </div>
 @endif
 <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-    <div class="flex items-center justify-between px-4 lg:px-6 py-3">
+    <div class="flex items-center justify-between px-4 sm:px-6 xl:px-8 h-14">
         <!-- Left: Hamburger + Title -->
         <div class="flex items-center gap-3">
             <button @click="sidebarOpen = !sidebarOpen" class="lg:hidden text-gray-500 hover:text-gray-700">
@@ -15,9 +15,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
-            <h1 class="truncate text-lg font-semibold text-gray-800">
+            <span class="truncate text-base font-semibold tracking-tight text-gray-800">
                 {{ $navTitle ?? ($title ?? 'Lead365') }}
-            </h1>
+            </span>
         </div>
 
         <!-- Right: Actions -->

@@ -7,7 +7,7 @@
 
     <div class="max-w-2xl mx-auto" x-data="widgetBuilder('{{ $type }}')">
         <div class="card p-6">
-            <h2 class="text-lg font-bold text-gray-800 mb-4">
+            <h2 class="page-title mb-4">
                 <x-icon name="image" class="h-4 w-4 inline" /> Create {{ str_replace('_', ' ', ucfirst($type)) }}
             </h2>
 

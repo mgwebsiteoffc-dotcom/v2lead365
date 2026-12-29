@@ -136,7 +136,7 @@
 
             <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-sm text-gray-500">&copy; {{ date('Y') }} Lead365 All rights reserved.</p>
-                <p class="text-sm text-gray-600">Made with <x-icon name="heart" class="h-4 w-4 inline" /> in India <x-icon name="flag" class="h-4 w-4 inline" /></p>
+                <p class="text-sm text-gray-400">Made with <x-icon name="heart" class="h-4 w-4 inline" /> in India <x-icon name="flag" class="h-4 w-4 inline" /></p>
             </div>
         </div>
     </footer>

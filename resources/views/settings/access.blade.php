@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="space-y-6">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Team access</h1>
+            <h1 class="page-title">Team access</h1>
             <p class="text-sm text-gray-600 mt-1">Choose what each person on your team can open and use. Admins always have access to everything.</p>
         </div>
 

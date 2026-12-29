@@ -13,7 +13,7 @@
 
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-            <h2 class="text-xl font-bold text-gray-800"><x-icon name="mic" class="h-4 w-4 inline text-blue-600" /> Call Intelligence</h2>
+            <h2 class="page-title"><x-icon name="mic" class="h-4 w-4 inline text-blue-600" /> Call Intelligence</h2>
             <p class="text-gray-500 text-sm">Every recorded call becomes a transcript, an AI summary, the commitments made, the objections raised and the next action — automatically, from any telephony provider.</p>
         </div>
         <div class="flex items-center gap-2">

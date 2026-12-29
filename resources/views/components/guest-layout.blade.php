@@ -21,7 +21,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="min-h-screen bg-slate-100 font-sans antialiased">
+<body class="app-shell min-h-screen bg-slate-100 font-sans antialiased text-gray-800">
     <main class="flex min-h-screen items-center justify-center px-4 py-8 sm:py-10">
         <div class="w-full max-w-5xl">
             {{ $slot }}

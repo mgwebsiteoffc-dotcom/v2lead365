@@ -5,7 +5,7 @@
 
     <div class="max-w-2xl">
         <div class="mb-6">
-            <h2 class="text-xl font-bold text-gray-800">Open a new ticket</h2>
+            <h2 class="page-title">Open a new ticket</h2>
             <p class="text-gray-500 text-sm">Describe your issue and our team will respond here.</p>
         </div>
 

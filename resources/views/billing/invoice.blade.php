@@ -29,7 +29,7 @@
                     <p class="text-sm text-gray-500">GSTIN: 09AASCA4031G1ZN</p>
                 </div>
                 <div class="text-right">
-                    <h1 class="text-2xl font-bold text-gray-800 mb-1">TAX INVOICE</h1>
+                    <h1 class="page-title mb-1">TAX INVOICE</h1>
                     <p class="text-sm text-gray-600">{{ $invoice->invoice_number }}</p>
                     <p class="text-sm text-gray-500">Date: {{ $invoice->issued_at?->format('d M Y') }}</p>
                     <span class="badge badge-green mt-1">{{ ucfirst($invoice->status) }}</span>

@@ -8,7 +8,7 @@
             <a href="{{ $indexUrl }}" class="mb-2 inline-flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-800">← WhatsApp Business number</a>
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 class="text-xl font-bold tracking-tight text-gray-900">Business profile</h2>
+                    <h2 class="page-title">Business profile</h2>
                     <p class="mt-1 text-sm text-gray-500">{{ $label }} · what customers see above the chat (name, about, address, websites).</p>
                 </div>
                 @if (!empty($profile['picture']))
