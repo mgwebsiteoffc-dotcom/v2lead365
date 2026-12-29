@@ -48,8 +48,6 @@ return new class extends Migration
                 $table->foreignId('contact_id')->index();
                 $table->json('response_data');
                 $table->timestamps();
-
-                $table->index('contact_id');
             });
         }
 
