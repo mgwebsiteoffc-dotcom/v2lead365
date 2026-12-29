@@ -74,9 +74,11 @@ return new class extends Migration
             Schema::create('ai_conversation_logs', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('ai_agent_id')->constrained()->cascadeOnDelete();
-                $table->foreignId('conversation_id')->constrained()->cascadeOnDelete();
-                $table->foreignId('message_id')->nullable()->constrained()->nullOnDelete();
-                $table->foreignId('reply_message_id')->nullable()->constrained('messages', 'id')->nullOnDelete();
+                // Plain indexed columns (no FK): the messaging tables were historically created
+                // outside migrations, and a missing referenced table breaks `migrate` (MySQL 1824).
+                $table->foreignId('conversation_id')->index();
+                $table->foreignId('message_id')->nullable()->index();
+                $table->foreignId('reply_message_id')->nullable()->index();
                 $table->json('retrieved_chunk_ids')->nullable();
                 $table->unsignedInteger('prompt_tokens')->default(0);
                 $table->unsignedInteger('completion_tokens')->default(0);

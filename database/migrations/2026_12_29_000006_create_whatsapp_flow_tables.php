@@ -45,7 +45,7 @@ return new class extends Migration
             Schema::create('whatsapp_flow_responses', function (Blueprint $table) {
                 $table->id();
                 $table->foreignId('whatsapp_flow_id')->constrained()->cascadeOnDelete();
-                $table->foreignId('contact_id')->constrained()->cascadeOnDelete();
+                $table->foreignId('contact_id')->index();
                 $table->json('response_data');
                 $table->timestamps();
 

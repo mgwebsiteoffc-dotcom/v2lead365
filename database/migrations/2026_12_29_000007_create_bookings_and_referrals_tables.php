@@ -45,7 +45,7 @@ return new class extends Migration
                 $table->id();
                 $table->foreignId('organization_id')->constrained()->cascadeOnDelete();
                 $table->foreignId('lead_id')->nullable()->constrained()->nullOnDelete();
-                $table->foreignId('contact_id')->nullable()->constrained()->nullOnDelete();
+                $table->foreignId('contact_id')->nullable()->index();
                 $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete(); // rep / owner
                 $table->foreignId('whatsapp_account_id')->nullable()->constrained()->nullOnDelete();
                 $table->string('name');
