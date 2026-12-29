@@ -74,7 +74,7 @@ for g in GROUPS:
     b = b.replace("{{ $open ? 'true' : 'false' }}", 'true' if g['open'] else 'false')
     b = b.replace("title=\"{{ $group['description'] }}\"", f'title="{g["label"]}"')
     b = b.replace("{{ $open ? 'text-blue-600' : '' }}", 'text-blue-600' if g['open'] else '')
-    b = b.replace(":class=\"open ? 'rotate-0' : '-rotate-90'\"", '' if g['open'] else '-rotate-90" x-ignore="')
+    b = b.replace(":class=\"open ? 'rotate-0' : '-rotate-90'\"", 'style="transform:rotate(-90deg)"' if not g['open'] else '')
     b = b.replace('<x-icon name="play" class="h-3 w-3" />', svg('play', 'h-3 w-3'))
     b = b.replace("<x-icon :name=\"$group['icon']\" class=\"h-5 w-5 {{ $group['tone'] }}\" />", svg(g['icon'], f"h-5 w-5 {g['tone']}"))
     b = b.replace("{{ $group['label'] }}", html.escape(g['label']))

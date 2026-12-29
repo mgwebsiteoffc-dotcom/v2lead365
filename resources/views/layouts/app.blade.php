@@ -67,7 +67,7 @@
         @include('layouts.partials.sidebar')
 
         <!-- Main Content -->
-        <div class="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-64">
+        <div class="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-72">
             <!-- Top Navbar -->
             @include('layouts.partials.navbar')
 
