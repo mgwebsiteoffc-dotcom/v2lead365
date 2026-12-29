@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead365 AI V3 — WhatsApp Flows, Retargeting, Intent, Referrals & New Channels</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#0F2A44; --navy2:#162E4A; --teal:#148F77; --teal-d:#0E6655; --green:#1FA85C;
+    --wa:#128C7E; --wa-light:#25D366; --bg:#EDF1F4; --card:#fff; --ink:#1C2B36; --muted:#6B7A87;
+    --line:#DFE6EC; --amber:#B7791F; --amber-bg:#FEF3DC; --red:#C0392B; --red-bg:#FDECEA;
+    --blue:#2471A3; --blue-bg:#EBF5FB; --radius:14px;
+    --shadow:0 2px 10px rgba(15,42,68,.07);
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:13px;color:var(--ink)}
+  ::-webkit-scrollbar{width:8px;height:8px} ::-webkit-scrollbar-thumb{background:#C4CED6;border-radius:8px}
+
+  .app{display:flex;height:100vh;overflow:hidden}
+  /* ---------- SIDEBAR ---------- */
+  aside{width:232px;flex:0 0 232px;background:linear-gradient(180deg,var(--navy),#0A1E33);color:#D6DEE6;display:flex;flex-direction:column}
+  .logo{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .logo b{font-size:22px;color:#fff;letter-spacing:-.5px} .logo b span{color:var(--wa-light)}
+  .logo small{display:block;font-size:11px;color:#8FA3B5;margin-top:3px;letter-spacing:.4px}
+  .proto-tag{display:inline-block;margin-top:10px;background:#F39C12;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.5px}
+  nav{padding:14px 12px;flex:1;overflow-y:auto}
+  .nav-sec{font-size:10px;letter-spacing:1.2px;color:#7E93A7;padding:10px 10px 6px;font-weight:700}
+  .nav-btn{width:100%;text-align:left;background:none;border:none;color:#C8D4DF;padding:10px 12px;border-radius:9px;font-size:13.5px;display:flex;align-items:center;gap:10px;margin-bottom:2px}
+  .nav-btn:hover{background:rgba(255,255,255,.06)}
+  .nav-btn.active{background:var(--wa);color:#fff;font-weight:600}
+  .nav-btn .ic{width:18px;text-align:center;font-size:15px}
+  .badge{margin-left:auto;background:#E74C3C;color:#fff;font-size:10px;font-weight:700;min-width:19px;height:19px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+  .badge.green{background:var(--wa-light);color:#06381F}
+  .side-credits{margin:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
+  .side-credits small{color:#8FA3B5;font-size:11px}
+  .side-credits b{color:#fff;display:block;font-size:15px;margin:3px 0 8px}
+  .mini-bar{height:6px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+  .mini-bar i{display:block;height:100%;background:var(--wa-light);border-radius:4px}
+  .side-user{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:10px;align-items:center}
+  .avatar{border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  /* ---------- MAIN ---------- */
+  main{flex:1;display:flex;flex-direction:column;min-width:0}
+  .topbar{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 22px;flex:0 0 auto}
+  .topbar h1{font-size:17px}
+  .topbar .sub{font-size:12px;color:var(--muted)}
+  .search{flex:0 0 300px;margin-left:auto;position:relative}
+  .search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:9px;background:#F7F9FA;outline:none}
+  .search span{position:absolute;left:11px;top:8px;color:var(--muted)}
+  .biz-pill{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:9px;font-weight:600;font-size:13px}
+  .credits-pill{background:var(--amber-bg);color:var(--amber);border:1px solid #F5D67B;padding:8px 13px;border-radius:20px;font-weight:700;font-size:12.5px;white-space:nowrap}
+  .credits-pill:hover{background:#FDEBC0}
+  .bell{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px}
+  .bell i{position:absolute;top:6px;right:8px;width:8px;height:8px;background:#E74C3C;border-radius:50%;border:2px solid #fff}
+  .view{display:none;flex:1;overflow:auto;padding:20px}
+  .view.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .btn{border:none;border-radius:9px;padding:9px 16px;font-weight:600;font-size:13px}
+  .btn-green{background:var(--wa);color:#fff} .btn-green:hover{background:var(--teal-d)}
+  .btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)} .btn-outline:hover{border-color:#B8C6D1}
+  .btn-ai{background:linear-gradient(135deg,#148F77,#1ABC9C);color:#fff} .btn-ai:hover{opacity:.92}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+  .pill.hot{background:var(--red-bg);color:var(--red)} .pill.warm{background:var(--amber-bg);color:var(--amber)}
+  .pill.cold{background:#EEF2F5;color:var(--muted)} .pill.ai{background:#E8F8F0;color:var(--teal-d)}
+  .pill.human{background:var(--blue-bg);color:var(--blue)} .pill.ok{background:#E8F8F0;color:var(--teal-d)}
+  .pill.pending{background:var(--amber-bg);color:var(--amber)}
+  .switch{position:relative;width:44px;height:24px;flex:0 0 auto}
+  .switch input{opacity:0;width:0;height:0}
+  .switch i{position:absolute;inset:0;background:#CBD5DD;border-radius:20px;transition:.2s;cursor:pointer}
+  .switch i:before{content:"";position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .switch input:checked + i{background:var(--wa)}
+  .switch input:checked + i:before{transform:translateX(20px)}
+
+  /* ---------- INBOX ---------- */
+  #view-inbox{padding:0;overflow:hidden}
+  .inbox{display:grid;grid-template-columns:318px 1fr 318px;height:100%}
+  .inbox-col{border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+  .inbox-col:last-child{border-right:none;border-left:1px solid var(--line);overflow-y:auto}
+  .tabs{display:flex;gap:6px;padding:12px 14px 10px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:18px;font-size:12px;font-weight:600;color:var(--muted)}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .conv-list{overflow-y:auto;flex:1}
+  .conv{display:flex;gap:11px;padding:13px 15px;border-bottom:1px solid #EEF2F5;cursor:pointer;align-items:flex-start}
+  .conv:hover{background:#F7FAFA} .conv.active{background:#EAF6F1;box-shadow:inset 3px 0 0 var(--wa)}
+  .conv .nm{font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+  .conv .nm time{font-weight:400;font-size:11px;color:var(--muted)}
+  .conv .prev{font-size:12.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:205px}
+  .conv .meta{margin-top:6px;display:flex;gap:5px;align-items:center}
+  .unread{background:var(--wa-light);color:#06381F;font-size:10px;font-weight:800;border-radius:10px;padding:1px 7px;margin-left:auto}
+  /* chat */
+  .chat-pane{display:flex;flex-direction:column;min-height:0;background:#F6F1EA}
+  .chat-head{background:#fff;border-bottom:1px solid var(--line);padding:11px 18px;display:flex;align-items:center;gap:12px}
+  .chat-head .who b{font-size:15px} .chat-head .who small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .chat-head .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .msgs{flex:1;overflow-y:auto;padding:18px 26px;display:flex;flex-direction:column;gap:7px;background-image:radial-gradient(#E3D9CB 1px,transparent 1px);background-size:22px 22px}
+  .sys{align-self:center;background:#fff;border:1px solid #E4DDD0;color:#7A6F5C;font-size:11.5px;padding:5px 13px;border-radius:14px;margin:8px 0}
+  .msg{max-width:66%;padding:9px 12px 6px;border-radius:11px;font-size:13.5px;line-height:1.45;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .msg .t{display:block;text-align:right;font-size:10.5px;color:#8A9BA5;margin-top:3px}
+  .msg.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+  .msg.out{align-self:flex-end;background:#DCF8C6;border-top-right-radius:2px}
+  .msg .who-tag{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;margin-bottom:3px}
+  .msg.out .who-tag{color:var(--teal-d)} .msg.in .who-tag{color:#8A6D3B}
+  .msg.ai-msg{border:1.5px solid #9ED8C3}
+  .ticks{color:#34A853;font-size:11px}
+  .typing{align-self:flex-end;background:#DCF8C6;border-radius:11px;border-top-right-radius:2px;padding:10px 14px;font-size:12px;color:var(--muted)}
+  .draft-box{margin:10px 18px 0;background:#fff;border:1.5px dashed var(--teal);border-radius:12px;padding:13px 15px}
+  .draft-box small{font-weight:800;color:var(--teal-d);letter-spacing:.5px;font-size:10.5px}
+  .draft-box p{margin:7px 0 10px;font-size:13.5px;line-height:1.5}
+  .draft-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tone-btn{border:1px solid var(--line);background:#F7F9FA;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:600}
+  .tone-btn.active{background:var(--wa);color:#fff;border-color:var(--wa)}
+  .composer{background:#fff;border-top:1px solid var(--line);padding:11px 16px;display:flex;gap:9px;align-items:center}
+  .composer input{flex:1;border:1px solid var(--line);border-radius:22px;padding:11px 16px;outline:none;background:#F7F9FA}
+  .composer input:focus{border-color:var(--wa);background:#fff}
+  .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:16px;flex:0 0 auto}
+  .icon-btn:hover{background:#F0F4F7}
+  .send-btn{background:var(--wa);color:#fff;width:42px;height:42px;border-radius:50%;border:none;font-size:17px;flex:0 0 auto}
+  .quick-pop{position:absolute;bottom:66px;left:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);width:340px;z-index:30;overflow:hidden}
+  .quick-pop h4{padding:11px 14px;background:#F7F9FA;font-size:12px;border-bottom:1px solid var(--line)}
+  .quick-pop button{display:block;width:100%;text-align:left;background:none;border:none;padding:11px 14px;font-size:13px;border-bottom:1px solid #EEF2F5}
+  .quick-pop button:hover{background:#EAF6F1}
+  .quick-pop button small{display:block;color:var(--muted);margin-top:2px}
+  /* lead panel */
+  .lp-sec{padding:16px 18px;border-bottom:1px solid var(--line)}
+  .lp-sec h3{font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:11px}
+  .score-row{display:flex;align-items:center;gap:13px}
+  .score-circle{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;flex:0 0 auto}
+  .score-bar{height:8px;background:#EEF2F5;border-radius:5px;overflow:hidden;margin-top:8px}
+  .score-bar i{display:block;height:100%;border-radius:5px}
+  .reason{display:flex;gap:8px;font-size:13px;padding:4px 0;align-items:center}
+  .reason .ck{color:var(--green);font-weight:800}
+  .kv{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;gap:12px}
+  .kv span{color:var(--muted)} .kv b{text-align:right;font-weight:600}
+  .ai-summary{background:#EAF6F1;border:1px solid #BFE3D2;border-radius:11px;padding:12px 13px;font-size:13px;line-height:1.55}
+  .ai-summary small{font-weight:800;color:var(--teal-d);display:block;margin-bottom:5px;letter-spacing:.4px}
+  .stage-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stage-btns button{padding:9px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:12.5px}
+  .stage-btns button.won{background:var(--wa);color:#fff;border-color:var(--wa)}
+  .note-box{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;min-height:62px;background:#FDFEFE}
+
+  /* ---------- GENERIC PAGES ---------- */
+  .page-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+  .page-head h2{font-size:20px} .page-head p{color:var(--muted);font-size:13px;margin-top:4px;max-width:640px;line-height:1.5}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pad{padding:18px 20px} .card h3.t{font-size:15px;margin-bottom:4px}
+  .card .hint{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .field{margin-bottom:14px} .field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
+  .field input[type=text],.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none;background:#FDFEFE}
+  .field input:focus,.field select:focus{border-color:var(--wa)}
+  .check-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #EEF2F5;font-size:13.5px}
+  .check-row small{display:block;color:var(--muted);margin-top:2px;font-size:12px}
+  .check-row .switch{margin-left:auto}
+  .kb-item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:9px}
+  .kb-ic{width:38px;height:38px;border-radius:9px;background:var(--red-bg);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;flex:0 0 auto}
+  .kb-ic.blue{background:var(--blue-bg);color:var(--blue)} .kb-ic.green{background:#E8F8F0;color:var(--teal-d)}
+  .q-item{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:9px;background:#fff}
+  .q-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .q-item b{font-size:13.5px} .q-item small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .mini-btn{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;font-size:13px}
+  .mini-btn:hover{background:#F0F4F7}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:none;background:#fff;padding:8px 14px;font-weight:600;font-size:12.5px;color:var(--muted)}
+  .seg button.on{background:var(--wa);color:#fff}
+  input[type=range]{width:100%;accent-color:var(--wa)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{background:#EEF3F6;border:1px solid var(--line);padding:6px 11px;border-radius:18px;font-size:12.5px;font-weight:600}
+  /* phone simulator */
+  .phone{width:330px;margin:0 auto;background:#111;border-radius:38px;padding:11px;box-shadow:0 18px 45px rgba(15,42,68,.28)}
+  .phone-scr{background:#ECE5DD;border-radius:29px;overflow:hidden;height:560px;display:flex;flex-direction:column}
+  .ph-head{background:var(--wa);color:#fff;padding:13px 15px;display:flex;gap:10px;align-items:center}
+  .ph-head b{font-size:13.5px} .ph-head small{display:block;font-size:10.5px;opacity:.85}
+  .ph-chat{flex:1;overflow-y:auto;padding:13px 11px;display:flex;flex-direction:column;gap:6px}
+  .ph-input{background:#fff;padding:9px 10px;display:flex;gap:8px;align-items:center}
+  .ph-input input{flex:1;border:none;background:#F0F2F3;border-radius:18px;padding:9px 13px;outline:none}
+  .ph-send{background:var(--wa);color:#fff;border:none;width:36px;height:36px;border-radius:50%}
+  .sim-score{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  /* pipeline */
+  .kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kb-col{background:#E8EDF1;border-radius:14px;padding:13px;min-height:420px}
+  .kb-col h4{font-size:13px;display:flex;justify-content:space-between;margin-bottom:11px}
+  .lead-card{background:#fff;border-radius:11px;padding:13px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07);cursor:pointer}
+  .lead-card:hover{box-shadow:0 4px 14px rgba(15,42,68,.13)}
+  .lead-card b{font-size:13.5px} .lead-card p{font-size:12px;color:var(--muted);margin:3px 0 8px}
+  /* followups */
+  .seq-steps{display:flex;flex-direction:column;gap:0;margin-top:14px}
+  .step{display:flex;gap:13px;position:relative;padding-bottom:18px}
+  .step:before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:#DDE5EB}
+  .step:last-child:before{display:none}
+  .step-dot{width:36px;height:36px;border-radius:50%;background:var(--wa);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;z-index:1}
+  .step-body{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:#FDFEFE}
+  .step-body b{font-size:13.5px} .step-body p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .stat{padding:16px 18px} .stat small{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.5px}
+  .stat b{font-size:24px;display:block;margin-top:5px;color:var(--navy)}
+  .stat span{font-size:12px;color:var(--teal-d);font-weight:600}
+  /* campaigns */
+  .bars{display:flex;align-items:flex-end;gap:26px;height:190px;padding:18px 12px 0;border-bottom:2px solid var(--line)}
+  .bar-wrap{flex:1;text-align:center}
+  .bar{border-radius:8px 8px 0 0;margin:0 auto;width:62%}
+  .bar-lab{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:.6px;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+  td{padding:11px 12px;border-bottom:1px solid #EEF2F5;vertical-align:middle}
+  tr:hover td{background:#F8FAFB}
+  .pack{padding:20px;text-align:center}
+  .pack b.price{font-size:24px;color:var(--navy);display:block;margin:8px 0}
+  .usage-bar{height:12px;background:#EEF2F5;border-radius:7px;overflow:hidden}
+  .usage-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--wa),#F39C12);border-radius:7px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 14px 35px rgba(0,0,0,.3);z-index:100;transition:.35s;opacity:0;max-width:90vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .hidden{display:none!important}
+  /* ===== V2: Conversion Booster ===== */
+  .alert-banner{display:flex;gap:12px;align-items:flex-start;background:var(--red-bg);border:1.5px solid #F1948A;border-radius:13px;padding:14px 17px;margin-bottom:16px}
+  .alert-banner.amber{background:var(--amber-bg);border-color:#F5D67B}
+  .alert-banner.green{background:#E8F8F0;border-color:#82E0AA}
+  .alert-banner b{font-size:13.5px} .alert-banner p{font-size:12.5px;color:#5D6D7E;margin-top:3px;line-height:1.5}
+  .health-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #EEF2F5;font-size:13px}
+  .health-row:last-child{border:none}
+  .health-row small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
+  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+  .dot.g{background:#27AE60;box-shadow:0 0 0 4px #E8F8F0} .dot.a{background:#F39C12;box-shadow:0 0 0 4px #FEF9E7} .dot.r{background:#E74C3C;box-shadow:0 0 0 4px #FDEDEC}
+  .shield-stat{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #EEF2F5}
+  .shield-stat:last-child{border:none}
+  .shield-stat b.big{font-size:18px;color:var(--navy)}
+  .insight{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:11px;padding:13px 15px;margin-bottom:11px;background:#FDFEFE}
+  .insight.bad{border-left-color:var(--red)} .insight.good{border-left-color:var(--green)}
+  .insight b{font-size:13.5px} .insight p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:4px}
+  .insight .row{display:flex;gap:8px;margin-top:10px;align-items:center}
+  .mini-btn2{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:700}
+  .mini-btn2.applied{background:#E8F8F0;color:var(--teal-d);border-color:#82E0AA;pointer-events:none}
+  .ladder{display:flex;flex-direction:column;margin-top:6px}
+  .ladder-step{display:flex;gap:14px;position:relative;padding-bottom:22px;opacity:.45;transition:.4s}
+  .ladder-step:before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:3px;background:#DDE5EB}
+  .ladder-step:last-child:before{display:none}
+  .ladder-step.lit{opacity:1}
+  .ladder-dot{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #CBD5DD;color:var(--muted);font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;z-index:1;text-align:center;line-height:1.2}
+  .ladder-step.lit .ladder-dot{background:var(--wa);border-color:var(--wa);color:#fff}
+  .ladder-step.lit.danger .ladder-dot{background:var(--red);border-color:var(--red)}
+  .ladder-step.lit.done .ladder-dot{background:var(--green);border-color:var(--green)}
+  .ladder-body{flex:1;padding-top:2px}
+  .ladder-body b{font-size:14px} .ladder-body p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .slot-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;text-align:center;flex:1;font-size:12.5px}
+  .slot-btn b{display:block;font-size:13.5px;margin-top:2px}
+  .slot-btn:hover{border-color:var(--wa)}
+  .slot-btn.sel{border-color:var(--wa);background:#EAF6F1;box-shadow:0 0 0 3px rgba(18,140,126,.15)}
+  .slot-btn.booked{background:var(--wa);color:#fff;border-color:var(--wa)}
+  .slot-btn:disabled{opacity:.45;cursor:not-allowed}
+  .mini-chat{background:#ECE5DD;border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:7px;min-height:130px}
+  .wave{display:flex;align-items:center;gap:3px;height:30px}
+  .wave i{width:4px;background:var(--wa);border-radius:3px;display:block}
+  .wave.playing i{animation:wavePulse .7s ease-in-out infinite alternate}
+  .wave.playing i:nth-child(2n){animation-delay:.15s} .wave.playing i:nth-child(3n){animation-delay:.3s} .wave.playing i:nth-child(4n){animation-delay:.45s}
+  @keyframes wavePulse{from{transform:scaleY(.55)}to{transform:scaleY(1.25)}}
+  .transcript{background:#F7F9FA;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:12.5px;line-height:1.65;margin-top:10px}
+  .transcript b{color:var(--teal-d)}
+  .call-row{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .pay-steps{display:flex;gap:0;margin-top:13px}
+  .pay-step{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted);position:relative;padding-top:22px}
+  .pay-step:before{content:"";position:absolute;top:7px;left:0;right:0;height:3px;background:#DDE5EB}
+  .pay-step i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #CBD5DD;z-index:1}
+  .pay-step.done{color:var(--teal-d)} .pay-step.done:before{background:var(--wa)} .pay-step.done i{background:var(--wa);border-color:var(--wa)}
+  .form-mock{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+  .form-mock .fm-head{background:linear-gradient(135deg,#1877F2,#0F2A44);color:#fff;padding:15px 17px}
+  .form-mock .fm-body{padding:15px 17px;background:#FDFEFE}
+  .fm-q{margin-bottom:12px} .fm-q label{font-size:12.5px;font-weight:700;display:block;margin-bottom:6px}
+  .fm-opts{display:flex;gap:7px;flex-wrap:wrap}
+  .fm-opt{border:1px solid var(--line);border-radius:18px;padding:6px 12px;font-size:12px;font-weight:600;background:#fff;cursor:pointer}
+  .fm-opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tenure-btn.sel{background:var(--wa);color:#fff;border-color:var(--wa)}
+  /* ===== V3: Flows, Retargeting, Intent, Referrals, Channels ===== */
+  .flow-tab{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:15px;text-align:left;width:100%;margin-bottom:11px}
+  .flow-tab:hover{border-color:#9FC5B8}
+  .flow-tab.on{border-color:var(--wa);background:#EAF6F1;box-shadow:0 0 0 3px rgba(18,140,126,.13)}
+  .flow-tab b{font-size:14px} .flow-tab p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+  .flow-screen{display:none}
+  .flow-screen.on{display:block}
+  .flow-sheet{background:#fff;border-top-left-radius:18px;border-top-right-radius:18px;padding:17px 18px 15px;flex:1;overflow-y:auto}
+  .flow-cta{padding:12px 18px;background:#fff;border-top:1px solid var(--line)}
+  .f-label{font-size:12px;font-weight:800;color:var(--navy);display:block;margin:13px 0 7px;letter-spacing:.3px}
+  .f-label:first-child{margin-top:0}
+  .check-line{display:flex;gap:9px;align-items:center;font-size:13px;padding:8px 0;border-bottom:1px solid #EEF2F5;font-weight:600}
+  .check-line input{width:17px;height:17px;accent-color:var(--wa)}
+  .aud-size{font-size:19px;font-weight:800;color:var(--navy)}
+  .log-item{font-size:12.5px;padding:9px 0;border-bottom:1px solid #EEF2F5;line-height:1.5}
+  .log-item:last-child{border:none}
+  .log-item small{color:var(--muted);display:block;font-size:11.5px}
+  .intent-chip{display:inline-flex;gap:6px;align-items:center;background:#EAF6F1;border:1px solid #BFE3D2;color:var(--teal-d);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:18px;margin:0 6px 7px 0}
+  .intent-chip.neg{background:var(--red-bg);border-color:#F5B7B1;color:var(--red)}
+  .sim-btn{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;font-size:12.5px;font-weight:700;text-align:left;width:100%;margin-bottom:9px}
+  .sim-btn:hover{border-color:var(--wa);background:#EAF6F1}
+  .sim-btn small{display:block;color:var(--teal-d);font-weight:800;margin-top:2px}
+  .pts-input{width:58px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;font-weight:800}
+  .qr-grid{display:grid;grid-template-columns:repeat(17,1fr);gap:1.5px;width:158px;height:158px;background:#fff;padding:7px;border:1px solid var(--line);border-radius:10px}
+  .qr-grid i{background:#fff;border-radius:1px}
+  .qr-grid i.b{background:#111}
+  .chan-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}
+  .chan-card.soon{border-style:dashed;background:#F8F9FA}
+  .step-flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:12px}
+  .step-flow .sf{flex:1;min-width:118px;background:#F7F9FA;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:12.5px;line-height:1.5}
+  .step-flow .arr{align-self:center;color:var(--muted);font-weight:800}
+  .feed-item{background:#FDFEFE;border:1px solid var(--line);border-left:4px solid var(--wa);border-radius:10px;padding:10px 13px;margin-bottom:9px;font-size:12.5px;line-height:1.5}
+  .feed-item small{color:var(--muted);display:block}
+  @media(max-width:1200px){.inbox{grid-template-columns:280px 1fr 280px}.search{flex-basis:200px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside>
+    <div class="logo">
+      <b>lead<span>365</span></b>
+      <small>CRM &bull; NEVER LOSE A LEAD</small>
+      <span class="proto-tag">UI PROTOTYPE V3 &bull; DEMO DATA</span>
+    </div>
+    <nav>
+      <div class="nav-sec">WORKSPACE</div>
+      <button class="nav-btn" data-view="pipeline" data-title="Pipeline"><span class="ic">&#9636;</span>Pipeline</button>
+      <button class="nav-btn active" data-view="inbox" data-title="AI Inbox"><span class="ic">&#9993;</span>AI Inbox <span class="badge">3</span></button>
+      <div class="nav-sec">AI ENGINE &bull; NEW</div>
+      <button class="nav-btn" data-view="agent" data-title="AI Agent Settings"><span class="ic">&#129302;</span>AI Agent <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="followups" data-title="Smart Follow-ups"><span class="ic">&#8635;</span>Follow-ups <span class="badge green">NEW</span></button>
+      <div class="nav-sec">CONVERSION BOOSTER &bull; V2 NEW</div>
+      <button class="nav-btn" data-view="adsdoctor" data-title="Ads Doctor"><span class="ic">&#129657;</span>Ads Doctor &amp; Cost Saver <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="sla" data-title="Speed-to-Lead & Routing"><span class="ic">&#9201;</span>Speed-to-Lead &amp; Routing <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="bookings" data-title="Bookings & Payments"><span class="ic">&#128197;</span>Bookings, EMI &amp; Payments <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="calls" data-title="Call Intelligence"><span class="ic">&#128222;</span>Call Intelligence <span class="badge green">NEW</span></button>
+      <div class="nav-sec">PHASE 3 &bull; V3 NEW</div>
+      <button class="nav-btn" data-view="flows" data-title="WhatsApp Flows"><span class="ic">&#9635;</span>WhatsApp Flows <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="retarget" data-title="Auto Retargeting Audiences"><span class="ic">&#127873;</span>Retargeting Audiences <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="intent" data-title="Intent Signals"><span class="ic">&#128225;</span>Intent Signals <span class="badge green">NEW</span></button>
+      <button class="nav-btn" data-view="channels" data-title="Referrals & New Channels"><span class="ic">&#128279;</span>Referrals &amp; New Channels <span class="badge green">NEW</span></button>
+      <div class="nav-sec">GROWTH</div>
+      <button class="nav-btn" data-view="campaigns" data-title="Ads & Campaigns"><span class="ic">&#8599;</span>Ads &amp; Campaigns</button>
+      <button class="nav-btn" data-view="waba" data-title="WhatsApp WABA"><span class="ic">&#128172;</span>WhatsApp (WABA)</button>
+      <div class="nav-sec">ACCOUNT</div>
+      <button class="nav-btn" data-view="billing" data-title="Billing & AI Credits"><span class="ic">&#9873;</span>Billing &amp; Credits</button>
+    </nav>
+    <div class="side-credits">
+      <small>AI CREDITS LEFT</small>
+      <b><span class="credits-val">2,140</span> / 3,000</b>
+      <div class="mini-bar"><i style="width:71%"></i></div>
+      <button class="btn btn-green" style="width:100%;margin-top:11px;padding:8px" onclick="showView('billing')">Top-up Credits</button>
+    </div>
+    <div class="side-user">
+      <div class="avatar" style="width:36px;height:36px;background:#148F77;font-size:13px">RS</div>
+      <div><div style="color:#fff;font-weight:700;font-size:13px">Rahul Sharma</div><div style="font-size:11px;color:#8FA3B5">Owner &bull; Admin</div></div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <div class="topbar">
+      <div><h1 id="pageTitle">AI Inbox</h1><div class="sub" id="pageSub">WhatsApp co-pilot for your sales team</div></div>
+      <div class="search"><span>&#128269;</span><input type="text" placeholder="Search leads, phone, campaign..."></div>
+      <button class="biz-pill">Sharma Properties &#9662;</button>
+      <button class="credits-pill" onclick="showView('billing')">&#9889; <span class="credits-val">2,140</span> AI credits</button>
+      <button class="bell" onclick="toast('3 hot leads need attention — see AI Inbox priority queue')">&#128276;<i></i></button>
+      <div class="avatar" style="width:38px;height:38px;background:var(--navy);font-size:14px">RS</div>
+    </div>
+
+    <!-- ======== AI INBOX ======== -->
+    <section class="view active" id="view-inbox">
+      <div class="inbox">
+        <!-- list -->
+        <div class="inbox-col">
+          <div class="tabs">
+            <button class="tab active" data-filter="all" onclick="setFilter(this)">All</button>
+            <button class="tab" data-filter="hot" onclick="setFilter(this)">&#128293; Hot leads</button>
+            <button class="tab" data-filter="needs" onclick="setFilter(this)">Needs reply</button>
+            <button class="tab" data-filter="ai" onclick="setFilter(this)">AI active</button>
+          </div>
+          <div style="padding:0 15px 10px;font-size:12px;color:var(--teal-d);font-weight:700">&#128293; These need you now: <span id="hotCount">2</span> hot leads</div>
+          <div class="conv-list" id="convList"></div>
+        </div>
+        <!-- chat -->
+        <div class="inbox-col chat-pane" style="position:relative">
+          <div id="chatPane" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+          <div id="draftBox"></div>
+          <div id="quickPop" class="quick-pop hidden">
+            <h4>QUICK REPLIES — tap to insert</h4>
+            <div id="quickList"></div>
+          </div>
+          <div class="composer">
+            <button class="icon-btn" title="Quick replies" onclick="toggleQuick(event)">&#9889;</button>
+            <button class="icon-btn" title="Attach price list" onclick="toast('Prototype: attach brochure / price PDF from media library')">&#128206;</button>
+            <input id="composerInput" type="text" placeholder="Type a reply, or click Draft with AI...  (send = 0 credits, session window)">
+            <button class="btn btn-ai" onclick="makeDraft()">&#10024; Draft with AI</button>
+            <button class="send-btn" onclick="sendMsg()" title="Send">&#9654;</button>
+          </div>
+        </div>
+        <!-- lead panel -->
+        <div class="inbox-col" id="leadPanel"></div>
+      </div>
+    </section>
+
+    <!-- ======== PIPELINE ======== -->
+    <section class="view" id="view-pipeline">
+      <div class="page-head"><div><h2>Pipeline</h2><p>Your existing Kanban — now with AI score on every card. Hot leads float up with a score pill so reps work the right leads first.</p></div>
+      <button class="btn btn-ai" style="margin-left:auto" onclick="showView('inbox')">&#10024; Open AI Inbox</button></div>
+      <div class="kanban">
+        <div class="kb-col"><h4>New Lead <span>4</span></h4>
+          <div class="lead-card" onclick="openLead('rajesh')"><b>Rajesh Kumar</b> <span class="pill hot">&#128293; 86 HOT</span><p>Meta Ad &bull; Diwali Offer &bull; just now</p><span class="pill ai">AI qualified</span> <span class="pill cold">2BHK &bull; Koregaon Park</span></div>
+          <div class="lead-card" onclick="openLead('amit')"><b>Amit Shah</b> <span class="pill hot">&#128293; 74 HOT</span><p>WhatsApp Ad (CTWA)</p><span class="pill ai">Asked for price</span></div>
+          <div class="lead-card" onclick="openLead('kavita')"><b>Kavita R</b> <span class="pill warm">62 WARM</span><p>Website Popup</p><span class="pill ai">AI chatting</span></div>
+        </div>
+        <div class="kb-col"><h4>Contacted <span>3</span></h4>
+          <div class="lead-card" onclick="openLead('priya')"><b>Priya M</b> <span class="pill warm">68 WARM</span><p>Meta Ad &bull; call logged 3:40</p><span class="pill pending">Follow-up D3 sent</span></div>
+          <div class="lead-card"><b>Sunita V</b> <span class="pill cold">38 COLD</span><p>Meta Ad</p><span class="pill pending">AI follow-up D5</span></div>
+        </div>
+        <div class="kb-col"><h4>Interested <span>2</span></h4>
+          <div class="lead-card"><b>Rohan Mehta</b> <span class="pill hot">&#128293; 81 HOT</span><p>Site visit Sat 11 AM booked</p><span class="pill ok">Visit confirmed</span></div>
+        </div>
+        <div class="kb-col"><h4>Won <span>3</span></h4>
+          <div class="lead-card"><b>Vikram D</b><p>Deal closed &#8377;85,00,000</p><span class="pill ok">CAPI Purchase sent</span></div>
+          <div class="lead-card"><b>Neha K</b><p>Booking done</p><span class="pill ok">CAPI Purchase sent</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== AI AGENT ======== -->
+    <section class="view" id="view-agent">
+      <div class="page-head"><div><h2>AI Agent — Qualification Settings</h2><p>Teach the AI your business once. It then chats with every new lead on WhatsApp in seconds, asks your questions, and hands hot leads to your reps.</p></div>
+      <button class="btn btn-green" style="margin-left:auto" onclick="toast('AI Agent settings saved (prototype)')">Save Settings</button></div>
+      <div style="display:grid;grid-template-columns:1fr 370px;gap:18px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- master -->
+          <div class="card pad">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div><h3 class="t">AI Qualification</h3><p class="hint">Automatically chat &amp; qualify new leads on WhatsApp (Native WABA number).</p></div>
+              <label class="switch" style="margin-left:auto"><input type="checkbox" id="aiMaster" checked onchange="toast(this.checked?'AI Qualification ON — new leads will get AI chat in <10 sec':'AI Qualification OFF — leads go straight to reps')"><i></i></label>
+            </div>
+            <div style="margin-top:10px">
+              <div class="check-row"><div><b>Meta Lead Ads</b><small>Trigger within seconds of form fill</small></div><label class="switch"><input type="checkbox" checked><i></i></label></div>
+              <div class="check-row"><div><b>Website Popups &amp; Forms</b><small>Entry / exit-intent popup leads</small></div><label class="switch"><input type="checkbox" checked><i></i></label></div>
+              <div class="check-row"><div><b>WhatsApp Ads (CTWA)</b><small>Lead lands directly in WhatsApp chat</small></div><label class="switch"><input type="checkbox" checked><i></i></label></div>
+              <div class="check-row" style="border:none"><div><b>Imported / Old Leads (Revival)</b><small>Re-qualify with a 3-question mini-flow</small></div><label class="switch"><input type="checkbox"><i></i></label></div>
+            </div>
+          </div>
+          <!-- KB -->
+          <div class="card pad">
+            <h3 class="t">Knowledge Base — teach the AI</h3>
+            <p class="hint" style="margin-bottom:13px">Price lists, brochures &amp; FAQs. AI answers ONLY from this — it never invents a price.</p>
+            <div id="kbList">
+              <div class="kb-item"><div class="kb-ic">PDF</div><div><b>Price-List-Koregaon-Park.pdf</b><div class="hint">42 pages &bull; indexed</div></div><span class="pill ok" style="margin-left:auto">Ready</span></div>
+              <div class="kb-item"><div class="kb-ic blue">Q&amp;A</div><div><b>FAQs — 24 answers</b><div class="hint">EMI, possession, loan, site visit</div></div><span class="pill ok" style="margin-left:auto">Ready</span></div>
+              <div class="kb-item"><div class="kb-ic green">URL</div><div><b>sharmaproperties.in</b><div class="hint">Website crawled &bull; 18 pages</div></div><span class="pill ok" style="margin-left:auto">Ready</span></div>
+            </div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+              <button class="btn btn-outline" onclick="addKb()">&#128196; Upload PDF / Brochure</button>
+              <button class="btn btn-outline" onclick="addKb('FAQ sheet')">+ Add FAQ Q&amp;A</button>
+              <button class="btn btn-outline" onclick="addKb('Website')">+ Crawl Website URL</button>
+            </div>
+          </div>
+          <!-- questions -->
+          <div class="card pad">
+            <h3 class="t">Qualification Questions</h3>
+            <p class="hint" style="margin-bottom:13px">Asked one-by-one on WhatsApp. Use buttons in chat where possible. Max recommended: 8.</p>
+            <div id="qList"></div>
+            <div style="display:flex;gap:9px;margin-top:6px">
+              <input type="text" id="newQ" placeholder="e.g. Aapka loan approved hai ya apply karna hai?" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;outline:none">
+              <select id="newQType" style="border:1px solid var(--line);border-radius:9px;padding:0 10px"><option>Choice</option><option>Text</option><option>Number</option></select>
+              <button class="btn btn-outline" onclick="addQuestion()">+ Add Question</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><span class="hint" style="align-self:center">Starters:</span>
+              <button class="chip" onclick="toast('Real Estate starter applied (prototype)')">Real Estate</button>
+              <button class="chip" onclick="toast('Coaching starter applied (prototype)')">Coaching / EdTech</button>
+              <button class="chip" onclick="toast('Gym starter applied (prototype)')">Gym / Fitness</button>
+              <button class="chip" onclick="toast('Clinic starter applied (prototype)')">Clinic / Healthcare</button>
+            </div>
+          </div>
+          <!-- tone/scoring -->
+          <div class="card pad">
+            <h3 class="t">Tone, Language &amp; Handover</h3>
+            <div class="grid2" style="margin-top:14px">
+              <div class="field"><label>Conversation language</label>
+                <div class="seg" id="langSeg"><button onclick="segPick(this)">English</button><button class="on" onclick="segPick(this)">Hinglish (auto-detect)</button><button onclick="segPick(this)">Hindi</button></div></div>
+              <div class="field"><label>Tone</label>
+                <div class="seg" id="toneSeg"><button class="on" onclick="segPick(this)">Friendly</button><button onclick="segPick(this)">Professional</button><button onclick="segPick(this)">Sales</button></div></div>
+            </div>
+            <div class="field"><label>Hot-lead threshold — hand to rep at score &ge; <span id="thrVal" style="color:var(--teal-d)">70</span></label>
+              <input type="range" min="40" max="90" value="70" oninput="document.getElementById('thrVal').textContent=this.value;toast('Hot threshold set to '+this.value+' (prototype)')">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)"><span>40 Warm</span><span>70 Hot (recommended)</span><span>90</span></div></div>
+            <div class="field"><label>Booking link (AI offers this for demo / site visit)</label>
+              <input type="text" value="https://cal.sharmaproperties.in/visit"></div>
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px">Instant handover if lead says</label>
+            <div class="chips"><span class="chip">"call me"</span><span class="chip">"human se baat karo"</span><span class="chip">"price batao"</span><span class="chip">"band karo / STOP" &rarr; opt-out</span></div>
+          </div>
+        </div>
+        <!-- simulator -->
+        <div>
+          <div class="card pad" style="position:sticky;top:0">
+            <h3 class="t" style="text-align:center">Live Simulator</h3>
+            <p class="hint" style="text-align:center;margin-bottom:14px">Chat as a lead. Try asking &ldquo;price kya hai?&rdquo; — AI answers from your KB, then continues qualifying.</p>
+            <div class="phone">
+              <div class="phone-scr">
+                <div class="ph-head"><div class="avatar" style="width:34px;height:34px;background:#fff;color:var(--wa);font-size:12px">SP</div>
+                  <div><b>Sharma Properties</b><small>&bull; business account &bull; AI assistant</small></div><span style="margin-left:auto">&#8942;</span></div>
+                <div class="ph-chat" id="simChat"></div>
+                <div class="ph-input"><input id="simInput" type="text" placeholder="Type as lead..." onkeydown="if(event.key==='Enter')simSend()"><button class="ph-send" onclick="simSend()">&#9654;</button></div>
+              </div>
+            </div>
+            <div class="sim-score">
+              <div style="display:flex;justify-content:space-between;font-size:12.5px"><span style="color:var(--muted);font-weight:700">AI SCORE</span><b id="simScoreTxt">0 / 100</b></div>
+              <div class="score-bar"><i id="simScoreBar" style="width:0%;background:var(--amber)"></i></div>
+              <div id="simReasons" style="margin-top:9px;font-size:12.5px;color:var(--muted)">Start chatting to see scoring...</div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="resetSim()">&#8635; Reset Simulator</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== FOLLOW-UPS ======== -->
+    <section class="view" id="view-followups">
+      <div class="page-head"><div><h2>Smart Follow-ups</h2><p>Automated WhatsApp sequences that chase quiet leads for days — reworded every time, stopped instantly on reply. No lead dies silently.</p></div>
+      <button class="btn btn-green" style="margin-left:auto" onclick="toast('New sequence builder (prototype) — pick trigger, add steps, preview count')">+ New Sequence</button></div>
+      <div class="stats-row">
+        <div class="card stat"><small>ENROLLED THIS WEEK</small><b>312</b><span>across 4 sequences</span></div>
+        <div class="card stat"><small>REPLY RATE</small><b>21%</b><span>&#8593; from 8% manual</span></div>
+        <div class="card stat"><small>REVIVED TO HOT</small><b>47</b><span>old leads re-qualified</span></div>
+        <div class="card stat"><small>OPT-OUTS</small><b>1.8%</b><span>healthy range (&lt;3%)</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card pad">
+          <div style="display:flex;align-items:center;gap:10px"><div><h3 class="t">New Lead — No Reply</h3><p class="hint">Trigger: AI intro sent, no reply</p></div><label class="switch" style="margin-left:auto"><input type="checkbox" checked onchange="toast('Sequence '+(this.checked?'ON':'OFF'))"><i></i></label></div>
+          <div class="seq-steps">
+            <div class="step"><div class="step-dot">D0</div><div class="step-body"><b>AI Intro (Utility template)</b><p>&ldquo;Hi {{name}}, thanks for your enquiry...&rdquo; + qualification question 1</p></div></div>
+            <div class="step"><div class="step-dot">D1</div><div class="step-body"><b>Nudge 1 — value</b><p>&ldquo;Koregaon Park mein 2BHK ready options mil jayenge aaj...&rdquo; (AI-reworded)</p></div></div>
+            <div class="step"><div class="step-dot">D3</div><div class="step-body"><b>Social proof</b><p>&ldquo;Iss week 6 families ne visit kiya...&rdquo; + buttons [Book Visit] [Send Price]</p></div></div>
+            <div class="step"><div class="step-dot">D7</div><div class="step-body"><b>Breakup message</b><p>&ldquo;Should I close your enquiry for now?&rdquo; — replies spike here</p></div></div>
+          </div>
+          <p class="hint" style="margin-top:4px">Stop on: any reply &bull; Hot handover &bull; opt-out &bull; stage change. Working hours 9 AM–9 PM, +15 min jitter.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card pad">
+            <div style="display:flex;align-items:center;gap:10px"><div><h3 class="t">Demo / Visit No-Show Recovery</h3><p class="hint">Trigger: booked, didn&rsquo;t show</p></div><label class="switch" style="margin-left:auto"><input type="checkbox" checked onchange="toast('Sequence toggled')"><i></i></label></div>
+            <div class="seq-steps">
+              <div class="step"><div class="step-dot">+2h</div><div class="step-body"><b>Gentle check-in</b><p>&ldquo;We missed you today — reschedule?&rdquo; + slot buttons</p></div></div>
+              <div class="step"><div class="step-dot">+1d</div><div class="step-body"><b>New slots offered</b><p>Next 3 available slots from your booking link</p></div></div>
+              <div class="step"><div class="step-dot">+3d</div><div class="step-body"><b>Close loop</b><p>Move to Warm nurture or close with permission</p></div></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <div style="display:flex;align-items:center;gap:10px"><div><h3 class="t">Old Lead Revival (Bump-up)</h3><p class="hint">Batch of 500 imported leads</p></div><span class="pill pending" style="margin-left:auto">21% replied</span></div>
+            <div class="score-bar" style="margin-top:12px"><i style="width:47%;background:var(--teal)"></i></div>
+            <p class="hint" style="margin-top:9px">47 revived to Hot &bull; 58 Warm &bull; 3 opted out. Utility template + 3-question AI re-qualification.</p>
+            <button class="btn btn-outline" style="margin-top:11px" onclick="toast('Revival batch wizard (prototype) — upload leads, pick template, preview opt-in count')">Run New Revival Batch</button>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Missed Call (DNP)</h3>
+            <p class="hint" style="margin-top:6px;line-height:1.6">When a rep call is &ldquo;Did Not Pick / Busy&rdquo;, Lead365 auto-sends a WhatsApp within 1 hour: &ldquo;Missed your call — kab call karen?&rdquo; with [Now] [In 1 Hour] [Tomorrow] buttons. Callback task created for rep.</p>
+            <label style="display:flex;gap:9px;align-items:center;margin-top:11px;font-size:13px;font-weight:600"><span class="switch"><input type="checkbox" checked><i></i></span> Auto WhatsApp after missed call</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== CAMPAIGNS ======== -->
+    <section class="view" id="view-campaigns">
+      <div class="page-head"><div><h2>Ads &amp; Campaigns</h2><p>From ad click to won deal — with AI qualification signals sent back to Meta so your CPL keeps dropping.</p></div></div>
+      <div class="stats-row">
+        <div class="card stat"><small>COST PER RAW LEAD</small><b>&#8377;165</b><span>&#8595; 41% in 30 days (CAPI)</span></div>
+        <div class="card stat"><small>COST PER QUALIFIED (HOT)</small><b>&#8377;420</b><span>34% of leads go Hot</span></div>
+        <div class="card stat"><small>COST PER WON DEAL</small><b>&#8377;3,850</b><span>11 deals this month</span></div>
+        <div class="card stat"><small>CAPI EVENT HEALTH</small><b style="color:var(--teal-d)">Good</b><span>EMQ 8.2 / 10 &bull; deduped</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card pad">
+          <h3 class="t">Leads by Campaign</h3><p class="hint">Heights = raw leads. Labels show Hot %.</p>
+          <div class="bars">
+            <div class="bar-wrap"><div class="bar" style="height:150px;background:var(--wa)"></div><div class="bar-lab"><b>Diwali Offer</b><br>212 leads &bull; 38% Hot</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:110px;background:#5DADE2"></div><div class="bar-lab"><b>Reel Boost</b><br>154 leads &bull; 29% Hot</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:66px;background:#F5CBA7"></div><div class="bar-lab"><b>Festive Leads</b><br>91 leads &bull; 18% Hot</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:38px;background:#D5D8DC"></div><div class="bar-lab"><b>Retargeting</b><br>48 leads &bull; 41% Hot</div></div>
+          </div>
+          <p class="hint" style="margin-top:12px">&#128161; Insight: <b>Festive Leads</b> has 34% junk — Meta is now receiving Junk negative signals, expect CPL to improve in 7–10 days.</p>
+        </div>
+        <div class="card pad">
+          <h3 class="t">Conversions API — Events Sent to Meta</h3><p class="hint" style="margin-bottom:8px">Meta optimises for buyers, not form-fillers.</p>
+          <table><tr><th>EVENT</th><th>WHEN</th><th>COUNT</th><th>STATUS</th></tr>
+            <tr><td><b>Lead</b></td><td>Form received</td><td>505</td><td><span class="pill ok">Sent</span></td></tr>
+            <tr><td><b>QualifiedLead</b></td><td>AI score &ge; 70</td><td>171</td><td><span class="pill ok">Sent</span></td></tr>
+            <tr><td><b>Schedule</b></td><td>Visit booked</td><td>64</td><td><span class="pill ok">Sent</span></td></tr>
+            <tr><td><b>Purchase</b></td><td>Stage = Won (+&#8377; value)</td><td>11</td><td><span class="pill ok">Sent</span></td></tr>
+            <tr><td><b>Junk (negative)</b></td><td>Wrong no. / junk</td><td>39</td><td><span class="pill ok">Sent</span></td></tr>
+          </table>
+          <button class="btn btn-outline" style="margin-top:13px" onclick="toast('Opens Meta Events Manager Test Events (prototype link)')">View in Meta Test Events &#8599;</button>
+        </div>
+      </div>
+      <div class="card pad" style="margin-top:18px">
+        <h3 class="t">Campaign Table</h3>
+        <table><tr><th>CAMPAIGN</th><th>SPEND</th><th>RAW LEADS</th><th>CPL</th><th>AI HOT</th><th>COST / HOT</th><th>WON</th><th>COST / WON</th></tr>
+          <tr><td><b>Diwali Offer</b><br><small style="color:var(--muted)">Meta Lead Ads + CTWA</small></td><td>&#8377;32,400</td><td>212</td><td>&#8377;153</td><td>81</td><td>&#8377;400</td><td>5</td><td>&#8377;6,480</td></tr>
+          <tr><td><b>Reel Boost — Interiors</b></td><td>&#8377;21,700</td><td>154</td><td>&#8377;141</td><td>45</td><td>&#8377;482</td><td>4</td><td>&#8377;5,425</td></tr>
+          <tr><td><b>Festive Leads</b> <span class="pill hot">34% junk</span></td><td>&#8377;18,900</td><td>91</td><td>&#8377;208</td><td>16</td><td>&#8377;1,181</td><td>1</td><td>&#8377;18,900</td></tr>
+          <tr><td><b>Retargeting</b></td><td>&#8377;8,200</td><td>48</td><td>&#8377;171</td><td>20</td><td>&#8377;410</td><td>1</td><td>&#8377;8,200</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======== WABA ======== -->
+    <section class="view" id="view-waba">
+      <div class="page-head"><div><h2>WhatsApp — Native WABA</h2><p>Connected directly via Meta Cloud API on your own business number. No third-party BSP in between — lowest per-message cost, full control.</p></div>
+      <span class="pill ok" style="margin-left:auto;font-size:12px;padding:7px 14px">&#9679; Connected &bull; Live</span></div>
+      <div class="grid2">
+        <div class="card pad">
+          <h3 class="t">Business Number</h3>
+          <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
+            <div class="avatar" style="width:52px;height:52px;background:var(--wa);font-size:20px">&#128172;</div>
+            <div><b style="font-size:16px">+91 98200 12345</b><div class="hint">Sharma Properties &bull; Real Estate &bull; Pune</div>
+            <div style="margin-top:6px;display:flex;gap:6px"><span class="pill ok">Quality: Green &#9733; Excellent</span><span class="pill cold">Tier: 10,000 users/day</span></div></div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="kv"><span>WABA ID</span><b>109988776655 (masked in proto)</b></div>
+            <div class="kv"><span>Connection</span><b>Meta Cloud API Direct (Embedded Signup)</b></div>
+            <div class="kv"><span>System User token</span><b>Valid &bull; auto-rotates in 41 days</b></div>
+            <div class="kv"><span>Webhook</span><b>&#10003; Subscribed &bull; signature verified</b></div>
+            <div class="kv"><span>24h window</span><b>Session messages free-form</b></div>
+          </div>
+          <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="toast('Number profile edit (prototype)')">Edit Profile</button>
+            <button class="btn btn-outline" onclick="toast('Request tier increase to 100k — Meta review (prototype)')">Request Higher Tier</button>
+          </div>
+          <p class="hint" style="margin-top:14px;line-height:1.6">Onboarding: Settings &gt; Connect WhatsApp &rarr; Meta popup (Facebook Login for Business) &rarr; pick/create WABA + number &rarr; 3 starter templates auto-submitted. ~5 minutes.</p>
+        </div>
+        <div class="card pad">
+          <h3 class="t">Message Templates</h3><p class="hint" style="margin-bottom:10px">Required outside the 24-hour window — all follow-ups use these.</p>
+          <table><tr><th>TEMPLATE</th><th>CATEGORY</th><th>STATUS</th></tr>
+            <tr><td><b>qualification_intro</b></td><td>Utility</td><td><span class="pill ok">Approved</span></td></tr>
+            <tr><td><b>demo_reminder</b></td><td>Utility</td><td><span class="pill ok">Approved</span></td></tr>
+            <tr><td><b>missed_call_followup</b></td><td>Utility</td><td><span class="pill ok">Approved</span></td></tr>
+            <tr><td><b>followup_nudge_1</b></td><td>Marketing</td><td><span class="pill pending">In review</span></td></tr>
+            <tr><td><b>festival_offer</b></td><td>Marketing</td><td><span class="pill hot">Rejected — reword</span></td></tr>
+          </table>
+          <button class="btn btn-green" style="margin-top:13px" onclick="toast('Template creator (prototype) — pick category, add variables {{1}}, submit to Meta')">+ Create Template</button>
+        </div>
+      </div>
+      <div class="card pad" style="margin-top:18px">
+        <h3 class="t">How a Message Travels</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:13px;font-size:13px">
+          <span class="chip">Lead replies on WhatsApp</span><span>&#8594;</span>
+          <span class="chip">Meta webhook hits Lead365 (&lt;3 sec)</span><span>&#8594;</span>
+          <span class="chip">Laravel queue &rarr; AI / Rep inbox</span><span>&#8594;</span>
+          <span class="chip">Reply sent via Meta Cloud API</span><span>&#8594;</span>
+          <span class="chip">Status: Sent &rarr; Delivered &rarr; Read &#10003;&#10003;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V2: ADS DOCTOR & COST SAVER ======== -->
+    <section class="view" id="view-adsdoctor">
+      <div class="page-head"><div><h2>Ads Doctor &amp; Cost Saver</h2><p>Stop wasting spend, not just capture leads. Sync health, junk filtering, audience exclusion and a weekly AI report — so Cost Per Qualified keeps falling.</p></div>
+      <button class="btn btn-ai" style="margin-left:auto" onclick="showView('campaigns')">&#8599; View Campaigns</button></div>
+
+      <div class="alert-banner amber" id="syncAlert">
+        <div style="font-size:20px">&#9888;</div>
+        <div style="flex:1"><b>Sync Watch: Reel Boost form token expires in 6 days</b>
+        <p>Lead365 will auto-alert you again at 2 days. In production this alert also lands on the owner&rsquo;s WhatsApp — never lose a day of leads silently.</p></div>
+        <button class="mini-btn2" onclick="simulateSyncFailure()">Simulate Failure</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="card stat"><small>AD SPEND SAVED (30d)</small><b style="color:var(--teal-d)">&#8377;18,400</b><span>excluded audiences + junk blocked</span></div>
+        <div class="card stat"><small>COST PER QUALIFIED</small><b>&#8377;398</b><span>&#8595; 22% with pre-qualified forms</span></div>
+        <div class="card stat"><small>JUNK BLOCKED TODAY</small><b>17 leads</b><span>6 duplicate &bull; 4 out-of-area &bull; 5 velocity &bull; 2 test</span></div>
+        <div class="card stat"><small>SYNC HEALTH</small><b id="syncHealthBig" style="color:var(--teal-d)">Healthy</b><span id="syncHealthSub">all channels reporting</span></div>
+      </div>
+
+      <div class="grid2">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- Sync health -->
+          <div class="card pad">
+            <div style="display:flex;align-items:center"><div><h3 class="t">Lead Sync Health Monitor</h3><p class="hint">Checked every hour. Owner alerted on WhatsApp within 15 min of a failure.</p></div>
+            <button class="mini-btn2" style="margin-left:auto" onclick="runHealthCheck(this)">Run Check</button></div>
+            <div style="margin-top:8px" id="healthList">
+              <div class="health-row"><span class="dot g"></span><div><b>Meta Lead Ads webhook</b><small>Last lead received 2 sec ago &bull; Diwali Offer / Reel Boost</small></div><span class="pill ok" style="margin-left:auto">OK</span></div>
+              <div class="health-row" id="healthToken"><span class="dot a"></span><div><b>Facebook Page token</b><small>Reel Boost page &bull; expires in 6 days</small></div><span class="pill pending" style="margin-left:auto" id="healthTokenPill">Expires soon</span></div>
+              <div class="health-row"><span class="dot g"></span><div><b>WhatsApp WABA webhook</b><small>Signature verified &bull; quality Green</small></div><span class="pill ok" style="margin-left:auto">OK</span></div>
+              <div class="health-row"><span class="dot g"></span><div><b>Conversions API (CAPI)</b><small>Last event: QualifiedLead &bull; 11 min ago &bull; EMQ 8.2</small></div><span class="pill ok" style="margin-left:auto">OK</span></div>
+              <div class="health-row"><span class="dot g"></span><div><b>Website popup / forms</b><small>Script v3.2 &bull; last lead 4 min ago</small></div><span class="pill ok" style="margin-left:auto">OK</span></div>
+            </div>
+          </div>
+          <!-- Junk shield -->
+          <div class="card pad">
+            <div style="display:flex;align-items:center"><div><h3 class="t">&#128737; Junk Shield</h3><p class="hint">Filters run before a lead reaches your reps — and junk is sent to Meta as a negative signal.</p></div>
+            <label class="switch" style="margin-left:auto"><input type="checkbox" checked onchange="toast(this.checked?'Junk Shield ON — junk auto-tagged & sent negative to Meta':'Junk Shield OFF — all leads go to reps')"><i></i></label></div>
+            <table style="margin-top:10px"><tr><th>LEAD</th><th>RULE HIT</th><th>ACTION</th></tr>
+              <tr><td><b>Unknown</b><br><small style="color:var(--muted)">98XXX X0000</small></td><td>Test / pattern number <span class="pill hot">99999</span></td><td><span class="pill cold">Blocked</span></td></tr>
+              <tr><td><b>Ramesh K.</b></td><td>Submitted 4× in 24h <span class="pill hot">Velocity</span></td><td><span class="pill cold">1 kept, 3 merged</span></td></tr>
+              <tr><td><b>Divya S.</b></td><td>Location: Lucknow <span class="pill hot">Out of area</span></td><td><span class="pill pending">Nurture only</span></td></tr>
+              <tr><td><b>Rajesh K. (dup)</b></td><td>Same phone as existing lead</td><td><span class="pill ok">Merged + activity logged</span></td></tr>
+            </table>
+          </div>
+          <!-- Anti-waste -->
+          <div class="card pad">
+            <div style="display:flex;align-items:center"><div><h3 class="t">&#128737; Anti-Waste Audience Shield</h3><p class="hint">Daily sync to Meta: stop paying ads to reach people already in your CRM.</p></div>
+            <button class="btn btn-green" style="margin-left:auto;padding:8px 14px" onclick="syncAudiences(this)">Sync Now</button></div>
+            <div style="margin-top:8px">
+              <div class="shield-stat"><div><b>Won customers excluded</b><div class="hint">from all prospecting campaigns</div></div><div style="text-align:right"><b class="big">1,284</b><div class="hint">people</div></div></div>
+              <div class="shield-stat"><div><b>Open pipeline leads</b><div class="hint">in New / Contacted / Interested</div></div><div style="text-align:right"><b class="big">312</b><div class="hint">people</div></div></div>
+              <div class="shield-stat"><div><b>Junk / wrong numbers</b><div class="hint">negative signal list</div></div><div style="text-align:right"><b class="big">39</b><div class="hint">this week</div></div></div>
+              <div class="shield-stat"><div><b>Last synced</b><div class="hint" id="audSyncTime">Today 06:00 AM &bull; auto-daily</div></div><span class="pill ok">Up to date</span></div>
+            </div>
+            <p class="hint" style="margin-top:10px">Phones are SHA-256 hashed before upload. Customer consent wording is stored with every audience record.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- Pre-qualified form -->
+          <div class="card pad">
+            <h3 class="t">Pre-Qualify on the Meta Form Itself</h3>
+            <p class="hint">Custom questions inside the ad form — answers pass straight to AI, so it never re-asks budget/location.</p>
+            <div class="form-mock" style="margin-top:13px">
+              <div class="fm-head"><b style="font-size:14px">Sharma Properties</b><div style="font-size:12px;opacity:.85;margin-top:2px">2BHK in Koregaon Park &bull; Site visit this weekend</div></div>
+              <div class="fm-body">
+                <div class="fm-q"><label>1. Your budget range?</label><div class="fm-opts">
+                  <button class="fm-opt" onclick="fmPick(this)">60–75L</button><button class="fm-opt sel" onclick="fmPick(this)">75–90L</button><button class="fm-opt" onclick="fmPick(this)">90L+</button></div></div>
+                <div class="fm-q"><label>2. Preferred location?</label><div class="fm-opts">
+                  <button class="fm-opt sel" onclick="fmPick(this)">Koregaon Park</button><button class="fm-opt" onclick="fmPick(this)">Wakad</button><button class="fm-opt" onclick="fmPick(this)">Hinjewadi</button></div></div>
+                <div class="fm-q" style="margin-bottom:4px"><label>3. When do you want to shift?</label><div class="fm-opts">
+                  <button class="fm-opt sel" onclick="fmPick(this)">This month</button><button class="fm-opt" onclick="fmPick(this)">1–3 months</button><button class="fm-opt" onclick="fmPick(this)">Just exploring</button></div></div>
+                <button class="btn btn-green" style="width:100%;margin-top:9px" onclick="toast('Prototype: form submit → Lead365 lead created with answers → AI starts at Q4 (no re-asking)')">Submit &bull; Get Price on WhatsApp</button>
+              </div>
+            </div>
+            <div class="insight good" style="margin-top:13px;margin-bottom:0"><b>Why it matters</b><p>Old form: CPL &#8377;153 but Cost/Qualified &#8377;510. Pre-qualified form: CPL &#8377;182 (+16%) but Cost/Qualified <b>&#8377;398 (−22%)</b>. Sell the second number.</p></div>
+          </div>
+          <!-- Ads doctor report -->
+          <div class="card pad">
+            <h3 class="t">Ads Doctor — This Week&rsquo;s Diagnosis</h3>
+            <p class="hint" style="margin-bottom:12px">Auto-generated every Monday. Also sent to the owner on WhatsApp.</p>
+            <div class="insight bad"><b>&#9888; Festive Leads: 34% junk, CPL &#8377;208</b><p>Headline promises &ldquo;Lowest Price Guarantee&rdquo; — attracts bargain-hunters outside your area. <b>Suggestion:</b> add the Budget custom question + exclude Lucknow pin codes.</p>
+              <div class="row"><button class="mini-btn2" onclick="applyInsight(this,'Budget question + pin-code exclusion applied to Festive Leads')">Apply Fix</button><span class="hint">Est. saving &#8377;6,200/mo</span></div></div>
+            <div class="insight"><b>&#128200; Diwali Offer is your winner: 38% Hot rate</b><p>Creating a lookalike of its <b>Won</b> customers (hashed) could cut prospecting CPL a further 15–25%.</p>
+              <div class="row"><button class="mini-btn2" onclick="applyInsight(this,'Lookalike audience creation queued (prototype)')">Create Lookalike</button><span class="hint">Source: 1,284 won customers</span></div></div>
+            <div class="insight good"><b>&#10003; Reel Boost frequency 4.8 — creative fatigue starting</b><p>CTR down 18% in 7 days. Refresh the reel hook before CPL climbs next week.</p>
+              <div class="row"><button class="mini-btn2" onclick="applyInsight(this,'Reminder set: refresh Reel Boost creative this week')">Set Reminder</button></div></div>
+            <div style="display:flex;gap:9px;margin-top:4px;flex-wrap:wrap">
+              <button class="btn btn-outline" onclick="toast('Monday report preview to owner WhatsApp (prototype) — see Bookings simulator style')">Preview WhatsApp Report</button>
+              <button class="btn btn-outline" onclick="toast('Anomaly alerts ON: CPL spike, sync failure, budget burn >80% by 6 PM')">Alert Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V2: SLA & ROUTING ======== -->
+    <section class="view" id="view-sla">
+      <div class="page-head"><div><h2>Speed-to-Lead &amp; Smart Routing</h2><p>The fastest business wins the lead. AI replies instantly — then an escalation ladder makes sure a human follows up before the lead&rsquo;s intent cools.</p></div>
+      <span class="pill hot" style="margin-left:auto;font-size:12px;padding:7px 14px">&#128293; 2 hot leads waiting</span></div>
+      <div class="grid2">
+        <div class="card pad">
+          <div style="display:flex;align-items:center"><div><h3 class="t">Escalation Ladder — Live Simulation</h3><p class="hint">Lead: <b>Rajesh Kumar</b> &bull; HOT 86 &bull; AI handed over just now</p></div>
+            <span id="slaClock" style="margin-left:auto;font-weight:800;font-size:18px;color:var(--navy)">0:00</span></div>
+          <div class="ladder" style="margin-top:16px">
+            <div class="ladder-step lit" data-step="0"><div class="ladder-dot">0s</div><div class="ladder-body"><b>AI replies instantly (24&times;7)</b><p>Rajesh already got a WhatsApp reply in 8 seconds — even if this happened at 2 AM.</p></div></div>
+            <div class="ladder-step" data-step="1"><div class="ladder-dot">0s</div><div class="ladder-body"><b>Rep notified everywhere</b><p>Push + WhatsApp to assigned rep (Vikram) + bell in Lead365. Hot queue shows Rajesh at #1.</p></div></div>
+            <div class="ladder-step" data-step="2"><div class="ladder-dot">2m</div><div class="ladder-body"><b>No reply → manager alerted</b><p>Team lead gets WhatsApp: &ldquo;Hot lead waiting 2 min — Amit S. is on it, please nudge.&rdquo; Lead re-offered to next available rep.</p></div></div>
+            <div class="ladder-step" data-step="3"><div class="ladder-dot">5m</div><div class="ladder-body"><b>No reply → owner alerted</b><p>Owner push + auto WhatsApp <i>to the lead</i>: &ldquo;Rajesh ji, hamari team aapko jald call karegi&rdquo; — holds trust while you scramble right.</p></div></div>
+            <div class="ladder-step" data-step="4"><div class="ladder-dot">15m</div><div class="ladder-body"><b>Unassigned &amp; flagged</b><p>Lead returns to pool, manager reviews in daily stand-up report: &ldquo;3 hot leads breached 15-min SLA yesterday.&rdquo;</p></div></div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn btn-green" id="slaStartBtn" onclick="startSLA()">&#9654; Simulate: rep does not reply</button>
+            <button class="btn btn-ai" id="slaReplyBtn" onclick="repReplies()" disabled style="opacity:.5">&#10003; Rep replies now</button>
+            <button class="btn btn-outline" onclick="resetSLA()">Reset</button>
+          </div>
+          <p class="hint" style="margin-top:11px">Timer runs accelerated (1 sec &asymp; 1 min). In production, configured per plan — Pro: 5-min ladder, Business: customisable.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card pad">
+            <h3 class="t">Smart Assignment Rules</h3><p class="hint" style="margin-bottom:6px">Beyond simple round-robin — match the lead to the rep most likely to close it.</p>
+            <div class="check-row"><div><b>Language match</b><small>Hindi/Hinglish lead &rarr; Hindi-speaking rep &bull; English &rarr; English rep</small></div><label class="switch"><input type="checkbox" checked onchange="toast('Language routing toggled')"><i></i></label></div>
+            <div class="check-row"><div><b>Area / pin-code routing</b><small>Koregaon Park &rarr; Vikram &bull; Wakad &rarr; Priya</small></div><label class="switch"><input type="checkbox" checked onchange="toast('Area routing toggled')"><i></i></label></div>
+            <div class="check-row"><div><b>Workload balancing</b><small>Skip reps with 3+ hot leads waiting; prefer lowest open queue</small></div><label class="switch"><input type="checkbox" checked onchange="toast('Workload balancing toggled')"><i></i></label></div>
+            <div class="check-row" style="border:none"><div><b>Round-robin fallback</b><small>When no smart rule matches</small></div><label class="switch"><input type="checkbox" checked onchange="toast('Round-robin fallback toggled')"><i></i></label></div>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Team Availability Now</h3>
+            <div style="margin-top:12px">
+              <div class="kv"><span><span class="dot g" style="display:inline-block;margin-right:7px"></span><b>Vikram D.</b> &bull; English/Hindi</span><b>2 hot waiting</b></div>
+              <div class="score-bar"><i style="width:80%;background:var(--red)"></i></div>
+              <div class="kv" style="margin-top:9px"><span><span class="dot g" style="display:inline-block;margin-right:7px"></span><b>Priya M.</b> &bull; Hindi/Marathi</span><b>1 hot waiting</b></div>
+              <div class="score-bar"><i style="width:45%;background:var(--amber)"></i></div>
+              <div class="kv" style="margin-top:9px"><span><span class="dot a" style="display:inline-block;margin-right:7px"></span><b>Rohan S.</b> &bull; On a call</span><b>Busy &bull; back in ~4 min</b></div>
+              <div class="score-bar"><i style="width:65%;background:var(--amber)"></i></div>
+            </div>
+            <p class="hint" style="margin-top:10px">Busy reps are auto-skipped for hot leads until free — no more hot leads assigned to someone mid-call.</p>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Intent Signals — Why Scores Move</h3><p class="hint" style="margin-bottom:10px">Every signal is logged on the lead timeline, so reps trust the score.</p>
+            <div class="reason"><span class="ck">+15</span><span>Clicked price-list PDF (Amit, 11:30)</span></div>
+            <div class="reason"><span class="ck">+10</span><span>Revisited pricing page 2nd time today (Kavita)</span></div>
+            <div class="reason"><span class="ck">+10</span><span>Replied after breakup message D7 (Priya)</span></div>
+            <div class="reason"><span class="ck">+15</span><span>Watched video tour full (Kavita)</span></div>
+            <div class="reason"><span class="ck">&minus;20</span><span>Location outside service area (Sunita)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V2: BOOKINGS, EMI & PAYMENTS ======== -->
+    <section class="view" id="view-bookings">
+      <div class="page-head"><div><h2>Bookings, EMI &amp; Payments</h2><p>Let the lead book, calculate and pay — inside WhatsApp, without a phone call. Every step removes one drop-off point.</p></div></div>
+      <div class="grid2">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- One-tap booking -->
+          <div class="card pad">
+            <h3 class="t">One-Tap Booking — Inside WhatsApp</h3>
+            <p class="hint">Lead: <b>Rajesh Kumar</b> picked a slot himself. Tap a slot to try it:</p>
+            <div style="display:flex;gap:10px;margin-top:13px" id="slotRow">
+              <button class="slot-btn" onclick="pickSlot(this,'Sat 11:00 AM')"><small>SATURDAY</small><b>11:00 AM</b><small style="color:var(--teal-d);font-weight:700">3 slots left</small></button>
+              <button class="slot-btn" onclick="pickSlot(this,'Sat 4:00 PM')"><small>SATURDAY</small><b>4:00 PM</b><small style="color:var(--teal-d);font-weight:700">Available</small></button>
+              <button class="slot-btn" onclick="pickSlot(this,'Sun 12:00 PM')"><small>SUNDAY</small><b>12:00 PM</b><small style="color:var(--teal-d);font-weight:700">Available</small></button>
+              <button class="slot-btn" disabled><small>SATURDAY</small><b>1:00 PM</b><small>Full</small></button>
+            </div>
+            <div class="mini-chat" style="margin-top:14px" id="bookingChat">
+              <div class="msg out ai-msg" style="max-width:88%"><span class="who-tag">&#129302; AI AGENT</span>Rajesh ji, site visit ke liye kaunsa time sahi rahega? Ek slot choose kar dijiye:<span class="t">now</span></div>
+              <div class="hint" style="align-self:center;background:#fff;padding:5px 12px;border-radius:12px">Pick a slot above — confirmation appears here in WhatsApp</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <span class="pill ai">Reminder −24h</span><span class="pill ai">Reminder −2h</span><span class="pill ai">Reschedule / Cancel buttons</span><span class="pill ai">No-show recovery auto</span>
+            </div>
+            <p class="hint" style="margin-top:10px" id="bookingSummary">No slot selected yet. Slots come from each rep&rsquo;s roster + Google/Cal.com calendar in production.</p>
+          </div>
+          <!-- Abandoned + referral -->
+          <div class="card pad">
+            <h3 class="t">Abandoned Enquiry Recovery</h3>
+            <table style="margin-top:8px"><tr><th>VISITOR</th><th>DROPPED AT</th><th>RECOVERY</th><th>STATUS</th></tr>
+              <tr><td><b>Visitor #4821</b></td><td>Form — phone entered, submit missed</td><td>WhatsApp in 15 min</td><td><span class="pill ok">Replied ✓</span></td></tr>
+              <tr><td><b>Visitor #4819</b></td><td>Pricing page ×2, then left</td><td>Popup + WhatsApp opt-in sent</td><td><span class="pill pending">Waiting</span></td></tr>
+              <tr><td><b>Visitor #4802</b></td><td>Meta form opened, not submitted</td><td>Reminder next day 10 AM</td><td><span class="pill ai">Scheduled</span></td></tr>
+            </table>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Referral Engine (After Won)</h3>
+            <p class="hint" style="margin-top:5px;line-height:1.6">Immediately after a deal is won, Lead365 WhatsApps the customer a thank-you + personal referral link. Every referral lead is tagged <b>source = referral</b> and lands already warm.</p>
+            <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap;align-items:center">
+              <code style="background:#F2F5F7;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px">lead365.in/r/sharma-4821</code>
+              <button class="btn btn-outline" onclick="toast('Referral link copied (prototype) — shareable on WhatsApp / QR')">Copy Link</button>
+              <span class="pill ok">23 referrals this quarter</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <!-- EMI / WhatsApp Flow -->
+          <div class="card pad">
+            <h3 class="t">WhatsApp Flow — EMI Calculator</h3>
+            <p class="hint">A native in-chat calculator (Meta WhatsApp Flow). Lead plays with numbers instead of waiting for a callback. Try it:</p>
+            <div class="mini-chat" style="margin-top:12px">
+              <div class="msg out ai-msg" style="max-width:92%"><span class="who-tag">&#129302; AI AGENT &bull; FLOW</span>Apni EMI khud calculate kijiye — loan amount aur tenure choose kijiye:<span class="t">now</span></div>
+            </div>
+            <div class="field" style="margin-top:14px"><label>Loan amount: <span id="emiAmtLab" style="color:var(--teal-d)">&#8377;75,00,000</span></label>
+              <input type="range" id="emiAmt" min="2000000" max="15000000" step="500000" value="7500000" oninput="calcEMI()"></div>
+            <div class="field"><label>Tenure (years)</label>
+              <div class="seg" id="emiTenure">
+                <button onclick="setTenure(this,10)">10</button><button onclick="setTenure(this,15)">15</button><button class="on" onclick="setTenure(this,20)">20</button><button onclick="setTenure(this,30)">30</button>
+              </div></div>
+            <div style="background:#EAF6F1;border:1px solid #BFE3D2;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:12px">
+              <div><small style="color:var(--muted);font-weight:700;font-size:11px">ESTIMATED EMI @ 8.5%</small><div><b id="emiOut" style="font-size:22px;color:var(--navy)">&#8377;65,109</b> <span style="color:var(--muted);font-size:12.5px">/ month</span></div></div>
+              <button class="btn btn-green" style="margin-left:auto" onclick="toast('EMI result sent to lead on WhatsApp + intent signal +15 logged (prototype)')">Send to Lead</button>
+            </div>
+            <p class="hint" style="margin-top:9px">In production this runs as a Meta WhatsApp Flow — encrypted endpoint in Laravel, no app-switch, no website load.</p>
+          </div>
+          <!-- Payment recovery -->
+          <div class="card pad">
+            <div style="display:flex;align-items:center"><div><h3 class="t">Payment Recovery</h3><p class="hint">Booking-token / fee link with auto-reminders until paid.</p></div>
+            <span class="pill pending" id="payStatusPill" style="margin-left:auto">Payment pending</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:13px;background:#F7F9FA;border:1px solid var(--line);border-radius:12px;padding:13px 15px">
+              <div><b>Token amount: &#8377;51,000</b><div class="hint">Rohit M. &bull; 2BHK Wakad &bull; expires in 2 days</div></div>
+              <button class="btn btn-green" id="payBtn" onclick="simulatePay()">Simulate UPI Payment</button>
+            </div>
+            <div class="pay-steps">
+              <div class="pay-step done"><i></i>Link sent<br><small style="font-weight:400">WhatsApp</small></div>
+              <div class="pay-step done" id="payStep2"><i></i>Reminder D1<br><small style="font-weight:400">Tomorrow 10 AM</small></div>
+              <div class="pay-step" id="payStep3"><i></i>Reminder D3<br><small style="font-weight:400">If unpaid</small></div>
+              <div class="pay-step" id="payStep4"><i></i>Paid &rarr; Won<br><small style="font-weight:400">CAPI Purchase</small></div>
+            </div>
+            <p class="hint" style="margin-top:11px" id="payNote">On payment webhook (Razorpay/UPI): stage auto-moves to <b>Won</b>, receipt sent on WhatsApp, and a Purchase event with &#8377;51,000 value goes to Meta — teaching Meta what buyers look like.</p>
+          </div>
+          <!-- Voice note -->
+          <div class="card pad">
+            <h3 class="t">Voice Notes — Hindi/Hinglish Understood</h3>
+            <p class="hint" style="margin-top:5px">Many leads send voice notes instead of typing. Press play: we transcribe, then AI replies in Hinglish.</p>
+            <div style="display:flex;gap:13px;align-items:center;background:#DCF8C6;border-radius:14px;padding:13px 16px;margin-top:13px;max-width:92%">
+              <button class="icon-btn" id="voiceBtn" style="background:var(--wa);color:#fff;border:none" onclick="playVoice(this)">&#9654;</button>
+              <div class="wave" id="voiceWave">
+                <i style="height:10px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:24px"></i><i style="height:10px"></i><i style="height:18px"></i>
+              </div>
+              <span style="font-size:12px;color:#52796F;font-weight:700">0:14</span>
+            </div>
+            <div class="transcript hidden" id="voiceTranscript">
+              <b>&#127908; Transcript (Hinglish &rarr; text):</b><br>&ldquo;Bhai, Koregaon Park wala 2BHK Saturday ko dekh sakte hain kya? Aur loan ka kuch ho jayega toh batao.&rdquo;<br>
+              <b style="display:block;margin-top:8px">&#129302; AI reply drafted:</b>&ldquo;Bilkul sir! Saturday 11 AM visit book kar dun? Loan pre-approval mein hamari team help karegi — slot buttons bhej raha hoon.&rdquo;
+              <div style="margin-top:9px;display:flex;gap:8px"><button class="mini-btn2" onclick="toast('AI reply sent on WhatsApp (prototype) — 1 credit')">Send AI Reply</button><button class="mini-btn2" onclick="showView('inbox')">Open in Inbox</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V2: CALL INTELLIGENCE ======== -->
+    <section class="view" id="view-calls">
+      <div class="page-head"><div><h2>Call Intelligence</h2><p>Your existing Exotel/Knowlarity calls, upgraded: recording → Hindi/Hinglish transcript → AI summary → next action. Reps stop typing, managers stop listening to every call.</p></div>
+      <span class="pill ai" style="margin-left:auto;font-size:12px;padding:7px 14px">Uses your current telephony integration</span></div>
+      <div class="stats-row">
+        <div class="card stat"><small>CALLS ANALYSED TODAY</small><b>86</b><span>100% of Exotel calls</span></div>
+        <div class="card stat"><small>AVG. REP NOTE TIME SAVED</small><b>6 min</b><span>per call &bull; auto-summary</span></div>
+        <div class="card stat"><small>FOLLOW-UPS AUTO-CREATED</small><b>41</b><span>from AI next-steps</span></div>
+        <div class="card stat"><small>TOP OBJECTION</small><b style="font-size:18px;padding-top:4px">&ldquo;Price zyada hai&rdquo;</b><span>32% of calls &bull; fed to AI KB</span></div>
+      </div>
+
+      <div class="call-row">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="avatar" style="width:42px;height:42px;background:#C0392B;font-size:14px">RK</div>
+          <div><b>Rajesh Kumar</b> <span class="pill hot">&#128293; HOT 86</span><div class="hint">Today 11:44 &bull; Exotel &bull; 6 min 12 sec &bull; by Vikram D. &bull; Outcome: Site visit confirmed</div></div>
+          <span class="pill ok" style="margin-left:auto">Sentiment: Positive</span>
+          <button class="mini-btn2" onclick="toggleCallDetail('call1',this)">View Transcript &amp; AI Summary</button>
+        </div>
+        <div id="call1" class="hidden">
+          <div class="transcript">
+            <b>Vikram (Rep):</b> &ldquo;Rajesh ji, Saturday 11 AM visit confirm kar dete hain...&rdquo;<br>
+            <b>Rajesh:</b> &ldquo;Haan, pakka. Bas parking ka dekh lena, aur loan wala HDFC se ho jayega na?&rdquo;<br>
+            <b>Vikram:</b> &ldquo;Ho jayega, main Saturday se pehle pre-approval letter bhej dunga.&rdquo;
+          </div>
+          <div class="ai-summary" style="margin-top:11px"><small>&#129302; AI SUMMARY — auto-filled on lead card</small>
+            Budget <b>&#8377;80–90L</b> &bull; Timeline <b>this month</b> &bull; Visit <b>Sat 11 AM confirmed</b> &bull; Objection: <b>parking, loan assurance</b><br>
+            <b>Next step:</b> Send HDFC pre-approval letter by Friday + location pin (task created for Vikram).
+          </div>
+          <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
+            <button class="btn btn-green" onclick="toast('Task created: Send HDFC pre-approval letter by Friday (prototype)')">Create Task</button>
+            <button class="btn btn-ai" onclick="showView('inbox');toast('Opening Rajesh chat — Draft with AI uses this call summary')">Draft WhatsApp Follow-up</button>
+            <button class="btn btn-outline" onclick="toast('Recording playback (prototype) — Exotel recording, 6:12')">Play Recording</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="call-row">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="avatar" style="width:42px;height:42px;background:#2471A3;font-size:14px">AS</div>
+          <div><b>Amit Shah</b> <span class="pill warm">74 HOT</span><div class="hint">Today 10:03 &bull; Knowlarity &bull; 4 min 40 sec &bull; by Priya M. &bull; Outcome: Callback tomorrow</div></div>
+          <span class="pill pending" style="margin-left:auto">Sentiment: Interested, price-sensitive</span>
+          <button class="mini-btn2" onclick="toggleCallDetail('call2',this)">View Transcript &amp; AI Summary</button>
+        </div>
+        <div id="call2" class="hidden">
+          <div class="transcript">
+            <b>Amit:</b> &ldquo;Price thoda zyada lag raha hai... EMI kitni padegi final?&rdquo;<br>
+            <b>Priya:</b> &ldquo;Sir, 85L par approx 72k aayegi. Main HDFC se exact figure confirm karke kal shaam batati hoon.&rdquo;
+          </div>
+          <div class="ai-summary" style="margin-top:11px"><small>&#129302; AI SUMMARY</small>
+            Objection: <b>price / EMI clarity</b> &bull; Promise made: <b>exact EMI by tomorrow evening</b> (auto-tracked as a commitment — manager alert if missed!)<br>
+            <b>Next step:</b> WhatsApp EMI breakup PDF tomorrow 5 PM + callback task.
+          </div>
+          <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap">
+            <button class="btn btn-green" onclick="toast('Commitment tracker ON: Priya must send EMI breakup by tomorrow 5 PM (prototype)')">Track Commitment</button>
+            <button class="btn btn-ai" onclick="toast('EMI breakup draft created in Inbox for Amit (prototype)')">Draft EMI Message</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="call-row">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="avatar" style="width:42px;height:42px;background:#5D6D7E;font-size:14px">SV</div>
+          <div><b>Sunita V.</b> <span class="pill cold">38 COLD</span><div class="hint">Yesterday 4:20 &bull; Exotel &bull; 1 min 05 sec &bull; Did Not Pick &rarr; WhatsApp DNP template auto-sent</div></div>
+          <button class="mini-btn2" onclick="toggleCallDetail('call3',this)">Details</button>
+        </div>
+        <div id="call3" class="hidden">
+          <div class="ai-summary" style="margin-top:11px"><small>&#129302; AI NOTE</small>No conversation (no answer). Auto-actions taken: WhatsApp &ldquo;missed your call, kab call karen?&rdquo; with [Now] [1 Hour] [Tomorrow] buttons &bull; Callback task created for the time she picks.</div>
+        </div>
+      </div>
+
+      <div class="card pad" style="margin-top:4px">
+        <h3 class="t">Objection Intelligence — fed back into AI</h3>
+        <p class="hint" style="margin-top:5px;line-height:1.6">Top objections across all calls this week automatically become smarter answers in your AI Knowledge Base — so the AI handles &ldquo;price zyada hai&rdquo; the way your best rep does.</p>
+        <div class="chips" style="margin-top:11px">
+          <span class="chip">&ldquo;Price zyada hai&rdquo; &bull; 32%</span><span class="chip">&ldquo;Loan hoga kya?&rdquo; &bull; 21%</span><span class="chip">&ldquo;Location door hai&rdquo; &bull; 14%</span><span class="chip">&ldquo;Family se puchna hai&rdquo; &bull; 12%</span>
+        </div>
+        <button class="btn btn-outline" style="margin-top:12px" onclick="toast('Approved answers pushed to AI Knowledge Base (prototype) — AI will use effective rep responses')">Push Best Rep Answers to AI</button>
+      </div>
+    </section>
+
+    <!-- ======== V3: WHATSAPP FLOWS ======== -->
+    <section class="view" id="view-flows">
+      <div class="page-head"><div><h2>WhatsApp Flows</h2><p>Native Meta forms <b>inside</b> WhatsApp chat — no app-switch, no website load. Pick a Flow on the left and try it in the phone.</p></div>
+      <span class="pill ai" style="margin-left:auto;font-size:12px;padding:7px 14px">Medium effort &bull; high demo wow</span></div>
+      <div style="display:grid;grid-template-columns:330px 1fr 330px;gap:18px;align-items:start">
+        <div>
+          <button class="flow-tab on" onclick="showFlow('emi',this)"><b>&#129518; 1. EMI Calculator Flow</b><p>Lead slides loan amount &amp; tenure, sees EMI instantly, taps &ldquo;Send to my WhatsApp&rdquo;. Completion = +15 intent points.</p></button>
+          <button class="flow-tab" onclick="showFlow('visit',this)"><b>&#128197; 2. Visit Booking Flow</b><p>3-tap booking: date &rarr; time slot &rarr; confirm. Creates the booking + calendar task + reminders automatically.</p></button>
+          <button class="flow-tab" onclick="showFlow('price',this)"><b>&#127968; 3. Price Configurator Flow</b><p>Build-your-flat: 2/3 BHK, floor, facing, parking, kitchen. Live total price, quote sent back into the same chat.</p></button>
+          <div class="card pad" style="margin-top:6px">
+            <h3 class="t" style="font-size:13.5px">How it works (Laravel)</h3>
+            <p class="hint" style="line-height:1.65;margin-top:7px">1. Owner builds Flow in Meta Flows Manager (or Lead365 templates)<br>2. Lead taps the Flow button in chat<br>3. Meta calls <b>your encrypted Data Exchange endpoint</b> in Laravel to fetch/validate data<br>4. On submit, Meta posts the payload &rarr; Lead365 creates booking/lead, updates score, logs timeline<br>5. AI continues the conversation with the result</p>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center">
+          <div class="phone" style="width:350px">
+            <div class="phone-scr" style="height:600px">
+              <div class="ph-head"><div class="avatar" style="width:34px;height:34px;background:#fff;color:var(--wa);font-size:12px">SP</div>
+                <div><b>Sharma Properties</b><small>&bull; WhatsApp Flow</small></div><span style="margin-left:auto">&#8942;</span></div>
+
+              <!-- FLOW: EMI -->
+              <div class="flow-screen on" id="flow-emi" style="display:flex;flex-direction:column;flex:1;min-height:0">
+                <div class="flow-sheet">
+                  <b style="font-size:15px">&#129518; EMI Calculator</b>
+                  <p class="hint" style="margin-top:4px">Slide to your loan amount. Interest 8.5% (editable by owner).</p>
+                  <span class="f-label">LOAN AMOUNT</span>
+                  <div style="font-size:22px;font-weight:800;color:var(--navy)" id="fEmiLab">&#8377;75,00,000</div>
+                  <input type="range" id="fEmiAmt" min="2000000" max="15000000" step="500000" value="7500000" oninput="calcFlowEMI()">
+                  <span class="f-label">TENURE (YEARS)</span>
+                  <div class="seg" id="fTenure" style="width:100%">
+                    <button style="flex:1" onclick="setFlowTenure(this,10)">10</button>
+                    <button style="flex:1" onclick="setFlowTenure(this,15)">15</button>
+                    <button class="on" style="flex:1" onclick="setFlowTenure(this,20)">20</button>
+                    <button style="flex:1" onclick="setFlowTenure(this,30)">30</button>
+                  </div>
+                  <span class="f-label">YOUR ESTIMATED EMI</span>
+                  <div style="background:#EAF6F1;border:1px solid #BFE3D2;border-radius:12px;padding:14px;text-align:center">
+                    <div id="fEmiOut" style="font-size:26px;font-weight:800;color:var(--navy)">&#8377;65,087</div>
+                    <div class="hint">per month &bull; principal + interest</div>
+                  </div>
+                  <p class="hint" style="margin-top:10px">Exact EMI depends on bank approval. Our team confirms on call — no spam, promise.</p>
+                </div>
+                <div class="flow-cta"><button class="btn btn-green" style="width:100%" onclick="toast('EMI Flow completed: result sent in chat +15 intent points (prototype)')">Send EMI on WhatsApp &#8594;</button></div>
+              </div>
+
+              <!-- FLOW: VISIT BOOKING -->
+              <div class="flow-screen" id="flow-visit" style="display:none;flex-direction:column;flex:1;min-height:0">
+                <div id="flowVisitForm" style="display:flex;flex-direction:column;flex:1;min-height:0">
+                  <div class="flow-sheet">
+                    <b style="font-size:15px">&#128197; Book Your Site Visit</b>
+                    <p class="hint" style="margin-top:4px">Step 1 of 1 &bull; takes 20 seconds</p>
+                    <span class="f-label">CHOOSE DATE</span>
+                    <div style="display:flex;gap:8px" id="flowDates">
+                      <button class="slot-btn sel" onclick="pickFlowDate(this,'Saturday')"><small>SAT</small><b>21 Dec</b></button>
+                      <button class="slot-btn" onclick="pickFlowDate(this,'Sunday')"><small>SUN</small><b>22 Dec</b></button>
+                      <button class="slot-btn" onclick="pickFlowDate(this,'Monday')"><small>MON</small><b>23 Dec</b></button>
+                    </div>
+                    <span class="f-label">CHOOSE TIME SLOT</span>
+                    <div style="display:flex;gap:8px" id="flowTimes">
+                      <button class="slot-btn sel" onclick="pickFlowTime(this,'11:00 AM')"><b>11:00 AM</b></button>
+                      <button class="slot-btn" onclick="pickFlowTime(this,'4:00 PM')"><b>4:00 PM</b></button>
+                      <button class="slot-btn" disabled><b>1:00 PM</b><small>Full</small></button>
+                    </div>
+                    <span class="f-label">YOUR DETAILS</span>
+                    <input type="text" value="Rajesh Kumar" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px">
+                    <input type="text" value="+91 98XXX X4321" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px">
+                    <label class="check-line"><input type="checkbox" checked> I need loan assistance</label>
+                    <label class="check-line" style="border:none"><input type="checkbox"> Please send location pin on WhatsApp</label>
+                  </div>
+                  <div class="flow-cta"><button class="btn btn-green" style="width:100%" onclick="confirmFlowVisit()">Confirm Booking &#10003;</button></div>
+                </div>
+                <div id="flowVisitDone" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+                  <div class="flow-sheet" style="text-align:center;padding-top:38px">
+                    <div style="width:72px;height:72px;border-radius:50%;background:#E8F8F0;color:var(--green);font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">&#10003;</div>
+                    <b style="font-size:17px">Visit Booked!</b>
+                    <p class="hint" style="margin-top:7px;line-height:1.6" id="flowVisitSummary">Saturday, 21 Dec &bull; 11:00 AM<br>Sharma Properties, Koregaon Park</p>
+                    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:13px">
+                      <span class="pill ai">Calendar invite sent</span><span class="pill ai">Reminder −24h</span><span class="pill ai">Reminder −2h</span>
+                    </div>
+                    <button class="mini-btn2" style="margin-top:16px" onclick="resetFlowVisit()">Book another slot</button>
+                  </div>
+                  <div class="flow-cta"><button class="btn btn-green" style="width:100%" onclick="toast('Flow closed — confirmation continues in WhatsApp chat (prototype)')">Done</button></div>
+                </div>
+              </div>
+
+              <!-- FLOW: PRICE CONFIGURATOR -->
+              <div class="flow-screen" id="flow-price" style="display:none;flex-direction:column;flex:1;min-height:0">
+                <div class="flow-sheet">
+                  <b style="font-size:15px">&#127968; Price Configurator</b>
+                  <p class="hint" style="margin-top:4px">Design your flat, see the exact price. No callback needed.</p>
+                  <span class="f-label">CONFIGURATION</span>
+                  <div style="display:flex;gap:8px" id="fConf">
+                    <button class="slot-btn sel" onclick="pickFlowConf(this,8500000,'2 BHK')"><b>2 BHK</b><small>&#8377;85L</small></button>
+                    <button class="slot-btn" onclick="pickFlowConf(this,11500000,'3 BHK')"><b>3 BHK</b><small>&#8377;1.15 Cr</small></button>
+                  </div>
+                  <span class="f-label">FLOOR</span>
+                  <div style="display:flex;gap:8px" id="fFloor">
+                    <button class="slot-btn sel" onclick="pickFlowFloor(this,0)"><b>Low Floor</b><small>Base price</small></button>
+                    <button class="slot-btn" onclick="pickFlowFloor(this,300000)"><b>Mid Floor</b><small>+&#8377;3.0L</small></button>
+                    <button class="slot-btn" onclick="pickFlowFloor(this,600000)"><b>Premium</b><small>+&#8377;6.0L</small></button>
+                  </div>
+                  <span class="f-label">ADD-ONS</span>
+                  <label class="check-line"><input type="checkbox" class="flow-addon" value="300000" checked onchange="calcFlowPrice()"> Covered Parking &mdash; &#8377;3,00,000</label>
+                  <label class="check-line"><input type="checkbox" class="flow-addon" value="250000" onchange="calcFlowPrice()"> Modular Kitchen &mdash; &#8377;2,50,000</label>
+                  <label class="check-line"><input type="checkbox" class="flow-addon" value="150000" onchange="calcFlowPrice()"> Clubhouse Membership &mdash; &#8377;1,50,000</label>
+                  <span class="f-label">YOUR TOTAL PRICE</span>
+                  <div style="background:#EAF6F1;border:1px solid #BFE3D2;border-radius:12px;padding:13px;text-align:center">
+                    <div id="fPriceTotal" style="font-size:24px;font-weight:800;color:var(--navy)">&#8377;88.00 L</div>
+                    <div class="hint" id="fPriceBreak">2 BHK &bull; Low Floor &bull; Parking included</div>
+                  </div>
+                </div>
+                <div class="flow-cta"><button class="btn btn-green" style="width:100%" onclick="toast('Quote PDF sent in chat + intent +15 & timing captured (prototype)')">Send Quote on WhatsApp &#8594;</button></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card pad">
+            <h3 class="t">Why Flows Convert Better</h3>
+            <div class="reason"><span class="ck">&#10003;</span><span><b>No website load:</b> lead never leaves WhatsApp</span></div>
+            <div class="reason"><span class="ck">&#10003;</span><span><b>Pre-filled:</b> name/phone from WhatsApp profile</span></div>
+            <div class="reason"><span class="ck">&#10003;</span><span><b>Every completion is a signal:</b> EMI done = +15, quote built = +15</span></div>
+            <div class="reason"><span class="ck">&#10003;</span><span><b>Data lands structured</b> in Lead365 — no typing by reps</span></div>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Flow Completion (30 days)</h3>
+            <div class="kv" style="margin-top:9px"><span>EMI Calculator</span><b>412 started &bull; 68% finished</b></div>
+            <div class="kv"><span>Visit Booking</span><b>186 started &bull; 81% finished</b></div>
+            <div class="kv"><span>Price Configurator</span><b>244 started &bull; 74% finished</b></div>
+            <div class="score-bar" style="margin-top:8px"><i style="width:74%;background:var(--wa)"></i></div>
+            <p class="hint" style="margin-top:9px">vs website forms at ~31% completion. That gap is the whole pitch.</p>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Starter Flow Library</h3>
+            <p class="hint" style="margin-top:6px;line-height:1.7">Pre-built per industry, owner edits prices/slots in Lead365:&nbsp;
+            <span class="chip">Real Estate</span> <span class="chip">Coaching demo booking</span> <span class="chip">Clinic appointment</span> <span class="chip">Gym trial pass</span></p>
+            <button class="btn btn-outline" style="margin-top:10px" onclick="toast('Flow template library (prototype) — clone & customise in 5 minutes')">Browse Templates</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V3: AUTO RETARGETING AUDIENCES ======== -->
+    <section class="view" id="view-retarget">
+      <div class="page-head"><div><h2>Auto Retargeting Audiences</h2><p>Warm ads are far cheaper than cold ads. Lead365 builds Meta audiences automatically from behaviour &amp; CRM stage — no manual CSV uploads.</p></div>
+      <button class="btn btn-green" style="margin-left:auto" onclick="simulateRetarget()">&#9654; Simulate: lead visits pricing page</button></div>
+      <div class="stats-row">
+        <div class="card stat"><small>WARM AUDIENCE POOL</small><b id="warmPool">730</b><span>people across 5 audiences</span></div>
+        <div class="card stat"><small>WARM CPL (EST.)</small><b style="color:var(--teal-d)">&#8377;96</b><span>vs cold CPL &#8377;165 &bull; −42%</span></div>
+        <div class="card stat"><small>ALSO EXCLUDED FROM COLD</small><b>1,596</b><span>won + open pipeline (Anti-Waste)</span></div>
+        <div class="card stat"><small>SHARE OF AD BUDGET</small><b>30%</b><span>recommended warm / 70% cold</span></div>
+      </div>
+      <div class="card pad">
+        <h3 class="t">Audiences — auto-entry rules</h3>
+        <p class="hint" style="margin-bottom:6px">A lead enters automatically when the rule fires. They leave automatically when they convert (stage = Won) or after the window expires.</p>
+        <table>
+          <tr><th>AUDIENCE</th><th>AUTO-ENTRY RULE</th><th>SIZE</th><th>EST. CPL</th><th>LAST SYNC</th><th></th><th></th></tr>
+          <tr><td><b>Pricing Page Viewers</b><br><small style="color:var(--muted)">30-day window</small></td><td>Visited /pricing page 2+ times</td><td><b class="aud-size" id="audPricingCount">486</b></td><td>&#8377;88</td><td class="aud-time">Today 6:00 AM</td><td><label class="switch"><input type="checkbox" checked><i></i></label></td><td><button class="mini-btn2" onclick="syncAudience(this,'Pricing Page Viewers')">Sync Now</button></td></tr>
+          <tr><td><b>Brochure / Price-List Clickers</b><br><small style="color:var(--muted)">14-day window</small></td><td>Clicked brochure or downloaded price PDF</td><td><b class="aud-size">132</b></td><td>&#8377;102</td><td class="aud-time">Today 6:00 AM</td><td><label class="switch"><input type="checkbox" checked><i></i></label></td><td><button class="mini-btn2" onclick="syncAudience(this,'Brochure Clickers')">Sync Now</button></td></tr>
+          <tr><td><b>Visited Site — Not Booked</b><br><small style="color:var(--muted)">60-day window</small></td><td>Stage reaches &ldquo;Visit Done&rdquo;, not Won in 7 days</td><td><b class="aud-size">57</b></td><td>&#8377;118</td><td class="aud-time">Today 6:00 AM</td><td><label class="switch"><input type="checkbox" checked><i></i></label></td><td><button class="mini-btn2" onclick="syncAudience(this,'Visited-Not-Booked')">Sync Now</button></td></tr>
+          <tr><td><b>No-Shows</b><br><small style="color:var(--muted)">Recovery creative</small></td><td>Visit/demo booked but didn&rsquo;t show</td><td><b class="aud-size">28</b></td><td>&#8377;95</td><td class="aud-time">Today 6:00 AM</td><td><label class="switch"><input type="checkbox" checked><i></i></label></td><td><button class="mini-btn2" onclick="syncAudience(this,'No-Shows')">Sync Now</button></td></tr>
+          <tr><td><b>Breakup Repliers</b><br><small style="color:var(--muted)">Warmest signal</small></td><td>Replied after D7 breakup message</td><td><b class="aud-size">44</b></td><td>&#8377;76</td><td class="aud-time">Today 6:00 AM</td><td><label class="switch"><input type="checkbox" checked><i></i></label></td><td><button class="mini-btn2" onclick="syncAudience(this,'Breakup Repliers')">Sync Now</button></td></tr>
+        </table>
+        <p class="hint" style="margin-top:10px">All numbers SHA-256 hashed before upload to Meta. Audiences auto-refresh daily at 6 AM (or per Business plan, every 6 hours). Won customers are auto-removed within 24h.</p>
+      </div>
+      <div class="grid2" style="margin-top:18px">
+        <div class="card pad">
+          <h3 class="t">How a Lead Flows In</h3>
+          <div class="step-flow">
+            <div class="sf"><b>1. Behaviour</b><br>Visitor views pricing page twice</div><span class="arr">&#8594;</span>
+            <div class="sf"><b>2. Rule fires</b><br>Lead365 tags lead + intent +10</div><span class="arr">&#8594;</span>
+            <div class="sf"><b>3. Daily sync</b><br>Hashed phone &rarr; Meta audience</div><span class="arr">&#8594;</span>
+            <div class="sf"><b>4. Warm ad runs</b><br>Cheaper CPL, warmer creative</div>
+          </div>
+          <div class="step-flow">
+            <div class="sf"><b>5. Converts</b><br>Stage = Won</div><span class="arr">&#8594;</span>
+            <div class="sf"><b>6. Auto-exit</b><br>Removed from warm + Anti-Waste exclusion</div><span class="arr">&#8594;</span>
+            <div class="sf"><b>7. Referral ask</b><br>WhatsApp thank-you + share link</div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3 class="t">Sync Log</h3>
+          <div id="retargetLog">
+            <div class="log-item">6:00 AM sync complete — 5 audiences, 743 records (hashed)<small>Meta Ads Manager &bull; Custom Audience API &bull; 0 errors</small></div>
+            <div class="log-item">Removed 11 won customers from all warm audiences<small>Stage = Won detected in yesterday&rsquo;s pipeline</small></div>
+            <div class="log-item">Added 17 breakup repliers to &ldquo;Breakup Repliers&rdquo;<small>Follow-up sequence D7 replies</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V3: INTENT SIGNALS ======== -->
+    <section class="view" id="view-intent">
+      <div class="page-head"><div><h2>Intent Signals</h2><p>Every click, download and revisit moves the lead&rsquo;s score — and reps see <b>why</b>. Simulate signals below and watch a Warm lead turn Hot.</p></div>
+      <button class="btn btn-outline" style="margin-left:auto" onclick="resetIntent()">Reset Simulator</button></div>
+      <div style="display:grid;grid-template-columns:330px 1fr 340px;gap:18px;align-items:start">
+        <!-- simulator -->
+        <div class="card pad">
+          <h3 class="t">Simulate a Signal</h3>
+          <p class="hint" style="margin-bottom:12px">Pick the lead first, then fire signals at them:</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px">
+            <button class="tone-btn active" onclick="pickIntentLead('kavita',this)">Kavita &bull; 62 WARM</button>
+            <button class="tone-btn" onclick="pickIntentLead('amit',this)">Amit &bull; 74 HOT</button>
+            <button class="tone-btn" onclick="pickIntentLead('sunita',this)">Sunita &bull; 38 COLD</button>
+          </div>
+          <button class="sim-btn" onclick="simulateSignal(10,'Clicked brochure PDF')">Clicked brochure<small>+10 points</small></button>
+          <button class="sim-btn" onclick="simulateSignal(15,'Downloaded price list')">Downloaded price list<small>+15 points</small></button>
+          <button class="sim-btn" onclick="simulateSignal(10,'Revisited pricing page (2nd time today)')">Revisited pricing page<small>+10 points &bull; 2nd visit in 24h</small></button>
+          <button class="sim-btn" onclick="simulateSignal(15,'Watched video tour 80%+')">Watched video tour<small>+15 points</small></button>
+          <button class="sim-btn" onclick="simulateSignal(20,'Replied after breakup message (D7)')">Replied after breakup<small>+20 points &bull; strongest nurture signal</small></button>
+          <button class="sim-btn" onclick="simulateSignal(15,'Completed EMI Calculator Flow')">Completed EMI Flow<small>+15 points</small></button>
+          <button class="sim-btn" onclick="simulateSignal(-20,'Location outside service area',true)">Outside service area<small style="color:var(--red)">−20 points</small></button>
+          <div class="card" style="background:#EAF6F1;border-color:#BFE3D2;padding:12px 14px;margin-top:4px">
+            <p class="hint" style="color:var(--teal-d);font-weight:700" id="intentHotNote">Kavita needs +8 to become HOT (&ge;70). Try: download price list (+15).</p>
+          </div>
+        </div>
+        <!-- score breakdown -->
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card pad">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div class="score-circle" id="intentCircle" style="background:#D4AC0D">62</div>
+              <div><b style="font-size:16px" id="intentName">Kavita R</b> <span class="pill warm" id="intentStatus">62 WARM</span>
+              <div class="hint" id="intentSub">Website popup &bull; Budget 60–75L &bull; timeline 2–3 months</div></div>
+            </div>
+            <div class="score-bar" style="height:11px;margin-top:13px"><i id="intentBar" style="width:62%;background:#D4AC0D"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:5px"><span>0 Cold</span><span>70 = HOT &rarr; rep notified instantly</span><span>100</span></div>
+            <h3 class="t" style="margin-top:16px;font-size:13px">WHY THIS SCORE? — signal history</h3>
+            <div id="intentReasons" style="margin-top:8px"></div>
+          </div>
+          <div class="card pad">
+            <h3 class="t">Live Signal Feed</h3>
+            <div id="intentFeed" style="margin-top:9px">
+              <div class="feed-item">Budget stated in AI chat<small>Yesterday &bull; via WhatsApp qualification &bull; +25 at that time</small></div>
+              <div class="feed-item">Watched video tour 80%+<small>Today 10:15 &bull; from WhatsApp sent link &bull; +15 (already in score)</small></div>
+            </div>
+          </div>
+        </div>
+        <!-- rules -->
+        <div class="card pad">
+          <h3 class="t">Scoring Rules (Owner-editable)</h3>
+          <p class="hint" style="margin-bottom:8px">Change points anytime — applies to all leads instantly. Negative signals protect reps from junk.</p>
+          <table>
+            <tr><th>EVENT</th><th>POINTS</th><th>ON</th></tr>
+            <tr><td>Brochure clicked</td><td><input class="pts-input" type="number" value="10" onchange="toast('Rule updated: brochure click = +'+this.value+' (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Price list downloaded</td><td><input class="pts-input" type="number" value="15" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Pricing page revisit</td><td><input class="pts-input" type="number" value="10" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Video tour watched 80%+</td><td><input class="pts-input" type="number" value="15" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Breakup-message reply</td><td><input class="pts-input" type="number" value="20" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>EMI / Price Flow completed</td><td><input class="pts-input" type="number" value="15" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Visit / demo booked</td><td><input class="pts-input" type="number" value="30" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Out of service area</td><td><input class="pts-input" type="number" value="-20" onchange="toast('Rule updated (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+            <tr><td>Wrong / invalid number</td><td><input class="pts-input" type="number" value="-100" onchange="toast('Rule updated: invalid = disqualify (prototype)')"></td><td><label class="switch"><input type="checkbox" checked><i></i></label></td></tr>
+          </table>
+          <button class="btn btn-green" style="width:100%;margin-top:12px" onclick="toast('Scoring rules saved — applied to all pipelines (prototype)')">Save Rules</button>
+          <p class="hint" style="margin-top:9px">Website signals come from the Lead365 pixel/script already on customer sites (`/pricing` revisits, brochure clicks). WhatsApp signals come from link clicks in chat.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== V3: REFERRALS & NEW CHANNELS ======== -->
+    <section class="view" id="view-channels">
+      <div class="page-head"><div><h2>Referrals &amp; New Channels</h2><p>Your cheapest leads are free: referrals and buyers from Google &amp; IndiaMART — with the same offline-conversion loop as Meta.</p></div></div>
+
+      <div class="card pad" style="margin-bottom:18px">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><div><h3 class="t">&#128101; Referral Engine — after every Won deal</h3><p class="hint">WhatsApp thank-you &rarr; &ldquo;Know anyone else looking?&rdquo; &rarr; personal share link + form.</p></div>
+        <span class="pill ok" style="margin-left:auto">23 referral leads &bull; 6 won &bull; &#8377;0 ad spend</span></div>
+        <div class="step-flow">
+          <div class="sf"><b>1. Deal Won</b><br>Stage = Won in Lead365</div><span class="arr">&#8594;</span>
+          <div class="sf"><b>2. Thank-you ask</b><br>WhatsApp template, 1 hour later</div><span class="arr">&#8594;</span>
+          <div class="sf"><b>3. Share link</b><br>Personal link + QR for shop/studio</div><span class="arr">&#8594;</span>
+          <div class="sf"><b>4. Friend fills form</b><br>Tagged source = Referral (Neha K.)</div><span class="arr">&#8594;</span>
+          <div class="sf"><b>5. Reward</b><br>On conversion, auto-notify referrer</div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card pad">
+            <h3 class="t">Try the Referral Form (as the friend sees it)</h3>
+            <div class="field" style="margin-top:12px"><label>Your name (referrer — pre-filled)</label><input type="text" id="refBy" value="Neha Kapoor"></div>
+            <div class="field"><label>Friend&rsquo;s name</label><input type="text" id="refName" placeholder="e.g. Suresh Patil"></div>
+            <div class="field"><label>Friend&rsquo;s WhatsApp number</label><input type="text" id="refPhone" placeholder="+91 ..."></div>
+            <div class="field"><label>What is your friend looking for?</label>
+              <select id="refInterest"><option>2 BHK in Koregaon Park</option><option>2 BHK in Wakad</option><option>3 BHK in Hinjewadi</option><option>Investment property</option></select></div>
+            <button class="btn btn-green" style="width:100%" onclick="submitReferral()">Submit Referral &#8594;</button>
+            <p class="hint" style="margin-top:9px">On submit: lead created with source = Referral, AI qualification starts on WhatsApp, referrer credited on the leaderboard.</p>
+          </div>
+          <div class="card pad">
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+              <div><div class="qr-grid" id="referralQR"></div><p class="hint" style="text-align:center;margin-top:7px">Print for office / brochure</p></div>
+              <div style="flex:1;min-width:200px">
+                <b>Neha&rsquo;s personal link</b>
+                <code style="display:block;background:#F2F5F7;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:12.5px;margin:9px 0">lead365.in/r/sharma-neha</code>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-green" onclick="toast('Opening WhatsApp with referral message pre-filled (prototype)')">Share on WhatsApp</button>
+                  <button class="btn btn-outline" onclick="toast('Referral link copied (prototype)')">Copy Link</button>
+                </div>
+                <p class="hint" style="margin-top:10px;line-height:1.6">Message sent after Won:<br><i>&ldquo;Thank you for trusting Sharma Properties, Neha ji! Agar aapke kisi apne ko ghar chahiye ho, ye link share kar dijiye — hum unhe priority visit denge.&rdquo;</i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3 class="t">Referral Leaderboard &amp; Submissions</h3>
+          <div style="display:flex;gap:8px;margin:12px 0;flex-wrap:wrap">
+            <span class="pill ai">Asks sent: 86</span><span class="pill ai">Clicks: 41</span><span class="pill ai">Leads: <span id="refLeadCount">23</span></span><span class="pill ok">Won: 6</span>
+          </div>
+          <table><tr><th>REFERRER</th><th>REFERRALS</th><th>WON</th><th>REWARD</th></tr>
+            <tr id="refRowTop"><td><b>Neha Kapoor</b></td><td>4</td><td>2</td><td><span class="pill ok">&#8377;20,000 paid</span></td></tr>
+            <tr><td><b>Vikram Desai</b></td><td>3</td><td>1</td><td><span class="pill pending">&#8377;10,000 due</span></td></tr>
+            <tr><td><b>Anita R.</b></td><td>3</td><td>1</td><td><span class="pill pending">&#8377;10,000 due</span></td></tr>
+          </table>
+          <h3 class="t" style="margin-top:16px;font-size:13px">LATEST SUBMISSIONS</h3>
+          <table><tr><th>FRIEND</th><th>VIA</th><th>INTEREST</th><th>STATUS</th></tr>
+            <tbody id="referralTableBody">
+              <tr><td><b>Suresh P.</b></td><td>Neha K.</td><td>2 BHK Koregaon</td><td><span class="pill ai">AI qualifying</span></td></tr>
+              <tr><td><b>Meera J.</b></td><td>Vikram D.</td><td>3 BHK Hinjewadi</td><td><span class="pill hot">82 HOT</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Google + IndiaMART -->
+      <div class="card pad" style="margin-top:18px">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px"><div><h3 class="t">&#128279; Google Ads + IndiaMART Offline Conversions</h3>
+        <p class="hint">Same loop as Meta CAPI: capture click IDs on arrival, send Qualified/Won back later. IndiaMART parity with Kraya — closed.</p></div>
+        <button class="btn btn-green" style="margin-left:auto" onclick="uploadConversions(this)">Upload Pending Conversions</button></div>
+        <div class="grid2" style="margin-top:15px">
+          <div class="chan-card">
+            <div style="display:flex;align-items:center;gap:10px"><b style="font-size:15px">Google Ads</b><span class="pill ok" style="margin-left:auto">Connected</span></div>
+            <p class="hint" style="margin-top:7px;line-height:1.6">Account 123-456-7890 &bull; Landing pages auto-capture <b>gclid + UTM</b> onto every lead. Qualified/Won events upload as Google offline click conversions (90-day window).</p>
+            <code style="display:block;background:#F2F5F7;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11px;margin-top:10px;word-break:break-all">your-site.in/visit?utm_source=google&amp;gclid=Cj0KCQ...&amp;utm_campaign=2bhk_pune</code>
+          </div>
+          <div class="chan-card">
+            <div style="display:flex;align-items:center;gap:10px"><b style="font-size:15px">IndiaMART</b><span class="pill ok" style="margin-left:auto">Connected</span></div>
+            <p class="hint" style="margin-top:7px;line-height:1.6">API pull every 15 min &bull; matched by phone (de-duped with Meta leads) &bull; AI qualification starts instantly. <span id="imTime">Last pull: 3 min ago &bull; 18 leads today</span></p>
+            <div style="display:flex;gap:8px;margin-top:11px"><button class="mini-btn2" onclick="syncIndiaMART(this)">Pull Leads Now</button><button class="mini-btn2" onclick="toast('JustDial connector — Phase 3 fast-follow, same engine (prototype)')">JustDial: Coming Soon</button></div>
+          </div>
+        </div>
+        <table style="margin-top:15px"><tr><th>LEAD</th><th>CHANNEL</th><th>CLICK ID / SOURCE</th><th>OFFLINE EVENT</th><th>VALUE</th><th>UPLOAD STATUS</th></tr>
+          <tr><td><b>Rohit M.</b></td><td>Google Search</td><td><code style="font-size:11px">gclid=Cj0KCQ…</code></td><td>Qualified (HOT)</td><td>—</td><td><span class="pill pending conv-status">Pending</span></td></tr>
+          <tr><td><b>Farhan S.</b></td><td>IndiaMART</td><td>Star Supplier API</td><td>Won — Token paid</td><td>&#8377;51,000</td><td><span class="pill pending conv-status">Pending</span></td></tr>
+          <tr><td><b>Meera J.</b></td><td>Referral (Vikram)</td><td>lead365.in/r/…</td><td>Qualified (HOT 82)</td><td>—</td><td><span class="pill pending conv-status">Pending</span></td></tr>
+          <tr><td><b>Kiran T.</b></td><td>Google Search</td><td><code style="font-size:11px">gclid=Cj0KDm…</code></td><td>Won — Booking</td><td>&#8377;85,00,000</td><td><span class="pill ok">Uploaded &#10003;</span></td></tr>
+        </table>
+        <h3 class="t" style="margin-top:17px;font-size:13.5px">Channel Economics — Cost Per Qualified / Won</h3>
+        <table><tr><th>CHANNEL</th><th>RAW LEADS</th><th>CPL</th><th>COST / QUALIFIED</th><th>WON</th><th>NOTE</th></tr>
+          <tr><td><b>Meta Lead Ads</b></td><td>505</td><td>&#8377;165</td><td>&#8377;398</td><td>11</td><td>CAPI loop live</td></tr>
+          <tr><td><b>Google Search</b></td><td>88</td><td>&#8377;240</td><td>&#8377;512</td><td>3</td><td>Offline upload now live (V3)</td></tr>
+          <tr><td><b>IndiaMART</b></td><td>64</td><td>&#8377;310</td><td>&#8377;690</td><td>2</td><td>No longer Kraya-only — parity</td></tr>
+          <tr><td><b>WhatsApp CTWA</b></td><td>112</td><td>&#8377;132</td><td>&#8377;344</td><td>4</td><td>Warmest intent</td></tr>
+          <tr><td><b>Referrals</b></td><td>23</td><td><b>&#8377;0</b></td><td><b>&#8377;0</b></td><td>6</td><td>Cheapest channel you own</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======== BILLING ======== -->
+    <section class="view" id="view-billing">
+      <div class="page-head"><div><h2>Billing &amp; AI Credits</h2><p>1 credit = 1 AI chat turn, 1 AI draft, or 1 template outside the 24h window. Rep-typed messages in-window = 0 credits. Hard stop at zero — AI pauses, reps keep working.</p></div></div>
+      <div class="grid2">
+        <div class="card pad">
+          <h3 class="t">Current Plan: Pro &bull; &#8377;1,999/mo</h3>
+          <div style="display:flex;justify-content:space-between;margin:14px 0 8px;font-size:13px"><span style="color:var(--muted)">Credits used this month</span><b><span id="usedCredits">860</span> / 3,000 &bull; <span class="credits-val">2,140</span> left</b></div>
+          <div class="usage-bar"><i id="usageBar" style="width:29%"></i></div>
+          <p class="hint" style="margin-top:10px">At current pace you&rsquo;ll finish the month with ~1,400 credits spare. We&rsquo;ll warn you at 80% and 100%.</p>
+          <div style="margin-top:14px">
+            <div class="kv"><span>AI qualification turns</span><b>512 credits</b></div>
+            <div class="kv"><span>Follow-up templates</span><b>268 credits</b></div>
+            <div class="kv"><span>Rep AI drafts</span><b>80 credits</b></div>
+          </div>
+        </div>
+        <div class="card pad">
+          <h3 class="t">Top-up Packs</h3><p class="hint">One-time, 90-day validity. Auto-resumes AI on purchase.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div style="border:2px solid var(--wa);border-radius:13px" class="pack"><b>2,500 credits</b><b class="price">&#8377;999</b><p class="hint">~250 qualified leads</p><button class="btn btn-green" style="width:100%;margin-top:10px" onclick="topup(2500,999)">Buy Pack</button></div>
+            <div style="border:1px solid var(--line);border-radius:13px" class="pack"><b>7,500 credits</b><span class="pill ai">SAVE 20%</span><b class="price">&#8377;2,399</b><p class="hint">~750 qualified leads</p><button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="topup(7500,2399)">Buy Pack</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="card pad" style="margin-top:18px">
+        <h3 class="t">Usage Ledger (latest)</h3>
+        <table><tr><th>TIME</th><th>TYPE</th><th>LEAD</th><th>DETAIL</th><th>CREDITS</th><th>BALANCE</th></tr>
+          <tr><td>Today 11:42</td><td><span class="pill ai">AI TURN</span></td><td>Rajesh Kumar</td><td>Qualification Q4 — timeline</td><td>-1</td><td>2,140</td></tr>
+          <tr><td>Today 11:40</td><td><span class="pill pending">TEMPLATE</span></td><td>Sunita V</td><td>Follow-up D5 (Marketing)</td><td>-1</td><td>2,141</td></tr>
+          <tr><td>Today 11:31</td><td><span class="pill ai">DRAFT</span></td><td>Amit Shah</td><td>Rep draft generated</td><td>-1</td><td>2,142</td></tr>
+          <tr><td>Today 09:00</td><td><span class="pill ok">RESET</span></td><td>—</td><td>Monthly credits added (Pro)</td><td>+3,000</td><td>2,143</td></tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+var conversations = [
+  { id:"rajesh", name:"Rajesh Kumar", initials:"RK", color:"#C0392B", phone:"+91 98XXX X4321", source:"Meta Lead Ad", campaign:"Diwali Offer", time:"11:42", unread:0, score:86, tag:"HOT", stage:"New Lead", aiActive:true, needs:false,
+    prev:"Site visit Saturday 11 AM chalega?",
+    reasons:[["Budget 80–90L stated",true],["Timeline: within 30 days",true],["Location: Koregaon Park (in area)",true],["Decision-maker: self + spouse",true]],
+    summary:"Hot lead. Budget ₹80–90L, Koregaon Park 2BHK, wants possession within 30 days. Asked for site visit — Saturday 11 AM works for him. Ready for rep to confirm. Price question already answered from KB.",
+    details:[["Source","Meta Lead Ad"],["Campaign","Diwali Offer"],["Form ETA","Just now"],["Loan","Pre-approved (HDFC)"]],
+    msgs:[
+      {sys:"Lead created · Meta Lead Ad · Diwali Offer campaign · via WhatsApp opt-in"},
+      {from:"ai", text:"Hi Rajesh ji, thanks for your enquiry about 2BHK homes in Koregaon Park at Sharma Properties. Main aapko sahi options bata deta hoon — aapka budget range kya hai?", time:"11:39"},
+      {from:"lead", text:"Budget 80-90L tak hai. Price kya hai wahan?", time:"11:40"},
+      {from:"ai", text:"Koregaon Park mein ready 2BHK ₹85L se shuru hai, possession immediate hai. Aapko kab tak ghar chahiye — is month ya 2-3 months mein?", time:"11:40"},
+      {from:"lead", text:"Isi month shift karna hai, urgent hai. Weekend pe visit ho sakta hai?", time:"11:41"},
+      {from:"ai", text:"Bilkul ho sakta hai! Saturday 11 AM ya Sunday 12 PM — kaunsa sahi rahega aapko?", time:"11:41"},
+      {from:"lead", text:"Saturday 11 AM chalega. Address bhej do.", time:"11:42"}
+    ],
+    draft:"Hi Rajesh ji, Saturday 11 AM visit confirmed kar diya hai maine. Address: Sharma Properties, Koregaon Park (Google location bhej raha hoon). Parking site par available hai. Koi question ho to call kar dijiye — main personally milunga. — Rahul",
+    draftShort:"Confirmed Rajesh ji — Saturday 11 AM. Location bhej diya hai. See you then!",
+    draftHindi:"Namaste Rajesh ji, aapka visit Saturday 11 baje confirm kar diya hai. Address bhej raha hoon. Dhanyavaad!"
+  },
+  { id:"amit", name:"Amit Shah", initials:"AS", color:"#2471A3", phone:"+91 98XXX X7788", source:"WhatsApp Ad (CTWA)", campaign:"Reel Boost", time:"11:31", unread:2, score:74, tag:"HOT", stage:"New Lead", aiActive:true, needs:true,
+    prev:"EMI kitni padegi?",
+    reasons:[["Asked for price + EMI",true],["Budget matches 75–90L",true],["Timeline not yet stated",false]],
+    summary:"Hot intent — asked price and EMI twice. Budget fits 2BHK range. Timeline not captured yet. Rep should call now while intent is high; AI has paused at price question.",
+    details:[["Source","WhatsApp Ad (CTWA)"],["Campaign","Reel Boost"],["Loan","Enquired EMI"]],
+    msgs:[
+      {sys:"Lead from WhatsApp Ad · Reel Boost campaign · conversation started in WhatsApp"},
+      {from:"lead", text:"Hi, 2BHK ka price kya hai Koregaon Park mein?", time:"11:29"},
+      {from:"ai", text:"Hi Amit ji! Ready 2BHK ₹85L se shuru hai. EMI options bhi hain — kya main aapko price list bhej dun?", time:"11:29"},
+      {from:"lead", text:"Bhej do. EMI kitni padegi 85L pe?", time:"11:30"},
+      {from:"ai", text:"Sure, price list bhej raha hoon. EMI approx ₹72,000/month padegi (20yr, 8.5%). Exact figure hamari team loan confirm karke batayegi. Aapka budget range kya hai?", time:"11:30"},
+      {from:"lead", text:"EMI kitni padegi final?", time:"11:31"}
+    ],
+    draft:"Hi Amit ji, price list bhej di hai. 85L par EMI approx ₹72k/month aayegi, lekin final figure aapke loan approval par depend karegi — main HDFC se pre-check karke aaj shaam tak confirm kar dun? Ek quick call karun?",
+    draftShort:"Amit ji, EMI approx ₹72k/month. Final figure loan par depend karega — aaj shaam confirm kar dun?",
+    draftHindi:"Namaste Amit ji, keemat ₹85 lakh se shuru hai. Kist ki sahi jaankari shaam tak dunga."
+  },
+  { id:"kavita", name:"Kavita R", initials:"KR", color:"#7D3C98", phone:"+91 99XXX X2210", source:"Website Popup", campaign:"Exit-intent popup", time:"10:58", unread:0, score:62, tag:"WARM", stage:"Contacted", aiActive:true, needs:false,
+    prev:"Video tour mil sakta hai?",
+    reasons:[["Budget 60–75L stated",true],["Location flexible (Wakad/Hinjewadi)",true],["Timeline: 2–3 months",false]],
+    summary:"Warm lead. Budget ₹60–75L, flexible on location (Wakad / Hinjewadi). Timeline 2–3 months. Asked for video tour — send it, then offer weekend visit. Enrolled in follow-up sequence.",
+    details:[["Source","Website — exit popup"],["Campaign","10% visit offer"],["Preferred","Video tour first"]],
+    msgs:[
+      {sys:"Lead created · Website popup · form + WhatsApp opt-in"},
+      {from:"ai", text:"Hi Kavita ji, welcome to Sharma Properties! Aapka budget range kya hai aur kaunsa area prefer hai?", time:"10:55"},
+      {from:"lead", text:"60-75L budget hai. Wakad ya Hinjewadi chalega. Video tour mil sakta hai?", time:"10:57"},
+      {from:"ai", text:"Bilkul! Wakad mein 2BHK ₹62L se hai. Main video tour bhej deta hoon. Shift kab tak plan hai — 2-3 months mein?", time:"10:57"},
+      {from:"lead", text:"Haan 2-3 months. Video bhej do.", time:"10:58"}
+    ],
+    draft:"Hi Kavita ji, video tour bhej diya hai (upar). Wakad options ₹62L se hain. Jab ready hon to weekend visit plan karte hain — Saturday ya Sunday, jo suit kare batayiye.",
+    draftShort:"Video tour bhej diya hai Kavita ji. Dekh kar batayiye, weekend visit plan karenge.",
+    draftHindi:"Namaste Kavita ji, video bhej diya hai. Dekhiye aur batayiye."
+  },
+  { id:"priya", name:"Priya M", initials:"PM", color:"#B7791F", phone:"+91 98XXX X9054", source:"Meta Lead Ad", campaign:"Festive Leads", time:"09:15", unread:0, score:68, tag:"WARM", stage:"Contacted", aiActive:false, needs:false,
+    prev:"You: Price list bhej di hai, dekhiye",
+    reasons:[["Visit done last week",true],["Family deciding this week",true],["Budget confirmed 85L",true]],
+    summary:"Warm — site visit completed. Family decision expected this week. Rep sent price list at 9:15. Follow-up D1 scheduled tomorrow 10 AM if no reply.",
+    details:[["Source","Meta Lead Ad"],["Campaign","Festive Leads"],["Last call","Yesterday, 12 min"]],
+    msgs:[
+      {sys:"Rep took over · Follow-up sequence paused"},
+      {from:"rep", text:"Hi Priya ji, price list bhej di hai — 2BHK options with floor plans. Any questions?", time:"09:15"},
+      {from:"lead", text:"Thank you, dekh leti hoon aaj shaam.", time:"09:16"}
+    ],
+    draft:"Hi Priya ji, koi rush nahi — aaram se dekhiye. Family ke saath discuss karke batayiye, main booking process aur payment plan detail mein samjha dunga.",
+    draftShort:"Priya ji, aaram se dekhiye. Shaam ko baat karte hain.",
+    draftHindi:"Namaste Priya ji, keemat suchi bhej di hai. Shaam ko baat karte hain."
+  },
+  { id:"sunita", name:"Sunita V", initials:"SV", color:"#5D6D7E", phone:"+91 97XXX X6671", source:"Meta Lead Ad", campaign:"Diwali Offer", time:"Yesterday", unread:0, score:38, tag:"COLD", stage:"New Lead", aiActive:true, needs:false,
+    prev:"AI follow-up D5 sent",
+    reasons:[["Replied once, then went quiet",false],["Budget not captured",false],["Location mismatch (outside area)",false]],
+    summary:"Cold — replied once then went silent. AI follow-up sequence at D5. Breakup message tomorrow. If no reply, move to monthly nurture. Do not assign to rep yet.",
+    details:[["Source","Meta Lead Ad"],["Campaign","Diwali Offer"],["Status","D5 follow-up sent"]],
+    msgs:[
+      {sys:"AI follow-ups: D0 intro → D1 nudge → D3 value (no reply yet)"},
+      {from:"ai", text:"Hi Sunita ji, Sharma Properties se — Koregaon Park 2BHK ₹85L se available hai. Kya main details bhej dun?", time:"Yesterday"},
+      {from:"lead", text:"Details bhej do", time:"Yesterday"},
+      {from:"ai", text:"Sure, bhej diya. Aapka budget range kya hai?", time:"Yesterday"},
+      {from:"ai", text:"Hi Sunita ji, ek quick follow-up — kya aap abhi ghar dekh rahe hain ya baad mein plan hai?", time:"Today 10:02"}
+    ],
+    draft:"Hi Sunita ji, abhi koi neeche nahi — bas ye confirm karna tha ki enquiry abhi active hai ya baad mein dekhenge. Ek word mein bata dijiye, main usi hisaab se follow karunga.",
+    draftShort:"Sunita ji, abhi active hai ya baad mein plan hai? Bata dijiye.",
+    draftHindi:"Namaste Sunita ji, kya aap abhi ghar dekh rahi hain?"
+  }
+];
+
+var currentId = "rajesh";
+var currentFilter = "all";
+var pausedAI = {};
+var credits = 2140;
+
+function conv(){ for(var i=0;i<conversations.length;i++) if(conversations[i].id===currentId) return conversations[i]; }
+function tagPill(c){ if(c.tag==="HOT") return '<span class="pill hot">&#128293; '+c.score+' HOT</span>'; if(c.tag==="WARM") return '<span class="pill warm">'+c.score+' WARM</span>'; return '<span class="pill cold">'+c.score+' COLD</span>'; }
+
+function renderList(){
+  var list = document.getElementById("convList"); list.innerHTML = "";
+  var hot = 0;
+  conversations.forEach(function(c){ if(c.tag==="HOT") hot++; });
+  document.getElementById("hotCount").textContent = hot;
+  conversations.forEach(function(c){
+    var show = currentFilter==="all" || (currentFilter==="hot" && c.tag==="HOT") || (currentFilter==="needs" && c.needs) || (currentFilter==="ai" && c.aiActive && !pausedAI[c.id]);
+    if(!show) return;
+    var div = document.createElement("div");
+    div.className = "conv" + (c.id===currentId ? " active" : "");
+    div.onclick = function(){ selectConv(c.id); };
+    div.innerHTML =
+      '<div class="avatar" style="width:42px;height:42px;background:'+c.color+';font-size:14px">'+c.initials+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<div class="nm"><span>'+c.name+'</span><time>'+c.time+'</time></div>'+
+        '<div class="prev">'+c.prev+'</div>'+
+        '<div class="meta">'+tagPill(c)+(c.aiActive && !pausedAI[c.id] ? '<span class="pill ai">AI</span>' : '<span class="pill human">Human</span>')+(c.unread?'<span class="unread">'+c.unread+'</span>':'')+'</div>'+
+      '</div>';
+    list.appendChild(div);
+  });
+  if(!list.children.length) list.innerHTML = '<div style="padding:22px;text-align:center;color:var(--muted);font-size:13px">No conversations in this filter.</div>';
+}
+
+function bubble(m){
+  if(m.sys) return '<div class="sys">'+m.sys+'</div>';
+  var cls = m.from==="lead" ? "msg in" : "msg out";
+  var who = "";
+  if(m.from==="ai") { cls += " ai-msg"; who = '<span class="who-tag">&#129302; AI AGENT</span>'; }
+  if(m.from==="rep") who = '<span class="who-tag">YOU &bull; REP</span>';
+  var ticks = m.from!=="lead" ? ' <span class="ticks">&#10003;&#10003;</span>' : '';
+  return '<div class="'+cls+'">'+who+m.text+'<span class="t">'+m.time+ticks+'</span></div>';
+}
+
+function renderChat(){
+  var c = conv();
+  var paused = pausedAI[c.id];
+  var head = document.getElementById("chatPane");
+  var msgs = c.msgs.map(bubble).join("");
+  head.innerHTML =
+    '<div class="chat-head">'+
+      '<div class="avatar" style="width:42px;height:42px;background:'+c.color+';font-size:14px">'+c.initials+'</div>'+
+      '<div class="who"><b>'+c.name+'</b><small>'+c.phone+' &bull; '+c.source+'</small></div>'+
+      tagPill(c)+
+      (paused ? '<span class="pill human">Human active</span>' : '<span class="pill ai">AI active</span>')+
+      '<div class="acts" style="margin-left:auto">'+
+        '<button class="btn btn-outline" style="padding:8px 13px" onclick="toast(\'Calling via Exotel click-to-call (prototype) — call will be logged\')">&#128222; Call</button>'+
+        '<button class="btn '+(paused?'btn-green':'btn-outline')+'" style="padding:8px 13px" onclick="toggleAI()">'+(paused?'Resume AI':'Take over')+'</button>'+
+      '</div></div>'+
+    '<div class="msgs" id="msgBox">'+msgs+'</div>';
+  var box = document.getElementById("msgBox"); box.scrollTop = box.scrollHeight;
+  document.getElementById("draftBox").innerHTML = "";
+}
+
+function renderPanel(){
+  var c = conv();
+  var col = c.tag==="HOT" ? "#C0392B" : (c.tag==="WARM" ? "#D4AC0D" : "#85929E");
+  var reasons = c.reasons.map(function(r){ return '<div class="reason"><span class="ck">'+(r[1]?'&#10003;':'&bull;')+'</span><span style="'+(r[1]?'':'color:var(--muted)')+'">'+r[0]+'</span></div>'; }).join("");
+  var details = c.details.map(function(d){ return '<div class="kv"><span>'+d[0]+'</span><b>'+d[1]+'</b></div>'; }).join("");
+  document.getElementById("leadPanel").innerHTML =
+    '<div class="lp-sec"><h3>LEAD SCORE — AI QUALIFICATION</h3>'+
+      '<div class="score-row"><div class="score-circle" style="background:'+col+'">'+c.score+'</div>'+
+      '<div style="flex:1"><b>'+c.tag+' lead</b><div style="font-size:12px;color:var(--muted)">'+c.stage+' &bull; '+c.source+'</div>'+
+      '<div class="score-bar"><i style="width:'+c.score+'%;background:'+col+'"></i></div></div></div>'+
+      '<div style="margin-top:10px">'+reasons+'</div></div>'+
+    '<div class="lp-sec"><h3>AI SUMMARY FOR REP</h3><div class="ai-summary"><small>&#129302; AUTO-SUMMARY &bull; NOT SENT TO LEAD</small>'+c.summary+'</div></div>'+
+    '<div class="lp-sec"><h3>DETAILS</h3>'+details+
+      '<div class="kv"><span>Campaign</span><b>'+c.campaign+'</b></div>'+
+      '<div class="kv"><span>WhatsApp opt-in</span><b style="color:var(--teal-d)">&#10003; Yes</b></div></div>'+
+    '<div class="lp-sec"><h3>MOVE STAGE</h3><div class="stage-btns">'+
+      '<button onclick="moveStage(this)">Contacted</button><button onclick="moveStage(this)">Interested</button><button onclick="moveStage(this)">Site Visit / Demo</button><button class="won" onclick="moveStage(this,true)">Won &#10003;</button></div>'+
+      '<p class="hint" style="margin-top:9px">Won sends Purchase event to Meta via CAPI.</p></div>'+
+    '<div class="lp-sec" style="border:none"><h3>REP NOTES</h3><textarea class="note-box" placeholder="Add a note — visible to team..."></textarea>'+
+      '<button class="btn btn-outline" style="margin-top:9px" onclick="toast(\'Note saved to timeline (prototype)\')">Save Note</button></div>';
+}
+
+function selectConv(id){
+  currentId = id;
+  conv().unread = 0; conv().needs = false;
+  renderList(); renderChat(); renderPanel();
+  document.getElementById("quickPop").classList.add("hidden");
+}
+function openLead(id){ showView("inbox"); selectConv(id); }
+
+function setFilter(btn){
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("active"); });
+  btn.classList.add("active");
+  currentFilter = btn.getAttribute("data-filter");
+  renderList();
+}
+
+function toggleAI(){
+  var c = conv();
+  pausedAI[c.id] = !pausedAI[c.id];
+  if(pausedAI[c.id]){ c.msgs.push({sys:"You took over · AI paused · follow-up sequence paused"}); toast("You took over — AI paused for "+c.name); }
+  else { c.msgs.push({sys:"AI resumed by rep"}); toast("AI resumed for "+c.name); }
+  renderList(); renderChat(); renderPanel();
+}
+
+function sendMsg(){
+  var inp = document.getElementById("composerInput");
+  var txt = inp.value.trim(); if(!txt) { toast("Type a message first — or click Draft with AI"); return; }
+  conv().msgs.push({from:"rep", text:txt.replace(/</g,"&lt;"), time:"Now"});
+  conv().prev = "You: " + txt;
+  inp.value = "";
+  document.getElementById("draftBox").innerHTML = "";
+  renderChat(); renderList();
+  toast("Message sent via WhatsApp (0 credits — within 24h window)");
+}
+document.getElementById("composerInput").addEventListener("keydown", function(e){ if(e.key==="Enter") sendMsg(); });
+
+/* ----- Draft with AI ----- */
+var draftVariant = "main";
+function makeDraft(){
+  var c = conv();
+  var box = document.getElementById("msgBox");
+  var typing = document.createElement("div");
+  typing.className = "typing"; typing.id = "typingEl";
+  typing.innerHTML = "&#129302; AI is drafting from lead history + price list...";
+  box.appendChild(typing); box.scrollTop = box.scrollHeight;
+  setTimeout(function(){
+    var t = typing; if(t) t.remove();
+    draftVariant = "main";
+    showDraft(c.draft);
+    spendCredit("AI draft generated for "+c.name);
+  }, 900);
+}
+function showDraft(text){
+  var c = conv();
+  document.getElementById("draftBox").innerHTML =
+    '<div class="draft-box"><small>&#10024; AI DRAFT &bull; generated from full chat + knowledge base &bull; 1 credit used</small>'+
+    '<p id="draftText">'+text+'</p>'+
+    '<div class="draft-acts">'+
+      '<button class="btn btn-green" onclick="useDraft()">Send this draft</button>'+
+      '<button class="btn btn-outline" onclick="editDraft()">Edit first</button>'+
+      '<button class="btn btn-outline" onclick="document.getElementById(\'draftBox\').innerHTML=\'\';toast(\'Draft discarded — acceptance tracked\')">Discard</button>'+
+      '<span style="margin-left:auto;display:flex;gap:6px">'+
+      '<button class="tone-btn'+(draftVariant==="main"?" active":"")+'" onclick="setTone(\'main\')">Standard</button>'+
+      '<button class="tone-btn'+(draftVariant==="short"?" active":"")+'" onclick="setTone(\'short\')">Shorter</button>'+
+      '<button class="tone-btn'+(draftVariant==="hindi"?" active":"")+'" onclick="setTone(\'hindi\')">Hindi</button></span>'+
+    '</div></div>';
+}
+function setTone(v){
+  draftVariant = v; var c = conv();
+  document.getElementById("draftText").textContent = v==="short" ? c.draftShort : (v==="hindi" ? c.draftHindi : c.draft);
+  document.querySelectorAll(".tone-btn").forEach(function(b){ b.classList.remove("active"); });
+  event.target.classList.add("active");
+}
+function useDraft(){ var t = document.getElementById("draftText").textContent; document.getElementById("composerInput").value = t; sendMsg(); }
+function editDraft(){ var t = document.getElementById("draftText").textContent; document.getElementById("composerInput").value = t; document.getElementById("draftBox").innerHTML=""; document.getElementById("composerInput").focus(); toast("Draft loaded in composer — edit & send (tracked as EDITED)"); }
+
+/* ----- Quick replies ----- */
+var quickReplies = [
+  ["Send price list", "Price list PDF with all 2BHK options + floor plans"],
+  ["Share location", "Office/site Google Maps location pin"],
+  ["Book site visit", "Sat 11 AM / Sun 12 PM slot buttons"],
+  ["Payment plan", "Booking amount, EMI breakup, payment schedule"],
+  ["Loan assistance", "HDFC / SBI pre-approval help by our team"]
+];
+function toggleQuick(e){
+  if(e) e.stopPropagation();
+  var pop = document.getElementById("quickPop");
+  var list = document.getElementById("quickList");
+  list.innerHTML = quickReplies.map(function(q,i){ return '<button onclick="pickQuick('+i+')"><b>'+q[0]+'</b><small>'+q[1]+'</small></button>'; }).join("");
+  pop.classList.toggle("hidden");
+}
+function pickQuick(i){
+  document.getElementById("composerInput").value = quickReplies[i][1];
+  document.getElementById("quickPop").classList.add("hidden");
+  document.getElementById("composerInput").focus();
+}
+document.addEventListener("click", function(e){
+  var pop = document.getElementById("quickPop");
+  if(pop && !pop.classList.contains("hidden") && !pop.contains(e.target)) pop.classList.add("hidden");
+});
+
+function moveStage(btn, won){
+  toast(won ? "Marked WON — Purchase event sent to Meta via CAPI (prototype)" : "Stage moved to "+btn.textContent.trim()+" (prototype)");
+}
+
+/* ================= NAVIGATION ================= */
+var titles = { inbox:["AI Inbox","WhatsApp co-pilot for your sales team"], pipeline:["Pipeline","Kanban with AI scores on every lead"], agent:["AI Agent Settings","Teach AI your business, questions & handover rules"], followups:["Smart Follow-ups","Sequences that chase leads for days"], adsdoctor:["Ads Doctor & Cost Saver","Sync health, Junk Shield, Anti-Waste Shield & pre-qualified forms"], sla:["Speed-to-Lead & Routing","Escalation ladder, smart assignment & intent signals"], bookings:["Bookings, EMI & Payments","One-tap slots, WhatsApp EMI flow, payment recovery & referrals"], calls:["Call Intelligence","Transcripts, AI summaries, commitments & objection intelligence"], flows:["WhatsApp Flows","EMI calculator, visit booking & price configurator inside WhatsApp"], retarget:["Auto Retargeting Audiences","Warm audiences synced automatically by behaviour & CRM stage"], intent:["Intent Signals","Every click moves the score — reps see why"], channels:["Referrals & New Channels","Referral engine + Google & IndiaMART offline conversions"], campaigns:["Ads & Campaigns","CPL, Cost Per Qualified, CAPI events"], waba:["WhatsApp (WABA)","Native Meta Cloud API connection & templates"], billing:["Billing & AI Credits","Usage, ledger & top-up packs"] };
+function showView(v){
+  document.querySelectorAll(".view").forEach(function(s){ s.classList.remove("active"); });
+  var el = document.getElementById("view-"+v); if(el) el.classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view")===v); });
+  if(titles[v]){ document.getElementById("pageTitle").textContent = titles[v][0]; document.getElementById("pageSub").textContent = titles[v][1]; }
+}
+document.querySelectorAll(".nav-btn").forEach(function(b){ b.addEventListener("click", function(){ showView(b.getAttribute("data-view")); }); });
+
+/* ================= TOAST & CREDITS ================= */
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function spendCredit(detail){
+  credits = Math.max(0, credits - 1);
+  document.querySelectorAll(".credits-val").forEach(function(e){ e.textContent = credits.toLocaleString("en-IN"); });
+  toast(detail+" · 1 credit used · balance "+credits.toLocaleString("en-IN"));
+}
+function topup(n, price){
+  credits += n;
+  var used = document.getElementById("usedCredits");
+  document.querySelectorAll(".credits-val").forEach(function(e){ e.textContent = credits.toLocaleString("en-IN"); });
+  toast("Top-up purchased: +"+n.toLocaleString("en-IN")+" credits for Rs."+price.toLocaleString("en-IN")+" (prototype — Razorpay in production)");
+}
+
+/* ================= AI AGENT: QUESTIONS ================= */
+var questions = [
+  {q:"Aapka budget range kya hai?", s:"Choice: 60–75L · 75–90L · 90L+", req:true},
+  {q:"Kaunsa area / location prefer hai?", s:"Text — AI maps to service areas", req:true},
+  {q:"Shift / possession kab tak chahiye?", s:"Choice: This month · 1–3 months · Just exploring", req:true},
+  {q:"Ye ghar khud ke liye hai ya investment?", s:"Choice: Self · Investment · Family decision pending", req:false},
+  {q:"Loan lena hai ya self-funded?", s:"Choice: Pre-approved · Need assistance · Self-funded", req:false}
+];
+function renderQuestions(){
+  var el = document.getElementById("qList"); el.innerHTML = "";
+  questions.forEach(function(item, i){
+    var d = document.createElement("div"); d.className = "q-item";
+    d.innerHTML = '<div class="q-num">'+(i+1)+'</div><div style="flex:1"><b>'+item.q+'</b><small>'+item.s+'</small></div>'+
+      (item.req?'<span class="pill hot">Required</span>':'<span class="pill cold">Optional</span>')+
+      '<button class="mini-btn" onclick="moveQ('+i+',-1)" title="Move up">&#8593;</button>'+
+      '<button class="mini-btn" onclick="moveQ('+i+',1)" title="Move down">&#8595;</button>'+
+      '<button class="mini-btn" style="color:var(--red)" onclick="removeQ('+i+')" title="Delete">&#128465;</button>';
+    el.appendChild(d);
+  });
+}
+function moveQ(i, dir){
+  var j = i+dir; if(j<0 || j>=questions.length) return;
+  var tmp = questions[i]; questions[i]=questions[j]; questions[j]=tmp; renderQuestions();
+}
+function removeQ(i){ var removed = questions.splice(i,1)[0]; renderQuestions(); toast("Removed: "+removed.q); }
+function addQuestion(){
+  var inp = document.getElementById("newQ"); var txt = inp.value.trim();
+  if(!txt){ toast("Type your qualification question first"); return; }
+  questions.push({q:txt, s:document.getElementById("newQType").value+" — added by owner", req:false});
+  inp.value = ""; renderQuestions(); toast("Question added — AI will ask it in sequence");
+}
+function segPick(btn){
+  var parent = btn.parentNode;
+  parent.querySelectorAll("button").forEach(function(b){ b.classList.remove("on"); });
+  btn.classList.add("on");
+}
+function addKb(name){
+  var list = document.getElementById("kbList");
+  var labels = {pdf:["PDF","Brochure-Upload.pdf","Just now · indexing..."], faq:["Q&A","FAQ sheet — new answers","Just now · indexing..."], url:["URL","New website page","Just now · crawling..."]};
+  var key = name && name.indexOf("FAQ")===0 ? "faq" : (name==="Website" ? "url" : "pdf");
+  var l = labels[key]; if(name && name!=="Website" && key==="pdf" && name!=="FAQ sheet") {}
+  var d = document.createElement("div"); d.className = "kb-item";
+  d.innerHTML = '<div class="kb-ic blue">'+l[0]+'</div><div><b>'+l[1]+'</b><div class="hint">'+l[2]+'</div></div><span class="pill pending" style="margin-left:auto">Indexing</span>';
+  list.appendChild(d);
+  toast("Source added — indexing in background (prototype). AI will use it after indexing.");
+  setTimeout(function(){ var p = d.querySelector(".pill"); p.className="pill ok"; p.textContent="Ready"; }, 2200);
+}
+
+/* ================= SIMULATOR ================= */
+var simStep = 0, simScore = 0, simReasons = [];
+var simFlow = [
+  {q:"Hi! Main Sharma Properties se AI assistant hoon. Aapka budget range kya hai — 60–75L, 75–90L, ya 90L+?", points:25, label:"Budget stated (+25)"},
+  {q:"Great! Kaunsa area prefer hai — Koregaon Park, Wakad, ya Hinjewadi?", points:15, label:"Location in area (+15)"},
+  {q:"Samajh gaya. Shift kab tak plan hai — is month, 1–3 months, ya sirf dekh rahe hain?", points:25, label:"Timeline urgent (+25)"},
+  {q:"Perfect. Kya main Saturday 11 AM ka site visit book kar dun? Ya pehle price list bhej dun?", points:20, label:"Asked for visit/price (+20)"}
+];
+function simBubble(text, me){
+  var box = document.getElementById("simChat");
+  var d = document.createElement("div");
+  d.className = "msg " + (me ? "out" : "in");
+  d.style.maxWidth = "85%"; d.style.fontSize = "12.5px";
+  d.innerHTML = (me ? "" : '<span class="who-tag">&#129302; AI AGENT</span>') + text + '<span class="t">now'+(me?' <span class="ticks">&#10003;&#10003;</span>':'')+'</span>';
+  box.appendChild(d); box.scrollTop = box.scrollHeight;
+}
+function simBot(text){
+  var box = document.getElementById("simChat");
+  var t = document.createElement("div"); t.className="typing"; t.id="simTyping"; t.style.fontSize="11px";
+  t.innerHTML = "AI is typing..."; box.appendChild(t); box.scrollTop = box.scrollHeight;
+  setTimeout(function(){ var el=document.getElementById("simTyping"); if(el) el.remove(); simBubble(text,false); }, 750);
+}
+function updateSimScore(){
+  document.getElementById("simScoreBar").style.width = simScore + "%";
+  document.getElementById("simScoreBar").style.background = simScore>=70 ? "#C0392B" : (simScore>=40 ? "#D4AC0D" : "#85929E");
+  document.getElementById("simScoreTxt").textContent = simScore + " / 100";
+  document.getElementById("simReasons").innerHTML = simReasons.length ? simReasons.map(function(r){ return '<div style="color:var(--teal-d);font-weight:600">&#10003; '+r+'</div>'; }).join("") : "Start chatting to see scoring...";
+}
+function simSend(){
+  var inp = document.getElementById("simInput");
+  var txt = inp.value.trim(); if(!txt) return;
+  inp.value = "";
+  simBubble(txt.replace(/</g,"&lt;"), true);
+  var low = txt.toLowerCase();
+  spendCreditSilent();
+  if(simStep===0 && (low.indexOf("price")>-1 || low.indexOf("kitna")>-1 || low.indexOf("cost")>-1)){
+    simBot("Koregaon Park ready 2BHK ₹85L se shuru hai (price list se). Aur batayiye — aapka budget range kya hai, 75–90L chalega?");
+    simReasons.push("Asked price — high intent (+10)"); simScore += 10; simStep = 1; updateSimScore(); return;
+  }
+  if(low.indexOf("human")>-1 || low.indexOf("call me")>-1 || low.indexOf("baat karo")>-1){
+    simBot("Bilkul, main hamari sales team ko bol deta hoon — woh abhi aapko call karenge. Summary bhi bhej di hai unke paas. Dhanyavaad!");
+    var box = document.getElementById("simChat");
+    var s = document.createElement("div"); s.className="sys"; s.style.fontSize="10.5px"; s.textContent="HANDOVER TO REP · AI paused";
+    box.appendChild(s); box.scrollTop = box.scrollHeight;
+    toast("Simulator: handover triggered — rep would be notified now");
+    return;
+  }
+  if(simStep < simFlow.length){
+    var step = simFlow[simStep];
+    simStep++; simScore += step.points; simReasons.push(step.label); updateSimScore();
+    if(simStep < simFlow.length){ simBot(simFlow[simStep].q); }
+    else {
+      setTimeout(function(){ simBot("Done! Visit booked for Saturday 11 AM. Hamari team address bhej degi. Kuch aur poochna hai?"); }, 850);
+      var box2 = document.getElementById("simChat");
+      var s2 = document.createElement("div"); s2.className="sys"; s2.style.fontSize="10.5px"; s2.style.background="#FDECEA"; s2.style.color="#C0392B"; s2.style.fontWeight="700";
+      s2.textContent = "HOT LEAD (85) · handed to rep with summary";
+      setTimeout(function(){ box2.appendChild(s2); box2.scrollTop = box2.scrollHeight; }, 1600);
+    }
+  } else {
+    simBot("Samajh gaya! Hamari team is par confirm karke batayegi. Aur kuch help chahiye?");
+  }
+}
+function spendCreditSilent(){
+  credits = Math.max(0, credits - 1);
+  document.querySelectorAll(".credits-val").forEach(function(e){ e.textContent = credits.toLocaleString("en-IN"); });
+}
+function resetSim(){
+  document.getElementById("simChat").innerHTML = "";
+  simStep = 0; simScore = 0; simReasons = []; updateSimScore();
+  simBot(simFlow[0].q);
+  toast("Simulator reset — chat as a new lead");
+}
+
+/* ================= V2: ADS DOCTOR ================= */
+function runHealthCheck(btn){
+  if(btn) btn.textContent = "Checking...";
+  setTimeout(function(){
+    if(btn) btn.textContent = "Run Check";
+    toast("Sync health check complete — all channels OK except page token (expires in 6 days)");
+  }, 800);
+}
+function simulateSyncFailure(){
+  var alertBox = document.getElementById("syncAlert");
+  if(alertBox){
+    alertBox.className = "alert-banner";
+    alertBox.innerHTML = '<div style="font-size:20px">&#128308;</div><div style="flex:1"><b>ALERT SENT to owner on WhatsApp: Meta Lead Ads sync FAILED</b><p>Reel Boost webhook returned errors for 12 min. Lead365 queued 100% retry + fallback polling, and alerted the owner with a one-tap reconnect button. No leads lost — this is the demo of why Sync Watch exists.</p></div><button class="mini-btn2" onclick="restoreSync()">Reconnect &amp; Restore</button>';
+  }
+  var big = document.getElementById("syncHealthBig"); var sub = document.getElementById("syncHealthSub");
+  if(big){ big.textContent = "1 Failure"; big.style.color = "var(--red)"; }
+  if(sub) sub.textContent = "Meta webhook error · owner alerted";
+  var tokPill = document.getElementById("healthTokenPill");
+  if(tokPill){ tokPill.className = "pill hot"; tokPill.textContent = "FAILED"; }
+  toast("Simulated failure: owner alerted on WhatsApp (prototype)");
+}
+function restoreSync(){
+  var alertBox = document.getElementById("syncAlert");
+  if(alertBox){
+    alertBox.className = "alert-banner green";
+    alertBox.innerHTML = '<div style="font-size:20px">&#10003;</div><div style="flex:1"><b>Restored — sync healthy again</b><p>Token reconnected, webhook re-subscribed, missed leads backfilled via polling. Downtime: 12 min (simulated).</p></div><button class="mini-btn2" onclick="resetSyncAlert()">Dismiss</button>';
+  }
+  var big = document.getElementById("syncHealthBig"); var sub = document.getElementById("syncHealthSub");
+  if(big){ big.textContent = "Healthy"; big.style.color = "var(--teal-d)"; }
+  if(sub) sub.textContent = "all channels reporting";
+  var tokPill = document.getElementById("healthTokenPill");
+  if(tokPill){ tokPill.className = "pill pending"; tokPill.textContent = "Expires soon"; }
+  toast("Sync restored — owner notified, backfill complete (prototype)");
+}
+function resetSyncAlert(){
+  var alertBox = document.getElementById("syncAlert");
+  if(alertBox){
+    alertBox.className = "alert-banner amber";
+    alertBox.innerHTML = '<div style="font-size:20px">&#9888;</div><div style="flex:1"><b>Sync Watch: Reel Boost form token expires in 6 days</b><p>Lead365 will auto-alert you again at 2 days. In production this alert also lands on the owner&rsquo;s WhatsApp — never lose a day of leads silently.</p></div><button class="mini-btn2" onclick="simulateSyncFailure()">Simulate Failure</button>';
+  }
+}
+function syncAudiences(btn){
+  var orig = btn ? btn.textContent : "";
+  if(btn){ btn.textContent = "Syncing..."; btn.disabled = true; }
+  setTimeout(function(){
+    if(btn){ btn.textContent = "Sync Now"; btn.disabled = false; }
+    var t = document.getElementById("audSyncTime");
+    if(t) t.textContent = "Just now · 1,635 people synced (hashed)";
+    toast("Anti-Waste Shield synced: 1,284 won + 312 open leads excluded on Meta (prototype)");
+  }, 1100);
+}
+function fmPick(btn){
+  var wrap = btn.parentNode;
+  wrap.querySelectorAll(".fm-opt").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+}
+function applyInsight(btn, msg){
+  btn.textContent = "Applied &#10003;";
+  btn.classList.add("applied");
+  toast(msg + " (prototype)");
+}
+
+/* ================= V2: SLA LADDER ================= */
+var slaTimer = null, slaMinutes = 0, slaStepIdx = 1;
+function slaSetClock(){
+  var m = Math.floor(slaMinutes), s = Math.floor((slaMinutes - m) * 60);
+  var el = document.getElementById("slaClock");
+  if(el) el.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+}
+function slaLightUpTo(idx){
+  document.querySelectorAll("#view-sla .ladder-step").forEach(function(st){
+    var s = parseInt(st.getAttribute("data-step"), 10);
+    if(s <= idx){
+      st.classList.add("lit");
+      if(s >= 2 && s < 4) st.classList.add("danger"); else st.classList.remove("danger");
+    }
+  });
+}
+function startSLA(){
+  if(slaTimer) return;
+  var startBtn = document.getElementById("slaStartBtn");
+  var replyBtn = document.getElementById("slaReplyBtn");
+  if(startBtn){ startBtn.disabled = true; startBtn.style.opacity = .5; }
+  if(replyBtn){ replyBtn.disabled = false; replyBtn.style.opacity = 1; }
+  slaMinutes = 0; slaStepIdx = 1; slaSetClock();
+  toast("Simulation started: Vikram is not replying — watch the ladder escalate");
+  slaTimer = setInterval(function(){
+    slaMinutes += 1; slaSetClock();
+    var target = slaMinutes < 2 ? 1 : (slaMinutes < 5 ? 2 : (slaMinutes < 15 ? 3 : 4));
+    if(target > slaStepIdx){
+      slaStepIdx = target; slaLightUpTo(target);
+      if(target === 2) toast("2 min: manager alerted on WhatsApp (simulated)");
+      if(target === 3) toast("5 min: owner alerted + holding message sent to lead (simulated)");
+      if(target === 4){ toast("15 min: lead back in pool & flagged in stand-up report (simulated)"); stopSLATimer(); if(startBtn){ startBtn.disabled=false; startBtn.style.opacity=1; } if(replyBtn){ replyBtn.disabled=true; replyBtn.style.opacity=.5; } }
+    }
+  }, 700);
+}
+function stopSLATimer(){ if(slaTimer){ clearInterval(slaTimer); slaTimer = null; } }
+function repReplies(){
+  stopSLATimer();
+  document.querySelectorAll("#view-sla .ladder-step").forEach(function(st){ st.classList.remove("danger"); st.classList.add("done"); if(parseInt(st.getAttribute("data-step"),10) <= slaStepIdx) st.classList.add("lit"); });
+  var replyBtn = document.getElementById("slaReplyBtn");
+  if(replyBtn){ replyBtn.disabled = true; replyBtn.style.opacity = .5; }
+  var startBtn = document.getElementById("slaStartBtn");
+  if(startBtn){ startBtn.disabled = false; startBtn.style.opacity = 1; }
+  toast("Vikram replied at sim-time " + document.getElementById("slaClock").textContent + " — ladder stopped, SLA saved (prototype)");
+}
+function resetSLA(){
+  stopSLATimer(); slaMinutes = 0; slaStepIdx = 1; slaSetClock();
+  document.querySelectorAll("#view-sla .ladder-step").forEach(function(st){
+    st.classList.remove("lit","danger","done");
+    if(st.getAttribute("data-step") === "0") st.classList.add("lit");
+  });
+  var startBtn = document.getElementById("slaStartBtn"); var replyBtn = document.getElementById("slaReplyBtn");
+  if(startBtn){ startBtn.disabled = false; startBtn.style.opacity = 1; }
+  if(replyBtn){ replyBtn.disabled = true; replyBtn.style.opacity = .5; }
+  toast("SLA simulation reset");
+}
+
+/* ================= V2: BOOKINGS / EMI / PAYMENT / VOICE ================= */
+function pickSlot(btn, label){
+  document.querySelectorAll("#slotRow .slot-btn").forEach(function(b){ if(!b.disabled) b.classList.remove("booked","sel"); });
+  btn.classList.add("booked");
+  var chat = document.getElementById("bookingChat");
+  var leadBubble = document.createElement("div");
+  leadBubble.className = "msg in"; leadBubble.style.maxWidth = "85%";
+  leadBubble.innerHTML = label + " chalega &#10003;<span class='t'>now</span>";
+  var aiBubble = document.createElement("div");
+  aiBubble.className = "msg out ai-msg"; aiBubble.style.maxWidth = "88%";
+  aiBubble.innerHTML = '<span class="who-tag">&#129302; AI AGENT</span>Confirmed! Site visit booked for <b>' + label + '</b>. Location pin bhej raha hoon. Reminder 1 din pehle aur 2 ghante pehle milega. Reschedule karna ho to yahin button dabayein.<span class="t">now <span class="ticks">&#10003;&#10003;</span></span>';
+  var hintEl = chat.querySelector(".hint"); if(hintEl) hintEl.remove();
+  chat.appendChild(leadBubble); chat.appendChild(aiBubble);
+  ["#slotRow .slot-btn"].forEach(function(){});
+  var sum = document.getElementById("bookingSummary");
+  if(sum) sum.innerHTML = "&#10003; <b>" + label + "</b> booked for Rajesh Kumar. Calendar invite + WhatsApp confirmation sent. Pick another slot any time to reschedule (prototype).";
+  toast("Slot booked: " + label + " — confirmation sent on WhatsApp (prototype)");
+  var lastHints = chat.querySelectorAll(".hint");
+  lastHints.forEach(function(h){ h.remove(); });
+  var acts = document.createElement("div"); acts.style.cssText = "display:flex;gap:8px;align-self:flex-start";
+  acts.innerHTML = '<button class="mini-btn2" onclick="toast(\'Reschedule: lead picks a new slot above (prototype)\')">Reschedule</button><button class="mini-btn2" onclick="toast(\'Cancelled by lead — no-show recovery sequence started (prototype)\')">Cancel</button>';
+  chat.appendChild(acts);
+  chat.scrollTop = chat.scrollHeight;
+}
+var emiYears = 20;
+function setTenure(btn, years){
+  emiYears = years;
+  document.querySelectorAll("#emiTenure button").forEach(function(b){ b.classList.remove("on"); });
+  btn.classList.add("on");
+  calcEMI();
+}
+function fmtINR(n){ return "&#8377;" + Math.round(n).toLocaleString("en-IN"); }
+function calcEMI(){
+  var amtEl = document.getElementById("emiAmt"); if(!amtEl) return;
+  var amt = parseInt(amtEl.value, 10);
+  var lab = document.getElementById("emiAmtLab");
+  if(lab) lab.innerHTML = fmtINR(amt);
+  var r = 0.085 / 12, n = emiYears * 12;
+  var emi = amt * r / (1 - Math.pow(1 + r, -n));
+  var out = document.getElementById("emiOut");
+  if(out) out.innerHTML = fmtINR(emi);
+}
+function simulatePay(){
+  var pill = document.getElementById("payStatusPill");
+  var btn = document.getElementById("payBtn");
+  var note = document.getElementById("payNote");
+  if(pill){ pill.className = "pill ok"; pill.textContent = "Paid &#10003;"; }
+  if(btn){ btn.textContent = "Paid &#10003;"; btn.disabled = true; btn.style.opacity = .6; }
+  var s3 = document.getElementById("payStep3"); var s4 = document.getElementById("payStep4");
+  if(s3) s3.classList.add("done");
+  if(s4) s4.classList.add("done");
+  if(note) note.innerHTML = "&#10003; <b>Payment received (simulated Razorpay/UPI webhook).</b> Stage moved to <b>Won</b>, receipt sent on WhatsApp, Purchase event &#8377;51,000 sent to Meta via CAPI.";
+  toast("Payment success (simulated): stage = Won, CAPI Purchase sent to Meta");
+}
+function playVoice(btn){
+  var wave = document.getElementById("voiceWave");
+  var tr = document.getElementById("voiceTranscript");
+  if(wave && wave.classList.contains("playing")){
+    wave.classList.remove("playing");
+    if(btn) btn.innerHTML = "&#9654;";
+    return;
+  }
+  if(wave) wave.classList.add("playing");
+  if(btn) btn.innerHTML = "&#10073;&#10073;";
+  if(tr) tr.classList.remove("hidden");
+  spendCreditSilent();
+  setTimeout(function(){
+    if(wave) wave.classList.remove("playing");
+    if(btn) btn.innerHTML = "&#9654;";
+  }, 3500);
+  toast("Voice note transcribed (Hinglish) — AI reply drafted below");
+}
+
+/* ================= V2: CALL INTELLIGENCE ================= */
+function toggleCallDetail(id, btn){
+  var el = document.getElementById(id);
+  if(!el) return;
+  var opening = el.classList.contains("hidden");
+  el.classList.toggle("hidden");
+  if(btn) btn.textContent = opening ? "Hide Transcript & Summary" : "View Transcript & AI Summary";
+}
+
+/* ================= V3: WHATSAPP FLOWS ================= */
+function showFlow(name, btn){
+  ["emi","visit","price"].forEach(function(n){
+    var el = document.getElementById("flow-" + n);
+    if(el){ el.classList.toggle("on", n === name); el.style.display = (n === name) ? "flex" : "none"; }
+  });
+  document.querySelectorAll(".flow-tab").forEach(function(b){ b.classList.remove("on"); });
+  if(btn) btn.classList.add("on");
+}
+var flowYears = 20;
+function fmtFlowINR(n){
+  if(n >= 10000000){ var c = n / 10000000; return "&#8377;" + c.toFixed(2).replace(/\.?0+$/,"") + " Cr"; }
+  return "&#8377;" + (n / 100000).toFixed(2).replace(/\.?0+$/,"") + " L";
+}
+function fmtFlowINRPlain(n){ return Math.round(n).toLocaleString("en-IN"); }
+function setFlowTenure(btn, years){
+  flowYears = years;
+  document.querySelectorAll("#fTenure button").forEach(function(b){ b.classList.remove("on"); });
+  btn.classList.add("on");
+  calcFlowEMI();
+}
+function calcFlowEMI(){
+  var amtEl = document.getElementById("fEmiAmt"); if(!amtEl) return;
+  var amt = parseInt(amtEl.value, 10);
+  var lab = document.getElementById("fEmiLab");
+  if(lab) lab.innerHTML = "&#8377;" + amt.toLocaleString("en-IN");
+  var r = 0.085 / 12, n = flowYears * 12;
+  var emi = amt * r / (1 - Math.pow(1 + r, -n));
+  var out = document.getElementById("fEmiOut");
+  if(out) out.innerHTML = "&#8377;" + Math.round(emi).toLocaleString("en-IN");
+}
+var flowDate = "Saturday, 21 Dec", flowTime = "11:00 AM";
+function pickFlowDate(btn, day){
+  document.querySelectorAll("#flowDates .slot-btn").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+  flowDate = day + (day === "Saturday" ? ", 21 Dec" : (day === "Sunday" ? ", 22 Dec" : ", 23 Dec"));
+}
+function pickFlowTime(btn, t){
+  document.querySelectorAll("#flowTimes .slot-btn").forEach(function(b){ if(!b.disabled) b.classList.remove("sel"); });
+  btn.classList.add("sel");
+  flowTime = t;
+}
+function confirmFlowVisit(){
+  var form = document.getElementById("flowVisitForm");
+  var done = document.getElementById("flowVisitDone");
+  var sum = document.getElementById("flowVisitSummary");
+  if(sum) sum.innerHTML = flowDate + " &bull; " + flowTime + "<br>Sharma Properties, Koregaon Park";
+  if(form){ form.classList.add("hidden"); form.style.display = "none"; }
+  if(done){ done.classList.remove("hidden"); done.style.display = "flex"; }
+  spendCreditSilent();
+  toast("Visit booked via Flow: " + flowDate + " " + flowTime + " — calendar + reminders created (prototype)");
+}
+function resetFlowVisit(){
+  var form = document.getElementById("flowVisitForm");
+  var done = document.getElementById("flowVisitDone");
+  if(done){ done.classList.add("hidden"); done.style.display = "none"; }
+  if(form){ form.classList.remove("hidden"); form.style.display = "flex"; }
+}
+var flowConfPrice = 8500000, flowConfLabel = "2 BHK", flowFloorCharge = 0, flowFloorLabel = "Low Floor";
+function pickFlowConf(btn, price, label){
+  document.querySelectorAll("#fConf .slot-btn").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+  flowConfPrice = price; flowConfLabel = label;
+  calcFlowPrice();
+}
+function pickFlowFloor(btn, charge){
+  document.querySelectorAll("#fFloor .slot-btn").forEach(function(b){ b.classList.remove("sel"); });
+  btn.classList.add("sel");
+  flowFloorCharge = charge;
+  flowFloorLabel = btn.querySelector("b") ? btn.querySelector("b").textContent : "Floor";
+  calcFlowPrice();
+}
+function calcFlowPrice(){
+  var totalEl = document.getElementById("fPriceTotal"); if(!totalEl) return;
+  var addons = 0, addonNames = [];
+  var names = ["Parking","Modular Kitchen","Clubhouse"];
+  document.querySelectorAll(".flow-addon").forEach(function(cb, i){
+    if(cb.checked){ addons += parseInt(cb.value, 10); addonNames.push(names[i]); }
+  });
+  var total = flowConfPrice + flowFloorCharge + addons;
+  totalEl.innerHTML = fmtFlowINR(total);
+  var br = document.getElementById("fPriceBreak");
+  if(br) br.textContent = flowConfLabel + " • " + flowFloorLabel + (addonNames.length ? " • " + addonNames.join(", ") : " • No add-ons");
+}
+
+/* ================= V3: RETARGETING ================= */
+function syncAudience(btn, name){
+  if(btn){ btn.textContent = "Syncing..."; btn.disabled = true; }
+  setTimeout(function(){
+    if(btn){ btn.textContent = "Sync Now"; btn.disabled = false; }
+    var row = btn ? btn.closest("tr") : null;
+    if(row){ var t = row.querySelector(".aud-time"); if(t) t.textContent = "Just now"; }
+    addRetargetLog(name + " synced to Meta — hashed upload complete, 0 errors");
+    toast(name + " audience synced to Meta (prototype)");
+  }, 900);
+}
+function addRetargetLog(text){
+  var log = document.getElementById("retargetLog");
+  if(!log) return;
+  var d = document.createElement("div");
+  d.className = "log-item";
+  d.innerHTML = text + "<small>Just now • Lead365 sync engine</small>";
+  log.insertBefore(d, log.firstChild);
+}
+function simulateRetarget(){
+  var c = document.getElementById("audPricingCount");
+  var pool = document.getElementById("warmPool");
+  if(c) c.textContent = parseInt(c.textContent.replace(/,/g,""), 10) + 1;
+  if(pool) pool.textContent = parseInt(pool.textContent.replace(/,/g,""), 10) + 1;
+  addRetargetLog("New pricing-page viewer added to &ldquo;Pricing Page Viewers&rdquo; audience (will sync in tonight&rsquo;s batch)");
+  toast("Signal captured: pricing-page revisit — audience +1, intent +10 (see Intent Signals)");
+}
+
+/* ================= V3: INTENT SIGNALS ================= */
+var intentLeads = {
+  kavita: { name:"Kavita R", sub:"Website popup • Budget 60–75L • timeline 2–3 months", score:62,
+    reasons:[["Budget stated in AI chat",25],["Location flexible (in area)",15],["Watched video tour 80%+ (already counted)",15],["Timeline 2–3 months (not urgent)",7]] },
+  amit: { name:"Amit Shah", sub:"WhatsApp Ad (CTWA) • asked price & EMI twice", score:74,
+    reasons:[["Asked for price",20],["Asked EMI twice",20],["Budget matches range",19],["Downloaded price list",15]] },
+  sunita: { name:"Sunita V", sub:"Meta Lead Ad • replied once, then quiet", score:38,
+    reasons:[["Replied once to AI intro",15],["Budget not captured",13],["Location mismatch (outside area)",10]] }
+};
+var intentCurrent = "kavita";
+var intentState = {};
+function intentScoreColor(s){ return s >= 70 ? "#C0392B" : (s >= 40 ? "#D4AC0D" : "#85929E"); }
+function renderIntent(){
+  var L = intentLeads[intentCurrent];
+  var st = intentState[intentCurrent];
+  var score = st ? st.score : L.score;
+  var reasons = (st && st.reasons.length) ? st.reasons : L.reasons;
+  var circle = document.getElementById("intentCircle");
+  var bar = document.getElementById("intentBar");
+  var status = document.getElementById("intentStatus");
+  var nameEl = document.getElementById("intentName");
+  var subEl = document.getElementById("intentSub");
+  var reasonsEl = document.getElementById("intentReasons");
+  var noteEl = document.getElementById("intentHotNote");
+  if(circle){ circle.textContent = score; circle.style.background = intentScoreColor(score); }
+  if(bar){ bar.style.width = score + "%"; bar.style.background = intentScoreColor(score); }
+  if(nameEl) nameEl.textContent = L.name;
+  if(subEl) subEl.textContent = L.sub;
+  if(status){
+    if(score >= 70){ status.className = "pill hot"; status.textContent = score + " HOT"; }
+    else if(score >= 40){ status.className = "pill warm"; status.textContent = score + " WARM"; }
+    else { status.className = "pill cold"; status.textContent = score + " COLD"; }
+  }
+  if(reasonsEl){
+    reasonsEl.innerHTML = reasons.map(function(r){
+      var neg = r[1] < 0 || r[0].indexOf("outside") > -1;
+      return '<span class="intent-chip' + (neg ? " neg" : "") + '">' + (r[1] > 0 ? "+" + r[1] : r[1]) + " " + r[0] + "</span>";
+    }).join("");
+  }
+  if(noteEl){
+    if(score >= 70) noteEl.innerHTML = "&#128293; " + L.name.split(" ")[0] + " is now HOT — rep notified instantly with full signal history.";
+    else noteEl.innerHTML = L.name.split(" ")[0] + " needs +" + (70 - score) + " to become HOT (≥70). Try: download price list (+15).";
+  }
+  var toneBtns = document.querySelectorAll("#view-intent .tone-btn");
+  toneBtns.forEach(function(b, i){
+    var keys = ["kavita","amit","sunita"];
+    b.classList.toggle("active", keys[i] === intentCurrent);
+  });
+}
+function pickIntentLead(key, btn){
+  intentCurrent = key;
+  renderIntent();
+  toast("Now simulating: " + intentLeads[key].name + " (" + (intentState[key] ? intentState[key].score : intentLeads[key].score) + ")");
+}
+function simulateSignal(points, label, isNeg){
+  var L = intentLeads[intentCurrent];
+  if(!intentState[intentCurrent]) intentState[intentCurrent] = { score: L.score, reasons: L.reasons.slice() };
+  var st = intentState[intentCurrent];
+  var before = st.score;
+  st.score = Math.max(0, Math.min(100, st.score + points));
+  st.reasons.push([label, points]);
+  var feed = document.getElementById("intentFeed");
+  if(feed){
+    var d = document.createElement("div");
+    d.className = "feed-item";
+    d.style.borderLeftColor = isNeg ? "var(--red)" : "var(--wa)";
+    d.innerHTML = (points > 0 ? "+" + points : points) + " — " + label + "<small>Just now • " + L.name + " • via website pixel / WhatsApp link click</small>";
+    feed.insertBefore(d, feed.firstChild);
+  }
+  renderIntent();
+  if(before < 70 && st.score >= 70) toast("HOT crossing! " + L.name + " hit " + st.score + " — rep notified with signal history (prototype)");
+  else toast(label + ": " + (points > 0 ? "+" : "") + points + " → score " + st.score + " (prototype)");
+}
+function resetIntent(){
+  intentState = {};
+  var feed = document.getElementById("intentFeed");
+  if(feed) feed.innerHTML = '<div class="feed-item">Budget stated in AI chat<small>Yesterday • via WhatsApp qualification</small></div>';
+  renderIntent();
+  toast("Intent simulator reset to base scores");
+}
+
+/* ================= V3: REFERRALS & CHANNELS ================= */
+function submitReferral(){
+  var by = document.getElementById("refBy");
+  var nm = document.getElementById("refName");
+  var ph = document.getElementById("refPhone");
+  var interest = document.getElementById("refInterest");
+  if(!nm || !nm.value.trim()){ toast("Enter your friend's name first"); if(nm) nm.focus(); return; }
+  if(!ph || !ph.value.trim()){ toast("Enter your friend's WhatsApp number"); if(ph) ph.focus(); return; }
+  var body = document.getElementById("referralTableBody");
+  if(body){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td><b>" + nm.value.replace(/</g,"&lt;") + "</b></td><td>" + (by ? by.value.replace(/</g,"&lt;") : "Referral") + "</td><td>" + (interest ? interest.value : "") + "</td><td><span class='pill ai'>AI qualifying</span></td>";
+    body.insertBefore(tr, body.firstChild);
+  }
+  var cnt = document.getElementById("refLeadCount");
+  if(cnt) cnt.textContent = parseInt(cnt.textContent, 10) + 1;
+  toast("Referral submitted! AI qualification started on WhatsApp for " + nm.value + " (prototype)");
+  nm.value = ""; ph.value = "";
+}
+function buildReferralQR(){
+  var grid = document.getElementById("referralQR");
+  if(!grid) return;
+  grid.innerHTML = "";
+  var N = 17;
+  function inCorner(x,y){
+    return (x < 5 && y < 5) || (x >= N-5 && y < 5) || (x < 5 && y >= N-5);
+  }
+  function cornerFilled(x,y){
+    var lx = x >= N-5 ? x-(N-5) : x;
+    var ly = y >= N-5 ? y-(N-5) : y;
+    return lx===0 || lx===4 || ly===0 || ly===4 || (lx>=1 && lx<=3 && ly>=1 && ly<=3);
+  }
+  for(var y=0;y<N;y++){
+    for(var x=0;x<N;x++){
+      var cell = document.createElement("i");
+      var filled;
+      if(inCorner(x,y)) filled = cornerFilled(x,y);
+      else filled = ((x*7 + y*13 + x*y) % 5) < 2;
+      if(filled) cell.className = "b";
+      grid.appendChild(cell);
+    }
+  }
+}
+function uploadConversions(btn){
+  if(btn){ btn.textContent = "Uploading..."; btn.disabled = true; }
+  setTimeout(function(){
+    if(btn){ btn.textContent = "Upload Pending Conversions"; btn.disabled = false; }
+    var n = 0;
+    document.querySelectorAll(".conv-status").forEach(function(p){
+      if(p.textContent.indexOf("Pending") > -1){ p.className = "pill ok conv-status"; p.textContent = "Uploaded ✓"; n++; }
+    });
+    toast(n + " offline conversions uploaded to Google Ads (prototype) — Qualified/Won values attached");
+  }, 1100);
+}
+function syncIndiaMART(btn){
+  if(btn){ btn.textContent = "Pulling..."; btn.disabled = true; }
+  setTimeout(function(){
+    if(btn){ btn.textContent = "Pull Leads Now"; btn.disabled = false; }
+    var t = document.getElementById("imTime");
+    if(t) t.textContent = "Last pull: just now • 18 leads today • 3 duplicates merged";
+    toast("IndiaMART pull complete: 2 new leads, 1 duplicate merged (prototype)");
+  }, 900);
+}
+
+/* ================= INIT ================= */
+renderList(); renderChat(); renderPanel(); renderQuestions();
+calcEMI();
+calcFlowEMI(); calcFlowPrice(); renderIntent(); buildReferralQR();
+simBot(simFlow[0].q);
+setTimeout(function(){ toast("V3 tip: WhatsApp Flows → build a Price Configurator quote, then Intent Signals → fire a signal and watch WARM turn HOT."); }, 700);
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a717951e6f745518',t:'MTc5ODUzNDQ5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a717951e6f745518',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
