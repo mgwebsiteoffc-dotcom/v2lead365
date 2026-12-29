@@ -18,6 +18,7 @@ use App\Models\MessageTemplate;
 use App\Models\WhatsappAccount;
 use App\Models\WhatsappFlow;
 use App\Models\WhatsappFlowResponse;
+use App\Services\IntentSignalService;
 use App\Services\AutomationEngine;
 use App\Services\CallBillingService;
 use App\Services\MessageService;
@@ -374,7 +375,41 @@ class WhatsappWebhookController extends Controller
             'response_data' => $responseJson,
         ]);
 
-        
+        // Prototype V3: a completed flow is an intent signal (+15 "EMI / price flow
+        // completed") on the matching lead, and the structured answers go into the
+        // lead timeline so reps see what the customer chose without retyping.
+        $this->recordFlowCompletionSignal($account, $flow, $from, $responseJson);
+    }
+
+    protected function recordFlowCompletionSignal(WhatsappAccount $account, WhatsappFlow $flow, string $from, array $responseJson): void
+    {
+        try {
+            $owner = $account->user_id ? \App\Models\User::find($account->user_id) : null;
+            $organizationId = $owner?->organization_id;
+
+            if (! $organizationId || ! \Illuminate\Support\Schema::hasTable('lead_signals')) {
+                return;
+            }
+
+            $localPhone = substr(preg_replace('/[^0-9]/', '', $from), -10);
+            $lead = \App\Models\Lead::where('organization_id', $organizationId)
+                ->where('phone', 'like', '%' . $localPhone)
+                ->orderByDesc('id')
+                ->first();
+
+            if (! $lead) {
+                return;
+            }
+
+            unset($responseJson['flow_token']);
+            $answers = collect($responseJson)
+                ->map(fn ($value, $key) => ucfirst(str_replace('_', ' ', (string) $key)) . ': ' . (is_array($value) ? implode(', ', $value) : (string) $value))
+                ->implode(' · ');
+
+            app(IntentSignalService::class)->record($lead, 'flow_completed', trim('Completed WhatsApp flow “' . $flow->name . '”' . ($answers !== '' ? ' — ' . $answers : '')), ['flow_id' => $flow->id]);
+        } catch (\Throwable $e) {
+            Log::channel('whatsapp')->warning('Flow completion signal failed', ['flow_id' => $flow->id, 'error' => $e->getMessage()]);
+        }
     }
 
     protected function triggerAutomations(WhatsappAccount $account, Message $message): void

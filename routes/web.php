@@ -19,6 +19,7 @@ use App\Http\Controllers\WhatsappClickLinkController;
 use App\Http\Controllers\UtmTrackerController;
 use App\Http\Controllers\WhatsappAdCampaignController;
 use App\Http\Controllers\WhatsappBusinessController;
+use App\Http\Controllers\WhatsappFlowController;
 use App\Http\Controllers\Public\WhatsappClickRedirectController;
 use App\Http\Controllers\Website\HomeController;
 use App\Http\Controllers\Website\IndustryController;
@@ -344,6 +345,25 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/whatsapp/business/manual', [WhatsappBusinessController::class, 'storeManual'])->name('whatsapp-business.store-manual');
         Route::get('/whatsapp/business/{account}/profile', [WhatsappBusinessController::class, 'profile'])->name('whatsapp-business.profile');
         Route::post('/whatsapp/business/{account}/profile', [WhatsappBusinessController::class, 'updateProfile'])->name('whatsapp-business.profile.update');
+    });
+
+    // WhatsApp Flows (prototype V3): native Meta forms inside the chat — visual builder,
+    // starter template library (EMI calculator, visit booking, price configurator…), publish,
+    // test send and response inbox. Responses land via the Meta webhook (nfm_reply).
+    Route::middleware(['role:admin,manager', 'module:whatsapp-flows'])->prefix('whatsapp/flows')->name('whatsapp.flows.')->group(function () {
+        Route::get('/', [WhatsappFlowController::class, 'index'])->name('index');
+        Route::post('/sync', [WhatsappFlowController::class, 'syncAll'])->name('syncAll');
+        Route::post('/use-template', [WhatsappFlowController::class, 'useTemplate'])->name('useTemplate');
+        Route::get('/create', [WhatsappFlowController::class, 'create'])->name('create');
+        Route::post('/', [WhatsappFlowController::class, 'store'])->name('store');
+        Route::post('/{account}/sync', [WhatsappFlowController::class, 'syncAccount'])->name('syncAccount');
+        Route::get('/{flow}', [WhatsappFlowController::class, 'show'])->name('show')->whereNumber('flow');
+        Route::get('/{flow}/edit', [WhatsappFlowController::class, 'edit'])->name('edit');
+        Route::put('/{flow}', [WhatsappFlowController::class, 'update'])->name('update');
+        Route::post('/{flow}/publish', [WhatsappFlowController::class, 'publish'])->name('publish');
+        Route::post('/{flow}/deprecate', [WhatsappFlowController::class, 'deprecate'])->name('deprecate');
+        Route::post('/{flow}/send-test', [WhatsappFlowController::class, 'sendTest'])->name('sendTest');
+        Route::post('/{flow}/duplicate', [WhatsappFlowController::class, 'duplicateEditable'])->name('duplicateEditable');
     });
 
     // Follow-ups

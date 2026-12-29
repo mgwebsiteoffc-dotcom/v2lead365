@@ -52,7 +52,7 @@
                     </form>
                 @endif
 
-                <form method="POST" action="{{ route('whatsapp.accounts.syncFlows', $flow->whatsappAccount) }}">
+                <form method="POST" action="{{ route('whatsapp.flows.syncAccount', $flow->whatsappAccount) }}">
     @csrf
     <button type="submit" class="px-4 py-2 border border-blue-300 rounded-md text-sm hover:bg-blue-50 text-blue-600">
         <i class="fas fa-sync mr-1"></i> Sync Flows

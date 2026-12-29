@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\WhatsappAccount;
 use App\Models\WhatsappFlow;
 use App\Models\WhatsappFlowTemplate;
+use App\Models\WhatsappFlowResponse;
 use App\Services\WhatsappApiService;
 use App\Services\WhatsappFlowCompiler;
 use Illuminate\Http\Request;
@@ -34,12 +35,32 @@ class WhatsappFlowController extends Controller
             ->paginate(20)
             ->withQueryString();
 
-        return view('whatsapp.flows.index', compact('flows', 'accounts'));
+        $templates = WhatsappFlowTemplate::query()->orderBy('name')->get();
+
+        // Prototype V3 "Flow Completion (30 days)" — Meta does not report flow
+        // starts, so we show completed responses per flow for the last 30 days.
+        $flowIds = $flows->getCollection()->pluck('id');
+        $responses30 = WhatsappFlowResponse::query()
+            ->whereIn('whatsapp_flow_id', $flowIds)
+            ->where('created_at', '>=', now()->subDays(30))
+            ->count();
+        $responsesByFlow = WhatsappFlowResponse::query()
+            ->whereIn('whatsapp_flow_id', $flowIds)
+            ->selectRaw('whatsapp_flow_id, count(*) as total')
+            ->groupBy('whatsapp_flow_id')
+            ->pluck('total', 'whatsapp_flow_id');
+
+        return view('whatsapp.flows.index', compact('flows', 'accounts', 'templates', 'responses30', 'responsesByFlow'));
     }
 
+    /**
+     * Flow Builder plan flag. Plans are admin-managed; when the flag is not
+     * configured on the plan (null) access is allowed — only an explicit
+     * `false` on the plan blocks the builder.
+     */
     protected function checkPlanAccess($owner): void
     {
-        $hasAccess = $owner->getActiveSubscription()?->plan?->flow_builder ?? false;
+        $hasAccess = $owner->getActiveSubscription()?->plan?->flow_builder ?? true;
 
         if (!$hasAccess) {
             abort(403, 'WhatsApp Flow Builder is not available on your plan. Please upgrade.');
