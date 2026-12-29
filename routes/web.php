@@ -214,6 +214,9 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
     Route::get('/leads-export', [LeadController::class, 'export'])->middleware(['role:admin,manager', 'module:leads'])->name('leads.export');
     });
 
+    // Reps (agents) mark themselves busy / available for hot leads.
+    Route::post('/my-availability', [App\Http\Controllers\SpeedToLeadController::class, 'availability'])->name('my-availability');
+
     // AI Agent — qualification settings (prototype V3) + intent signals
     Route::middleware(['role:admin,manager', 'module:ai-qualification'])->group(function () {
         Route::get('/ai-qualification', [App\Http\Controllers\AiQualificationController::class, 'index'])->name('ai-qualification.index');
@@ -225,6 +228,17 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/ai-qualification/sources/{source}/retry', [App\Http\Controllers\AiQualificationController::class, 'retrySource'])->name('ai-qualification.sources.retry');
         Route::delete('/ai-qualification/sources/{source}', [App\Http\Controllers\AiQualificationController::class, 'destroySource'])->name('ai-qualification.sources.destroy');
         Route::post('/ai-qualification/simulate', [App\Http\Controllers\AiQualificationController::class, 'simulate'])->name('ai-qualification.simulate');
+    });
+
+    Route::middleware(['role:admin,manager', 'module:speed-to-lead'])->group(function () {
+        Route::get('/speed-to-lead', [App\Http\Controllers\SpeedToLeadController::class, 'index'])->name('speed-to-lead.index');
+        Route::put('/speed-to-lead', [App\Http\Controllers\SpeedToLeadController::class, 'updateSettings'])->name('speed-to-lead.update');
+        Route::post('/speed-to-lead/rules', [App\Http\Controllers\SpeedToLeadController::class, 'storeRule'])->name('speed-to-lead.rules.store');
+        Route::delete('/speed-to-lead/rules/{rule}', [App\Http\Controllers\SpeedToLeadController::class, 'destroyRule'])->name('speed-to-lead.rules.destroy');
+        Route::post('/speed-to-lead/availability', [App\Http\Controllers\SpeedToLeadController::class, 'availability'])->name('speed-to-lead.availability');
+        Route::post('/speed-to-lead/simulate', [App\Http\Controllers\SpeedToLeadController::class, 'simulate'])->name('speed-to-lead.simulate');
+        Route::get('/speed-to-lead/events/{event}/status', [App\Http\Controllers\SpeedToLeadController::class, 'status'])->name('speed-to-lead.events.status');
+        Route::post('/speed-to-lead/events/{event}/resolve', [App\Http\Controllers\SpeedToLeadController::class, 'simulateResolve'])->name('speed-to-lead.events.resolve');
     });
 
     Route::middleware(['role:admin,manager', 'module:intent-signals'])->group(function () {

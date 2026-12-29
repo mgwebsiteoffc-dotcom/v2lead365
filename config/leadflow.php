@@ -195,7 +195,7 @@ return [
     ],
 
     'menu_groups' => [
-        'sales' => ['label' => 'Lead Management', 'description' => 'Every lead, follow-up and deal in one place.', 'icon' => 'users', 'modules' => ['ai-qualification', 'intent-signals', 'leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'automations']],
+        'sales' => ['label' => 'Lead Management', 'description' => 'Every lead, follow-up and deal in one place.', 'icon' => 'users', 'modules' => ['ai-qualification', 'speed-to-lead', 'intent-signals', 'leads', 'pipeline', 'follow-ups', 'calls', 'targets', 'documents', 'automations']],
         'messaging' => ['label' => 'WhatsApp & Campaigns', 'description' => 'WhatsApp inbox, campaigns and click-to-WhatsApp.', 'icon' => 'message-circle', 'modules' => ['whatsapp-lead-capture', 'whatsapp-ads', 'campaigns', 'click-links', 'greetings']],
         'work' => ['label' => 'Work & Tasks', 'description' => 'Tasks, calendar, meetings and team work.', 'icon' => 'check-circle', 'modules' => ['tasks', 'calendar', 'meetings', 'notes', 'chat', 'projects', 'service']],
         'capture' => ['label' => 'Capture & Tools', 'description' => 'Forms, widgets, UTM and integrations.', 'icon' => 'plug', 'modules' => ['forms', 'widgets', 'utm', 'integrations']],
@@ -205,6 +205,7 @@ return [
     'modules' => [
         // Sales & engagement
         'ai-qualification' => ['label' => 'AI Qualification', 'group' => 'sales', 'icon' => 'sparkles', 'description' => 'Teach the AI your business: knowledge base, qualification questions, tone and handover, with a live simulator.', 'roles' => ['admin', 'manager'], 'nav' => ['ai-qualification.index', 'AI Agent'], 'status' => 'live'],
+        'speed-to-lead' => ['label' => 'Speed-to-Lead & Routing', 'group' => 'sales', 'icon' => 'clock', 'description' => 'Escalation ladder from AI reply to rep, manager and owner, with smart assignment rules and team availability.', 'roles' => ['admin', 'manager'], 'nav' => ['speed-to-lead.index', 'Speed-to-Lead & Routing'], 'status' => 'live'],
         'intent-signals' => ['label' => 'Intent Signals', 'group' => 'sales', 'icon' => 'trending-up', 'description' => 'Every click, download and reply moves the lead score — with an editable rule book and a signal feed.', 'roles' => ['admin', 'manager'], 'nav' => ['intent-signals.index', 'Intent Signals'], 'status' => 'live'],
         'leads' => ['label' => 'Lead Management', 'group' => 'sales', 'icon' => 'users', 'description' => 'Capture, track, assign, follow up and nurture leads through your pipeline.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['leads.index', 'Leads'], 'status' => 'live'],
         'pipeline' => ['label' => 'Pipeline', 'group' => 'sales', 'icon' => 'pipeline', 'description' => 'Drag-and-drop deal pipeline with stage-wise value.', 'roles' => ['admin', 'manager', 'agent'], 'nav' => ['pipeline.index', 'Pipeline'], 'status' => 'live'],

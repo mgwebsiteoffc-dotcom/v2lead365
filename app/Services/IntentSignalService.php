@@ -101,7 +101,13 @@ class IntentSignalService
         }
 
         if (Schema::hasColumn('leads', 'lead_score')) {
-            app(LeadScoringService::class)->scoreAndStore($lead->fresh());
+            $before = (int) ($lead->lead_score ?? 0);
+            $fresh = $lead->fresh();
+            app(LeadScoringService::class)->scoreAndStore($fresh);
+
+            if (Schema::hasTable('escalation_events')) {
+                app(SpeedToLeadService::class)->startIfHot($fresh, $before);
+            }
         }
 
         return $signal;

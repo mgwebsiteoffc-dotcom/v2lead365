@@ -167,6 +167,11 @@ class HotLeadController extends Controller
             $user->name
         );
 
+        // A human replied — stop the speed-to-lead ladder for this lead.
+        if (\Illuminate\Support\Facades\Schema::hasTable('escalation_events')) {
+            app(\App\Services\SpeedToLeadService::class)->resolve($lead, $user->name);
+        }
+
         if (! $message) {
             return back()->with('error', 'The message could not be sent. Check your wallet balance and monthly message limit.');
         }

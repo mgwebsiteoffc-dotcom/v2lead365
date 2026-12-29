@@ -97,6 +97,12 @@ class MessageService
         $account = $message->whatsappAccount;
         $contact = $message->contact;
 
+        // A rep's reply stops any speed-to-lead escalation on the linked lead.
+        if ($message->conversation_id && filled($message->sent_by) && strtolower((string) $message->sent_by) !== 'ai'
+            && \Illuminate\Support\Facades\Schema::hasTable('escalation_events')) {
+            app(SpeedToLeadService::class)->resolveByConversation((int) $message->conversation_id, (string) $message->sent_by);
+        }
+
         if (!$account || !$account->isConnected()) {
             $this->failMessage($message, 'ACCOUNT_ERROR', 'WhatsApp account not connected');
             return;
