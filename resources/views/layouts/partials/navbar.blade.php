@@ -47,7 +47,7 @@
                 }
             @endphp
             @if ($quickActions)
-                <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+                <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false" @pageshow.window="open = false">
                     <button type="button" @click="open = !open" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'"
                             class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2">
                         <x-icon name="plus" class="h-4 w-4" />
@@ -71,7 +71,7 @@
             </a>
 
             <!-- Notifications -->
-            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false" @pageshow.window="open = false">
                 <button type="button" @click="open = !open" aria-label="Notifications" :aria-expanded="open ? 'true' : 'false'" class="relative text-gray-500 hover:text-gray-700">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -130,7 +130,7 @@
             </div>
 
             <!-- User Dropdown -->
-            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false">
+            <div x-data="{ open: false }" class="relative shrink-0" @click.away="open = false" @keydown.escape.window="open = false" @pageshow.window="open = false">
                 <button type="button" @click="open = !open" aria-haspopup="menu" :aria-expanded="open ? 'true' : 'false'" class="flex items-center gap-2 text-sm">
                     <img src="{{ auth()->user()->avatar_url ?? '' }}"
                          alt="{{ auth()->user()->name ?? '' }}"

@@ -129,11 +129,14 @@
     </div>
 
     {{-- Command palette: search every module and page (Ctrl+K) --}}
+    {{-- Closed on every page show: browser back/forward cache can restore this page with the palette still open. --}}
     <div x-data="{ open: false, q: '' }"
          @command-palette-open.window="open = true; q = ''; $nextTick(() => $refs.search.focus())"
          @keydown.ctrl.k.window.prevent="open = true; q = ''; $nextTick(() => $refs.search.focus())"
          @keydown.meta.k.window.prevent="open = true; q = ''; $nextTick(() => $refs.search.focus())"
-         @keydown.escape.window="open = false">
+         @keydown.escape.window="open = false"
+         @pageshow.window="open = false"
+         @beforeunload.window="open = false">
         <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[60] bg-gray-900/40" @click="open = false"></div>
         <div x-show="open" x-cloak x-transition
              class="fixed left-1/2 top-24 z-[70] w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
@@ -145,7 +148,7 @@
             </div>
             <div class="max-h-80 overflow-y-auto p-2">
                 @foreach ($commandItems as $item)
-                    <a href="{{ route($item['route']) }}" data-search="{{ $item['search'] }}"
+                    <a href="{{ route($item['route']) }}" data-search="{{ $item['search'] }}" @click="open = false"
                        x-show="!q || $el.dataset.search.toLowerCase().includes(q.toLowerCase())"
                        class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
                         <x-icon :name="$item['icon']" class="h-4 w-4 text-gray-400" />
