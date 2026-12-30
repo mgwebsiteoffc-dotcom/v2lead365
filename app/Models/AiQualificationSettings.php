@@ -29,7 +29,7 @@ class AiQualificationSettings extends Model
         'hot_threshold' => 'integer',
     ];
 
-    public const DEFAULT_HANDOVER = ['call me', 'human se baat karo', 'price batao', 'stop'];
+    public const DEFAULT_HANDOVER = ['call me', 'human se baat karo', 'price batao', 'stop messaging', 'stop messages'];
 
     public const DEFAULT_QUESTIONS = [
         ['type' => 'choice', 'question' => 'Which option are you looking for?', 'options' => ['2 BHK', '3 BHK', 'Not sure yet']],

@@ -113,7 +113,7 @@
                     <ol class="space-y-2 text-sm text-gray-600">
                         <li class="flex gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">1</span> A lead arrives from an ad, form or WhatsApp.</li>
                         <li class="flex gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">2</span> The agent answers from your knowledge base and asks your questions one by one.</li>
-                        <li class="flex gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">3</span> Budget, location and timeline are stored on the lead and the score moves.</li>
+                        <li class="flex gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">3</span> Budget and timeline the lead mentions are saved on the lead; a stated budget adds to the score.</li>
                         <li class="flex gap-2"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">4</span> At score ≥ {{ $settings->hot_threshold }} (or on a handover phrase) the lead goes to the hot queue and the rep is notified.</li>
                     </ol>
                 </div>
@@ -291,7 +291,7 @@
                 <h3 class="text-base font-semibold text-gray-800 mb-2">What the agent does with these</h3>
                 <div class="rounded-xl bg-gray-50 p-4 text-sm text-gray-700 leading-relaxed">
                     <p class="mb-2">Replies in <b>{{ ['auto' => 'the lead\'s language', 'en' => 'English', 'hi' => 'Hindi', 'hinglish' => 'Hinglish'][$settings->language] }}</b>, in a <b>{{ $settings->tone }}</b> tone.</p>
-                    <p class="mb-2">Asks your {{ $settings->questions->count() }} questions one at a time and stores budget, location and timeline on the lead.</p>
+                    <p class="mb-2">Asks your {{ $settings->questions->count() }} questions one at a time and saves the budget and timeline the lead mentions.</p>
                     <p class="mb-2">Hands over to a rep when the score reaches <b>{{ $settings->hot_threshold }}</b>, or immediately on: <span class="text-gray-800">{{ implode(' · ', $settings->handover_phrases ?: []) }}</span>.</p>
                     <p>After a handover the lead sits at the top of <a href="{{ route('leads.hot') }}" class="text-blue-600 hover:underline">Hot leads</a> with the full chat and an AI-drafted reply.</p>
                 </div>

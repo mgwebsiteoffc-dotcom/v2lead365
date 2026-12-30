@@ -116,7 +116,13 @@ PROMPT;
     public function syncPrompt(AiQualificationSettings $settings): void
     {
         if ($settings->agent) {
-            $settings->agent->forceFill(['system_prompt' => $this->systemPrompt($settings), 'status' => $settings->status ? 'active' : 'inactive'])->save();
+            $settings->agent->forceFill([
+                'system_prompt' => $this->systemPrompt($settings),
+                'status' => $settings->status ? 'active' : 'inactive',
+                // The live WhatsApp handoff check reads this list, so it must match the phrases saved on the page.
+                'handoff_keywords' => collect($settings->handover_phrases ?: AiQualificationSettings::DEFAULT_HANDOVER)
+                    ->map(fn ($p) => trim((string) $p))->filter()->values()->all(),
+            ])->save();
         }
     }
 

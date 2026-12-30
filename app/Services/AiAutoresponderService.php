@@ -18,6 +18,7 @@ class AiAutoresponderService
         protected AiRetrievalService $retrieval,
         protected AiBillingService $billing,
         protected MessageService $messageService,
+        protected LeadFactCapture $facts,
     ) {}
 
     public function respond(AiAgent $agent, Message $inboundMessage): void
@@ -52,6 +53,9 @@ class AiAutoresponderService
         if (trim($query) === '') {
             return;
         }
+
+        // Budget and timeline the lead states in the chat are kept on the lead (never blocks the reply).
+        $this->facts->capture($user->organization_id, $contact->phone ?? null, $query);
 
         if ($this->matchesHandoffKeyword($agent, $query)) {
             $this->handOff($agent, $conversation, $inboundMessage, collect(), $user, $account, $contact, true);
@@ -220,7 +224,10 @@ class AiAutoresponderService
         $message = mb_strtolower(trim($message));
 
         foreach ($keywords as $keyword) {
-            if ($keyword !== '' && str_contains($message, mb_strtolower($keyword))) {
+            $keyword = mb_strtolower(trim((string) $keyword));
+
+            // Whole words only: a phrase such as "stop" must not hand off "bus stop" or "stopped".
+            if ($keyword !== '' && preg_match('/(?<![\p{L}\p{N}])' . preg_quote($keyword, '/') . '(?![\p{L}\p{N}])/u', $message)) {
                 return true;
             }
         }

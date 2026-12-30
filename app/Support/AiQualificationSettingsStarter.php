@@ -5,7 +5,7 @@ namespace App\Support;
 /** Starter question sets per industry for the AI qualification agent. */
 class AiQualificationSettingsStarter
 {
-    public const DEFAULT_HANDOVER = ['call me', 'human se baat karo', 'price batao', 'band karo', 'stop'];
+    public const DEFAULT_HANDOVER = ['call me', 'human se baat karo', 'price batao', 'band karo', 'stop messaging', 'stop messages'];
 
     public const REAL_ESTATE = [
         ['type' => 'choice', 'question' => 'Which configuration are you looking for?', 'options' => ['1 BHK', '2 BHK', '3 BHK', 'Plot / Villa']],

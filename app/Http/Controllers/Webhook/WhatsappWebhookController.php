@@ -495,6 +495,10 @@ class WhatsappWebhookController extends Controller
                     ->where(function ($q) use ($account) {
                         $q->whereNull('whatsapp_account_id')->orWhere('whatsapp_account_id', $account->id);
                     })
+                    // This number's own agent first, then the qualification agent, then the rest.
+                    ->orderByRaw('whatsapp_account_id IS NULL')
+                    ->orderByRaw('CASE WHEN name = ? THEN 0 ELSE 1 END', [\App\Services\QualificationAgentService::AGENT_NAME])
+                    ->orderBy('id')
                     ->first();
 
                 if ($agent) {
