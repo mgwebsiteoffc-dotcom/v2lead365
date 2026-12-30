@@ -16,7 +16,7 @@
     </div>
 
     <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700">
-        Continue <i class="fas fa-arrow-right ml-2"></i>
+        Continue <x-icon name="arrow-right" class="ml-2 inline h-4 w-4" />
     </button>
 </form>
 @endsection

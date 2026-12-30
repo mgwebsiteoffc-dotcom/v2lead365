@@ -35,6 +35,7 @@
                     <div class="flex items-center gap-3">
                         <i class="fas fa-exclamation-circle text-xl"></i>
                         <p id="errorMessage"></p>
+                        <button type="button" onclick="location.reload()" class="mt-2 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100">Reload page</button>
                     </div>
                 </div>
             </div>
@@ -214,18 +215,27 @@
             xfbml: true,
             version: '{{ $sdkVersion }}'
         });
-        console.log('FB SDK initialized');
+        if (sdkBlocked) { sdkBlocked = false; document.getElementById('statusArea').classList.add('hidden'); }   // loaded late
     };
 
+    // Ad blockers, tracking protection or a network filter can block the SDK silently — detect it up front.
+    let sdkBlocked = false;
+    function sdkBlockedNotice() {
+        if (sdkBlocked || typeof window.FB !== 'undefined') return;
+        sdkBlocked = true;
+        showStatus('error', '', 'Facebook could not be loaded on this page. An ad blocker, the browser\'s tracking protection or your network is probably blocking connect.facebook.net — allow it for this site (or try another browser), then reload the page.');
+    }
     (function(d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0];
         if (d.getElementById(id)) return;
-        js = d.createElement(s);
+        var js = d.createElement(s);
         js.id = id;
         js.src = "https://connect.facebook.net/en_US/sdk.js";
         js.async = true;
         js.defer = true;
-        fjs.parentNode.insertBefore(js, fjs);
+        js.onerror = sdkBlockedNotice;
+        var fjs = d.getElementsByTagName(s)[0];
+        if (fjs) { fjs.parentNode.insertBefore(js, fjs); } else { d.head.appendChild(js); }
+        setTimeout(sdkBlockedNotice, 8000);   // the SDK defines window.FB as soon as it runs
     }(document, 'script', 'facebook-jssdk'));
 
     function showStatus(type, title, message) {
@@ -248,7 +258,7 @@
         const btn = document.getElementById('fbLoginBtn');
 
         if (typeof FB === 'undefined') {
-            showStatus('error', '', 'Facebook SDK not loaded. Please refresh the page and try again.');
+            sdkBlockedNotice();
             return;
         }
 

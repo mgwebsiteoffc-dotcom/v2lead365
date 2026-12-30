@@ -110,7 +110,7 @@ class WhatsappBusinessController extends Controller
      * Meta's Embedded Signup dialog (creates or links a WhatsApp Business
      * number). Fallback when the Page login cannot see the WABA.
      */
-    public function embeddedSignup(): View|RedirectResponse
+    public function embeddedSignup(Request $request): View|RedirectResponse
     {
         $embedded = $this->embeddedSignupConfig();
 
@@ -127,6 +127,8 @@ class WhatsappBusinessController extends Controller
             'indexUrl' => route('whatsapp-business.index'),
             'metaUrl' => route('meta.index'),
             'permissionGroups' => $this->whatsapp->permissionGroups(null),
+            // Facebook checks the login dialog against the host the page is opened on; show the exact values to whitelist.
+            'metaHost' => $request->getHost(),
         ]);
     }
 

@@ -57,9 +57,12 @@ class SecurityHeaders
         );
 
         // Cross-Origin Opener Policy.
+        // 'same-origin' would cut the window.opener link of cross-origin popups, which breaks the
+        // Facebook JS SDK login (Embedded Signup): the popup opens but its result never reaches the page.
+        // 'same-origin-allow-popups' keeps that link for popups only.
         $headers->set(
             'Cross-Origin-Opener-Policy',
-            'same-origin'
+            'same-origin-allow-popups'
         );
 
         // Restrict browser features.
@@ -99,7 +102,13 @@ class SecurityHeaders
                     "default-src 'self'",
 
                     // Scripts.
-                    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.razorpay.com https://cdn.jsdelivr.net https://cdn.tiny.cloud https://www.googletagmanager.com https://www.google-analytics.com",
+                    implode(' ', [
+                        "'self'", "'unsafe-inline'", "'unsafe-eval'",
+                        'https://checkout.razorpay.com', 'https://cdn.razorpay.com', 'https://cdn.jsdelivr.net',
+                        'https://cdn.tiny.cloud', 'https://www.googletagmanager.com', 'https://www.google-analytics.com',
+                        // Meta JavaScript SDK (WhatsApp Embedded Signup loads it on the "Connect with Meta" page).
+                        'https://connect.facebook.net',
+                    ]),
 
                     // Styles.
                     "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.tiny.cloud",
@@ -111,10 +120,20 @@ class SecurityHeaders
                     "img-src 'self' data: blob: https:",
 
                     // API connections.
-                    "connect-src 'self' https://cdn.razorpay.com https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com https://cdn.tiny.cloud https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com",
+                    implode(' ', [
+                        "'self'",
+                        'https://cdn.razorpay.com', 'https://api.razorpay.com', 'https://lumberjack.razorpay.com', 'https://checkout.razorpay.com',
+                        'https://cdn.tiny.cloud', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://www.googletagmanager.com',
+                        // Meta JavaScript SDK (session logging + Graph calls made by the SDK itself).
+                        'https://connect.facebook.net', 'https://www.facebook.com', 'https://graph.facebook.com',
+                    ]),
 
                     // Allowed iframe sources.
-                    "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
+                    implode(' ', [
+                        "'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com',
+                        // Meta JavaScript SDK talks to its login popup through a hidden facebook.com iframe.
+                        'https://*.facebook.com', 'https://connect.facebook.net',
+                    ]),
 
                     // Who can embed this page.
                     $frameAncestors,

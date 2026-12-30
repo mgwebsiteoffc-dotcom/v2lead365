@@ -34,6 +34,7 @@
                 </div>
                 <div id="statusError" class="hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                     <p id="errorMessage"></p>
+                    <button type="button" onclick="location.reload()" class="mt-2 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100">Reload page</button>
                 </div>
             </div>
 
@@ -58,6 +59,13 @@
                     The permissions come from the Embedded Signup configuration of your Meta app (App Dashboard → WhatsApp → Configuration).
                     It must include the WhatsApp Business permissions, <span class="font-mono">pages_show_list</span>, <span class="font-mono">leads_retrieval</span>
                     and <span class="font-mono">pages_manage_ads</span> or <span class="font-mono">ads_management</span>.
+                </p>
+                <p class="mt-2 text-gray-400">
+                    Facebook shows "URL blocked" until the Meta app (App Dashboard → Facebook Login for Business → Settings) lists this site:
+                    <span class="font-mono">Valid OAuth Redirect URIs</span> = <span class="font-mono">https://{{ $metaHost }}/</span> and
+                    <span class="font-mono">https://{{ $metaHost }}/meta/callback</span>;
+                    <span class="font-mono">Allowed Domains for the JavaScript SDK</span> = <span class="font-mono">{{ $metaHost }}</span>;
+                    Client OAuth login, Web OAuth login and Login with the JavaScript SDK switched on.
                 </p>
             </div>
         </div>
@@ -94,15 +102,8 @@
 
     window.fbAsyncInit = function () {
         FB.init({ appId: '{{ $appId }}', autoLogAppEvents: true, xfbml: true, version: '{{ $sdkVersion }}' });
+        if (waSdkFailed) { waSdkFailed = false; document.getElementById('statusArea').classList.add('hidden'); }   // loaded late
     };
-    (function (d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0];
-        if (d.getElementById(id)) return;
-        js = d.createElement(s); js.id = id;
-        js.src = 'https://connect.facebook.net/en_US/sdk.js';
-        js.async = true; js.defer = true;
-        fjs.parentNode.insertBefore(js, fjs);
-    }(document, 'script', 'facebook-jssdk'));
 
     function waShow(kind, message) {
         document.getElementById('statusArea').classList.remove('hidden');
@@ -111,9 +112,28 @@
         if (kind === 'error') { document.getElementById('errorMessage').textContent = message; }
     }
 
+    // The SDK is loaded from connect.facebook.net. Ad blockers, the browser's tracking protection or a
+    // network filter can block it silently, so detect that up front instead of failing on the button click.
+    let waSdkFailed = false;
+    function waSdkBlocked() {
+        if (waSdkFailed || typeof window.FB !== 'undefined') return;
+        waSdkFailed = true;
+        waShow('error', 'Facebook could not be loaded on this page. An ad blocker, the browser\'s tracking protection or your network is probably blocking connect.facebook.net — allow it for this site (or try another browser), then reload the page.');
+    }
+    (function (d, s, id) {
+        if (d.getElementById(id)) return;
+        const js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_US/sdk.js';
+        js.async = true; js.defer = true;
+        js.onerror = waSdkBlocked;
+        const first = d.getElementsByTagName(s)[0];
+        if (first) { first.parentNode.insertBefore(js, first); } else { d.head.appendChild(js); }
+        setTimeout(waSdkBlocked, 8000);   // the SDK defines window.FB as soon as it runs
+    }(document, 'script', 'facebook-jssdk'));
+
     function launchWhatsAppSignup() {
         const btn = document.getElementById('fbLoginBtn');
-        if (typeof FB === 'undefined') { waShow('error', 'Facebook SDK not loaded. Check your connection and refresh the page.'); return; }
+        if (typeof FB === 'undefined') { waSdkBlocked(); return; }
 
         btn.disabled = true;
         waSessionInfo = { waba_id: null, phone_number_id: null, business_id: null };
