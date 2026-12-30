@@ -10,11 +10,12 @@ Automated checks for the capture rules: `tests/Unit/LeadFactCaptureTest.php`.
 | Lead says | Saved | Score |
 |---|---|---|
 | A budget with a unit or currency: `₹50 lakh`, `1.2 cr`, `rs 75k`, `45L`, button `80L – 1.2 Cr` | `qualification.budget` (first one only) and `budget_inr` | +25 "Budget stated in AI chat" once |
-| A time frame: `asap`, `immediately`, `this month`, `next week`, `in 3 months` | `qualification.timeline` (latest one) | none |
+| A time frame: `asap`, `immediately`, `this month`, `next week`, `in 3 months`, `within 3 months`, a range such as `1–3 months` or `3–6 months` (kept whole) | `qualification.timeline` (latest one) | none |
 | A handover phrase: `call me`, `price batao`, `stop messaging`, … (the saved list) | conversation goes to a human | none |
 
 Not captured yet: location, and the answers to choice questions other than budget and timeline
-(they are visible in the chat history).
+(they are visible in the chat history). A bare duration such as `2 weeks` or `for 3 days` is not a
+buying timeline and is not saved (`in 2 weeks` and `within 3 months` are).
 
 ## Use case 1 — Real estate: 3 BHK buyer
 
@@ -31,16 +32,17 @@ Questions asked, one at a time: configuration → budget → area → when to bu
 > **AI:** Would you like to book a site visit this weekend?
 > **Lead:** Yes, Saturday
 
-Saved: budget `80L – 1.2 Cr` (₹8,000,000), timeline `3 months`, budget signal +25.
-Handover: none. The AI does not book the visit itself: it shares your booking link if one is set on the Qualification tab, otherwise it tells the lead the team will call to fix a time. Expected result: a
+Saved: budget `80L` (₹8,000,000; the first amount in the range is stored), timeline `1–3 months`, budget signal +25.
+Handover: none. The AI does not book the visit itself: it shares your booking link if one is set on the Tone & handover tab, otherwise it tells the lead the team will call to fix a time. Expected result: a
 qualified lead with a stated budget, in the hot queue if the score reaches the threshold (70 by default).
 
 ## Use case 2 — Real estate: lead wants a call
 
 > **Lead:** Call me first
 
-Saved: nothing extra. Handover: yes, immediately ("call me" is a handover phrase). The rep is
-notified and the chat goes to the human inbox. The AI does not keep qualifying.
+Saved: nothing extra. Handover: yes, immediately ("call me" is a handover phrase). The lead is told
+"Sure! Connecting you to our support team now.", the chat goes to the human inbox, and the account
+owner gets an in-app notification ("Customer requested human agent"). The AI does not keep qualifying.
 
 ## Use case 3 — Coaching institute: demo class
 
@@ -67,7 +69,7 @@ Questions: what to book → preferred day → symptoms or reports.
 > **AI:** Any symptoms or reports we should know about?
 > **Lead:** Fever for 3 days, have blood test reports
 
-Saved: nothing (no budget or timeline words). The symptoms stay in the chat for the doctor.
+Saved: nothing. "3 days" describes the symptom, not a buying timeline, so it is not saved. The symptoms stay in the chat for the doctor.
 Handover: none. Medical questions the knowledge base does not cover go to a human
 (the reply guard hands off when nothing relevant is found).
 
@@ -91,7 +93,7 @@ first amount mentioned is the one that stays.
 
 Handover: yes, because "price batao" is in the default handover list. The team answers the price
 directly. If you want the AI to answer price questions from your catalogue, remove "price batao"
-on the Qualification tab and keep the price list in the knowledge base.
+on the Tone & handover tab and keep the price list in the knowledge base.
 
 ## Use case 7 — Chats that must NOT hand off
 
@@ -106,7 +108,7 @@ These are real phrases that contain a handover word but are not a request for a 
 
 ## How to check the feature end to end
 
-1. Open **AI Agent — Qualification → Simulator** and run use cases 1 and 2. Check the reply
+1. Open **AI Qualification → Live simulator** and run use cases 1 and 2. Check the reply
    language, the one-question-at-a-time flow and that "Call me first" hands off.
 2. Send a real WhatsApp message with `₹50 lakh` and `asap` from a new number. Open the lead:
    `qualification.budget` and `qualification.timeline` should be filled and the budget signal

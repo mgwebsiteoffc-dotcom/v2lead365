@@ -95,7 +95,7 @@ class LeadFactCapture
     {
         $pattern = '/(?<![\p{L}\p{N}])(asap|urgent(?:ly)?|immediately|right away|jaldi|aaj|kal|'
             . 'this (?:week|month|year)|next (?:week|month|year)|'
-            . '(?:within |in )?\d+ (?:days?|weeks?|months?))(?![\p{L}\p{N}])/iu';
+            . '(?:(?:within|in|by)\s+\d+|\d+\s*[–-]\s*\d+)\s+(?:days?|weeks?|months?))(?![\p{L}\p{N}])/iu';
 
         return preg_match($pattern, $text, $m) ? mb_strtolower(trim($m[1])) : null;
     }

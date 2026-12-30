@@ -46,5 +46,15 @@ class LeadFactCaptureTest extends TestCase
         $this->assertSame('in 2 weeks', LeadFactCapture::timeline('Shifting in 2 weeks'));
         $this->assertSame('next month', LeadFactCapture::timeline('by next month'));
         $this->assertNull(LeadFactCapture::timeline('there is a bus stop nearby'));
+        $this->assertSame('within 3 months', LeadFactCapture::timeline('Within 3 months'));
+        $this->assertSame('1–3 months', LeadFactCapture::timeline('1–3 months'));
+        $this->assertSame('3–6 months', LeadFactCapture::timeline('3–6 months'));
+    }
+
+    public function test_a_duration_about_symptoms_is_not_a_timeline(): void
+    {
+        // "Fever for 3 days" describes the past, not when the lead will buy or start.
+        $this->assertNull(LeadFactCapture::timeline('Fever for 3 days, have blood test reports'));
+        $this->assertNull(LeadFactCapture::timeline('budget 45L, 2 weeks'));
     }
 }
