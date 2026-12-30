@@ -32,7 +32,7 @@ Questions asked, one at a time: configuration → budget → area → when to bu
 > **Lead:** Yes, Saturday
 
 Saved: budget `80L – 1.2 Cr` (₹8,000,000), timeline `3 months`, budget signal +25.
-Handover: none. The site visit is booked through the normal booking flow. Expected result: a
+Handover: none. The AI does not book the visit itself: it shares your booking link if one is set on the Qualification tab, otherwise it tells the lead the team will call to fix a time. Expected result: a
 qualified lead with a stated budget, in the hot queue if the score reaches the threshold (70 by default).
 
 ## Use case 2 — Real estate: lead wants a call
