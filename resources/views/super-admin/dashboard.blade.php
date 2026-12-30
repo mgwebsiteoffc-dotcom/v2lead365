@@ -94,13 +94,15 @@
             <div class="space-y-3 max-h-96 overflow-y-auto">
                 @foreach($recentActivities as $activity)
                     <div class="flex items-start gap-3 text-sm">
-                        <span class="mt-0.5">
-                            {{ match($activity['type']) {
-                                'org_created' => '<x-icon name="building" class="h-4 w-4 inline" />',
-                                'payment' => '<x-icon name="credit-card" class="h-4 w-4 inline" />',
-                                'subscription' => '<x-icon name="package" class="h-4 w-4 inline" />',
-                                default => '<x-icon name="pin" class="h-4 w-4 inline" />',
-                            } }}
+                        <span class="mt-0.5 text-gray-400">
+                            {{-- Icon name resolved here and rendered as a real component —
+                                 a Blade string inside {{ }} would be escaped and printed as text. --}}
+                            <x-icon :name="match($activity['type']) {
+                                'org_created' => 'building',
+                                'payment' => 'credit-card',
+                                'subscription' => 'package',
+                                default => 'pin',
+                            }" class="h-4 w-4 inline" />
                         </span>
                         <div class="flex-1">
                             @switch($activity['type'])

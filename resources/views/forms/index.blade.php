@@ -38,7 +38,7 @@
                         <form method="POST" action="{{ route('forms.toggle', $form) }}" class="inline">
                             @csrf @method('PATCH')
                             <button type="submit" class="btn-sm text-xs {{ $form->is_active ? 'text-red-500' : 'text-green-500' }} hover:bg-gray-50 border border-gray-200 rounded-xl px-2 py-1.5">
-                                <x-icon :name=\"$form->is_active ? 'toggle-on' : 'toggle-off'\" class="h-5 w-5" />
+                                <x-icon :name="$form->is_active ? 'toggle-on' : 'toggle-off'" class="h-5 w-5" />
                             </button>
                         </form>
                     </div>

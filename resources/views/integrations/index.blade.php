@@ -316,7 +316,7 @@
                                 <form method="POST" action="{{ route('api-tokens.toggle-webhook', $webhook) }}">
                                     @csrf @method('PATCH')
                                     <button class="text-xs {{ $webhook->is_active ? 'text-orange-500' : 'text-green-500' }} px-1">
-                                        <x-icon :name=\"$webhook->is_active ? 'toggle-on' : 'toggle-off'\" class="h-5 w-5" />
+                                        <x-icon :name="$webhook->is_active ? 'toggle-on' : 'toggle-off'" class="h-5 w-5" />
                                     </button>
                                 </form>
                                 <form method="POST" action="{{ route('api-tokens.destroy-webhook', $webhook) }}"

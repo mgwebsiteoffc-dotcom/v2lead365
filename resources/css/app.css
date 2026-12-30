@@ -265,11 +265,14 @@
     .btn-danger {
         @apply inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-red-600 text-white shadow-sm hover:bg-red-700;
     }
+    /* Size modifiers. They carry the full button layout too, because many
+       pages use `btn-sm` on its own (with their own colours) — without the
+       flex layout the icon sat on the baseline and the label wrapped below. */
     .btn-sm {
-        @apply h-8 rounded-lg px-3 text-xs;
+        @apply inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-xs font-medium;
     }
     .btn-lg {
-        @apply h-10 px-4 text-sm;
+        @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium;
     }
     .btn-link {
         @apply inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline;

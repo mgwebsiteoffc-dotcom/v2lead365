@@ -35,7 +35,7 @@
                         <form method="POST" action="{{ route('widgets.toggle', $widget) }}" class="inline">
                             @csrf @method('PATCH')
                             <button class="btn-sm text-xs {{ $widget->is_active ? 'text-red-500' : 'text-green-500' }} border border-gray-200 rounded-xl px-2 py-1.5">
-                                <x-icon :name=\"$widget->is_active ? 'toggle-on' : 'toggle-off'\" class="h-5 w-5" />
+                                <x-icon :name="$widget->is_active ? 'toggle-on' : 'toggle-off'" class="h-5 w-5" />
                             </button>
                         </form>
                     </div>

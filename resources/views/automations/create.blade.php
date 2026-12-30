@@ -35,12 +35,12 @@
                         </div>
                         <p class="text-xs text-gray-500 mb-2" x-text="template.description"></p>
                         <div class="flex flex-wrap gap-1">
-                            <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg" x-text=\"getTriggerLabel(template.trigger_type)\"></span>
+                            <span class="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-lg" x-text="getTriggerLabel(template.trigger_type)"></span>
                             <span class="text-gray-300 text-xs">→</span>
                             <template x-for="(action, i) in template.actions" :key="action.type + '-' + i">
                                 <span class="text-xs px-2 py-0.5 rounded-lg"
                                       :class="template.category === 'whatsapp' ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-50 text-gray-600'"
-                                      x-text=\"getActionLabel(action.type)\"></span>
+                                      x-text="getActionLabel(action.type)"></span>
                             </template>
                         </div>
                     </button>
@@ -650,12 +650,12 @@
                     <div class="flex flex-wrap items-center gap-2 text-sm">
                         <span class="font-medium text-gray-700">When</span>
                         <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-lg text-xs font-medium"
-                              x-text=\"getTriggerLabel(form.trigger_type)\"></span>
+                              x-text="getTriggerLabel(form.trigger_type)"></span>
                         <span class="text-gray-400">→</span>
                         <template x-for="(action, i) in form.actions" :key="i">
                             <span>
                                 <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-lg text-xs font-medium"
-                                      x-text=\"getActionLabel(action.type)\"></span>
+                                      x-text="getActionLabel(action.type)"></span>
                                 <span x-show="i < form.actions.length - 1" class="text-gray-300 mx-1">+</span>
                             </span>
                         </template>
