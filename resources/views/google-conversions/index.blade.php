@@ -116,7 +116,7 @@
                     @forelse($events as $e)
                         <div class="p-4 flex items-center justify-between text-sm">
                             <div>
-                                <p class="font-medium text-gray-800">{{ $e->lead?->name ?? 'Lead #'.$e->lead_id }} → {{ $e->conversion_action_name ?? 'conversion' }}</p>
+                                <p class="font-medium text-gray-800">@include('partials.lead-link', ['lead' => $e->lead, 'class' => 'font-medium text-gray-800']){{ $e->lead ? '' : 'Lead #'.$e->lead_id }} → {{ $e->conversion_action_name ?? 'conversion' }}</p>
                                 <p class="text-xs text-gray-400">{{ $e->pipelineStage?->name }} · {{ $e->created_at->diffForHumans() }}</p>
                                 @if($e->error_message)<p class="text-xs text-red-500">{{ $e->error_message }}</p>@endif
                             </div>

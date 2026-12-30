@@ -210,7 +210,7 @@
             <tbody class="divide-y divide-gray-100">
                 @forelse ($events as $event)
                     <tr>
-                        <td class="px-5 py-3 font-medium text-gray-800">{{ $event->lead?->name ?? 'Lead' }}{{ $event->simulated ? ' <span class="text-xs text-gray-400">(sim)</span>' : '' }}</td>
+                        <td class="px-5 py-3 font-medium text-gray-800">@include('partials.lead-link', ['lead' => $event->lead, 'class' => 'text-sm text-gray-800']){{ $event->lead ? '' : 'Lead' }}{{ $event->simulated ? ' <span class="text-xs text-gray-400">(sim)</span>' : '' }}</td>
                         <td class="px-3 py-3 text-gray-600">{{ $event->rep?->name ?? '—' }}</td>
                         <td class="px-3 py-3 text-gray-600">{{ $levelLabels[$event->level] ?? '—' }}</td>
                         <td class="px-3 py-3"><span class="badge {{ $event->status === 'waiting' ? 'bg-amber-50 text-amber-700' : ($event->status === 'breached' ? 'bg-red-50 text-red-700' : 'bg-emerald-50 text-emerald-700') }}">{{ ucfirst($event->status) }}</span></td>

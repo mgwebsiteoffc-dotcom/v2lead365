@@ -76,7 +76,7 @@
                 @forelse ($recentJunk->merge($recentDuplicates) as $lead)
                     <div class="flex items-center gap-2 text-sm">
                         <span class="badge {{ $lead->is_junk ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700' }}">{{ $lead->is_junk ? 'Junk' : 'Duplicate' }}</span>
-                        <span class="text-gray-800 truncate">{{ $lead->name ?? 'Unnamed' }}</span>
+                        <span class="truncate">@include('partials.lead-link', ['lead' => $lead, 'class' => 'text-sm text-gray-800'])</span>
                         <span class="text-gray-400 text-xs truncate">{{ $lead->city ?? '' }} · {{ $lead->created_at?->diffForHumans() }}</span>
                     </div>
                 @empty

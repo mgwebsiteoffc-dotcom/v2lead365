@@ -128,7 +128,7 @@
                         @foreach ($upcoming as $booking)
                             <tr class="hover:bg-gray-50 align-top" x-data="{ reschedule: false }">
                                 <td class="px-5 py-3"><p class="text-sm font-medium text-gray-900">{{ $booking->slot_at->format('D, d M') }}</p><p class="text-xs text-gray-500">{{ $booking->slot_at->format('g:i A') }} · {{ $booking->duration_minutes }} min</p></td>
-                                <td class="px-5 py-3"><p class="text-sm text-gray-900">{{ $booking->name }}</p><p class="text-xs text-gray-500">{{ $booking->phone }} · {{ ['whatsapp_flow' => 'Flow', 'whatsapp_chat' => 'WhatsApp', 'manual' => 'Manual', 'website' => 'Website', 'referral' => 'Referral'][$booking->source] ?? $booking->source }}</p></td>
+                                <td class="px-5 py-3"><p class="text-sm text-gray-900">@if ($booking->lead_id)@include('partials.lead-link', ['lead' => $booking->lead, 'class' => 'text-sm'])@else{{ $booking->name }}@endif</p><p class="text-xs text-gray-500">{{ $booking->phone }} · {{ ['whatsapp_flow' => 'Flow', 'whatsapp_chat' => 'WhatsApp', 'manual' => 'Manual', 'website' => 'Website', 'referral' => 'Referral'][$booking->source] ?? $booking->source }}</p></td>
                                 <td class="px-5 py-3 text-sm text-gray-600">{{ $booking->user?->name ?? '—' }}</td>
                                 <td class="px-5 py-3"><span class="badge {{ $statusTone[$booking->status] ?? $statusTone['scheduled'] }}">{{ ucfirst(str_replace('_', ' ', $booking->status)) }}</span></td>
                                 <td class="px-5 py-3"><span class="badge {{ $paymentTone[$booking->payment_status] ?? $paymentTone['none'] }}">{{ $booking->payment_amount ? '₹' . number_format((float) $booking->payment_amount, 0) . ' · ' : '' }}{{ ucfirst($booking->payment_status) }}</span></td>
@@ -276,7 +276,7 @@
                 @foreach ($recent as $booking)
                     <div class="px-5 py-3 flex items-center gap-3 text-sm">
                         <span class="text-gray-500 w-36">{{ $booking->slot_at->format('d M, g:i A') }}</span>
-                        <span class="text-gray-900 font-medium flex-1">{{ $booking->name }}</span>
+                        <span class="text-gray-900 font-medium flex-1">@if ($booking->lead_id)@include('partials.lead-link', ['lead' => $booking->lead, 'class' => 'text-xs'])@else{{ $booking->name }}@endif</span>
                         <span class="badge {{ $statusTone[$booking->status] ?? '' }}">{{ ucfirst(str_replace('_', ' ', $booking->status)) }}</span>
                         @if ($booking->payment_status !== 'none')<span class="badge {{ $paymentTone[$booking->payment_status] }}">{{ ucfirst($booking->payment_status) }}</span>@endif
                     </div>

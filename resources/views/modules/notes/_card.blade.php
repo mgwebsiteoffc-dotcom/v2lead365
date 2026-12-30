@@ -16,7 +16,10 @@
             </div>
         </div>
         <p class="mt-2 whitespace-pre-line text-sm text-gray-600">{{ $note->body }}</p>
-        <p class="mt-3 text-xs text-gray-400">{{ $note->user?->name ?? 'Team' }} · {{ $note->updated_at->diffForHumans() }}</p>
+        <p class="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-gray-400">
+            <span>{{ $note->user?->name ?? 'Team' }} · {{ $note->updated_at->diffForHumans() }}</span>
+            @if ($note->lead_id)<span>·</span>@include('partials.lead-link', ['lead' => $note->lead, 'class' => 'text-xs'])@endif
+        </p>
     </div>
     <form x-show="editing" x-cloak method="POST" action="{{ route('notes.update', $note) }}" class="space-y-2">
         @csrf @method('PUT')

@@ -47,6 +47,7 @@
                             <td class="px-4 py-3">
                                 <a href="{{ route('tasks.edit', $task) }}" class="font-medium text-gray-800 hover:text-blue-700">{{ $task->title }}</a>
                                 @if ($task->description)<p class="mt-0.5 line-clamp-1 text-xs text-gray-500">{{ $task->description }}</p>@endif
+                                @if ($task->lead_id)<p class="mt-0.5 text-xs">@include('partials.lead-link', ['lead' => $task->lead])</p>@endif
                             </td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $task->project?->name ?? '—' }}</td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $task->assignee?->name ?? 'Unassigned' }}</td>

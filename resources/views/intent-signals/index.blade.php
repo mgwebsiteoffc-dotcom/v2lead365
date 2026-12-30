@@ -160,7 +160,7 @@
                     <div class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-gray-50">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold {{ $signal->points >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700' }}">{{ $signal->points >= 0 ? '+' : '' }}{{ $signal->points }}</span>
                         <div class="min-w-0 flex-1">
-                            <p class="text-sm text-gray-800 truncate"><b>{{ $signal->lead?->name ?? 'Lead' }}</b> · {{ $signal->label }}@if($signal->meta['note'] ?? null) — {{ $signal->meta['note'] }}@endif</p>
+                            <p class="text-sm text-gray-800 truncate"><b>@include('partials.lead-link', ['lead' => $signal->lead, 'class' => 'text-sm text-gray-800']){{ $signal->lead ? '' : 'Lead' }}</b> · {{ $signal->label }}@if($signal->meta['note'] ?? null) — {{ $signal->meta['note'] }}@endif</p>
                             <p class="text-[11px] text-gray-400">{{ $signal->created_at?->diffForHumans() }}</p>
                         </div>
                     </div>

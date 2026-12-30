@@ -12,7 +12,7 @@ class SalesDocumentController extends ModuleController
     public function index(Request $request): View
     {
         $type = $request->get('type', $request->filled('lead') ? 'all' : 'invoice');
-        $documents = SalesDocument::where('organization_id', $this->orgId())
+        $documents = SalesDocument::with('lead:id,name,phone')->where('organization_id', $this->orgId())
             ->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))
             ->when($type !== 'all', fn ($q) => $q->where('type', $type))
             ->latest('id')->paginate(30)->withQueryString();

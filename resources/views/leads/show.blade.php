@@ -255,11 +255,18 @@
             'service' => ['label' => 'Service jobs', 'icon' => 'wrench', 'route' => 'service.index', 'new' => 'service.create', 'count' => $lead->service_jobs_count],
             'bookings' => ['label' => 'Bookings', 'icon' => 'calendar', 'route' => 'bookings.index', 'new' => null, 'count' => $lead->bookings_count],
         ];
+        // WhatsApp conversation with this lead (linked on the lead or matched by phone number).
+        if (!empty($conversation) && \Illuminate\Support\Facades\Route::has('inbox.index')) {
+            $tiles['inbox'] = ['label' => 'WhatsApp chat', 'icon' => 'whatsapp', 'route' => 'inbox.index', 'new' => null, 'count' => null, 'params' => ['conversation_id' => $conversation->id], 'countLabel' => 'Open'];
+        }
         foreach ($tiles as $module => $tile) {
-            if (!$me->canAccessModule($module) || !\Illuminate\Support\Facades\Route::has($tile['route'])) {
+            if ($module !== 'inbox' && !$me->canAccessModule($module)) {
                 continue;
             }
-            $params = $module === 'documents' ? ['lead' => $lead->id, 'type' => 'all'] : ['lead' => $lead->id];
+            if (!\Illuminate\Support\Facades\Route::has($tile['route'])) {
+                continue;
+            }
+            $params = $tile['params'] ?? ($module === 'documents' ? ['lead' => $lead->id, 'type' => 'all'] : ['lead' => $lead->id]);
             $connected[] = $tile + [
                 'url' => route($tile['route'], $params),
                 'newUrl' => $tile['new'] && \Illuminate\Support\Facades\Route::has($tile['new']) ? route($tile['new'], ['lead' => $lead->id]) : null,
@@ -278,7 +285,7 @@
                         <a href="{{ $tile['url'] }}" class="flex items-start gap-3">
                             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-gray-400 shadow-sm ring-1 ring-gray-100 group-hover:text-blue-600"><x-icon :name="$tile['icon']" class="h-4 w-4" /></span>
                             <span class="min-w-0">
-                                <span class="block text-lg font-bold leading-6 text-gray-900">{{ $tile['count'] }}</span>
+                                <span class="block text-lg font-bold leading-6 text-gray-900">{{ $tile['count'] ?? $tile['countLabel'] ?? '' }}</span>
                                 <span class="block truncate text-xs font-medium text-gray-600">{{ $tile['label'] }}</span>
                             </span>
                         </a>

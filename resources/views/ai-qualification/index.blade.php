@@ -84,7 +84,7 @@
                             <div class="flex items-center gap-3 py-2.5">
                                 <span class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-blue-600 uppercase">{{ substr($lead->name ?? 'L', 0, 1) }}</span>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-sm font-medium text-gray-800 truncate">{{ $lead->name ?? 'Unnamed lead' }}</p>
+                                    <p class="text-sm font-medium text-gray-800 truncate">@include('partials.lead-link', ['lead' => $lead, 'class' => 'text-sm text-gray-800'])</p>
                                     <p class="text-xs text-gray-500 truncate">{{ $lead->source_label ?? $lead->source ?? 'Lead' }} · {{ $lead->created_at?->diffForHumans() }}</p>
                                 </div>
                                 @php $score = (int) ($lead->lead_score ?? 0); @endphp

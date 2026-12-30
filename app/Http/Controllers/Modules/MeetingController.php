@@ -13,8 +13,8 @@ class MeetingController extends ModuleController
 {
     public function index(Request $request): View
     {
-        $upcoming = Meeting::where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where('starts_at', '>=', now()->startOfDay())->where('status', 'scheduled')->orderBy('starts_at')->limit(50)->get();
-        $past = Meeting::where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where(fn ($q) => $q->where('starts_at', '<', now()->startOfDay())->orWhere('status', '!=', 'scheduled'))->orderByDesc('starts_at')->limit(30)->get();
+        $upcoming = Meeting::with('lead:id,name,phone')->where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where('starts_at', '>=', now()->startOfDay())->where('status', 'scheduled')->orderBy('starts_at')->limit(50)->get();
+        $past = Meeting::with('lead:id,name,phone')->where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where(fn ($q) => $q->where('starts_at', '<', now()->startOfDay())->orWhere('status', '!=', 'scheduled'))->orderByDesc('starts_at')->limit(30)->get();
 
         return view('modules.meetings.index', ['upcoming' => $upcoming, 'past' => $past, 'statuses' => Meeting::STATUSES]);
     }

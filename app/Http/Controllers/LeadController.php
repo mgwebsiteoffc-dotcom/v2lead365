@@ -150,6 +150,19 @@ class LeadController extends Controller
 
         $lead->loadCount(['tasks', 'meetings', 'followUps', 'callLogs', 'notes', 'salesDocuments', 'serviceJobs', 'bookings']);
 
+        // WhatsApp conversation for this lead: the one stored on the lead when it came from
+        // WhatsApp, otherwise the organisation's conversation with the same phone number.
+        $conversation = $lead->linkedConversation();
+        if (! $conversation && $lead->phone) {
+            $digits = substr(preg_replace('/\D+/', '', (string) $lead->phone), -10);
+            if (strlen($digits) >= 8) {
+                $conversation = \App\Models\Conversation::whereIn('user_id', \App\Models\User::where('organization_id', $lead->organization_id)->pluck('id'))
+                    ->whereHas('contact', fn ($q) => $q->where('phone', 'like', '%' . $digits))
+                    ->orderByDesc('last_message_at')
+                    ->first();
+            }
+        }
+
         $lead->load([
             'stage',
             'assignedUser',
@@ -164,7 +177,7 @@ class LeadController extends Controller
 
         $teamMembers = $this->getVisibleLeadTeamMembers();
 
-        return view('leads.show', compact('lead', 'stages', 'teamMembers') + ['fieldLabels' => $this->businessFieldVariables()['fieldLabels']]);
+        return view('leads.show', compact('lead', 'stages', 'teamMembers', 'conversation') + ['fieldLabels' => $this->businessFieldVariables()['fieldLabels']]);
     }
 
     /**

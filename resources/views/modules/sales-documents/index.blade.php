@@ -31,7 +31,9 @@
                     @forelse ($documents as $document)
                         <tr class="hover:bg-gray-50/60">
                             <td class="px-4 py-3"><a href="{{ route('sales-documents.show', $document) }}" class="font-medium text-blue-700 hover:text-blue-900">{{ $document->number }}</a></td>
-                            <td class="px-4 py-3 text-gray-800">{{ $document->customer_name }}@if ($document->customer_gstin)<span class="ml-1 text-xs text-gray-400">GSTIN</span>@endif</td>
+                            <td class="px-4 py-3 text-gray-800">{{ $document->customer_name }}@if ($document->customer_gstin)<span class="ml-1 text-xs text-gray-400">GSTIN</span>@endif
+                                @if ($document->lead_id)<div class="mt-0.5 text-xs">@include('partials.lead-link', ['lead' => $document->lead, 'class' => 'text-xs'])</div>@endif
+                            </td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $document->document_date?->format('d M Y') }}</td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $document->due_date?->format('d M Y') ?? '—' }}</td>
                             <td class="px-4 py-3 text-right font-semibold text-gray-900">₹{{ number_format($document->total, 2) }}</td>

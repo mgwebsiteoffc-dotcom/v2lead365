@@ -141,6 +141,19 @@ class InboxController extends Controller
             }
         }
 
+        // Lead with the same phone number as this conversation's contact → link the two pages.
+        $leadMatch = null;
+        if ($selectedConversation?->contact && $user->organization_id) {
+            $digits = preg_replace('/\D+/', '', (string) $selectedConversation->contact->phone);
+            $suffix = substr($digits, -10);
+            if (strlen($suffix) >= 8) {
+                $leadMatch = \App\Models\Lead::where('organization_id', $user->organization_id)
+                    ->where('phone', 'like', '%' . $suffix)
+                    ->orderByDesc('id')
+                    ->first(['id', 'name', 'phone', 'email']);
+            }
+        }
+
         $agents = [];
         if ($canManageAll && $owner->team) {
             $agents = $owner->team->members()
@@ -193,7 +206,7 @@ class InboxController extends Controller
         return view('inbox.index', compact(
             'conversations', 'selectedConversation', 'messages', 'notes', 'timeline',
             'agents', 'accounts', 'templates', 'flows', 'statusCounts', 'assignedCounts',
-            'canCall', 'callPermission', 'activeCall', 'canManageAll'
+            'canCall', 'callPermission', 'activeCall', 'canManageAll', 'leadMatch'
         ));
     }
 

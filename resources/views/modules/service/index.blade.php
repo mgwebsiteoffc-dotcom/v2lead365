@@ -62,6 +62,7 @@
                             <td class="px-4 py-3">
                                 <a href="{{ route('service.show', $job) }}" class="font-medium text-gray-800 hover:text-blue-700">{{ $job->title }}</a>
                                 <p class="mt-0.5 text-xs text-gray-500">{{ $job->number }} · {{ $job->customer_name }}@if ($job->customer_phone) · {{ $job->customer_phone }}@endif</p>
+                                @if ($job->lead_id)<p class="mt-0.5 text-xs">@include('partials.lead-link', ['lead' => $job->lead, 'class' => 'text-xs'])</p>@endif
                             </td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $types[$job->type] ?? $job->type }}</td>
                             <td class="px-4 py-3 text-xs text-gray-600">{{ $job->assignee?->name ?? 'Unassigned' }}</td>

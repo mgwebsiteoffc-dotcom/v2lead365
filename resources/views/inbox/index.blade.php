@@ -125,6 +125,9 @@
                     <div>
                         <h3 class="text-sm font-semibold text-gray-900">{{ $selectedConversation->contact?->name ?? 'Unknown' }}</h3>
                         <p class="text-xs text-gray-500">+{{ $selectedConversation->contact?->country_code }}{{ $selectedConversation->contact?->phone }}</p>
+                        @if($leadMatch)
+                            <p class="mt-0.5 text-xs">@include('partials.lead-link', ['lead' => $leadMatch, 'class' => 'text-xs'])</p>
+                        @endif
                     </div>
                     @php
                         $handlerMeta = [

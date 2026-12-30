@@ -14,7 +14,7 @@ class TaskController extends ModuleController
 {
     public function index(Request $request): View
     {
-        $query = Task::query()->where('organization_id', $this->orgId())->with(['assignee', 'project']);
+        $query = Task::query()->where('organization_id', $this->orgId())->with(['assignee', 'project', 'lead:id,name,phone']);
 
         if ($request->filled('lead')) {
             $query->where('lead_id', (int) $request->input('lead'));

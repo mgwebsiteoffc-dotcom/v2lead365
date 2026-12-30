@@ -282,7 +282,7 @@
                                         <span class="text-xs font-medium text-gray-700">{{ $event->event_name }}</span>
                                     </div>
                                     @if($event->lead)
-                                        <p class="text-[10px] text-gray-400 mt-0.5">{{ $event->lead->name }}</p>
+                                        <p class="text-[10px] text-gray-400 mt-0.5">@include('partials.lead-link', ['lead' => $event->lead, 'class' => 'text-[10px] text-gray-400'])</p>
                                     @endif
                                 </div>
                                 <span class="text-[10px] text-gray-400">{{ $event->created_at->diffForHumans() }}</span>

@@ -21,6 +21,7 @@
                             <x-icon name="calendar" class="-mt-0.5 mr-1 inline h-3.5 w-3.5" />{{ $meeting->starts_at->format('D, d M Y · g:i A') }}{{ $meeting->ends_at ? ' – ' . $meeting->ends_at->format('g:i A') : '' }}
                             @if ($meeting->contact_name) · with {{ $meeting->contact_name }}@endif
                             @if ($meeting->location) · {{ $meeting->location }}@endif
+                            @if ($meeting->lead_id) · <span class="align-middle">@include('partials.lead-link', ['lead' => $meeting->lead, 'class' => 'text-xs'])</span>@endif
                         </p>
                     </div>
                     <div class="flex items-center gap-3 text-xs">
@@ -52,7 +53,7 @@
                 <li class="flex flex-wrap items-center justify-between gap-3 p-4">
                     <div class="min-w-0">
                         <p class="text-sm font-medium text-gray-700">{{ $meeting->title }}</p>
-                        <p class="text-xs text-gray-500">{{ $meeting->starts_at->format('d M Y · g:i A') }}@if ($meeting->contact_name) · {{ $meeting->contact_name }}@endif</p>
+                        <p class="text-xs text-gray-500">{{ $meeting->starts_at->format('d M Y · g:i A') }}@if ($meeting->contact_name) · {{ $meeting->contact_name }}@endif @if ($meeting->lead_id)· @include('partials.lead-link', ['lead' => $meeting->lead, 'class' => 'text-xs'])@endif</p>
                     </div>
                     <span class="badge {{ $meeting->status === 'done' ? 'badge-green' : ($meeting->status === 'cancelled' ? 'badge-gray' : 'badge-blue') }}">{{ $statuses[$meeting->status] ?? $meeting->status }}</span>
                 </li>

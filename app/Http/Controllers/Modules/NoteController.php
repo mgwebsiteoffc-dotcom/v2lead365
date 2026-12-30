@@ -11,7 +11,7 @@ class NoteController extends ModuleController
 {
     public function index(Request $request): View
     {
-        $query = Note::query()->where('organization_id', $this->orgId())->with('user')->latest('id');
+        $query = Note::query()->where('organization_id', $this->orgId())->with(['user', 'lead:id,name,phone'])->latest('id');
         if ($request->filled('lead')) {
             $query->where('lead_id', (int) $request->input('lead'));
         }
@@ -21,7 +21,7 @@ class NoteController extends ModuleController
 
         return view('modules.notes.index', [
             'notes' => $query->paginate(30)->withQueryString(),
-            'pinned' => $request->filled('q') ? collect() : Note::where('organization_id', $this->orgId())->where('pinned', true)->latest('updated_at')->get(),
+            'pinned' => $request->filled('q') ? collect() : Note::with('lead:id,name,phone')->where('organization_id', $this->orgId())->where('pinned', true)->latest('updated_at')->get(),
         ]);
     }
 
