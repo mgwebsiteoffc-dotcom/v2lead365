@@ -31,12 +31,14 @@ class RegisterController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'phone' => ['required', 'string', 'max:15'],
             'password' => ['required', 'confirmed', Password::min(8)->mixedCase()->numbers()],
-            'referral_code' => ['nullable', 'string', 'exists:partners,referral_code'],
+            // No "exists:partners" rule: the partners table is not part of this app's schema,
+            // so an unknown code is simply ignored instead of crashing the signup.
+            'referral_code' => ['nullable', 'string', 'max:32'],
         ]);
 
-        // Find partner if referral code provided
+        // Find partner if referral code provided (only when the legacy partners table exists)
         $partnerId = null;
-        if (!empty($validated['referral_code'])) {
+        if (!empty($validated['referral_code']) && \Illuminate\Support\Facades\Schema::hasTable('partners')) {
             $partner = \App\Models\Partner::where('referral_code', $validated['referral_code'])
                 ->where('status', 'approved')
                 ->first();

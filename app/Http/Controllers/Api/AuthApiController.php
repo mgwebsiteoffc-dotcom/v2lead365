@@ -79,12 +79,12 @@ class AuthApiController extends Controller
             'device_name' => 'required|string|max:255',
             'device_token' => 'nullable|string',
             'platform' => 'nullable|in:ios,android,web',
-            'referral_code' => 'nullable|string|exists:partners,referral_code',
+            'referral_code' => 'nullable|string|max:32',
         ]);
 
         $partnerId = null;
 
-        if (!empty($validated['referral_code'])) {
+        if (!empty($validated['referral_code']) && \Illuminate\Support\Facades\Schema::hasTable('partners')) {
             $partner = \App\Models\Partner::where('referral_code', $validated['referral_code'])
                 ->where('status', 'approved')
                 ->first();

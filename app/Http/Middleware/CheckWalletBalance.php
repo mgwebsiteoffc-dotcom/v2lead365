@@ -25,7 +25,7 @@ class CheckWalletBalance
                     'balance' => $wallet?->balance ?? 0,
                 ], 402);
             }
-            return redirect()->route('wallet.recharge')
+            return redirect()->route('wallet.index')
                 ->with('error', 'Insufficient wallet balance. Please recharge.');
         }
 

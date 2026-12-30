@@ -185,7 +185,8 @@ class PlatformSettingsController extends Controller
             'gemini_generation_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
             'gemini_embedding_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
             'openrouter_api_key' => ['nullable', 'string', 'max:300'],
-            'openrouter_model' => ['nullable', 'string', 'max:120', 'regex:/^[a-zA-Z0-9._:\-/]+$/'],
+            // OpenRouter models look like "openai/gpt-4o-mini" — the "/" must be escaped inside the /…/ pattern.
+            'openrouter_model' => ['nullable', 'string', 'max:120', 'regex:/^[a-zA-Z0-9._:\/\-]+$/'],
             'openai_api_key' => ['nullable', 'string', 'max:300'],
             'openai_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
             'openai_transcription_model' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9._:\-]+$/'],
@@ -371,7 +372,8 @@ class PlatformSettingsController extends Controller
             }
 
             if (preg_match("/^{$key}=.*$/m", $content)) {
-                $content = preg_replace("/^{$key}=.*$/m", $line, $content);
+                // callback: the new line is used verbatim (preg_replace would read $1 / \1 inside a key as a backreference)
+                $content = preg_replace_callback("/^{$key}=.*$/m", fn () => $line, $content);
             } else {
                 $content = rtrim($content, "\n") . "\n{$line}\n";
             }

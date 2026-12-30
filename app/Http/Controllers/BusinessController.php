@@ -17,7 +17,7 @@ class BusinessController extends Controller
     {
         $owner = auth()->user()->getBusinessOwner() ?? auth()->user();
         $business = $owner->business;
-        $industries = config('whatify.industries');
+        $industries = (array) (config('whatify.industries') ?: config('leadflow.industries', []));
         return view('settings.business', compact('business', 'industries'));
     }
 

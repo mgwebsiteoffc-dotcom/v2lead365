@@ -26,7 +26,7 @@ class CheckWalletBalances extends Command
                 'Low Wallet Balance',
                 "Your wallet balance is ₹{$wallet->balance}. Recharge now to avoid message delivery issues.",
                 'wallet',
-                route('wallet.recharge')
+                route('wallet.index')
             );
         }
 
