@@ -101,14 +101,8 @@ class SecurityHeaders
                     // Default source.
                     "default-src 'self'",
 
-                    // Scripts.
-                    implode(' ', [
-                        "'self'", "'unsafe-inline'", "'unsafe-eval'",
-                        'https://checkout.razorpay.com', 'https://cdn.razorpay.com', 'https://cdn.jsdelivr.net',
-                        'https://cdn.tiny.cloud', 'https://www.googletagmanager.com', 'https://www.google-analytics.com',
-                        // Meta JavaScript SDK (WhatsApp Embedded Signup loads it on the "Connect with Meta" page).
-                        'https://connect.facebook.net',
-                    ]),
+                    // Scripts. Meta's JavaScript SDK (WhatsApp Embedded Signup) loads from connect.facebook.net.
+                    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.razorpay.com https://cdn.jsdelivr.net https://cdn.tiny.cloud https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net",
 
                     // Styles.
                     "style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.tiny.cloud",
@@ -119,21 +113,11 @@ class SecurityHeaders
                     // Images.
                     "img-src 'self' data: blob: https:",
 
-                    // API connections.
-                    implode(' ', [
-                        "'self'",
-                        'https://cdn.razorpay.com', 'https://api.razorpay.com', 'https://lumberjack.razorpay.com', 'https://checkout.razorpay.com',
-                        'https://cdn.tiny.cloud', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://www.googletagmanager.com',
-                        // Meta JavaScript SDK (session logging + Graph calls made by the SDK itself).
-                        'https://connect.facebook.net', 'https://www.facebook.com', 'https://graph.facebook.com',
-                    ]),
+                    // API connections (the Meta SDK also talks to facebook.com / graph.facebook.com).
+                    "connect-src 'self' https://cdn.razorpay.com https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com https://cdn.tiny.cloud https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com https://graph.facebook.com",
 
-                    // Allowed iframe sources.
-                    implode(' ', [
-                        "'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com',
-                        // Meta JavaScript SDK talks to its login popup through a hidden facebook.com iframe.
-                        'https://*.facebook.com', 'https://connect.facebook.net',
-                    ]),
+                    // Allowed iframe sources (the Meta login popup runs in a facebook.com frame).
+                    "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com https://*.facebook.com https://connect.facebook.net",
 
                     // Who can embed this page.
                     $frameAncestors,
