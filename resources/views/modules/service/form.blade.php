@@ -34,7 +34,7 @@
                     <select name="lead_id" x-ref="lead" @change="fill()" class="input-field">
                         <option value="">Choose a lead or type the details</option>
                         @foreach ($leads as $lead)
-                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $job->lead_id) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}@if ($lead->phone) · {{ $lead->phone }}@endif</option>
+                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $job->lead_id ?? request('lead')) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}@if ($lead->phone) · {{ $lead->phone }}@endif</option>
                         @endforeach
                     </select>
                 </div>

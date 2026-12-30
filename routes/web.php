@@ -185,15 +185,20 @@ Route::middleware('guest')->group(function () {
     Route::post('/resend-otp', [AuthController::class, 'resendOtp'])->name('auth.resend-otp');
 });
 
-// Onboarding
+// Onboarding wizard: business profile → industry → plan → WhatsApp (optional)
 Route::middleware('auth')->group(function () {
     Route::get('/onboarding', [OnboardingController::class, 'index'])->name('onboarding.index');
-    Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+    Route::post('/onboarding/business-profile', [OnboardingController::class, 'saveBusinessProfile'])->name('onboarding.business-profile');
+    Route::post('/onboarding/industry', [OnboardingController::class, 'saveIndustry'])->name('onboarding.industry');
+    Route::post('/onboarding/plan', [OnboardingController::class, 'savePlan'])->name('onboarding.plan');
+    Route::post('/onboarding/plan/skip', [OnboardingController::class, 'skipPlan'])->name('onboarding.skip-plan');
+    Route::post('/onboarding/whatsapp/skip', [OnboardingController::class, 'skipWhatsApp'])->name('onboarding.skip-whatsapp');
     // Meta is connected later from Integrations; keep old step URLs from breaking.
     Route::redirect('/onboarding/connect-meta', '/onboarding/complete');
     Route::redirect('/onboarding/skip-meta', '/onboarding/complete');
-    Route::get('/onboarding/complete', [OnboardingController::class, 'complete'])->name('onboarding.complete');
+    Route::get('/onboarding/complete', [OnboardingController::class, 'completeOnboarding'])->name('onboarding.complete');
     Route::post('/onboarding/finish', [OnboardingController::class, 'finish'])->name('onboarding.finish');
+    Route::post('/onboarding', [OnboardingController::class, 'finish'])->name('onboarding.store');
 });
 
 // Authenticated & Onboarded
@@ -595,6 +600,15 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::post('/recharge/order', [App\Http\Controllers\WalletController::class, 'rechargeOrder'])->name('wallet.recharge-order');
         Route::post('/recharge/verify', [App\Http\Controllers\WalletController::class, 'rechargeVerify'])->name('wallet.recharge-verify');
         Route::post('/recharge/failed', [App\Http\Controllers\WalletController::class, 'rechargeFailed'])->name('wallet.recharge-failed');
+    });
+
+    // Add-ons marketplace — buy extras (WhatsApp Ads, AI Chat, …) on top of any plan.
+    Route::middleware('role:admin,manager')->prefix('marketplace')->name('marketplace.')->group(function () {
+        Route::get('/', [App\Http\Controllers\MarketplaceController::class, 'index'])->name('index');
+        Route::post('/purchase', [App\Http\Controllers\MarketplaceController::class, 'purchase'])->middleware('role:admin')->name('purchase');
+        Route::post('/verify', [App\Http\Controllers\MarketplaceController::class, 'verify'])->middleware('role:admin')->name('verify');
+        Route::post('/failed', [App\Http\Controllers\MarketplaceController::class, 'failed'])->middleware('role:admin')->name('failed');
+        Route::post('/request', [App\Http\Controllers\MarketplaceController::class, 'request'])->middleware('role:admin')->name('request');
     });
 
     // AI credit wallet — every AI charge is debited here; businesses top up via Razorpay.

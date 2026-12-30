@@ -55,12 +55,13 @@ class OrganizationController extends Controller
             $query->where('is_active', false);
         }
 
-        // Filter by WhatsApp Ads add-on state (settings JSON, see Organization::setAddon / markAddonRequested)
-        if ($request->addon === 'whatsapp_ads') {
-            $query->whereRaw("JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) = 'true'");
-        } elseif ($request->addon === 'requested') {
-            $query->whereRaw("JSON_EXTRACT(settings, '$.addon_requests.whatsapp_ads') IS NOT NULL")
-                ->whereRaw("(JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) IS NULL OR JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.whatsapp_ads.enabled')) <> 'true')");
+        // Filter by add-on state (settings JSON, see Organization::setAddon / markAddonRequested).
+        // "requested" = asked for any add-on and still waiting; "<key>" = that add-on switched on.
+        if ($request->addon === 'requested') {
+            $query->whereRaw("JSON_EXTRACT(settings, '$.addon_requests') IS NOT NULL");
+        } elseif (is_string($request->addon) && $request->addon !== '' && $request->addon !== 'all') {
+            $key = preg_replace('/[^a-z0-9_]/', '', $request->addon);
+            $query->whereRaw("JSON_UNQUOTE(JSON_EXTRACT(settings, '$.addons.\"{$key}\".enabled')) = 'true'");
         }
 
         $sort = $request->get('sort', 'created_at');
@@ -69,14 +70,28 @@ class OrganizationController extends Controller
 
         $organizations = $query->paginate(25)->withQueryString();
 
-        // Organisations that asked for the WhatsApp Ads add-on and are still waiting for it
+        // Organisations that asked for an add-on and are still waiting for it
+        $catalog = \App\Support\AddonCatalog::all();
         $pendingRequests = Organization::query()
-            ->whereRaw("JSON_EXTRACT(settings, '$.addon_requests.whatsapp_ads') IS NOT NULL")
+            ->whereRaw("JSON_EXTRACT(settings, '$.addon_requests') IS NOT NULL")
             ->get()
-            ->filter(fn (Organization $o) => !$o->hasWhatsappAds())
-            ->sortByDesc(fn (Organization $o) => $o->addonRequestedAt('whatsapp_ads'))
+            ->filter(function (Organization $o) use ($catalog) {
+                foreach (array_keys($catalog) as $key) {
+                    if ($o->addonRequestedAt($key) && !$o->hasAddon($key)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            })
+            ->sortByDesc(function (Organization $o) use ($catalog) {
+                $dates = array_filter(array_map(fn ($key) => $o->addonRequestedAt($key), array_keys($catalog)));
+
+                return $dates ? max($dates) : null;
+            })
             ->values();
 
+        return view('super-admin.organizations.index', compact('organizations', 'pendingRequests') + ['addonCatalog' => $catalog]);
         return view('super-admin.organizations.index', compact('organizations', 'pendingRequests'));
     }
 
@@ -155,7 +170,9 @@ class OrganizationController extends Controller
             ->pluck('count', 'month')
             ->toArray();
 
-        return view('super-admin.organizations.show', compact(
+        $addonCatalog = \App\Support\AddonCatalog::all(false);
+
+        return view('super-admin.organizations.show', compact('addonCatalog') + compact(
             'organization', 'users', 'subscriptions', 'payments', 'invoices', 'leadsPerMonth'
         ));
     }
@@ -367,19 +384,28 @@ class OrganizationController extends Controller
     }
 
     /**
-     * Switch a paid add-on (config('leadflow.addons')) on or off for an organisation —
+     * Switch a paid add-on (Super Admin → Add-ons catalogue) on or off for an organisation —
      * done once the customer's request (Support ticket) and payment are settled.
      */
     public function toggleAddon(Request $request, Organization $organization, string $addon): RedirectResponse
     {
-        $config = (array) config("leadflow.addons.{$addon}", []);
-        abort_unless($config !== [], 404);
+        $config = \App\Support\AddonCatalog::get($addon);
+        abort_unless($config !== null, 404);
 
+        // Toggle the manual grant, whatever the plan package includes.
         $enabled = !$organization->addonEnabled($addon);
         $label = (string) ($config['label'] ?? ucfirst($addon));
         $price = (float) ($config['price'] ?? 0);
 
+        // A manual grant by the Super Admin has no expiry; it stays on until switched off.
         $organization->setAddon($addon, $enabled, $price);
+        if ($enabled) {
+            $organization->settings = is_array($organization->settings) ? $organization->settings : [];
+            $addons = $organization->settings['addons'] ?? [];
+            unset($addons[$addon]['expires_at']);
+            $organization->settings['addons'] = $addons;
+            $organization->save();
+        }
 
         SystemLog::log(
             'addon_toggled',

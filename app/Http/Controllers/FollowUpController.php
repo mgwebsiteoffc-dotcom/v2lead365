@@ -43,6 +43,12 @@ class FollowUpController extends Controller
             $query->where('user_id', $userId);
         }
 
+        // Linked from a lead's page: every follow-up for that lead, whatever its date bucket.
+        if ($request->filled('lead')) {
+            $query->where('lead_id', (int) $request->input('lead'));
+            $filter = 'all';
+        }
+
         if ($filter === 'range') {
             if ($dateFrom) {
                 $query->where('scheduled_at', '>=', $dateFrom);
@@ -50,7 +56,7 @@ class FollowUpController extends Controller
             if ($dateTo) {
                 $query->where('scheduled_at', '<=', $dateTo);
             }
-        } else {
+        } elseif ($filter !== 'all') {
             switch ($filter) {
                 case 'today':
                     $query->whereDate('scheduled_at', today())->where('status', 'pending');

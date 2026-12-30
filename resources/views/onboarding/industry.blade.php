@@ -9,7 +9,7 @@
     <div class="grid grid-cols-2 gap-3">
         @foreach($industries as $key => $label)
             <label class="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-emerald-50 hover:border-emerald-300 transition-colors">
-                <input type="radio" name="industry" value="{{ $key }}" class="text-emerald-600 focus:ring-emerald-500" {{ old('industry') === $key ? 'checked' : '' }}>
+                <input type="radio" name="industry" value="{{ $key }}" class="text-emerald-600 focus:ring-emerald-500" {{ old('industry', $current ?? '') === $key ? 'checked' : '' }}>
                 <span class="text-sm font-medium text-gray-700">{{ $label }}</span>
             </label>
         @endforeach

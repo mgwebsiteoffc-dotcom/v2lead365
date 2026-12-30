@@ -25,6 +25,7 @@
     ['route' => 'super.dashboard', 'icon' => 'chart', 'label' => 'Dashboard'],
     ['route' => 'super.organizations.index', 'icon' => 'building', 'label' => 'Organizations'],
     ['route' => 'super.plans.index', 'icon' => 'package', 'label' => 'Plans'],
+    ['route' => 'super.addons.index', 'icon' => 'grid', 'label' => 'Add-ons'],
     ['route' => 'super.industries.index', 'icon' => 'layers', 'label' => 'Industries & fields'],
     ['route' => 'super.invoices.index', 'icon' => 'file-text', 'label' => 'Invoices'],
     ['route' => 'super.signup-automations.index', 'icon' => 'phone', 'label' => 'Signup WhatsApp'],

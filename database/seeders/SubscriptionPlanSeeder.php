@@ -76,6 +76,8 @@ class SubscriptionPlanSeeder extends Seeder
                     'ab_testing' => true,
                     'priority_support' => true,
                 ],
+                // Add-ons bundled in the package (Super Admin → Plans → "Add-ons included")
+                'addons' => ['ai_chat', 'speed_to_lead'],
                 'razorpay_monthly_plan_id' => '',
                 'razorpay_annual_plan_id' => '',
                 'is_active' => true,
@@ -107,6 +109,8 @@ class SubscriptionPlanSeeder extends Seeder
                     'dedicated_support' => true,
                     'custom_domain' => true,
                 ],
+                // Add-ons bundled in the package
+                'addons' => ['whatsapp_ads', 'ai_chat', 'ai_qualification', 'call_intelligence', 'speed_to_lead', 'whatsapp_flows'],
                 'razorpay_monthly_plan_id' => '',
                 'razorpay_annual_plan_id' => '',
                 'is_active' => true,

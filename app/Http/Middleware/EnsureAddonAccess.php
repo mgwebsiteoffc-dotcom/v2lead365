@@ -7,18 +7,19 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Paid add-on gate (config('leadflow.addons')). Organisations without the add-on
- * get a "restricted" screen that explains the monthly charge and lets an admin
- * request it, instead of a bare 403 / redirect. Usage: ->middleware('addon:whatsapp_ads')
+ * Paid add-on gate (catalogue: Super Admin → Add-ons, fallback config('leadflow.addons')).
+ * Organisations without the add-on get a "restricted" screen that explains the
+ * charge and links to the marketplace where an admin can buy it online, instead
+ * of a bare 403 / redirect. Usage: ->middleware('addon:whatsapp_ads')
  */
 class EnsureAddonAccess
 {
     public function handle(Request $request, Closure $next, string $addon): Response
     {
         $organization = $request->user()?->organization;
-        $config = (array) config("leadflow.addons.{$addon}", []);
+        $config = \App\Support\AddonCatalog::live($addon);
 
-        if (!$organization || $config === [] || $organization->hasAddon($addon)) {
+        if (!$organization || $config === null || $organization->hasAddon($addon)) {
             return $next($request);
         }
 
@@ -26,7 +27,7 @@ class EnsureAddonAccess
 
         if ($request->expectsJson()) {
             return response()->json([
-                'message' => "{$label} is a paid add-on (₹" . number_format((float) ($config['price'] ?? 0)) . "/month). Request it from the WhatsApp Ads page.",
+                'message' => "{$label} is a paid add-on (₹" . number_format((float) ($config['price'] ?? 0)) . "/" . ($config['period'] ?? 'month') . "). Buy it from the Add-ons marketplace..",
                 'addon' => ['key' => $addon] + $config,
             ], 403);
         }

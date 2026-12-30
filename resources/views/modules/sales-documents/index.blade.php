@@ -5,7 +5,7 @@
         'title' => 'Invoices & quotations',
         'subtitle' => 'GST and non-GST invoices and quotations — print, share on WhatsApp, track payments.',
         'icon' => 'file-spreadsheet',
-        'actionUrl' => route('sales-documents.create', ['type' => $type]),
+        'actionUrl' => route('sales-documents.create', ['type' => $type === 'all' ? 'invoice' : $type]),
         'actionLabel' => $type === 'quotation' ? 'New quotation' : 'New invoice',
     ])
 
@@ -17,7 +17,7 @@
 
     <div class="mb-4 inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5" role="group">
         @foreach ($types as $value => $label)
-            <a href="{{ route('sales-documents.index', ['type' => $value]) }}" class="rounded-md px-4 py-1.5 text-sm font-semibold {{ $type === $value ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700' }}">{{ $label }}s</a>
+            <a href="{{ route('sales-documents.index', array_merge(request()->only(['lead']), ['type' => $value])) }}" class="rounded-md px-4 py-1.5 text-sm font-semibold {{ $type === $value ? 'bg-white text-gray-900 shadow-sm ring-1 ring-gray-200' : 'text-gray-500 hover:text-gray-700' }}">{{ $label }}s</a>
         @endforeach
     </div>
 
@@ -50,7 +50,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="px-4 py-12 text-center text-sm text-gray-500">No {{ strtolower($types[$type]) }}s yet. <a href="{{ route('sales-documents.create', ['type' => $type]) }}" class="font-medium text-blue-600 hover:underline">Create the first one</a>.</td></tr>
+                        <tr><td colspan="7" class="px-4 py-12 text-center text-sm text-gray-500">No {{ strtolower($types[$type] ?? 'document') }}s yet. <a href="{{ route('sales-documents.create', ['type' => $type]) }}" class="font-medium text-blue-600 hover:underline">Create the first one</a>.</td></tr>
                     @endforelse
                 </tbody>
             </table>

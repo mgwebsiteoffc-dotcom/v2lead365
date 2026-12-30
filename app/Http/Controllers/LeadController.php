@@ -148,6 +148,8 @@ class LeadController extends Controller
 
         $restrictToSelf = $this->isRestrictedLeadRole();
 
+        $lead->loadCount(['tasks', 'meetings', 'followUps', 'callLogs', 'notes', 'salesDocuments', 'serviceJobs', 'bookings']);
+
         $lead->load([
             'stage',
             'assignedUser',

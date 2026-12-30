@@ -17,6 +17,7 @@
                     <th class="p-4">Price (mo / yr)</th>
                     <th class="p-4">Limits (leads · users · forms · widgets)</th>
                     <th class="p-4">Integrations</th>
+                    <th class="p-4">Add-ons</th>
                     <th class="p-4">Orgs</th>
                     <th class="p-4">Trial</th>
                     <th class="p-4">Status</th>
@@ -42,6 +43,17 @@
                                 <div class="flex flex-wrap gap-1">
                                     @foreach($plan->integrations as $key)
                                         <span class="px-2 py-0.5 text-xs rounded-full bg-gray-700 text-gray-300" title="{{ $catalog[$key]['label'] ?? $key }}"><x-icon :name="$catalog[$key]['icon'] ?? 'plug'" class="h-4 w-4 inline" /> {{ \Illuminate\Support\Str::headline($key) }}</span>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </td>
+                        <td class="p-4">
+                            @if($plan->includedAddons() === [])
+                                <span class="text-xs text-gray-500">None</span>
+                            @else
+                                <div class="flex flex-wrap gap-1">
+                                    @foreach($plan->includedAddons() as $key)
+                                        <span class="px-2 py-0.5 text-xs rounded-full bg-gray-700 text-gray-300" title="{{ $addonCatalog[$key]['label'] ?? $key }}"><x-icon :name="$addonCatalog[$key]['icon'] ?? 'package'" class="h-3 w-3 inline" /> {{ $addonCatalog[$key]['label'] ?? $key }}</span>
                                     @endforeach
                                 </div>
                             @endif

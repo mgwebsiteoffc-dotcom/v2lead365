@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Plan;
+use App\Models\SubscriptionPlan;
 use App\Models\User;
 use App\Services\SubscriptionService;
 use App\Services\WalletService;
@@ -105,7 +105,7 @@ class AuthApiController extends Controller
 
         $this->walletService->createWallet($user);
 
-        $starterPlan = Plan::where('slug', 'starter')->first();
+        $starterPlan = SubscriptionPlan::where('slug', 'starter')->where('is_active', true)->first();
         if ($starterPlan) {
             $this->subscriptionService->createTrial($user, $starterPlan);
         }

@@ -16,7 +16,7 @@
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3 bg-amber-900/20 border border-amber-700/50 rounded-xl px-4 py-3 text-sm">
             <p class="flex items-center gap-2 text-amber-200">
                 <x-icon name="bell" class="w-4 h-4" />
-                <strong>{{ $pendingRequests->count() }}</strong> organization{{ $pendingRequests->count() > 1 ? 's' : '' }} asked for the WhatsApp Ads add-on (₹{{ number_format((float) config('leadflow.addons.whatsapp_ads.price', 1999)) }}/month).
+                <strong>{{ $pendingRequests->count() }}</strong> organization{{ $pendingRequests->count() > 1 ? 's' : '' }} asked for an add-on and are waiting for it to be switched on.
             </p>
             <a href="{{ route('super.organizations.index', ['addon' => 'requested']) }}" class="inline-flex items-center gap-1 font-medium text-amber-300 hover:text-white">
                 Show requests <x-icon name="arrow-right" class="w-3.5 h-3.5" />
@@ -41,9 +41,11 @@
             <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactive only</option>
         </select>
         <select name="addon" class="px-3 py-2 bg-gray-700 border border-gray-600 rounded-xl text-gray-300 text-sm">
-            <option value="">WhatsApp Ads: all</option>
-            <option value="whatsapp_ads" {{ request('addon') === 'whatsapp_ads' ? 'selected' : '' }}>WhatsApp Ads: enabled</option>
-            <option value="requested" {{ request('addon') === 'requested' ? 'selected' : '' }}>WhatsApp Ads: requested, not enabled</option>
+            <option value="">Add-ons: all</option>
+            <option value="requested" {{ request('addon') === 'requested' ? 'selected' : '' }}>Any add-on: requested, not enabled</option>
+            @foreach(($addonCatalog ?? \App\Support\AddonCatalog::all()) as $key => $addon)
+                <option value="{{ $key }}" {{ request('addon') === $key ? 'selected' : '' }}>{{ $addon['label'] ?? $key }}: enabled</option>
+            @endforeach
         </select>
         <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-medium">Filter</button>
         @if (request('search') || request('plan') || request('status') || request('addon'))
@@ -84,12 +86,16 @@
                                 } }}">{{ ucfirst($org->plan) }}</span>
                             </td>
                             <td class="py-3 px-4 text-xs">
-                                @if ($org->hasWhatsappAds())
-                                    <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>{{ $org->addonEnabled('whatsapp_ads') ? 'Add-on enabled' : 'In plan' }}</span>
-                                @elseif ($org->addonRequestedAt('whatsapp_ads'))
-                                    <a href="{{ route('super.organizations.show', $org) }}#addons" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Requested — enable</a>
+                                @php
+                                    $activeAddons = collect(array_keys($addonCatalog ?? \App\Support\AddonCatalog::all()))->filter(fn ($key) => $org->hasAddon($key));
+                                    $requestedAddons = collect(array_keys($addonCatalog ?? \App\Support\AddonCatalog::all()))->filter(fn ($key) => $org->addonRequestedAt($key) && !$org->hasAddon($key));
+                                @endphp
+                                @if ($activeAddons->isNotEmpty())
+                                    <a href="{{ route('super.organizations.show', $org) }}#addons" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>{{ $activeAddons->map(fn ($key) => ($addonCatalog ?? \App\Support\AddonCatalog::all())[$key]['label'] ?? $key)->implode(', ') }}</a>
+                                @elseif ($requestedAddons->isNotEmpty())
+                                    <a href="{{ route('super.organizations.show', $org) }}#addons" class="inline-flex items-center gap-1.5 text-amber-400 hover:text-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Requested: {{ $requestedAddons->map(fn ($key) => ($addonCatalog ?? \App\Support\AddonCatalog::all())[$key]['label'] ?? $key)->implode(', ') }}</a>
                                 @else
-                                    <span class="text-gray-500">Not enabled</span>
+                                    <span class="text-gray-500">None</span>
                                 @endif
                             </td>
                             <td class="py-3 px-4 text-gray-300">{{ number_format($org->leads_count) }}</td>

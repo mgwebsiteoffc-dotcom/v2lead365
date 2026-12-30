@@ -25,6 +25,7 @@ class PlanController extends Controller
             'plans' => $plans,
             'orgCounts' => $orgCounts,
             'catalog' => config('leadflow.plan_integrations'),
+            'addonCatalog' => \App\Support\AddonCatalog::all(false),
         ]);
     }
 
@@ -33,6 +34,7 @@ class PlanController extends Controller
         return view('super-admin.plans.create', [
             'plan' => null,
             'catalog' => config('leadflow.plan_integrations'),
+            'addonCatalog' => \App\Support\AddonCatalog::all(false),
         ]);
     }
 
@@ -54,6 +56,7 @@ class PlanController extends Controller
             'plan' => $plan,
             'catalog' => config('leadflow.plan_integrations'),
             'orgCount' => Organization::where('plan', $plan->plan_key)->count(),
+            'addonCatalog' => \App\Support\AddonCatalog::all(false),
         ]);
     }
 
@@ -142,6 +145,8 @@ class PlanController extends Controller
             'meta_pages_limit' => 'required|integer|min:-1',
             'integrations' => 'nullable|array',
             'integrations.*' => [Rule::in($catalogKeys)],
+            'addons' => 'nullable|array',
+            'addons.*' => ['string', Rule::in(array_keys(\App\Support\AddonCatalog::all(false)))],
             'razorpay_monthly_plan_id' => 'nullable|string|max:100',
             'razorpay_annual_plan_id' => 'nullable|string|max:100',
             'sort_order' => 'nullable|integer|min:0|max:9999',
@@ -153,6 +158,7 @@ class PlanController extends Controller
 
         // An unticked list means "no integrations", not "unrestricted" (NULL).
         $validated['integrations'] = array_values($validated['integrations'] ?? []);
+        $validated['addons'] = array_values(array_unique($validated['addons'] ?? []));
         $validated['is_active'] = $request->boolean('is_active');
         $validated['trial_enabled'] = $request->boolean('trial_enabled');
         $validated['sort_order'] = $validated['sort_order'] ?? 0;

@@ -7,6 +7,8 @@
     // NULL on an existing plan = unrestricted, so show everything ticked
     $selected = old('integrations', $plan && $plan->integrations !== null ? $plan->integrations : ($plan ? array_keys($catalog) : array_keys($catalog)));
     if (!is_array($selected)) $selected = [];
+    $selectedAddons = old('addons', $plan ? ($plan->includedAddons() ?? []) : []);
+    if (!is_array($selectedAddons)) $selectedAddons = [];
 @endphp
 
 <form method="POST" action="{{ $isEdit ? route('super.plans.update', $plan) : route('super.plans.store') }}"
@@ -111,6 +113,29 @@
                 </label>
             @endforeach
         </div>
+    </div>
+
+    <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6" x-data="{ all: false }">
+        <div class="flex items-center justify-between mb-1">
+            <h3 class="font-semibold text-white">Add-ons included in this plan</h3>
+            <div class="text-xs space-x-3">
+                <button type="button" class="text-blue-400 hover:text-blue-300" @click="$root.querySelectorAll('input[name=\'addons[]\']').forEach(c => c.checked = true)">All</button>
+                <button type="button" class="text-gray-400 hover:text-gray-300" @click="$root.querySelectorAll('input[name=\'addons[]\']').forEach(c => c.checked = false)">None</button>
+            </div>
+        </div>
+        <p class="text-xs text-gray-500 mb-4">Ticked add-ons come with the plan — customers on it don't need to buy them separately. Manage the catalogue under <a href="{{ route('super.addons.index') }}" class="text-blue-400 hover:underline">Add-ons</a>.</p>
+        @if($addonCatalog === [])
+            <p class="text-xs text-gray-500">No add-ons in the catalogue yet.</p>
+        @else
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                @foreach($addonCatalog as $key => $item)
+                    <label class="flex items-start gap-3 p-3 bg-gray-700/40 border border-gray-700 rounded-xl cursor-pointer hover:bg-gray-700/70">
+                        <input type="checkbox" name="addons[]" value="{{ $key }}" class="mt-0.5 rounded" {{ in_array($key, $selectedAddons, true) ? 'checked' : '' }}>
+                        <span class="text-sm text-gray-200"><span class="mr-1 inline-flex align-middle"><x-icon :name="$item['icon'] ?? 'package'" class="h-4 w-4" /></span>{{ $item['label'] ?? $key }} <span class="text-xs text-gray-500">· ₹{{ number_format((float) ($item['price'] ?? 0)) }}/{{ $item['period'] ?? 'month' }}</span></span>
+                    </label>
+                @endforeach
+            </div>
+        @endif
     </div>
 
     <div class="bg-gray-800 border border-gray-700 rounded-xl p-6 mb-6">

@@ -30,28 +30,24 @@
                 </ul>
             @endif
 
-            <div class="mt-6">
-                @if (! $canRequest)
-                    <p class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-center text-xs text-gray-600">
-                        Only a workspace <strong>admin</strong> can request add-ons. Ask your admin to open this page.
-                    </p>
-                @elseif ($requestedAt)
-                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-sm text-emerald-700">
-                        <strong>Request sent on {{ $requestedLabel }}.</strong>
-                        <span class="mt-1 block text-xs text-emerald-700/80">We'll enable {{ $label }} for {{ $organization->name }} once the payment is confirmed. This page unlocks automatically.</span>
-                    </div>
-                    <form method="post" action="{{ $requestUrl }}" class="mt-3">
-                        @csrf
-                        <button type="submit" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50">Send the request again</button>
-                    </form>
+            <div class="mt-6 space-y-3">
+                @if(session('success'))
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-center text-sm text-emerald-800">{{ session('success') }}</div>
+                @endif
+
+                @if ($canRequest)
+                    <a href="{{ route('marketplace.index') }}#{{ $addon['key'] ?? 'whatsapp_ads' }}" class="block w-full rounded-xl bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-blue-700">
+                        Buy {{ $label }} · {{ $price }}/{{ $addon['period'] ?? 'month' }}
+                    </a>
+                    <p class="mt-2 text-center text-xs text-gray-500">Pay online and it unlocks instantly — no plan upgrade needed.</p>
                 @else
-                    <form method="post" action="{{ $requestUrl }}">
-                        @csrf
-                        <button type="submit" class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
-                            Request add-on · {{ $price }}/month
-                        </button>
-                    </form>
-                    <p class="mt-2 text-center text-xs text-gray-500">Opens a billing request with our team. We enable it for {{ $organization->name }} after the payment is confirmed.</p>
+                    <p class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-center text-xs text-gray-600">
+                        Only a workspace <strong>admin</strong> can buy add-ons. Ask your admin to open the <a href="{{ route('marketplace.index') }}" class="font-medium text-blue-600 hover:underline">marketplace</a>.
+                    </p>
+                @endif
+
+                @if ($requestedAt)
+                    <p class="text-center text-xs text-gray-500">You asked for this add-on on {{ $requestedLabel }} — our team will follow up.</p>
                 @endif
             </div>
 

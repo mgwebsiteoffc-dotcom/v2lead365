@@ -16,6 +16,7 @@ class RegisterController extends Controller
     public function __construct(
         protected WalletService $walletService,
         protected SubscriptionService $subscriptionService,
+        protected \App\Services\OrganizationSetupService $setupService,
     ) {}
 
     public function showForm()
@@ -47,10 +48,22 @@ class RegisterController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'],
             'password' => Hash::make($validated['password']),
-            'role' => 'business_owner',
+            // Every self-serve signup becomes the admin of its own workspace. The
+            // users.role column has no "business_owner" value (see migration 000002).
+            'role' => 'admin',
             'status' => 'active',
             'partner_id' => $partnerId,
         ]);
+
+        // Provision the workspace straight away so organisation-scoped pages work
+        // even if the owner never finishes onboarding. The business-profile step
+        // renames it later.
+        $this->setupService->create([
+            'business_name' => trim($validated['name']) . "'s workspace",
+            'industry' => 'other',
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+        ], $user);
 
         // Create wallet and credit the signup bonus (admin-configurable, 0 = disabled)
         $this->walletService->createWallet($user);
@@ -60,7 +73,8 @@ class RegisterController extends Controller
             $this->walletService->credit($user, $signupBonus, 'Signup bonus', 'bonus');
         }
 
-        // Every new user starts on the free plan; they can upgrade from onboarding/billing.
+        // Every new workspace starts on the free plan; they can upgrade from onboarding/billing
+        // or buy single add-ons from the marketplace.
         $this->subscriptionService->assignFreePlan($user);
 
         // Track partner referral

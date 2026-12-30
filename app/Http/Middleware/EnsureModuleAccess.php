@@ -23,6 +23,18 @@ class EnsureModuleAccess
 
         $label = (string) config("leadflow.modules.{$module}.label", ucfirst(str_replace('_', ' ', $module)));
 
+        // Module sold as a marketplace add-on and not bought (nor included in the plan) → point to the marketplace.
+        if (($addonKey = \App\Support\AddonCatalog::moduleGate($module)) !== null && $organization = $user?->organization) {
+            $addon = \App\Support\AddonCatalog::get($addonKey);
+            $price = '₹' . number_format((float) ($addon['price'] ?? 0)) . '/' . ($addon['period'] ?? 'month');
+
+            if ($request->expectsJson()) {
+                return response()->json(['message' => "{$label} is a paid add-on ({$price}). Buy it from the Add-ons marketplace.", 'addon' => $addonKey], 403);
+            }
+
+            return redirect()->to(route('marketplace.index') . '#' . $addonKey)->with('error', "{$label} is a paid add-on ({$price}). Buy it once and it unlocks on your workspace.");
+        }
+
         if ($request->expectsJson()) {
             return response()->json(['message' => "You don't have access to {$label}. Ask your workspace admin to enable it under Settings → Team access."], 403);
         }

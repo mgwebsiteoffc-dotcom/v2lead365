@@ -21,6 +21,7 @@ class SubscriptionPlan extends Model
         'meta_pages_limit',
         'features',
         'integrations',
+        'addons',
         'razorpay_monthly_plan_id',
         'razorpay_annual_plan_id',
         'is_active',
@@ -33,6 +34,7 @@ class SubscriptionPlan extends Model
     protected $casts = [
         'features' => 'array',
         'integrations' => 'array',
+        'addons' => 'array',
         'is_active' => 'boolean',
         'trial_enabled' => 'boolean',
         'trial_price' => 'decimal:2',
@@ -60,6 +62,17 @@ class SubscriptionPlan extends Model
     public function getTrialPriceLabelAttribute(): string
     {
         return '₹' . rtrim(rtrim(number_format((float) $this->trial_price, 2), '0'), '.');
+    }
+
+    /** Keys of the add-ons (marketplace) this plan package includes. */
+    public function includedAddons(): array
+    {
+        return is_array($this->addons) ? array_values(array_filter($this->addons, 'is_string')) : [];
+    }
+
+    public function includesAddon(string $key): bool
+    {
+        return in_array($key, $this->includedAddons(), true);
     }
 
     public function allowsIntegration(string $key): bool

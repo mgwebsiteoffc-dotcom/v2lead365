@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TaskController extends ModuleController
@@ -15,8 +16,14 @@ class TaskController extends ModuleController
     {
         $query = Task::query()->where('organization_id', $this->orgId())->with(['assignee', 'project']);
 
-        $status = $request->get('status', 'open');
-        if ($status === 'open') {
+        if ($request->filled('lead')) {
+            $query->where('lead_id', (int) $request->input('lead'));
+        }
+
+        $status = $request->get('status', $request->filled('lead') ? 'all' : 'open');
+        if ($status === 'all') {
+            // Linked-from-lead view: show everything for this lead, done or not.
+        } elseif ($status === 'open') {
             $query->where('status', '!=', 'done');
         } elseif (in_array($status, ['todo', 'in_progress', 'done'], true)) {
             $query->where('status', $status);
@@ -127,7 +134,7 @@ class TaskController extends ModuleController
             'due_date' => ['nullable', 'date'],
             'assigned_to' => ['nullable', 'integer'],
             'project_id' => ['nullable', 'integer'],
-            'lead_id' => ['nullable', 'integer'],
+            'lead_id' => ['nullable', 'integer', Rule::exists('leads', 'id')->where('organization_id', $this->orgId())],
         ]);
     }
 

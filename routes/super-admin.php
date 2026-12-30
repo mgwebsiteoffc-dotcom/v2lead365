@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SuperAdmin\AnnouncementController;
+use App\Http\Controllers\SuperAdmin\AddonController;
 use App\Http\Controllers\SuperAdmin\AuthController;
 use App\Http\Controllers\SuperAdmin\BlogController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
@@ -77,6 +78,15 @@ Route::middleware('super.admin')->group(function () {
     Route::patch('/plans/{plan}/trial', [PlanController::class, 'toggleTrial'])->name('super.plans.toggle-trial');
     Route::patch('/plans/{plan}/toggle', [PlanController::class, 'toggle'])->name('super.plans.toggle');
     Route::delete('/plans/{plan}', [PlanController::class, 'destroy'])->name('super.plans.destroy');
+
+    // Add-ons marketplace catalogue (what customers can buy on top of any plan)
+    Route::get('/addons', [AddonController::class, 'index'])->name('super.addons.index');
+    Route::get('/addons/create', [AddonController::class, 'create'])->name('super.addons.create');
+    Route::post('/addons', [AddonController::class, 'store'])->name('super.addons.store');
+    Route::get('/addons/{addon}/edit', [AddonController::class, 'edit'])->name('super.addons.edit');
+    Route::put('/addons/{addon}', [AddonController::class, 'update'])->name('super.addons.update');
+    Route::patch('/addons/{addon}/toggle', [AddonController::class, 'toggle'])->name('super.addons.toggle');
+    Route::delete('/addons/{addon}', [AddonController::class, 'destroy'])->name('super.addons.destroy');
 
     // Invoices
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('super.invoices.index');

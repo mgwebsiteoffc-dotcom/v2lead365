@@ -22,7 +22,7 @@ class CheckSubscription
             if ($request->expectsJson()) {
                 return response()->json(['error' => 'No active subscription'], 403);
             }
-            return redirect()->route('billing.plans')
+            return redirect()->route('billing.index')
                 ->with('error', 'Please subscribe to a plan to continue.');
         }
 

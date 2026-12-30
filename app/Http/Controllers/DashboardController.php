@@ -112,6 +112,15 @@ class DashboardController extends Controller
 
         $organization = $request->user()->organization;
         $enable = in_array($module, $organization->disabledModules(), true);
+
+        // Module sold as an add-on (Super Admin → Add-ons): switching it on needs the purchase first.
+        if (($addonKey = \App\Support\AddonCatalog::moduleGate($module)) !== null && $enable && ! $organization->hasAddon($addonKey)) {
+            $addon = \App\Support\AddonCatalog::get($addonKey);
+
+            return redirect()->to(route('marketplace.index') . '#' . $addonKey)
+                ->with('error', ($config['label'] ?? $module) . ' comes with the ' . ($addon['label'] ?? $addonKey) . ' add-on (₹' . number_format((float) ($addon['price'] ?? 0)) . '/' . ($addon['period'] ?? 'month') . '). Buy it once to switch the module on.');
+        }
+
         $organization->setModuleEnabled($module, $enable);
 
         return back()->with('success', ($config['label'] ?? $module) . ' ' . ($enable ? 'switched on. Choose who sees it under Settings → Team access.' : 'switched off for your team.'));

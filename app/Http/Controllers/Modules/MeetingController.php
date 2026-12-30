@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers\Modules;
 
+use App\Models\Lead;
 use App\Models\Meeting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class MeetingController extends ModuleController
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $upcoming = Meeting::where('organization_id', $this->orgId())->where('starts_at', '>=', now()->startOfDay())->where('status', 'scheduled')->orderBy('starts_at')->limit(50)->get();
-        $past = Meeting::where('organization_id', $this->orgId())->where(fn ($q) => $q->where('starts_at', '<', now()->startOfDay())->orWhere('status', '!=', 'scheduled'))->orderByDesc('starts_at')->limit(30)->get();
+        $upcoming = Meeting::where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where('starts_at', '>=', now()->startOfDay())->where('status', 'scheduled')->orderBy('starts_at')->limit(50)->get();
+        $past = Meeting::where('organization_id', $this->orgId())->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))->where(fn ($q) => $q->where('starts_at', '<', now()->startOfDay())->orWhere('status', '!=', 'scheduled'))->orderByDesc('starts_at')->limit(30)->get();
 
         return view('modules.meetings.index', ['upcoming' => $upcoming, 'past' => $past, 'statuses' => Meeting::STATUSES]);
     }
@@ -67,7 +69,7 @@ class MeetingController extends ModuleController
 
     protected function form(Meeting $meeting): View
     {
-        return view('modules.meetings.form', ['meeting' => $meeting, 'statuses' => Meeting::STATUSES]);
+        return view('modules.meetings.form', ['meeting' => $meeting, 'statuses' => Meeting::STATUSES, 'leads' => Lead::where('organization_id', $this->orgId())->latest('id')->limit(200)->get(['id', 'name'])]);
     }
 
     protected function validated(Request $request): array
@@ -82,6 +84,7 @@ class MeetingController extends ModuleController
             'notes' => ['nullable', 'string', 'max:5000'],
             'status' => ['required', 'in:scheduled,done,cancelled'],
             'reminder' => ['nullable', 'boolean'],
+            'lead_id' => ['nullable', 'integer', Rule::exists('leads', 'id')->where('organization_id', $this->orgId())],
         ]);
     }
 }

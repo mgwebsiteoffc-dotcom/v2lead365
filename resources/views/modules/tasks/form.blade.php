@@ -65,7 +65,7 @@
                     <select name="lead_id" class="input-field">
                         <option value="">None</option>
                         @foreach ($leads as $lead)
-                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $task->lead_id) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}</option>
+                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $task->lead_id ?? request('lead')) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}</option>
                         @endforeach
                     </select>
                 </div>

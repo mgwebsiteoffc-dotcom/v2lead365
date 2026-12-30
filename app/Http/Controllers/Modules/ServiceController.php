@@ -15,8 +15,14 @@ class ServiceController extends ModuleController
     {
         $query = ServiceJob::query()->where('organization_id', $this->orgId())->with(['assignee', 'lead']);
 
-        $status = $request->get('status', 'open');
-        if ($status === 'open') {
+        if ($request->filled('lead')) {
+            $query->where('lead_id', (int) $request->input('lead'));
+        }
+
+        $status = $request->get('status', $request->filled('lead') ? 'all' : 'open');
+        if ($status === 'all') {
+            // everything for this lead
+        } elseif ($status === 'open') {
             $query->whereIn('status', ServiceJob::OPEN);
         } elseif (isset(ServiceJob::STATUSES[$status])) {
             $query->where('status', $status);

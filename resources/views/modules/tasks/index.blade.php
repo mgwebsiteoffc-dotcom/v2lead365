@@ -10,6 +10,7 @@
     ])
 
     <form method="GET" class="mb-4 flex flex-wrap items-center gap-2">
+        @if(request('lead'))<input type="hidden" name="lead" value="{{ request('lead') }}">@endif
         <select name="status" class="input-field w-auto py-1.5 text-sm">
             @foreach (['open' => 'Open', 'todo' => 'To do', 'in_progress' => 'In progress', 'done' => 'Done', 'overdue' => 'Overdue', 'all' => 'All'] as $value => $label)
                 <option value="{{ $value }}" {{ $status === $value ? 'selected' : '' }}>{{ $label }}</option>

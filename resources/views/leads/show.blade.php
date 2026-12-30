@@ -241,6 +241,56 @@
         </div>
     @endif
 
+    {{-- Connected records: everything elsewhere in the app that points at this lead --}}
+    @php
+        $connected = [];
+        $me = auth()->user();
+        $tiles = [
+            'tasks' => ['label' => 'Tasks', 'icon' => 'check-square', 'route' => 'tasks.index', 'new' => 'tasks.create', 'count' => $lead->tasks_count],
+            'meetings' => ['label' => 'Meetings', 'icon' => 'clock', 'route' => 'meetings.index', 'new' => 'meetings.create', 'count' => $lead->meetings_count],
+            'follow-ups' => ['label' => 'Follow-ups', 'icon' => 'bell', 'route' => 'follow-ups.index', 'new' => null, 'count' => $lead->follow_ups_count],
+            'calls' => ['label' => 'Calls', 'icon' => 'phone', 'route' => 'calls.index', 'new' => null, 'count' => $lead->call_logs_count],
+            'notes' => ['label' => 'Notes', 'icon' => 'edit', 'route' => 'notes.index', 'new' => null, 'count' => $lead->notes_count],
+            'documents' => ['label' => 'Invoices & quotations', 'icon' => 'file-spreadsheet', 'route' => 'sales-documents.index', 'new' => null, 'count' => $lead->sales_documents_count],
+            'service' => ['label' => 'Service jobs', 'icon' => 'wrench', 'route' => 'service.index', 'new' => 'service.create', 'count' => $lead->service_jobs_count],
+            'bookings' => ['label' => 'Bookings', 'icon' => 'calendar', 'route' => 'bookings.index', 'new' => null, 'count' => $lead->bookings_count],
+        ];
+        foreach ($tiles as $module => $tile) {
+            if (!$me->canAccessModule($module) || !\Illuminate\Support\Facades\Route::has($tile['route'])) {
+                continue;
+            }
+            $params = $module === 'documents' ? ['lead' => $lead->id, 'type' => 'all'] : ['lead' => $lead->id];
+            $connected[] = $tile + [
+                'url' => route($tile['route'], $params),
+                'newUrl' => $tile['new'] && \Illuminate\Support\Facades\Route::has($tile['new']) ? route($tile['new'], ['lead' => $lead->id]) : null,
+            ];
+        }
+    @endphp
+    @if($connected !== [])
+        <div class="card mb-6 p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-800"><x-icon name="link" class="h-4 w-4 text-gray-400" /> Connected records</h3>
+                <span class="text-xs text-gray-400">Tasks, meetings, calls and documents linked to {{ $lead->name }}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                @foreach ($connected as $tile)
+                    <div class="group rounded-xl border border-gray-100 bg-gray-50/60 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/40">
+                        <a href="{{ $tile['url'] }}" class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-gray-400 shadow-sm ring-1 ring-gray-100 group-hover:text-blue-600"><x-icon :name="$tile['icon']" class="h-4 w-4" /></span>
+                            <span class="min-w-0">
+                                <span class="block text-lg font-bold leading-6 text-gray-900">{{ $tile['count'] }}</span>
+                                <span class="block truncate text-xs font-medium text-gray-600">{{ $tile['label'] }}</span>
+                            </span>
+                        </a>
+                        @if($tile['newUrl'])
+                            <a href="{{ $tile['newUrl'] }}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-gray-400 transition-colors group-hover:text-blue-600" title="New {{ Str::singular($tile['label']) }} for {{ $lead->name }}">+ Add</a>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     {{-- 3. Activity: what happened and what to do next --}}
     <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">Activity</h2>
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">

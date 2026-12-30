@@ -2,7 +2,7 @@
     <x-slot:title>{{ $organization->name }}</x-slot:title>
 
     @php
-        $addons = (array) config('leadflow.addons', []);
+        $addons = $addonCatalog ?? \App\Support\AddonCatalog::all(false);
         $pendingCount = collect($addons)->keys()->filter(fn ($key) => $organization->addonRequestedAt($key) && !$organization->hasAddon($key))->count();
     @endphp
 
@@ -149,10 +149,13 @@
                     @php
                         $label = (string) ($addon['label'] ?? ucfirst(str_replace('_', ' ', $key)));
                         $price = '₹' . number_format((float) ($addon['price'] ?? 0)) . '/' . ($addon['period'] ?? 'month');
-                        $enabled = $organization->addonEnabled($key);
-                        $inPlan = $organization->hasExplicitIntegration($key);
+                        $state = $organization->addonState($key);
+                        $enabled = $state['enabled'] === true;
+                        $inPlan = $organization->planIncludesAddon($key);
                         $requestedAt = $organization->addonRequestedAt($key);
-                        $since = $organization->addons()[$key]['since'] ?? null;
+                        $since = $state['since'] ?? null;
+                        $expiresAt = $organization->addonExpiresAt($key);
+                        $expired = !empty($state['expired']);
                     @endphp
                     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-4 border-t border-gray-700/50">
                         <div>
@@ -162,13 +165,15 @@
                             </p>
                             <p class="text-xs text-gray-400 mt-1">
                                 @if ($inPlan)
-                                    <span class="text-emerald-400">Included in this plan</span> — no extra charge.
+                                    <span class="text-emerald-400">Included in this plan package</span> — no extra charge.
                                 @elseif ($enabled)
-                                    <span class="text-emerald-400">Enabled</span>{{ $since ? ' on ' . \Illuminate\Support\Carbon::parse($since)->format('d M Y') : '' }} — the customer can open WhatsApp Campaigns.
+                                    <span class="text-emerald-400">Active</span>{{ $since ? ' since ' . \Illuminate\Support\Carbon::parse($since)->format('d M Y') : '' }}{{ $expiresAt ? ', renews ' . $expiresAt->format('d M Y') : '' }}{{ !empty($state['payment_id']) ? ' (paid)' : ' (granted manually)' }} — the customer can open it from the sidebar.gns.
+                                @elseif ($expired)
+                                    <span class="text-red-400">Expired {{ $expiresAt?->format('d M Y') }}</span> — the customer sees the renewal option in the marketplace; switch it on here once an offline payment is confirmed.
                                 @elseif ($requestedAt)
                                     <span class="text-amber-400">Requested {{ \Illuminate\Support\Carbon::parse($requestedAt)->diffForHumans() }}</span> — enable it once the payment of {{ $price }} is confirmed.
                                 @else
-                                    <span class="text-gray-500">Not enabled</span> — the customer sees a restricted page with the price and a request button.
+                                    <span class="text-gray-500">Not active</span> — the customer can buy it from the Add-ons marketplace or ask for it.
                                 @endif
                             </p>
                         </div>
@@ -176,7 +181,7 @@
                             <form method="POST" action="{{ route('super.organizations.toggle-addon', ['organization' => $organization, 'addon' => $key]) }}">
                                 @csrf @method('PATCH')
                                 <button type="submit"
-                                        @if ($enabled) onclick="return confirm({{ \Illuminate\Support\Js::from('Disable ' . $label . ' for ' . $organization->name . '? The customer will lose access immediately.') }})" @endif
+                                        @if ($enabled) onclick="return confirm({{ \Illuminate\Support\Js::from('Switch off ' . $label . ' for ' . $organization->name . '? The customer will lose access immediately.') }})" @endif
                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-white {{ $enabled ? 'bg-gray-600 hover:bg-red-600' : 'bg-emerald-600 hover:bg-emerald-700' }}">
                                     <x-icon name="{{ $enabled ? 'toggle-off' : 'toggle-on' }}" class="w-3.5 h-3.5" /> {{ $enabled ? 'Disable' : 'Enable add-on' }}
                                 </button>

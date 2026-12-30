@@ -28,6 +28,9 @@ class CallController extends Controller
             ->with(['lead', 'user'])
             ->latest();
 
+        if ($request->filled('lead')) {
+            $query->where('lead_id', (int) $request->input('lead'));
+        }
         if ($request->has('status')) {
             $query->where('status', $request->status);
         }

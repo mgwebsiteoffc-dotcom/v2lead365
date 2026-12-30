@@ -14,6 +14,7 @@
     @endif
 
     <form method="GET" class="mb-4 flex flex-wrap items-center gap-2">
+        @if(request('lead'))<input type="hidden" name="lead" value="{{ request('lead') }}">@endif
         <input type="search" name="q" value="{{ request('q') }}" placeholder="Search number, customer or phone" class="input-field w-64 py-1.5 text-sm">
         <select name="assignee" class="input-field w-auto py-1.5 text-sm">
             <option value="">Anyone</option>
@@ -38,7 +39,7 @@
     <div class="mb-4 flex flex-wrap gap-1.5">
         @foreach (['open' => 'Open'] + $statuses as $value => $label)
             @php $count = $value === 'open' ? $openCount : (int) ($counts[$value] ?? 0); @endphp
-            <a href="{{ route('service.index', array_merge(request()->only(['assignee', 'type', 'q']), ['status' => $value])) }}"
+            <a href="{{ route('service.index', array_merge(request()->only(['assignee', 'type', 'q', 'lead']), ['status' => $value])) }}"
                class="rounded-full px-3 py-1 text-xs font-semibold {{ $status === $value ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
                 {{ $label }} <span class="opacity-70">{{ $count }}</span>
             </a>

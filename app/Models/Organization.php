@@ -134,14 +134,35 @@ class Organization extends Model
     }
 
     /**
-     * Add-ons switched on for this organisation (config('leadflow.addons') keys),
-     * stored under settings.addons[key] = ['enabled' => bool, 'since' => iso, 'price' => float].
+     * Add-ons switched on for this organisation, stored under
+     * settings.addons[key] = ['enabled' => bool, 'since' => iso, 'expires_at' => iso|null,
+     * 'price' => float, 'payment_id' => int|null]. A null expiry (set by the
+     * Super Admin manually) means "on until switched off". A purchased add-on
+     * expires at the end of its period and is renewed from the marketplace.
      */
     public function addonEnabled(string $key): bool
     {
-        $addons = is_array($this->settings['addons'] ?? null) ? $this->settings['addons'] : [];
+        return $this->addonState($key)['enabled'] === true;
+    }
 
-        return !empty($addons[$key]['enabled'] ?? false);
+    /** The raw stored state for one add-on (enabled flag already respects expiry). */
+    public function addonState(string $key): array
+    {
+        $addons = $this->addons();
+        $state = is_array($addons[$key] ?? null) ? $addons[$key] : [];
+
+        if (empty($state['enabled'])) {
+            return $state + ['enabled' => false];
+        }
+
+        // A purchased add-on that has passed its expiry is off until renewed.
+        $expiresAt = $state['expires_at'] ?? null;
+        if (is_string($expiresAt) && $expiresAt !== '' && now()->gt(\Illuminate\Support\Carbon::parse($expiresAt))) {
+            $state['enabled'] = false;
+            $state['expired'] = true;
+        }
+
+        return $state;
     }
 
     public function addons(): array
@@ -149,25 +170,56 @@ class Organization extends Model
         return is_array($this->settings['addons'] ?? null) ? $this->settings['addons'] : [];
     }
 
-    public function setAddon(string $key, bool $enabled, ?float $price = null): void
+    public function setAddon(string $key, bool $enabled, ?float $price = null, ?\DateTimeInterface $expiresAt = null): void
     {
         $settings = is_array($this->settings) ? $this->settings : [];
         $addons = is_array($settings['addons'] ?? null) ? $settings['addons'] : [];
+        $current = is_array($addons[$key] ?? null) ? $addons[$key] : [];
 
+        // Disabling keeps the history (since / payment) so the Super Admin can see it was once on.
         $addons[$key] = [
             'enabled' => $enabled,
-            'since' => $enabled ? now()->toIso8601String() : ($addons[$key]['since'] ?? null),
-            'price' => $price ?? ($addons[$key]['price'] ?? null),
+            'since' => $enabled ? ($current['since'] ?? now()->toIso8601String()) : ($current['since'] ?? null),
+            'expires_at' => $enabled ? ($expiresAt ? $expiresAt->toIso8601String() : ($current['expires_at'] ?? null)) : ($current['expires_at'] ?? null),
+            'price' => $price ?? ($current['price'] ?? null),
+            'payment_id' => $current['payment_id'] ?? null,
         ];
         $settings['addons'] = $addons;
 
         $this->update(['settings' => $settings]);
     }
 
-    /** Add-on access: switched on for this organisation, or included explicitly by its plan. */
+    /** When a purchased add-on runs out (null = no expiry / not active). */
+    public function addonExpiresAt(string $key): ?\Illuminate\Support\Carbon
+    {
+        $value = $this->addons()[$key]['expires_at'] ?? null;
+
+        return is_string($value) && $value !== '' ? \Illuminate\Support\Carbon::parse($value) : null;
+    }
+
+    /** Keys of add-ons this organisation's plan package includes (subscription_plans.addons). */
+    public function planIncludedAddons(): array
+    {
+        $plan = $this->planModel();
+
+        $included = is_array($plan?->addons) ? $plan->addons : [];
+
+        // Legacy: plans that listed a paid add-on under "integrations" still count.
+        return array_values(array_unique(array_merge(
+            array_filter($included, 'is_string'),
+            is_array($plan?->integrations) ? array_filter($plan->integrations, 'is_string') : []
+        )));
+    }
+
+    public function planIncludesAddon(string $key): bool
+    {
+        return in_array($key, $this->planIncludedAddons(), true);
+    }
+
+    /** Add-on access: switched on for this organisation (and not expired), or included by its plan package. */
     public function hasAddon(string $key): bool
     {
-        return $this->addonEnabled($key) || $this->hasExplicitIntegration($key);
+        return $this->addonEnabled($key) || $this->planIncludesAddon($key);
     }
 
     /** WhatsApp Ads (campaign builder): the paid add-on, or included by the plan explicitly. */
@@ -191,6 +243,12 @@ class Organization extends Model
 
         // Switched off for every customer by the Super Admin → unavailable here too.
         if (!\App\Support\PlatformModules::isEnabled($key)) {
+            return false;
+        }
+
+        // Sold as an add-on (Super Admin → Add-ons → "Unlocks module") → needs a purchase or a plan that includes it.
+        $gate = \App\Support\AddonCatalog::moduleGate($key);
+        if ($gate !== null && !$this->hasAddon($gate)) {
             return false;
         }
 

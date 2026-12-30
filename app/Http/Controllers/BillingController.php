@@ -20,7 +20,8 @@ class BillingController extends Controller
     public function __construct(
         protected RazorpayService $razorpayService,
         protected WalletService $walletService,
-        protected AiWalletService $aiWalletService
+        protected AiWalletService $aiWalletService,
+        protected \App\Services\AddonService $addonService
     ) {}
 
     /**
@@ -393,6 +394,8 @@ class BillingController extends Controller
             $this->walletService->captureRechargeFromWebhook($entity);
             // AI credit top-ups use Payment type "ai_wallet_recharge"; a no-op for other payments.
             $this->aiWalletService->captureRechargeFromWebhook($entity);
+            // Marketplace add-on purchases use Payment type "addon_purchase"; a no-op for other payments.
+            $this->addonService->captureFromWebhook($entity);
 
             try {
                 $this->razorpayService->settlePlanPaymentFromWebhook($entity);

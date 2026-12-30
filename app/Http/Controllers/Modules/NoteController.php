@@ -12,6 +12,9 @@ class NoteController extends ModuleController
     public function index(Request $request): View
     {
         $query = Note::query()->where('organization_id', $this->orgId())->with('user')->latest('id');
+        if ($request->filled('lead')) {
+            $query->where('lead_id', (int) $request->input('lead'));
+        }
         if ($search = trim((string) $request->get('q'))) {
             $query->where(fn ($q) => $q->where('title', 'like', "%{$search}%")->orWhere('body', 'like', "%{$search}%"));
         }

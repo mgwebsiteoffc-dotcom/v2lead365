@@ -134,6 +134,67 @@ class Lead extends Model
         return $this->belongsTo(LeadForm::class, 'form_id');
     }
 
+    /** Records elsewhere in the app that point at this lead ("Connected records" on the lead page). */
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class)->latest('id');
+    }
+
+    public function meetings(): HasMany
+    {
+        return $this->hasMany(Meeting::class)->latest('starts_at');
+    }
+
+    public function callLogs(): HasMany
+    {
+        return $this->hasMany(CallLog::class)->latest('id');
+    }
+
+    public function callTranscripts(): HasMany
+    {
+        return $this->hasMany(CallTranscript::class)->latest('id');
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(Note::class)->latest('id');
+    }
+
+    public function salesDocuments(): HasMany
+    {
+        return $this->hasMany(SalesDocument::class)->latest('id');
+    }
+
+    public function serviceJobs(): HasMany
+    {
+        return $this->hasMany(ServiceJob::class)->latest('id');
+    }
+
+    public function automationLogs(): HasMany
+    {
+        return $this->hasMany(AutomationLog::class)->latest('id');
+    }
+
+    public function bulkCampaignRecipients(): HasMany
+    {
+        return $this->hasMany(BulkCampaignRecipient::class)->latest('id');
+    }
+
+    public function metaConversionEvents(): HasMany
+    {
+        return $this->hasMany(MetaConversionEvent::class)->latest('id');
+    }
+
+    public function googleConversionEvents(): HasMany
+    {
+        return $this->hasMany(GoogleConversionEvent::class)->latest('id');
+    }
+
+    public function escalationEvents(): HasMany
+    {
+        return $this->hasMany(EscalationEvent::class)->latest('id');
+    }
+
     public function widget(): BelongsTo
     {
         return $this->belongsTo(Widget::class, 'widget_id');

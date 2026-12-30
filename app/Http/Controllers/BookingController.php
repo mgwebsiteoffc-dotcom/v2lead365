@@ -33,6 +33,7 @@ class BookingController extends Controller
         $rep = $repId ? User::where('organization_id', $organization->id)->find($repId) : null;
 
         $upcoming = Booking::where('organization_id', $organization->id)
+            ->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))
             ->whereIn('status', ['scheduled', 'confirmed'])
             ->where('slot_at', '>=', now()->startOfDay())
             ->with(['lead:id,name,phone', 'user:id,name'])
@@ -40,6 +41,7 @@ class BookingController extends Controller
             ->paginate(10, ['*'], 'upcoming');
 
         $recent = Booking::where('organization_id', $organization->id)
+            ->when($request->filled('lead'), fn ($q) => $q->where('lead_id', (int) $request->input('lead')))
             ->where(function ($q) {
                 $q->whereIn('status', ['completed', 'cancelled', 'no_show'])->orWhere('slot_at', '<', now()->startOfDay());
             })

@@ -527,7 +527,7 @@ class WhatsappAdCampaignController extends Controller
         $organization = $this->organization();
         abort_unless($organization, 404);
 
-        $addon = (array) config('leadflow.addons.whatsapp_ads', []);
+        $addon = (array) (\App\Support\AddonCatalog::get('whatsapp_ads') ?? ['key' => 'whatsapp_ads']);
         $label = (string) ($addon['label'] ?? 'WhatsApp Ads');
         $price = '₹' . number_format((float) ($addon['price'] ?? 1999));
 

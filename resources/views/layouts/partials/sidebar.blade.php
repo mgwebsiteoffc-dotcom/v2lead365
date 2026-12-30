@@ -127,6 +127,9 @@
         if ($currentUser->isAdmin()) {
             $bottomItems[] = ['route' => 'dashboard', 'icon' => 'sliders', 'label' => 'Manage modules', 'params' => ['manage' => 1]];
         }
+        if ($currentUser->isAdmin() || $currentUser->isManager()) {
+            $bottomItems[] = ['route' => 'marketplace.index', 'icon' => 'package', 'label' => 'Add-ons marketplace', 'also' => []];
+        }
         if ($currentUser->isManager()) {
             $bottomItems[] = ['route' => 'ai-wallet.index', 'icon' => 'sparkles', 'label' => 'AI wallet', 'also' => ['ai-wallet.*']];
             $bottomItems[] = ['route' => 'wallet.index', 'icon' => 'wallet', 'label' => 'WhatsApp wallet', 'also' => ['wallet.*']];
@@ -231,6 +234,36 @@
                       {{ $bottomActive ? 'bg-blue-50 font-semibold text-blue-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                 <x-icon :name="$item['icon']" class="h-4 w-4 shrink-0 {{ $bottomActive ? 'text-blue-600' : 'text-gray-400' }}" />
                 {{ $item['label'] }}
+            </a>
+        @endforeach
+
+        {{-- Add-ons sold in the marketplace that lock a module: show the entry locked, link to buy --}}
+        @php
+            $lockedAddons = [];
+            foreach (\App\Support\AddonCatalog::all() as $key => $addon) {
+                $module = $addon['gates_module'] ?? null;
+                if ($module === null || $currentOrganization->hasAddon($key)) {
+                    continue;
+                }
+                $moduleConfig = config("leadflow.modules.{$module}");
+                if (!is_array($moduleConfig) || ($moduleConfig['status'] ?? 'live') !== 'live' || empty($moduleConfig['nav'])) {
+                    continue;
+                }
+                $lockedAddons[] = [
+                    'key' => $key,
+                    'label' => (string) ($addon['label'] ?? $key),
+                    'moduleLabel' => (string) $moduleConfig['nav'][1],
+                    'icon' => (string) ($addon['icon'] ?? 'lock'),
+                    'price' => '₹' . number_format((float) ($addon['price'] ?? 0)) . '/' . ($addon['period'] ?? 'month'),
+                ];
+            }
+        @endphp
+        @foreach ($lockedAddons as $locked)
+            <a href="{{ route('marketplace.index') }}#{{ $locked['key'] }}" title="{{ $locked['label'] }} add-on · {{ $locked['price'] }} — buy to unlock"
+               class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-400 transition-colors hover:bg-amber-50 hover:text-amber-700">
+                <x-icon :name="$locked['icon']" class="h-4 w-4 shrink-0" />
+                <span class="truncate">{{ $locked['moduleLabel'] }}</span>
+                <x-icon name="lock" class="ml-auto h-3.5 w-3.5 shrink-0" />
             </a>
         @endforeach
 
