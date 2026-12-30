@@ -137,8 +137,8 @@
          @keydown.escape.window="open = false"
          @pageshow.window="open = false"
          @beforeunload.window="open = false">
-        <div x-show="open" x-cloak x-transition.opacity class="fixed inset-0 z-[60] bg-gray-900/40" @click="open = false"></div>
-        <div x-show="open" x-cloak x-transition
+        <div x-show="open" x-cloak style="display: none" x-transition.opacity class="fixed inset-0 z-[60] bg-gray-900/40" @click="open = false"></div>
+        <div x-show="open" x-cloak style="display: none" x-transition
              class="fixed left-1/2 top-24 z-[70] w-[92vw] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl">
             <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-3">
                 <x-icon name="search" class="h-4 w-4 text-gray-400" />

@@ -53,7 +53,7 @@
                         <x-icon name="plus" class="h-4 w-4" />
                         <span class="hidden sm:inline">Quick add</span>
                     </button>
-                    <div x-show="open" x-cloak x-transition
+                    <div x-show="open" x-cloak style="display: none" x-transition
                          role="menu" class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
                         <p class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">Quick add</p>
                         @foreach ($quickActions as $qa)
@@ -85,7 +85,7 @@
                     @endif
                 </button>
 
-                <div x-show="open" x-cloak x-transition
+                <div x-show="open" x-cloak style="display: none" x-transition
                      class="absolute right-0 z-50 mt-2 w-80 origin-top-right rounded-xl border border-gray-200 bg-white shadow-lg max-h-96 overflow-y-auto">
                     <div class="p-3 border-b border-gray-100 flex items-center justify-between">
                         <h4 class="font-semibold text-gray-800 text-sm">Notifications</h4>
@@ -143,7 +143,7 @@
                     </svg>
                 </button>
 
-                <div x-show="open" x-cloak
+                <div x-show="open" x-cloak style="display: none"
                      x-transition:enter="transition ease-out duration-100"
                      x-transition:enter-start="transform opacity-0 scale-95"
                      x-transition:enter-end="transform opacity-100 scale-100"

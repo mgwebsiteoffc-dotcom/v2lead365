@@ -42,12 +42,12 @@
 
             <nav class="ld-main-nav kr-nav-links" aria-label="Main navigation">
                 {{-- Features mega menu --}}
-                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @click.outside="open = false" @keydown.escape.window="open = false" @pageshow.window="open = false">
                     <button type="button" class="ld-nav-link kr-nav-link {{ request()->routeIs('website.features', 'website.feature', 'website.whatsapp-automations.*', 'website.free-tools.*') ? 'is-active' : '' }}"
                             :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
                         Features <span class="ld-chevron" aria-hidden="true"></span>
                     </button>
-                    <div class="kr-mega" x-show="open" x-cloak
+                    <div class="kr-mega" x-show="open" x-cloak style="display: none"
                          x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                          x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                         <div class="kr-mega-grid">
@@ -66,12 +66,12 @@
                 </div>
 
                 {{-- Industries mega menu --}}
-                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape.window="open = false">
+                <div class="kr-mega-wrap" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @click.outside="open = false" @keydown.escape.window="open = false" @pageshow.window="open = false">
                     <button type="button" class="ld-nav-link kr-nav-link {{ request()->routeIs('website.use-cases', 'website.industries', 'website.industry', 'website.city', 'website.cities') ? 'is-active' : '' }}"
                             :aria-expanded="open ? 'true' : 'false'" @click="open = !open">
                         Industries <span class="ld-chevron" aria-hidden="true"></span>
                     </button>
-                    <div class="kr-mega" x-show="open" x-cloak
+                    <div class="kr-mega" x-show="open" x-cloak style="display: none"
                          x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                          x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                         <div class="kr-mega-grid">

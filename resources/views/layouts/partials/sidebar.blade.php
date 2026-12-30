@@ -1,7 +1,7 @@
 {{-- Module-wise left navigation (Zoho Creator style): workspace card on top, then a
      collapsible tree — one branch per module, each branch opens to its features. --}}
 <!-- Mobile Overlay -->
-<div x-show="sidebarOpen" x-cloak x-transition:enter="transition-opacity ease-linear duration-300"
+<div x-show="sidebarOpen" x-cloak style="display: none" x-transition:enter="transition-opacity ease-linear duration-300"
      x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
      x-transition:leave="transition-opacity ease-linear duration-300"
      x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
@@ -151,7 +151,7 @@
             </span>
         </button>
 
-        <div x-show="open" x-transition x-cloak
+        <div x-show="open" x-transition x-cloak style="display: none"
              class="absolute left-3 right-3 top-full z-50 mt-1 rounded-xl border border-gray-100 bg-white py-1 shadow-lg">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
                 <x-icon name="grid" class="h-4 w-4 text-gray-400" /> Home
