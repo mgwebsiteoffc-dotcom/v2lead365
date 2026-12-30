@@ -46,6 +46,27 @@
             @endforelse
         </div>
 
+        @if (! empty($comingSoon))
+            <section class="mb-8" x-show="!q.trim()" x-cloak>
+                <div class="mb-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">Coming soon</h3>
+                    <p class="text-sm text-gray-400">These are planned. There is no guide yet because they are not switched on for your account.</p>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    @foreach ($comingSoon as $item)
+                        <div class="card flex flex-col gap-2 p-4 opacity-80">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 text-gray-500">
+                                <x-icon :name="$item['icon']" class="h-4 w-4" />
+                            </span>
+                            <span class="font-semibold text-gray-700">{{ $item['label'] }}</span>
+                            <span class="text-sm text-gray-500">{{ $item['description'] }}</span>
+                            <span class="mt-auto pt-2 text-xs font-semibold text-gray-400">Coming soon</span>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
         <p x-show="q.trim() !== '' && $refs.results && [...$refs.results.querySelectorAll('[data-article]')].every(el => el.style.display === 'none')" x-cloak
            class="card p-6 text-sm text-gray-500">No guide matches “<span x-text="q"></span>”. Try a shorter word, or raise a ticket below.</p>
 

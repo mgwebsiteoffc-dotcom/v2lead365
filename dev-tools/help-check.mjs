@@ -13,7 +13,9 @@ const err = (m) => errors.push(m);
 
 // ---- modules and menu groups from config/leadflow.php ----
 const cfg = read('config/leadflow.php');
-const modulesStart = cfg.indexOf("'modules' => [");
+// The top-level key is indented 4 spaces; menu groups also contain a 'modules' key (8 spaces).
+const topModules = cfg.indexOf("\n    'modules' => [");
+const modulesStart = topModules;
 const modules = {};
 const modRe = /'([a-z0-9-]+)' => \['label' => '[^']*', 'group' => '\w+', 'icon' => '([^']*)', 'description' => '(?:[^'\\]|\\.)*', 'roles' => (\[[^\]]*\]), 'nav' => (null|\[[^\]]*\]), 'status' => '(\w+)'/g;
 for (const m of cfg.slice(modulesStart).matchAll(modRe)) {
@@ -22,7 +24,8 @@ for (const m of cfg.slice(modulesStart).matchAll(modRe)) {
 }
 if (Object.keys(modules).length < 20) err(`Only ${Object.keys(modules).length} modules parsed from config/leadflow.php; the parser needs updating.`);
 const menuGroupLabel = {};
-const groupsBlock = cfg.slice(cfg.indexOf("'menu_groups' => ["), cfg.indexOf("'modules' => ["));
+const groupsBlock = cfg.slice(cfg.indexOf("'menu_groups' => ["), topModules);
+if (topModules < 0 || cfg.indexOf("'menu_groups' => [") < 0) err('Could not find menu_groups or modules in config/leadflow.php.');
 for (const m of groupsBlock.matchAll(/'(\w+)' => \['label' => '([^']*)'/g)) menuGroupLabel[m[1]] = m[2];
 
 // ---- route names from routes/*.php ----
@@ -84,13 +87,20 @@ for (const a of articles) {
     }
   }
   if (a.open && !routeExists(a.open)) err(`${where}: route "${a.open}" not found in routes/.`);
+  for (const r of a.related || []) if (!slugs.has(r) && !articles.some((x) => x.slug === r)) err(`${where}: related guide "${r}" does not exist.`);
   if (!Array.isArray(a.sections) || a.sections.length === 0) err(`${where}: needs at least one section.`);
   for (const s of a.sections || []) {
     if (typeof s.heading !== 'string' || !s.heading.trim()) err(`${where}: a section has no heading.`);
     const steps = s.steps || [];
     const tips = s.tips || [];
     if (!Array.isArray(steps) || !Array.isArray(tips)) err(`${where}: steps and tips must be lists.`);
-    if (steps.length + tips.length === 0) err(`${where}: section "${s.heading}" is empty.`);
+    const chat = s.chat || [];
+    if (!Array.isArray(chat)) err(`${where}: chat must be a list.`);
+    if (steps.length + tips.length + chat.length === 0) err(`${where}: section "${s.heading}" is empty.`);
+    for (const line of chat) {
+      if (!['Lead', 'AI', 'Team'].includes(line.who)) err(`${where}: chat speaker "${line.who}" must be Lead, AI or Team.`);
+      if (!plain(line.text) || !line.text.trim()) err(`${where}: chat line needs plain text.`);
+    }
     for (const t of [...steps, ...tips]) {
       if (!plain(t)) err(`${where}: "${t}" must be plain text (no < or >).`);
       if (typeof t !== 'string' || !t.trim()) err(`${where}: empty step or tip.`);

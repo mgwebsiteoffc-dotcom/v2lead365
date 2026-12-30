@@ -46,7 +46,7 @@ class HelpCenter
             $articles = [];
             foreach ($catalog['articles'] as $article) {
                 if (($article['group'] ?? null) === ($group['key'] ?? null) && self::visible($article, $user)) {
-                    $articles[] = self::present($article);
+                    $articles[] = self::present($article, $user);
                 }
             }
 
@@ -63,12 +63,40 @@ class HelpCenter
         return $groups;
     }
 
+    /**
+     * Modules that are not built yet (status "soon"), for the index page only. They have no
+     * guide until they are live. Shown to users whose role the module is planned for.
+     *
+     * @return array<int, array{key: string, label: string, description: string, icon: string}>
+     */
+    public static function comingSoon(User $user): array
+    {
+        $items = [];
+        foreach ((array) config('leadflow.modules', []) as $key => $module) {
+            if (! is_array($module) || ($module['status'] ?? null) !== 'soon') {
+                continue;
+            }
+            $roles = (array) ($module['roles'] ?? []);
+            if (! $user->isAdmin() && ! in_array($user->role, $roles, true)) {
+                continue;
+            }
+            $items[] = [
+                'key' => (string) $key,
+                'label' => (string) ($module['label'] ?? $key),
+                'description' => (string) ($module['description'] ?? ''),
+                'icon' => (string) ($module['icon'] ?? 'grid'),
+            ];
+        }
+
+        return $items;
+    }
+
     /** One article for this user, or null when the slug is unknown or hidden from them. */
     public static function find(string $slug, User $user): ?array
     {
         foreach (self::catalog()['articles'] as $article) {
             if (($article['slug'] ?? null) === $slug && self::visible($article, $user)) {
-                return self::present($article);
+                return self::present($article, $user);
             }
         }
 
@@ -107,23 +135,37 @@ class HelpCenter
 
     private static function visible(array $article, User $user): bool
     {
+        $module = empty($article['module']) ? null : config('leadflow.modules.' . $article['module']);
+        $canAccess = empty($article['module']) || $user->canAccessModule((string) $article['module']);
+
+        return self::allows($article, is_array($module) ? $module : null, $canAccess, $user->role);
+    }
+
+    /**
+     * The visibility rule, free of database lookups so it can be unit tested.
+     * A module article needs a live module the user can open. An article with roles
+     * needs one of those roles. An article with neither is for everyone.
+     *
+     * @param  array<string, mixed>|null  $module  The config entry for the article's module, if any.
+     */
+    public static function allows(array $article, ?array $module, bool $canAccessModule, ?string $role): bool
+    {
         if (! empty($article['module'])) {
-            $module = config('leadflow.modules.' . $article['module']);
-            if (! is_array($module) || ($module['status'] ?? 'live') !== 'live') {
+            if ($module === null || ($module['status'] ?? 'live') !== 'live') {
                 return false;
             }
-            if (! $user->canAccessModule((string) $article['module'])) {
+            if (! $canAccessModule) {
                 return false;
             }
         }
 
         $roles = (array) ($article['roles'] ?? []);
 
-        return $roles === [] || in_array($user->role, $roles, true);
+        return $roles === [] || in_array($role, $roles, true);
     }
 
     /** Adds what the views need: the sidebar path, the page link, the group name and a search text. */
-    private static function present(array $article): array
+    private static function present(array $article, User $user): array
     {
         $moduleKey = isset($article['module']) ? (string) $article['module'] : null;
         $module = $moduleKey !== null ? config('leadflow.modules.' . $moduleKey) : null;
@@ -142,6 +184,9 @@ class HelpCenter
             foreach ([...(array) ($section['steps'] ?? []), ...(array) ($section['tips'] ?? [])] as $line) {
                 $searchParts[] = (string) $line;
             }
+            foreach ((array) ($section['chat'] ?? []) as $line) {
+                $searchParts[] = (string) ($line['text'] ?? '');
+            }
         }
 
         return [
@@ -152,11 +197,28 @@ class HelpCenter
             'summary' => (string) $article['summary'],
             'icon' => (string) ($article['icon'] ?? (is_array($module) ? ($module['icon'] ?? 'grid') : 'grid')),
             'sections' => (array) ($article['sections'] ?? []),
+            'related' => self::relatedFor($article, $user),
             'where' => $where,
             'open_url' => $openRoute !== null && Route::has($openRoute) ? route($openRoute) : null,
             'open_label' => $openLabel,
             'search' => mb_strtolower(implode(' ', array_filter($searchParts, fn ($p) => $p !== ''))),
         ];
+    }
+
+    /** Other guides this guide points to, limited to the ones this user can read. */
+    private static function relatedFor(array $article, User $user): array
+    {
+        $items = [];
+        foreach ((array) ($article['related'] ?? []) as $slug) {
+            foreach (self::catalog()['articles'] as $other) {
+                if (($other['slug'] ?? null) === $slug && self::visible($other, $user)) {
+                    $items[] = ['slug' => (string) $other['slug'], 'title' => (string) $other['title']];
+                    break;
+                }
+            }
+        }
+
+        return $items;
     }
 
     private static function groupLabelOf(array $article): string

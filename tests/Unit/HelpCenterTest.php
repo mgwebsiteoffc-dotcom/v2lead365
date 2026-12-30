@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Support\HelpCenter;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -65,6 +66,10 @@ class HelpCenterTest extends TestCase
                 foreach (array_merge($section['steps'] ?? [], $section['tips'] ?? []) as $line) {
                     $texts[] = $line;
                 }
+                foreach ($section['chat'] ?? [] as $line) {
+                    $this->assertContains($line['who'], ['Lead', 'AI', 'Team'], "Unknown speaker in {$article['slug']}");
+                    $texts[] = $line['text'];
+                }
             }
 
             foreach ($texts as $text) {
@@ -90,6 +95,61 @@ class HelpCenterTest extends TestCase
             foreach ($article['roles'] ?? [] as $role) {
                 $this->assertContains($role, $known, "Unknown role {$role} in {$article['slug']}");
             }
+        }
+    }
+
+    public function test_related_guides_point_to_existing_guides(): void
+    {
+        $slugs = array_column($this->catalog()['articles'], 'slug');
+
+        foreach ($this->catalog()['articles'] as $article) {
+            foreach ($article['related'] ?? [] as $related) {
+                $this->assertContains($related, $slugs, "{$article['slug']} links to missing guide {$related}");
+            }
+        }
+    }
+
+    public function test_a_module_article_needs_a_live_module_the_user_can_open(): void
+    {
+        $article = ['slug' => 'leads', 'module' => 'leads'];
+        $live = ['status' => 'live'];
+
+        $this->assertTrue(HelpCenter::allows($article, $live, true, 'agent'));
+        $this->assertFalse(HelpCenter::allows($article, $live, false, 'admin'), 'No module access, no article');
+        $this->assertFalse(HelpCenter::allows($article, ['status' => 'soon'], true, 'admin'), 'Coming-soon modules stay hidden');
+        $this->assertFalse(HelpCenter::allows($article, ['status' => 'app'], true, 'admin'), 'App-only features stay hidden');
+        $this->assertFalse(HelpCenter::allows($article, null, true, 'admin'), 'Unknown module stays hidden');
+    }
+
+    public function test_an_article_with_roles_needs_one_of_those_roles(): void
+    {
+        $article = ['slug' => 'payroll', 'module' => 'payroll', 'roles' => ['admin']];
+        $live = ['status' => 'live'];
+
+        $this->assertTrue(HelpCenter::allows($article, $live, true, 'admin'));
+        $this->assertFalse(HelpCenter::allows($article, $live, true, 'manager'));
+        $this->assertFalse(HelpCenter::allows($article, $live, true, 'agent'));
+    }
+
+    public function test_a_general_article_is_for_everyone(): void
+    {
+        $article = ['slug' => 'getting-started', 'group' => 'start'];
+
+        $this->assertTrue(HelpCenter::allows($article, null, false, 'agent'));
+        $this->assertTrue(HelpCenter::allows($article, null, false, null));
+    }
+
+    public function test_every_live_module_article_is_for_a_live_module(): void
+    {
+        $modules = require dirname(__DIR__, 2) . '/config/leadflow.php';
+        $modules = $modules['modules'] ?? [];
+
+        foreach ($this->catalog()['articles'] as $article) {
+            if (empty($article['module'])) {
+                continue;
+            }
+            $this->assertArrayHasKey($article['module'], $modules, "Unknown module {$article['module']}");
+            $this->assertSame('live', $modules[$article['module']]['status'] ?? 'live', "{$article['slug']} is for a module that is not live");
         }
     }
 }

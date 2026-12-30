@@ -6,6 +6,11 @@
       "description": "Set up Lead365 and find your way around."
     },
     {
+      "key": "use-cases",
+      "label": "Use cases",
+      "description": "Worked examples for common businesses: what to set up, a sample conversation, and what your team sees. Sample conversations are illustrations; the AI's exact wording depends on your settings."
+    },
+    {
       "key": "sales",
       "label": "Lead Management",
       "description": "Leads, pipeline, follow-ups, calls and the AI agent."
@@ -73,8 +78,15 @@
         {
           "heading": "5. Set up the AI agent (optional)",
           "steps": [
-            "Open AI Agent → Qualification and switch on the channels it should answer.",
+            "Open AI Qualification → Qualification and switch on the channels it should answer.",
             "Add your knowledge and questions, then test a chat in Live simulator before you use it on real leads."
+          ]
+        },
+        {
+          "heading": "Learn from examples",
+          "steps": [],
+          "tips": [
+            "The Use cases section has worked examples for real estate, coaching, clinics, insurance, online stores, home services and hot-lead handover."
           ]
         }
       ],
@@ -700,13 +712,13 @@
     {
       "slug": "ai-qualification",
       "group": "sales",
-      "title": "AI Agent",
+      "title": "AI Qualification",
       "summary": "An AI assistant that chats with new leads on WhatsApp, asks your questions and hands hot leads to your team.",
       "sections": [
         {
           "heading": "Turn the agent on",
           "steps": [
-            "Open AI Agent → Qualification and switch on the channels it should answer, such as Meta lead ads or website popups.",
+            "Open AI Qualification → Qualification and switch on the channels it should answer, such as Meta lead ads or website popups.",
             "Click Save settings. The badge shows AI active or AI paused."
           ]
         },
@@ -859,13 +871,13 @@
     {
       "slug": "documents",
       "group": "sales",
-      "title": "Invoices & Quotes",
+      "title": "Invoice & Quotation",
       "summary": "GST and non-GST invoices and quotations, shared on WhatsApp or by email.",
       "sections": [
         {
           "heading": "Create a document",
           "steps": [
-            "Open Invoices & Quotes and start a new document with the create button.",
+            "Open Invoice & Quotation and start a new document with the create button.",
             "Choose whether it is a quotation or an invoice. Enter the customer (name, phone, email and GSTIN if you have it), then the document date and due date."
           ]
         },
@@ -1527,7 +1539,7 @@
           "heading": "Leave requests",
           "steps": [
             "Review the pending leave requests and approve or reject them.",
-            "Each person gets 2 days of leave a month by default."
+            "Each person's leave allowance is 2 days a month by default. You can change it on their staff profile."
           ]
         }
       ],
@@ -1607,6 +1619,471 @@
       ],
       "icon": "briefcase",
       "module": "hiring"
+    },
+    {
+      "slug": "use-case-real-estate",
+      "group": "use-cases",
+      "title": "Real estate: from enquiry to site visit",
+      "summary": "A buyer asks about a 3 BHK on WhatsApp. The AI asks the key questions and offers a site visit, and your team gets a lead with a stated budget and timing.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the real estate set. It asks the configuration, the budget, the area or project, when the buyer plans to buy, and whether they want a site visit.",
+            "Open AI Qualification → Knowledge base and add your project details, prices and FAQs. The AI answers only from this material.",
+            "Open AI Qualification → Tone & handover. Check the handover phrases (call me is on by default). If you have a booking link, paste it in the booking link box on this tab.",
+            "Open AI Qualification → Live simulator and run the whole chat before you switch the agent on."
+          ]
+        },
+        {
+          "heading": "What the buyer sees",
+          "steps": [
+            "The AI asks one question at a time, in the order you set under Questions."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "Hi! Which configuration are you looking for?"
+            },
+            {
+              "who": "Lead",
+              "text": "3 BHK"
+            },
+            {
+              "who": "AI",
+              "text": "What is your budget range?"
+            },
+            {
+              "who": "Lead",
+              "text": "80L – 1.2 Cr"
+            },
+            {
+              "who": "AI",
+              "text": "Which area or project are you interested in?"
+            },
+            {
+              "who": "Lead",
+              "text": "Sector 62, Noida"
+            },
+            {
+              "who": "AI",
+              "text": "When do you plan to buy?"
+            },
+            {
+              "who": "Lead",
+              "text": "1–3 months"
+            },
+            {
+              "who": "AI",
+              "text": "Would you like to book a site visit this weekend?"
+            },
+            {
+              "who": "Lead",
+              "text": "Yes, Saturday"
+            }
+          ]
+        },
+        {
+          "heading": "What your team sees",
+          "steps": [
+            "The conversation is in WhatsApp Inbox and the buyer is a lead in Leads.",
+            "The budget and the timing the buyer gives are saved on the lead, and the budget adds points to the lead score once."
+          ],
+          "tips": [
+            "For a budget range such as 80L – 1.2 Cr, the lower figure is stored (80L, ₹8,000,000). Read the chat for the full range.",
+            "The timing is stored as 1–3 months. A buyer who types call me is handed to your team at once, and is told someone will follow up."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "whatsapp-lead-capture",
+        "bookings",
+        "pipeline",
+        "follow-ups"
+      ],
+      "icon": "building"
+    },
+    {
+      "slug": "use-case-coaching",
+      "group": "use-cases",
+      "title": "Coaching institute: from enquiry to demo class",
+      "summary": "A student asks about a course on WhatsApp. The AI finds the course and start date, offers a free demo class, and the team follows up with the booked demo.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the coaching set: course, start date and a free demo class.",
+            "Add your course list, fees and batch timings under Knowledge base.",
+            "Open AI Qualification → Tone & handover and check the handover phrases."
+          ]
+        },
+        {
+          "heading": "What the student sees",
+          "steps": [
+            "The AI asks one question at a time and offers buttons where you set options."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "Which course are you interested in?"
+            },
+            {
+              "who": "Lead",
+              "text": "Advanced"
+            },
+            {
+              "who": "AI",
+              "text": "When do you want to start?"
+            },
+            {
+              "who": "Lead",
+              "text": "Next batch"
+            },
+            {
+              "who": "AI",
+              "text": "Would you like a free demo class?"
+            },
+            {
+              "who": "Lead",
+              "text": "Yes, this week"
+            }
+          ]
+        },
+        {
+          "heading": "Book the demo and follow up",
+          "steps": [
+            "Set your demo slots under Bookings & Payments, and share the booking link with the lead.",
+            "Schedule a follow-up for the lead after the demo, from the lead page."
+          ],
+          "tips": [
+            "Known limit: the answer about the demo ('this week') is also saved as the lead's timeline. Read the timeline on coaching leads with that in mind."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "bookings",
+        "follow-ups",
+        "leads"
+      ],
+      "icon": "graduation-cap"
+    },
+    {
+      "slug": "use-case-clinic",
+      "group": "use-cases",
+      "title": "Clinic: booking a consultation",
+      "summary": "A patient asks for an appointment on WhatsApp. The AI asks what to book, the preferred day and any symptoms, then the team confirms the slot.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the healthcare set: what to book, the preferred day, and any symptoms or reports.",
+            "Add your timings, consultation types and fees under Knowledge base. The AI answers only from this material.",
+            "Set your appointment slots under Bookings & Payments."
+          ]
+        },
+        {
+          "heading": "What the patient sees",
+          "steps": [
+            "The AI collects the details. It never books a slot itself: it shares your booking link if you have one, otherwise it says your team will call to fix a time. It does not give medical advice; keep clinical questions with your doctors."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "What would you like to book?"
+            },
+            {
+              "who": "Lead",
+              "text": "Consultation"
+            },
+            {
+              "who": "AI",
+              "text": "Preferred day?"
+            },
+            {
+              "who": "Lead",
+              "text": "Tomorrow"
+            },
+            {
+              "who": "AI",
+              "text": "Any symptoms or reports we should know about?"
+            },
+            {
+              "who": "Lead",
+              "text": "Fever for 3 days, have blood test reports"
+            }
+          ]
+        },
+        {
+          "heading": "What your team sees",
+          "steps": [
+            "The symptoms stay in the chat for your doctors to read.",
+            "The number of days in a symptom is not saved as a buying timeline."
+          ],
+          "tips": [
+            "Manage appointments on the Bookings & Payments page."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "bookings",
+        "whatsapp-lead-capture",
+        "follow-ups"
+      ],
+      "icon": "heart-pulse"
+    },
+    {
+      "slug": "use-case-insurance",
+      "group": "use-cases",
+      "title": "Insurance: from enquiry to quote",
+      "summary": "A customer asks for a term plan quote on WhatsApp. The AI asks the policy, age and income and buying timing, then your agent sends a quotation.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the insurance set: the policy, age and annual income for a quote, and when the customer plans to buy.",
+            "Add your policies and their key terms under Knowledge base."
+          ]
+        },
+        {
+          "heading": "What the customer sees",
+          "steps": [
+            "The AI asks one question at a time and keeps the chat in WhatsApp."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "Which policy are you looking for?"
+            },
+            {
+              "who": "Lead",
+              "text": "Term life"
+            },
+            {
+              "who": "AI",
+              "text": "What is your age and annual income (for a quote)?"
+            },
+            {
+              "who": "Lead",
+              "text": "32, around 12L a year"
+            },
+            {
+              "who": "AI",
+              "text": "When are you planning to buy?"
+            },
+            {
+              "who": "Lead",
+              "text": "This month"
+            }
+          ]
+        },
+        {
+          "heading": "Send the quote",
+          "steps": [
+            "Open Invoice & Quotation, create a quotation for the customer and share it on WhatsApp.",
+            "Schedule a follow-up for the agent to call the customer."
+          ],
+          "tips": [
+            "The number the customer gives for income is saved in the budget field (12L, ₹12,00,000). It is income, not a premium budget, so read it as a rough indication."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "documents",
+        "follow-ups",
+        "leads"
+      ],
+      "icon": "shield"
+    },
+    {
+      "slug": "use-case-online-store",
+      "group": "use-cases",
+      "title": "Online store: product questions and price requests",
+      "summary": "A shopper asks about a product on WhatsApp. The AI asks what they need, and price questions go straight to your team.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the e-commerce set: the product, what the shopper needs help with, and when they want it delivered.",
+            "Add your product list, sizes, delivery times and offers under Knowledge base.",
+            "Open AI Qualification → Tone & handover and review the handover phrases. 'price batao' is on the default list."
+          ]
+        },
+        {
+          "heading": "What the shopper sees",
+          "steps": [
+            "The AI asks about the product first, then the help needed."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "Which product are you interested in?"
+            },
+            {
+              "who": "Lead",
+              "text": "Blue kurta"
+            },
+            {
+              "who": "AI",
+              "text": "What do you need help with?"
+            },
+            {
+              "who": "Lead",
+              "text": "Price / offer"
+            }
+          ]
+        },
+        {
+          "heading": "Follow the lead",
+          "steps": [
+            "Use Click-to-WhatsApp Links and the UTM Tracker to see which ad or post brought the shopper.",
+            "Use Campaigns to send an offer to a group of leads with an approved template."
+          ],
+          "tips": [
+            "If a shopper types 'price batao' the chat goes to your team at once, because the AI hands it over. Remove the phrase under Tone & handover if you want the AI to answer prices from your Knowledge base, and keep the price list there."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "click-links",
+        "utm",
+        "campaigns"
+      ],
+      "icon": "shopping-bag"
+    },
+    {
+      "slug": "use-case-home-services",
+      "group": "use-cases",
+      "title": "Home services: from request to paid job",
+      "summary": "A customer asks for a plumber on WhatsApp. The AI collects the service, address, date and urgency, and the request becomes a service job and then an invoice.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open AI Qualification → Questions and start from the home services set: the service, the address and preferred date, and how urgent it is.",
+            "Add your service list and call-out charges under Knowledge base."
+          ]
+        },
+        {
+          "heading": "What the customer sees",
+          "steps": [
+            "The AI collects the details in WhatsApp, one question at a time."
+          ],
+          "chat": [
+            {
+              "who": "AI",
+              "text": "Which service do you need?"
+            },
+            {
+              "who": "Lead",
+              "text": "Plumbing"
+            },
+            {
+              "who": "AI",
+              "text": "What is the address and a preferred date?"
+            },
+            {
+              "who": "Lead",
+              "text": "Flat 402, Sector 18, Thursday morning"
+            },
+            {
+              "who": "AI",
+              "text": "How urgent is it?"
+            },
+            {
+              "who": "Lead",
+              "text": "Today"
+            }
+          ]
+        },
+        {
+          "heading": "From the chat to a paid job",
+          "steps": [
+            "Open Service Jobs and add a job. Pick the customer from your leads, enter the address and the scheduled date, and describe the work.",
+            "Assign a technician, set the priority, and add notes for the technician.",
+            "When the job is done, enter the amount to bill and add a note on what was done.",
+            "Open Invoice & Quotation, create an invoice for the job and share it on WhatsApp."
+          ]
+        }
+      ],
+      "related": [
+        "ai-qualification",
+        "service",
+        "documents"
+      ],
+      "icon": "wrench"
+    },
+    {
+      "slug": "use-case-hot-lead-handover",
+      "group": "use-cases",
+      "title": "Any business: a hot lead reaches a person fast",
+      "summary": "A lead keeps clicking and replying. Its score rises to the hot-lead threshold, and the escalation makes sure a free person replies in time.",
+      "sections": [
+        {
+          "heading": "Set it up once",
+          "steps": [
+            "Open Intent Signals and check the signals and points for your industry. Every click, download and reply adds points.",
+            "Open Speed-to-Lead & Routing and set the minutes for the rep, the manager and the owner.",
+            "Add smart assignment rules, for example by area or language, so a lead goes to the right person.",
+            "Ask each rep to set My status to busy or available, so hot leads go to someone free."
+          ]
+        },
+        {
+          "heading": "What happens",
+          "steps": [
+            "When a lead's score reaches the hot-lead threshold (70 by default), it becomes a hot lead and the escalation starts.",
+            "If the rep does not reply in time, the manager is alerted, and then the owner.",
+            "Busy reps are skipped automatically."
+          ],
+          "tips": [
+            "Test the ladder with Simulate on a test lead before you rely on it."
+          ]
+        }
+      ],
+      "related": [
+        "intent-signals",
+        "speed-to-lead",
+        "pipeline",
+        "follow-ups",
+        "ai-qualification"
+      ],
+      "icon": "flame"
+    },
+    {
+      "slug": "call-recording",
+      "group": "sales",
+      "title": "Call recording (Android app)",
+      "summary": "The Lead365 Android app detects call recordings and attaches them to the lead. Recordings show on the lead's calls and in Call Intelligence.",
+      "sections": [
+        {
+          "heading": "What it does",
+          "steps": [
+            "Install the Lead365 Android app on the phone that makes your calls, and sign in with your team account.",
+            "After a call, the app finds the recording and attaches it to the matching lead.",
+            "Open the lead, or Calls, to play the recording from the call history."
+          ],
+          "tips": [
+            "Recordings depend on the phone and its call recording setting. Check that call recording is on in the phone's own settings."
+          ]
+        },
+        {
+          "heading": "Use the recording",
+          "steps": [
+            "Open Call Intelligence to see the analysis of recorded calls: a transcript, a summary and a score. Calls without a recording show 'No recording'.",
+            "Failed analyses are listed under Needs attention. Open the call to see why."
+          ]
+        }
+      ],
+      "related": [
+        "calls",
+        "call-intelligence",
+        "leads"
+      ],
+      "icon": "phone-call"
     }
   ]
 }

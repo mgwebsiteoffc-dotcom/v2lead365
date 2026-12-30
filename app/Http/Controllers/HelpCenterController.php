@@ -13,6 +13,7 @@ class HelpCenterController extends Controller
     {
         return view('help-center.index', [
             'groups' => HelpCenter::groupsFor($request->user()),
+            'comingSoon' => HelpCenter::comingSoon($request->user()),
         ]);
     }
 

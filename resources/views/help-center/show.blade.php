@@ -44,6 +44,14 @@
                         </ol>
                     @endif
 
+                    @if (!empty($section['chat']))
+                        <div class="mt-4 space-y-2 rounded-lg bg-gray-50 p-4 text-sm text-gray-700">
+                            @foreach ($section['chat'] as $line)
+                                <p><span class="font-semibold text-gray-900">{{ $line['who'] }}:</span> {{ $line['text'] }}</p>
+                            @endforeach
+                        </div>
+                    @endif
+
                     @if (!empty($section['tips']))
                         <div class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
                             <p class="font-semibold">Good to know</p>
@@ -56,6 +64,17 @@
                     @endif
                 </section>
             @endforeach
+
+            @if (!empty($article['related']))
+                <div class="card p-6">
+                    <p class="font-semibold text-gray-800">Guides used in this example</p>
+                    <ul class="mt-3 flex flex-wrap gap-2">
+                        @foreach ($article['related'] as $rel)
+                            <li><a href="{{ route('help-center.show', $rel['slug']) }}" class="inline-flex rounded-full border border-gray-200 px-3 py-1 text-sm text-blue-700 hover:bg-blue-50">{{ $rel['title'] }}</a></li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <div class="card flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
