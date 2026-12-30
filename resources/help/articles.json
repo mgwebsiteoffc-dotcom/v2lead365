@@ -1,0 +1,1612 @@
+{
+  "groups": [
+    {
+      "key": "start",
+      "label": "Start here",
+      "description": "Set up Lead365 and find your way around."
+    },
+    {
+      "key": "sales",
+      "label": "Lead Management",
+      "description": "Leads, pipeline, follow-ups, calls and the AI agent."
+    },
+    {
+      "key": "messaging",
+      "label": "WhatsApp & Campaigns",
+      "description": "Inbox, flows, ads, bulk messages and greetings."
+    },
+    {
+      "key": "work",
+      "label": "Work & Tasks",
+      "description": "Tasks, calendar, meetings, notes, projects and service jobs."
+    },
+    {
+      "key": "capture",
+      "label": "Capture & Tools",
+      "description": "Forms, website widgets, UTM tracking and integrations."
+    },
+    {
+      "key": "hr",
+      "label": "HR & Staff",
+      "description": "Staff, attendance, payroll and hiring."
+    },
+    {
+      "key": "account",
+      "label": "Account, team & help",
+      "description": "Business profile, team, billing, support and quick fixes."
+    }
+  ],
+  "articles": [
+    {
+      "slug": "getting-started",
+      "group": "start",
+      "title": "Getting started",
+      "summary": "A simple order to set up Lead365, so your first lead, WhatsApp reply and follow-up work on day one.",
+      "sections": [
+        {
+          "heading": "1. Set up your business",
+          "steps": [
+            "Open Settings → Business profile and check the company name, industry, city and logo.",
+            "Your industry decides the modules and lead fields Lead365 suggests. On the dashboard, Apply switches the suggested modules on. It never switches a module off."
+          ]
+        },
+        {
+          "heading": "2. Connect your channels",
+          "steps": [
+            "Open Integrations and connect what you use: WhatsApp, Facebook and Instagram lead forms, Google Ads or your website forms.",
+            "A channel marked Not in your plan needs a plan change first."
+          ]
+        },
+        {
+          "heading": "3. Add your team",
+          "steps": [
+            "Open Settings → Team and add each person with the right role: Admin, Manager or Sales Agent.",
+            "Then open Settings → Team access and choose which modules each person can use."
+          ]
+        },
+        {
+          "heading": "4. Add your first lead",
+          "steps": [
+            "Click + Add Lead on the Leads page, or use Quick add → Add lead in the top bar."
+          ]
+        },
+        {
+          "heading": "5. Set up the AI agent (optional)",
+          "steps": [
+            "Open AI Agent → Qualification and switch on the channels it should answer.",
+            "Add your knowledge and questions, then test a chat in Live simulator before you use it on real leads."
+          ]
+        }
+      ],
+      "icon": "sparkles",
+      "open": "dashboard",
+      "open_label": "Go to dashboard"
+    },
+    {
+      "slug": "navigation",
+      "group": "start",
+      "title": "Finding your way around",
+      "summary": "The sidebar, search, Quick add, help and notifications, and where each one lives.",
+      "sections": [
+        {
+          "heading": "The sidebar",
+          "steps": [
+            "Modules are grouped into Lead Management, WhatsApp & Campaigns, Work & Tasks, Capture & Tools and HR & Staff.",
+            "The bottom of the sidebar has Settings and Help center. Admins and managers also see Manage modules, the Add-ons marketplace and the wallets."
+          ],
+          "tips": [
+            "You only see the modules your admin has turned on for you."
+          ]
+        },
+        {
+          "heading": "Find anything fast",
+          "steps": [
+            "Press Ctrl+K (⌘K on a Mac), or click Search in the top bar, then type a module or page name.",
+            "Use Quick add in the top bar to add a lead, task or meeting, create a form or import leads. Only the actions you can use are listed."
+          ]
+        },
+        {
+          "heading": "Help and notifications",
+          "steps": [
+            "The life-buoy icon at the top right opens this Help center.",
+            "The Help button at the bottom right opens the guide for the page you are on.",
+            "The bell at the top right lists new leads, support replies and other alerts. Mark all read clears them."
+          ]
+        },
+        {
+          "heading": "Dashboard",
+          "steps": [
+            "The dashboard shows the modules you use most.",
+            "Admins can use Manage modules to choose which modules appear on the dashboard."
+          ]
+        }
+      ],
+      "icon": "grid",
+      "open": "dashboard",
+      "open_label": "Go to dashboard"
+    },
+    {
+      "slug": "glossary",
+      "group": "start",
+      "title": "Words used in Lead365",
+      "summary": "Short meanings for words you will see across the app.",
+      "sections": [
+        {
+          "heading": "Lead words",
+          "steps": [],
+          "tips": [
+            "Hot lead: a lead whose score has reached the hot threshold, so it needs a reply now.",
+            "Lead score: points added by intent signals, such as a click, a download or a reply.",
+            "Handover: the AI passes the chat to a person, for example when the lead asks to talk to someone.",
+            "Stage: where a lead is in your pipeline. You name the stages yourself.",
+            "Assigned to: the team member who owns the lead."
+          ]
+        },
+        {
+          "heading": "WhatsApp words",
+          "steps": [],
+          "tips": [
+            "24-hour window: after a customer messages you, you can reply freely for 24 hours. After that, only approved templates can be sent.",
+            "Template: a message approved by WhatsApp that can be sent at any time.",
+            "Flow: a form that opens inside WhatsApp."
+          ]
+        },
+        {
+          "heading": "Money and tracking words",
+          "steps": [],
+          "tips": [
+            "Wallet: a prepaid balance for AI replies and WhatsApp automation messages.",
+            "Add-on: an extra feature paid on top of your plan.",
+            "UTM: tags in a link (source, campaign) that show where a lead came from."
+          ]
+        }
+      ],
+      "icon": "book-open"
+    },
+    {
+      "slug": "business-profile",
+      "group": "account",
+      "title": "Business profile",
+      "summary": "Your company details, which appear on invoices, quotations and the WhatsApp profile.",
+      "sections": [
+        {
+          "heading": "Update your business details",
+          "steps": [
+            "Open Settings and go to the Business profile section.",
+            "Fill in the company name, display name, industry, description, logo, email, website, GSTIN, city, state and pincode.",
+            "Click Save Changes."
+          ],
+          "tips": [
+            "GSTIN is shown on GST invoices and quotations.",
+            "Change the industry only when your business changes. It affects the suggested modules and lead fields."
+          ]
+        }
+      ],
+      "icon": "briefcase",
+      "roles": [
+        "admin",
+        "manager"
+      ],
+      "open": "settings.index",
+      "open_label": "Open Settings"
+    },
+    {
+      "slug": "business-fields",
+      "group": "account",
+      "title": "Business fields",
+      "summary": "Choose the fields your team fills in on every lead, and the words your business uses.",
+      "sections": [
+        {
+          "heading": "Change the fields on a lead",
+          "steps": [
+            "Open Settings → Business fields.",
+            "Click Add field and enter the label. Pick the type: text, number, date, text area, phone, email or dropdown. For a dropdown, type the options separated by commas.",
+            "Put the fields in the order you want. Tick Required to make a field compulsory.",
+            "Click Save fields."
+          ]
+        },
+        {
+          "heading": "Rename the words your business uses",
+          "steps": [
+            "In the Wording section, set what you call a booking, the upfront payment and your customers (for example Site visit, Advance or Patient).",
+            "Click Save wording."
+          ]
+        },
+        {
+          "heading": "Apply the industry preset",
+          "steps": [
+            "In the Industry preset box, click Apply your industry preset to load the fields Lead365 recommends.",
+            "Confirm the prompt. This replaces your current lead fields, so check your list first."
+          ],
+          "tips": [
+            "Phone, email and city are built in. They stay on every lead because search, routing and WhatsApp use them.",
+            "New fields appear on the Add lead and Edit lead forms and on the lead page."
+          ]
+        }
+      ],
+      "icon": "sliders",
+      "roles": [
+        "admin"
+      ],
+      "open": "settings.fields",
+      "open_label": "Open Business fields"
+    },
+    {
+      "slug": "team-access",
+      "group": "account",
+      "title": "Team and team access",
+      "summary": "Add people, choose their role, and decide which modules each person can open.",
+      "sections": [
+        {
+          "heading": "Add a team member",
+          "steps": [
+            "Open Settings → Team and click Add Member.",
+            "Enter the name, phone number and email, then choose the role.",
+            "Optional: set a password. Without one, the person logs in with a one-time code (OTP) sent to their phone.",
+            "Submit the form to save the member."
+          ],
+          "tips": [
+            "Share the phone number and ask the person to log in at the Lead365 login page."
+          ]
+        },
+        {
+          "heading": "What each role can do",
+          "steps": [
+            "Admin: full access to settings, team, billing and all leads.",
+            "Manager: sees all leads and reports, and can assign team members.",
+            "Sales Agent: sees and manages only the leads assigned to them."
+          ]
+        },
+        {
+          "heading": "Choose the modules for each person",
+          "steps": [
+            "Open Settings → Team access.",
+            "Tick the modules each person should see, then click Save access.",
+            "Their sidebar and permissions update as soon as you save."
+          ],
+          "tips": [
+            "Admins always have access to every module."
+          ]
+        },
+        {
+          "heading": "Change, deactivate or remove a member",
+          "steps": [
+            "On Settings → Team, change a person's details or role.",
+            "Use the status switch to deactivate a member. Their access stops until you activate them again.",
+            "Use Remove only when a person has left. You cannot deactivate yourself."
+          ]
+        }
+      ],
+      "icon": "users",
+      "roles": [
+        "admin"
+      ],
+      "open": "settings.team",
+      "open_label": "Open Team"
+    },
+    {
+      "slug": "billing",
+      "group": "account",
+      "title": "Plans, wallets and add-ons",
+      "summary": "Your plan, the AI and WhatsApp wallets, and paid add-ons.",
+      "sections": [
+        {
+          "heading": "Your plan",
+          "steps": [
+            "Admins open Settings → Billing to see the current plan and invoices."
+          ]
+        },
+        {
+          "heading": "AI wallet and WhatsApp wallet",
+          "steps": [
+            "The AI wallet pays for AI replies, lead scoring and the simulator. Open AI Wallet to see the balance and top up.",
+            "The WhatsApp wallet pays for the Send WhatsApp action in automations. Open WhatsApp Wallet to recharge."
+          ],
+          "tips": [
+            "When a balance is low, a warning appears on the AI pages. Top up before it runs out.",
+            "Agents do not see the billing pages."
+          ]
+        },
+        {
+          "heading": "Add-ons",
+          "steps": [
+            "Open Add-ons marketplace to see paid extras such as WhatsApp Ads and their price.",
+            "Request an add-on from its screen. The platform team switches it on once the payment is settled."
+          ]
+        }
+      ],
+      "icon": "wallet",
+      "roles": [
+        "admin",
+        "manager"
+      ],
+      "open": "ai-wallet.index",
+      "open_label": "Open AI Wallet"
+    },
+    {
+      "slug": "support",
+      "group": "account",
+      "title": "Contact support",
+      "summary": "Raise a ticket with the Lead365 team and follow the reply in one thread.",
+      "sections": [
+        {
+          "heading": "Raise a ticket",
+          "steps": [
+            "Open Help & support from the sidebar, or the life-buoy icon at the top right.",
+            "Click the button to raise a new ticket.",
+            "Describe what you were doing, what you expected and what happened instead. Name the page.",
+            "Submit. The ticket appears in your list with its status."
+          ]
+        },
+        {
+          "heading": "Follow the conversation",
+          "steps": [
+            "Open a ticket to read the replies and answer in the same thread.",
+            "Close a ticket when the problem is solved. Reopen it if the problem comes back."
+          ],
+          "tips": [
+            "A notification appears in the bell when the team replies."
+          ]
+        }
+      ],
+      "icon": "life-buoy",
+      "open": "support.index",
+      "open_label": "Open support tickets"
+    },
+    {
+      "slug": "troubleshooting",
+      "group": "account",
+      "title": "Common problems",
+      "summary": "Quick fixes for the problems we see most often.",
+      "sections": [
+        {
+          "heading": "I cannot see a module",
+          "steps": [
+            "Ask an admin to check Settings → Team access. Admins can turn on modules for you.",
+            "Your plan may not include the module. Check Settings → Billing."
+          ]
+        },
+        {
+          "heading": "A page looks old or stuck",
+          "steps": [
+            "Refresh the page. If it still looks wrong, log out and log in again.",
+            "If it still fails, try a private browser window to rule out a browser extension."
+          ]
+        },
+        {
+          "heading": "A form will not save",
+          "steps": [
+            "Look at the red message at the top of the page. It lists every field that needs a fix."
+          ]
+        },
+        {
+          "heading": "WhatsApp messages are not coming in",
+          "steps": [
+            "Open WhatsApp Inbox and check that the number is connected under Integrations.",
+            "Check the AI wallet and WhatsApp wallet balances.",
+            "If it still fails, open a support ticket with the phone number and the time."
+          ]
+        },
+        {
+          "heading": "Facebook login says a URL is blocked",
+          "steps": [
+            "This is set in your Meta app, not in Lead365. Add your Lead365 web address to the Valid OAuth Redirect URIs and App domains in the Meta developer settings.",
+            "Ask your technical contact or our support team for the exact addresses to add."
+          ]
+        },
+        {
+          "heading": "Ad leads are not arriving",
+          "steps": [
+            "Open Ads Doctor & Retargeting and click Run check. It shows which lead-sync step failed.",
+            "A failed sync also notifies the workspace owner."
+          ]
+        }
+      ],
+      "icon": "help-circle"
+    },
+    {
+      "slug": "leads",
+      "group": "sales",
+      "title": "Leads",
+      "summary": "Every lead in one list: add, import, find, assign, move through stages and log each call, message and meeting.",
+      "sections": [
+        {
+          "heading": "Add a lead",
+          "steps": [
+            "Click + Add Lead on the Leads page, or use Quick add → Add lead in the top bar.",
+            "Enter the name and phone number. Add email, city, state, source, priority, deal value and tags if you have them.",
+            "Choose the stage and the person it is assigned to, then click Save Lead.",
+            "Fields your business added under Settings → Business fields also appear on this form."
+          ]
+        },
+        {
+          "heading": "Import or export many leads",
+          "steps": [
+            "Click Import on the Leads page and download the CSV template so your columns match.",
+            "Upload a CSV file of up to 5 MB. Lead365 detects the columns automatically.",
+            "Admins and managers can click Export to download the leads that match the current filters."
+          ]
+        },
+        {
+          "heading": "Find, assign and update",
+          "steps": [
+            "Search by name, phone, email or city. Filter by stage, priority, source, tags, UTM campaign, assignee or date.",
+            "Open a lead and click Edit to change it. The edit page also has Delete, and a Lost reason when the lead is lost.",
+            "Tick several leads to assign them or move them to a stage in one step.",
+            "Open Hot leads under Leads for the queue of leads that need a reply first."
+          ]
+        },
+        {
+          "heading": "Activity on a lead",
+          "steps": [
+            "On the lead page, use Add activity to write a note, log a call (with its status and duration), schedule a follow-up or record a meeting.",
+            "Send to Meta passes a conversion to Meta so your ads can improve. It needs Meta connected."
+          ]
+        }
+      ],
+      "icon": "users",
+      "module": "leads"
+    },
+    {
+      "slug": "pipeline",
+      "group": "sales",
+      "title": "Pipeline",
+      "summary": "A board of stages where each lead is a card. Move deals forward by dragging them.",
+      "sections": [
+        {
+          "heading": "Work the board",
+          "steps": [
+            "Open Pipeline. Each column is a stage and each card is a lead.",
+            "Drag a card to another stage to move the lead. Its stage updates.",
+            "Click Add Lead to create a lead. You can choose its stage in the form."
+          ]
+        },
+        {
+          "heading": "Manage stages",
+          "steps": [
+            "Click Manage Stages. Add a stage with a name and colour, rename one, or drag stages into order.",
+            "Mark one stage as Won and one as Lost. Reports use them to count won and lost deals."
+          ]
+        },
+        {
+          "heading": "Delete a stage",
+          "steps": [
+            "Check the lead count next to the stage name first. Move its leads to another stage before you delete it."
+          ]
+        }
+      ],
+      "icon": "pipeline",
+      "module": "pipeline"
+    },
+    {
+      "slug": "follow-ups",
+      "group": "sales",
+      "title": "Follow-ups",
+      "summary": "Reminders for every lead, so no call or reply is missed.",
+      "sections": [
+        {
+          "heading": "Schedule a follow-up",
+          "steps": [
+            "Open a lead and click Schedule follow-up (or New follow-up in the activity section).",
+            "Pick the date and time, add notes for the call and save."
+          ]
+        },
+        {
+          "heading": "Work the list",
+          "steps": [
+            "On the Follow-ups page, filter by From and To dates.",
+            "Use Call or WhatsApp to reach the lead, or open the lead for its history.",
+            "Mark a follow-up Completed and note the outcome."
+          ]
+        },
+        {
+          "heading": "Smart sequences (admins and managers)",
+          "steps": [
+            "Open Follow-ups → Smart sequences to set up a series of follow-up steps that run for a lead automatically."
+          ]
+        }
+      ],
+      "icon": "bell",
+      "module": "follow-ups"
+    },
+    {
+      "slug": "calls",
+      "group": "sales",
+      "title": "Call tracking",
+      "summary": "Virtual numbers for each campaign, a call log with recordings, and call reports.",
+      "sections": [
+        {
+          "heading": "Add a tracking number",
+          "steps": [
+            "Open Call Tracking and go to the Call Tracking Numbers page. Click Add Tracking Number.",
+            "Enter the tracking number from your call provider, a label, the number calls should forward to, and a source tag such as google_ads."
+          ],
+          "tips": [
+            "Buy virtual numbers from your call provider, for example Exotel, Knowlarity or Mcube. Use one number per campaign."
+          ]
+        },
+        {
+          "heading": "What happens on a call",
+          "steps": [
+            "When someone calls a tracking number, Lead365 creates a lead tagged with the campaign."
+          ]
+        },
+        {
+          "heading": "Call log and recordings",
+          "steps": [
+            "The call log shows each call with its status, duration and recording where one is available.",
+            "The Android app (Call Recording) attaches recordings to the lead automatically."
+          ]
+        },
+        {
+          "heading": "Reports",
+          "steps": [
+            "Use the call performance reports to see calls handled by each person."
+          ]
+        }
+      ],
+      "icon": "phone",
+      "module": "calls"
+    },
+    {
+      "slug": "call-intelligence",
+      "group": "sales",
+      "title": "Call Intelligence",
+      "summary": "Each recorded call becomes a transcript, an AI summary and a next action.",
+      "sections": [
+        {
+          "heading": "Read a call",
+          "steps": [
+            "Open Call Intelligence and click a call.",
+            "You see the transcript, the AI summary, the commitments made, the objections raised and the next action."
+          ]
+        },
+        {
+          "heading": "Create a task from the next action",
+          "steps": [
+            "Click the option to create a rep task from the next action. The rep gets a follow-up task."
+          ]
+        },
+        {
+          "heading": "Tell it about your business",
+          "steps": [
+            "Use the settings on this page to list your products and competitors, separated by commas, so the summary picks them out."
+          ],
+          "tips": [
+            "AI must be enabled for your installation. If the page says AI is not enabled, contact the Lead365 team."
+          ]
+        }
+      ],
+      "icon": "mic",
+      "module": "call-intelligence"
+    },
+    {
+      "slug": "bookings",
+      "group": "sales",
+      "title": "Bookings & Payments",
+      "summary": "Customers book a time and pay inside WhatsApp, with reminders and no-show follow-up.",
+      "sections": [
+        {
+          "heading": "Set your booking rules",
+          "steps": [
+            "Open Bookings & Payments and go to Booking rules.",
+            "Set when the day starts and ends, the buffer between bookings in minutes, and how many days ahead customers can book."
+          ]
+        },
+        {
+          "heading": "Share a booking link",
+          "steps": [
+            "Click Create link for a lead, or copy the link for all won leads and send it on WhatsApp."
+          ]
+        },
+        {
+          "heading": "Book a walk-in or phone customer",
+          "steps": [
+            "Choose No lead for a walk-in, or pick a lead. Choose the day, pick a free slot and click Confirm booking.",
+            "The customer gets the confirmation on WhatsApp."
+          ]
+        },
+        {
+          "heading": "Payments, reminders and no-shows",
+          "steps": [
+            "Ask for an advance or fee payment link with a booking. Reminders go out automatically.",
+            "Mark a booking as a no-show. The no-show recovery message is sent to bring the customer back.",
+            "Under After Won, choose whether a paid deal moves the lead to a stage or keeps its current stage."
+          ]
+        }
+      ],
+      "icon": "calendar-check",
+      "module": "bookings"
+    },
+    {
+      "slug": "speed-to-lead",
+      "group": "sales",
+      "title": "Speed-to-Lead & Routing",
+      "summary": "Get a hot lead a reply fast: an escalation ladder, smart routing and rep availability.",
+      "sections": [
+        {
+          "heading": "Set the ladder timings",
+          "steps": [
+            "Open Speed-to-Lead & Routing and set the minutes for each step: rep, manager and owner.",
+            "Enter the manager's phone number so WhatsApp alerts reach them."
+          ]
+        },
+        {
+          "heading": "Add smart assignment rules",
+          "steps": [
+            "Click Add rule to match leads by area, language or other fields to the team member most likely to close them.",
+            "Higher rules win. Busy reps are skipped automatically."
+          ]
+        },
+        {
+          "heading": "Rep availability",
+          "steps": [
+            "Reps set My status to busy or available. Team availability shows who can take hot leads now."
+          ]
+        },
+        {
+          "heading": "Test the ladder",
+          "steps": [
+            "Pick a lead and press Simulate. The timer runs fast (one second is about one minute), so you can watch the escalation."
+          ],
+          "tips": [
+            "Add your team under Settings → Team before you set the ladder.",
+            "Recent escalations show when each hot lead started and which step it reached."
+          ]
+        }
+      ],
+      "icon": "clock",
+      "module": "speed-to-lead"
+    },
+    {
+      "slug": "intent-signals",
+      "group": "sales",
+      "title": "Intent Signals",
+      "summary": "Every click, download and reply adds points to a lead's score. You decide the points.",
+      "sections": [
+        {
+          "heading": "Start from your industry preset",
+          "steps": [
+            "Lead365 gives your industry a starting list of signals.",
+            "Rename any signal, change its points or switch it off."
+          ]
+        },
+        {
+          "heading": "Add a signal",
+          "steps": [
+            "Click Add signal, or pick one from the library. Give it a name and points, then click Save rules."
+          ]
+        },
+        {
+          "heading": "See why a score moved",
+          "steps": [
+            "The live signal feed lists the latest 30 signals across your leads.",
+            "Open a lead to see every reason on its timeline."
+          ]
+        },
+        {
+          "heading": "Test a signal",
+          "steps": [
+            "Pick a lead and use Simulate a signal to see its score move. The signal is saved on that lead, so test on a test lead."
+          ],
+          "tips": [
+            "Changes apply the next time a lead is scored."
+          ]
+        }
+      ],
+      "icon": "trending-up",
+      "module": "intent-signals"
+    },
+    {
+      "slug": "ai-qualification",
+      "group": "sales",
+      "title": "AI Agent",
+      "summary": "An AI assistant that chats with new leads on WhatsApp, asks your questions and hands hot leads to your team.",
+      "sections": [
+        {
+          "heading": "Turn the agent on",
+          "steps": [
+            "Open AI Agent → Qualification and switch on the channels it should answer, such as Meta lead ads or website popups.",
+            "Click Save settings. The badge shows AI active or AI paused."
+          ]
+        },
+        {
+          "heading": "Teach it your business (Knowledge base)",
+          "steps": [
+            "Click Add knowledge and add your services, prices, FAQs and policies.",
+            "Each source shows whether it is ready. Use Retry or Delete on a source when needed."
+          ]
+        },
+        {
+          "heading": "Choose the questions (Questions)",
+          "steps": [
+            "Add the questions the AI asks, one at a time and in your order. Start from a set for your industry.",
+            "Delete any question you do not need."
+          ]
+        },
+        {
+          "heading": "Set the tone and handover (Tone & handover)",
+          "steps": [
+            "Choose friendly, professional or sales tone.",
+            "Add handover phrases such as call me. When a lead uses one, the chat goes to a person."
+          ]
+        },
+        {
+          "heading": "Test before going live (Live simulator)",
+          "steps": [
+            "Chat as a lead in the simulator. Check the replies, the questions and the handover."
+          ],
+          "tips": [
+            "Budget and timeline the lead mentions are saved on the lead automatically.",
+            "AI replies use AI wallet credits. A warning appears when the balance is low."
+          ]
+        }
+      ],
+      "icon": "sparkles",
+      "module": "ai-qualification"
+    },
+    {
+      "slug": "ads-doctor",
+      "group": "sales",
+      "title": "Ads Doctor & Retargeting",
+      "summary": "Checks that Meta lead sync is healthy, and stops you paying to reach people already in your CRM.",
+      "sections": [
+        {
+          "heading": "Run a check",
+          "steps": [
+            "Click Run check or Diagnose now. Lead365 tests lead sync and shows any failure.",
+            "A new failure notifies the workspace owner straight away. The hourly check keeps watching between your visits."
+          ]
+        },
+        {
+          "heading": "Stop paying to reach existing leads",
+          "steps": [
+            "Turn on the anti-waste exclusion audience. Your CRM contacts are synced to Meta, so ads skip people you already know."
+          ]
+        },
+        {
+          "heading": "Block test entries",
+          "steps": [
+            "Turn on Block test numbers so test entries do not become leads."
+          ]
+        },
+        {
+          "heading": "Ask the right questions on your Meta form",
+          "steps": [
+            "Add budget, location and timing questions in Meta Ads Manager. The answers arrive with the lead, so the AI does not ask again."
+          ],
+          "tips": [
+            "The weekly diagnosis shows which campaigns waste budget."
+          ]
+        }
+      ],
+      "icon": "shield",
+      "module": "ads-doctor"
+    },
+    {
+      "slug": "automations",
+      "group": "sales",
+      "title": "Automations",
+      "summary": "Send WhatsApp messages, assign leads, add tags and call webhooks automatically when something happens.",
+      "sections": [
+        {
+          "heading": "Create an automation",
+          "steps": [
+            "Open Automations and click Create Automation. Start from a template or build your own."
+          ]
+        },
+        {
+          "heading": "Choose who gets it",
+          "steps": [
+            "Pick who receives the message: the lead, the assigned agent, a specific person, or a broadcast to a group such as all managers.",
+            "Round robin rotates across agents one by one."
+          ]
+        },
+        {
+          "heading": "Build the flow",
+          "steps": [
+            "In the builder, click a step to add it: Message, Template, Question, Delay, Condition, Assign, Add Tag, Remove Tag, Webhook, API, WhatsApp Flow, Transfer or End.",
+            "Click Save Flow when you are done."
+          ],
+          "tips": [
+            "Use Delay to space out reminders, for example the day before a meeting."
+          ]
+        },
+        {
+          "heading": "Edit and check results",
+          "steps": [
+            "Open an automation and click Edit to change it.",
+            "The Logs page shows what was sent and to whom."
+          ],
+          "tips": [
+            "If the page says WhatsApp automation billing is disabled, the platform admin has turned it off for your account."
+          ]
+        }
+      ],
+      "icon": "bolt",
+      "module": "automations"
+    },
+    {
+      "slug": "targets",
+      "group": "sales",
+      "title": "Targets",
+      "summary": "Monthly targets for deals, revenue and calls, for each person or the whole team, with live progress.",
+      "sections": [
+        {
+          "heading": "Set a target",
+          "steps": [
+            "Open Targets and choose the month.",
+            "Choose the metric (for example deals or calls), enter the target number, and pick a person or Whole team.",
+            "Click Save target."
+          ]
+        },
+        {
+          "heading": "See progress",
+          "steps": [
+            "Each target shows its progress for the month. It moves as leads progress and calls are logged."
+          ]
+        },
+        {
+          "heading": "Remove a target",
+          "steps": [
+            "Click Remove on the target you no longer need."
+          ]
+        }
+      ],
+      "icon": "target",
+      "module": "targets"
+    },
+    {
+      "slug": "documents",
+      "group": "sales",
+      "title": "Invoices & Quotes",
+      "summary": "GST and non-GST invoices and quotations, shared on WhatsApp or by email.",
+      "sections": [
+        {
+          "heading": "Create a document",
+          "steps": [
+            "Open Invoices & Quotes and start a new document with the create button.",
+            "Choose whether it is a quotation or an invoice. Enter the customer (name, phone, email and GSTIN if you have it), then the document date and due date."
+          ]
+        },
+        {
+          "heading": "Add items",
+          "steps": [
+            "Click Add line and enter a description, the rate in ₹ and the GST %. Subtotal and total update as you type.",
+            "Leave GST empty for a non-GST document."
+          ]
+        },
+        {
+          "heading": "Notes and terms",
+          "steps": [
+            "Add a note or payment terms, for example: payment due in 15 days by bank transfer or UPI."
+          ]
+        },
+        {
+          "heading": "Share, edit and track",
+          "steps": [
+            "On the document page, use Edit, Print / Save PDF, Email or Share on WhatsApp.",
+            "Change the status to keep track of what is paid.",
+            "For a quotation, click Convert to invoice when the customer agrees."
+          ],
+          "tips": [
+            "The totals on the list show what is invoiced and what is still outstanding."
+          ]
+        }
+      ],
+      "icon": "file-spreadsheet",
+      "module": "documents"
+    },
+    {
+      "slug": "whatsapp-lead-capture",
+      "group": "messaging",
+      "title": "WhatsApp Inbox",
+      "summary": "Every WhatsApp conversation in one inbox. Each new conversation becomes a lead automatically.",
+      "sections": [
+        {
+          "heading": "Reply to a customer",
+          "steps": [
+            "Open WhatsApp Inbox and choose a conversation on the left.",
+            "Type your reply and click Send."
+          ]
+        },
+        {
+          "heading": "Send a template outside the 24-hour window",
+          "steps": [
+            "After 24 hours without a reply, WhatsApp only accepts approved templates.",
+            "Choose a template, fill in its variables and send it."
+          ]
+        },
+        {
+          "heading": "Share files and notes",
+          "steps": [
+            "Send images and other media with an optional caption.",
+            "Add an internal note to a conversation. Customers do not see internal notes."
+          ]
+        },
+        {
+          "heading": "Send a WhatsApp Flow",
+          "steps": [
+            "Send a published WhatsApp Flow from the conversation. Only published flows are listed."
+          ]
+        },
+        {
+          "heading": "Calls on WhatsApp",
+          "steps": [
+            "Where calling on WhatsApp is turned on, you can call from the conversation.",
+            "Calls are recorded. Tell the customer before you start."
+          ]
+        }
+      ],
+      "icon": "whatsapp",
+      "module": "whatsapp-lead-capture"
+    },
+    {
+      "slug": "whatsapp-flows",
+      "group": "messaging",
+      "title": "WhatsApp Flows",
+      "summary": "Forms that open inside WhatsApp, for bookings, prices or eligibility. Answers are saved as leads.",
+      "sections": [
+        {
+          "heading": "Start from a starter flow",
+          "steps": [
+            "Open WhatsApp Flows and choose a starter from the library, for example booking, price or EMI, or eligibility."
+          ]
+        },
+        {
+          "heading": "Build the screens",
+          "steps": [
+            "Click Create Flow and give the flow a name.",
+            "Build each screen on the left. The phone on the right updates as you go.",
+            "Add fields such as text, dropdown, checkbox group or date picker. Give each field a name and label."
+          ]
+        },
+        {
+          "heading": "Publish and send",
+          "steps": [
+            "Publish the flow. Only published flows can be sent from the inbox or from automations."
+          ],
+          "tips": [
+            "The preview is approximate. A real phone may show the screen slightly differently."
+          ]
+        }
+      ],
+      "icon": "workflow",
+      "module": "whatsapp-flows"
+    },
+    {
+      "slug": "whatsapp-ads",
+      "group": "messaging",
+      "title": "WhatsApp Ads",
+      "summary": "Click-to-WhatsApp ad campaigns that you build, publish and monitor from Lead365.",
+      "sections": [
+        {
+          "heading": "Before you start",
+          "steps": [
+            "WhatsApp Ads is a paid add-on. Its price is shown in the Add-ons marketplace.",
+            "If it is not active, the page shows a restricted screen. Request it there and the platform team turns it on."
+          ]
+        },
+        {
+          "heading": "Create a campaign in five steps",
+          "steps": [
+            "1. Setup: choose the ad account.",
+            "2. Ad: choose the format (Normal, Video or Carousel), add the image or video and the ad copy. You can use Generate with AI.",
+            "3. Audience: choose the countries. Meta shows the ad only in these countries.",
+            "4. Budget & duration: set the budget and how long it runs.",
+            "5. Review & publish: check everything, then publish."
+          ]
+        },
+        {
+          "heading": "Monitor and manage",
+          "steps": [
+            "Pause, resume or sync results from the campaign list.",
+            "Cost per conversation appears next to won deals."
+          ],
+          "tips": [
+            "The budget is a cap, not a target. You can pause a campaign at any time."
+          ]
+        }
+      ],
+      "icon": "megaphone",
+      "module": "whatsapp-ads"
+    },
+    {
+      "slug": "campaigns",
+      "group": "messaging",
+      "title": "Bulk Campaigns",
+      "summary": "Send one approved WhatsApp template to a group of leads or contacts.",
+      "sections": [
+        {
+          "heading": "Create a campaign",
+          "steps": [
+            "Open Bulk Campaigns and start a new campaign from the page's create button.",
+            "Enter the campaign name, choose the WhatsApp account and pick an approved message template."
+          ],
+          "tips": [
+            "If no templates appear, your account has no approved templates yet. Templates are approved by WhatsApp."
+          ]
+        },
+        {
+          "heading": "Choose the audience",
+          "steps": [
+            "Send to all active contacts, to contacts with certain tags, or to contacts with a custom attribute such as city = Mumbai."
+          ]
+        },
+        {
+          "heading": "Fill in the template variables",
+          "steps": [
+            "Each variable can come from contact data (name, phone, email) or be a fixed value you type."
+          ]
+        },
+        {
+          "heading": "Schedule and send",
+          "steps": [
+            "Leave Schedule empty to send now, or pick a date and time.",
+            "Messages per second: 30 is recommended.",
+            "Check the estimated cost before you send."
+          ]
+        },
+        {
+          "heading": "See the results",
+          "steps": [
+            "Open the campaign to see how many messages have gone out."
+          ]
+        }
+      ],
+      "icon": "send",
+      "module": "campaigns"
+    },
+    {
+      "slug": "click-links",
+      "group": "messaging",
+      "title": "Click-to-WhatsApp Links",
+      "summary": "Tracked WhatsApp links with UTM tags, so every enquiry shows where it came from.",
+      "sections": [
+        {
+          "heading": "Create a link",
+          "steps": [
+            "Open Click-to-WhatsApp Ads and create a tracked WhatsApp link.",
+            "Name it, then use the UTM builder to set the channel and campaign. Copy the URL."
+          ]
+        },
+        {
+          "heading": "Use the link",
+          "steps": [
+            "Put the link in your ad, post or website.",
+            "The Ads Manager setup box shows which UTM values to use at the ad level."
+          ]
+        },
+        {
+          "heading": "Read the results",
+          "steps": [
+            "Each link shows its clicks and the leads it brought in.",
+            "A lead counts as won when it is at a won stage now."
+          ]
+        },
+        {
+          "heading": "How a click is matched",
+          "steps": [
+            "The link adds a short hidden line to the first message. Lead365 uses it to match the enquiry to the click.",
+            "The lead gets the UTMs, campaign and tags of that click. Keep the hidden line so matching works."
+          ]
+        }
+      ],
+      "icon": "link",
+      "module": "click-links"
+    },
+    {
+      "slug": "greetings",
+      "group": "messaging",
+      "title": "Greetings",
+      "summary": "Personal festival and birthday wishes, sent on WhatsApp.",
+      "sections": [
+        {
+          "heading": "Write a greeting",
+          "steps": [
+            "Open Greetings and write a new greeting.",
+            "Give it a title, choose the occasion (for example Diwali, New Year or a birthday) and write the message."
+          ],
+          "tips": [
+            "Use the name placeholder described on the form to add each customer's name."
+          ]
+        },
+        {
+          "heading": "Choose who gets it",
+          "steps": [
+            "Pick the audience under Send to. Optionally set a Remind me date."
+          ]
+        },
+        {
+          "heading": "Send it",
+          "steps": [
+            "Open the greeting and click Send on WhatsApp. Review the list of recipients, then send.",
+            "Click Mark as sent so you can keep track."
+          ],
+          "tips": [
+            "Leads without a phone number are skipped."
+          ]
+        }
+      ],
+      "icon": "heart",
+      "module": "greetings"
+    },
+    {
+      "slug": "tasks",
+      "group": "work",
+      "title": "Tasks",
+      "summary": "Plan and hand out the work for each lead and project, with status, priority and a due date.",
+      "sections": [
+        {
+          "heading": "Add a task",
+          "steps": [
+            "Open Tasks and start a new task with its create button, or use Quick add → Add task.",
+            "Enter the title and a short description, then set the due date, priority and status."
+          ]
+        },
+        {
+          "heading": "Link it to people and work",
+          "steps": [
+            "Assign it to a team member, link a related lead and choose a project if the task belongs to one."
+          ]
+        },
+        {
+          "heading": "Find tasks",
+          "steps": [
+            "Filter by Assigned to me or Anyone, and by status, priority or project."
+          ]
+        },
+        {
+          "heading": "Edit or delete",
+          "steps": [
+            "Click Edit to change a task, or Delete to remove it."
+          ],
+          "tips": [
+            "Tasks with a due date also show in the Calendar."
+          ]
+        }
+      ],
+      "icon": "check-circle",
+      "module": "tasks"
+    },
+    {
+      "slug": "calendar",
+      "group": "work",
+      "title": "Calendar",
+      "summary": "Follow-ups, meetings and task deadlines in one calendar.",
+      "sections": [
+        {
+          "heading": "Read the calendar",
+          "steps": [
+            "Each item shows its type: Follow-up, Meeting or Task due.",
+            "High priority and overdue items are marked."
+          ]
+        },
+        {
+          "heading": "Move around",
+          "steps": [
+            "Use Previous, Next and Today to move between dates."
+          ]
+        },
+        {
+          "heading": "Change an item",
+          "steps": [
+            "To change something, open its own page: the lead, the task or the meeting."
+          ],
+          "tips": [
+            "You do not add items here. Create them from the lead, task or meeting, and they appear here automatically."
+          ]
+        }
+      ],
+      "icon": "calendar",
+      "module": "calendar"
+    },
+    {
+      "slug": "meetings",
+      "group": "work",
+      "title": "Reminders & Meetings",
+      "summary": "Client meetings and reminders, with notifications.",
+      "sections": [
+        {
+          "heading": "Schedule a meeting",
+          "steps": [
+            "Open Reminders & Meetings and click Schedule one.",
+            "Enter the title, start and end time, the location or meeting link, and the agenda."
+          ]
+        },
+        {
+          "heading": "Link it to a contact",
+          "steps": [
+            "Choose the related lead, or type the contact's name and WhatsApp number. Leads are also matched by phone number."
+          ]
+        },
+        {
+          "heading": "Edit and finish",
+          "steps": [
+            "Click Edit to change the time or place.",
+            "Mark a meeting done when it ends. It moves from Upcoming to Past."
+          ],
+          "tips": [
+            "To send WhatsApp reminders before a meeting, set them up in Automations (for example the day before)."
+          ]
+        }
+      ],
+      "icon": "clock",
+      "module": "meetings"
+    },
+    {
+      "slug": "notes",
+      "group": "work",
+      "title": "Notes",
+      "summary": "Notes for the team: organise, pin and search them.",
+      "sections": [
+        {
+          "heading": "Add a note",
+          "steps": [
+            "Click New note, enter a title and write the note, then click Save note."
+          ]
+        },
+        {
+          "heading": "Pin and search",
+          "steps": [
+            "Pin an important note to keep it at the top.",
+            "Use the search box to find notes by text."
+          ]
+        },
+        {
+          "heading": "Edit or delete",
+          "steps": [
+            "Click Edit on a note to change it, or Delete to remove it."
+          ]
+        }
+      ],
+      "icon": "file",
+      "module": "notes"
+    },
+    {
+      "slug": "chat",
+      "group": "work",
+      "title": "Team Chat",
+      "summary": "Quick team messages for updates and questions.",
+      "sections": [
+        {
+          "heading": "Send a message",
+          "steps": [
+            "Open Team Chat, type in the Write to the team box and send."
+          ]
+        },
+        {
+          "heading": "Keep the right information in the right place",
+          "steps": [
+            "Use chat for quick updates. Put anything you need to track in a task or a note."
+          ],
+          "tips": [
+            "Team chat is only for your team. Customers do not see it."
+          ]
+        }
+      ],
+      "icon": "message-circle",
+      "module": "chat"
+    },
+    {
+      "slug": "projects",
+      "group": "work",
+      "title": "Projects",
+      "summary": "Projects with their own tasks, progress and deadlines.",
+      "sections": [
+        {
+          "heading": "Create a project",
+          "steps": [
+            "Open Projects and click Create one.",
+            "Enter the project name, client, start date, status and a short description."
+          ]
+        },
+        {
+          "heading": "Add tasks",
+          "steps": [
+            "Open the project, type a task title and click Add task.",
+            "Tasks added to a project also appear in the Tasks page."
+          ]
+        },
+        {
+          "heading": "Track progress and delete",
+          "steps": [
+            "The project shows its progress from its tasks.",
+            "Delete project is at the bottom of the project page. Check the project's tasks first."
+          ]
+        }
+      ],
+      "icon": "layers",
+      "module": "projects"
+    },
+    {
+      "slug": "service",
+      "group": "work",
+      "title": "Service Jobs",
+      "summary": "Customer service jobs from intake to closure: schedule, assign, update and bill.",
+      "sections": [
+        {
+          "heading": "Add a job",
+          "steps": [
+            "Open Service Jobs and start a new job with its create button.",
+            "Choose the job type and the customer. Pick a lead, or enter a new name and phone number.",
+            "Enter the service address and describe what needs doing."
+          ]
+        },
+        {
+          "heading": "Schedule and assign",
+          "steps": [
+            "Set the scheduled date and time, the priority and the person it is assigned to.",
+            "Add details for the technician, such as the model number or what the customer said."
+          ]
+        },
+        {
+          "heading": "Update the job",
+          "steps": [
+            "On the job page, add a note: what was found, parts used or instructions from the customer.",
+            "Change the status, reassign the job or mark it Completed. Use Cancel job or Reopen job when needed."
+          ]
+        },
+        {
+          "heading": "Bill the job",
+          "steps": [
+            "Enter the Amount to bill (₹) on the job."
+          ],
+          "tips": [
+            "Job history shows every update in order."
+          ]
+        }
+      ],
+      "icon": "wrench",
+      "module": "service"
+    },
+    {
+      "slug": "forms",
+      "group": "capture",
+      "title": "Lead Forms",
+      "summary": "Build a form, share its link or embed it on your website. Every submission becomes a lead.",
+      "sections": [
+        {
+          "heading": "Create a form",
+          "steps": [
+            "Click Create Form. Enter the form name and title, then start from a template or add fields yourself."
+          ]
+        },
+        {
+          "heading": "Add and arrange fields",
+          "steps": [
+            "For each field, set the type, label, placeholder and width (full or half).",
+            "For a dropdown, enter the options one per line."
+          ]
+        },
+        {
+          "heading": "Finish the look",
+          "steps": [
+            "Set the submit button text, the colours and the thank-you message.",
+            "Add a redirect URL if you want visitors sent to a page after they submit."
+          ]
+        },
+        {
+          "heading": "Share the form",
+          "steps": [
+            "Use the Live Preview to see the form as visitors see it.",
+            "Click View & Share to copy the link or the embed code."
+          ]
+        }
+      ],
+      "icon": "form",
+      "module": "forms"
+    },
+    {
+      "slug": "widgets",
+      "group": "capture",
+      "title": "Website Widgets",
+      "summary": "Popups on your website that capture a lead when a visitor arrives or is about to leave.",
+      "sections": [
+        {
+          "heading": "Create a widget",
+          "steps": [
+            "Open Widgets and click Create Widget.",
+            "Choose the entry or exit popup and fill in the text and the form details."
+          ]
+        },
+        {
+          "heading": "Add it to your website",
+          "steps": [
+            "Open the widget and click View & Embed to copy the code.",
+            "Paste the code just before the closing body tag of your website."
+          ],
+          "tips": [
+            "Check the popup on a phone as well as a computer."
+          ]
+        },
+        {
+          "heading": "Change or remove a widget",
+          "steps": [
+            "Click Edit to change the text or look."
+          ]
+        }
+      ],
+      "icon": "puzzle",
+      "module": "widgets"
+    },
+    {
+      "slug": "utm",
+      "group": "capture",
+      "title": "UTM Tracker",
+      "summary": "See which campaigns and sources bring leads, and which of them become won deals.",
+      "sections": [
+        {
+          "heading": "Read the report",
+          "steps": [
+            "Open UTM Tracker. Each row shows a UTM source and campaign with its lead count and won deals."
+          ]
+        },
+        {
+          "heading": "Filter",
+          "steps": [
+            "Choose a date range and filter by UTM source or campaign."
+          ]
+        },
+        {
+          "heading": "Export",
+          "steps": [
+            "Click Export to download the leads behind the report."
+          ]
+        }
+      ],
+      "icon": "link",
+      "module": "utm"
+    },
+    {
+      "slug": "integrations",
+      "group": "capture",
+      "title": "Integrations & API",
+      "summary": "Connect Lead365 to your ad accounts and WhatsApp providers, and create API tokens and webhooks.",
+      "sections": [
+        {
+          "heading": "Connect a channel",
+          "steps": [
+            "Open Integrations and choose the channel: Meta (Facebook and Instagram lead forms and Conversions API), Google Ads, WhatsApp providers or other connections."
+          ],
+          "tips": [
+            "A channel marked Not in your plan needs a plan change first."
+          ]
+        },
+        {
+          "heading": "Create an API token",
+          "steps": [
+            "Under API Tokens, click + New Token and give it a name.",
+            "Copy the token straight away. It is shown only once."
+          ]
+        },
+        {
+          "heading": "Add an outgoing webhook",
+          "steps": [
+            "Click + Add Webhook and enter the URL to send events to.",
+            "Use Test to send a sample event, and switch the webhook on or off as needed."
+          ]
+        },
+        {
+          "heading": "Zapier, Pabbly and AiSensy",
+          "steps": [
+            "Setup guides for Zapier, Pabbly Connect and AiSensy are on the same page."
+          ],
+          "tips": [
+            "Delete any token you no longer use."
+          ]
+        }
+      ],
+      "icon": "plug",
+      "module": "integrations"
+    },
+    {
+      "slug": "hrms",
+      "group": "hr",
+      "title": "Staff & Attendance",
+      "summary": "Your team's profiles, daily attendance and leave, in one place.",
+      "sections": [
+        {
+          "heading": "Add a staff profile",
+          "steps": [
+            "Open Staff & Attendance and choose a team member. Team members come from Settings → Team.",
+            "Add the designation, department, joining date and monthly salary."
+          ],
+          "tips": [
+            "A person without a designation and monthly salary is not included in payroll."
+          ]
+        },
+        {
+          "heading": "Mark attendance",
+          "steps": [
+            "Mark each person's attendance for the day.",
+            "The number of days present this month feeds payroll."
+          ]
+        },
+        {
+          "heading": "Leave requests",
+          "steps": [
+            "Review the pending leave requests and approve or reject them.",
+            "Each person gets 2 days of leave a month by default."
+          ]
+        }
+      ],
+      "icon": "users",
+      "module": "hrms"
+    },
+    {
+      "slug": "payroll",
+      "group": "hr",
+      "title": "Payroll",
+      "summary": "Monthly pay for your team, calculated from salary and attendance.",
+      "sections": [
+        {
+          "heading": "Generate a payroll run",
+          "steps": [
+            "Open Payroll, pick the month and click Generate payroll."
+          ]
+        },
+        {
+          "heading": "How pay is worked out",
+          "steps": [
+            "Net pay = monthly salary × paid days ÷ days in the month.",
+            "Paid days = days present + half days (½) + approved leave."
+          ]
+        },
+        {
+          "heading": "Review a run",
+          "steps": [
+            "Open a run to see each person's pay and its status."
+          ],
+          "tips": [
+            "Check attendance and leave before you generate the run, because pay is worked out from them."
+          ]
+        }
+      ],
+      "icon": "wallet",
+      "module": "payroll",
+      "roles": [
+        "admin"
+      ]
+    },
+    {
+      "slug": "hiring",
+      "group": "hr",
+      "title": "Hiring",
+      "summary": "Post roles, collect applications and move candidates through interviews to hire.",
+      "sections": [
+        {
+          "heading": "Create a role",
+          "steps": [
+            "Open Hiring and fill in the role form. Write the job description yourself, or let AI draft it."
+          ]
+        },
+        {
+          "heading": "Share the apply link",
+          "steps": [
+            "Click Copy apply link and share it on WhatsApp, Instagram or your website.",
+            "Applicants fill in the form without logging in."
+          ]
+        },
+        {
+          "heading": "Move candidates along",
+          "steps": [
+            "The candidate pipeline shows Applicants, Interviews to do, Hired and Closed.",
+            "Change a candidate's stage as they move through the process."
+          ]
+        },
+        {
+          "heading": "Add a hire to your staff",
+          "steps": [
+            "When a candidate is hired, click Add to staff to create their staff profile in Staff & Attendance."
+          ],
+          "tips": [
+            "Add a candidate by hand with Add a candidate if they did not apply online."
+          ]
+        }
+      ],
+      "icon": "briefcase",
+      "module": "hiring"
+    }
+  ]
+}

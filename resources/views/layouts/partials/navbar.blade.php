@@ -66,7 +66,7 @@
                 </div>
             @endif
 
-            <a href="{{ route('support.index') }}" title="Help & support" class="text-gray-500 transition-colors hover:text-gray-700">
+            <a href="{{ route('help-center.index') }}" title="Help center" aria-label="Help center" class="text-gray-500 transition-colors hover:text-gray-700">
                 <x-icon name="life-buoy" class="h-5 w-5" />
             </a>
 

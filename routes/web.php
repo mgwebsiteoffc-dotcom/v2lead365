@@ -423,6 +423,10 @@ Route::middleware(['auth', 'onboarded', 'org.active'])->group(function () {
         Route::patch('/{ticket}/reopen', [App\Http\Controllers\SupportController::class, 'reopen'])->name('support.reopen');
     });
 
+    // Help center: how-to guides for every module and for the business setup (searchable, role-aware).
+    Route::get('/help-center', [App\Http\Controllers\HelpCenterController::class, 'index'])->name('help-center.index');
+    Route::get('/help-center/{slug}', [App\Http\Controllers\HelpCenterController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('help-center.show');
+
     // Meta Integration
     Route::middleware(['role:admin,manager', 'plan.integration:meta'])->group(function () {
         Route::get('/meta', [App\Http\Controllers\MetaController::class, 'index'])->name('meta.index');

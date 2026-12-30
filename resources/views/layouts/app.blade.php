@@ -24,6 +24,8 @@
         }
     }
 
+    $commandItems[] = ['route' => 'help-center.index', 'label' => 'Help center', 'icon' => 'life-buoy', 'group' => 'Help', 'search' => 'help center guide how to use support ticket faq'];
+
     // Wallets are not modules, so they are added to the palette explicitly for the roles that can top up.
     if (auth()->user()->isManager()) {
         $commandItems[] = ['route' => 'ai-wallet.index', 'label' => 'AI Wallet', 'icon' => 'sparkles', 'group' => 'Billing', 'search' => 'ai wallet credits balance top up recharge'];
@@ -159,6 +161,8 @@
             </div>
         </div>
     </div>
+
+    @include('layouts.partials.help-button')
 
     @stack('scripts')
 </body>

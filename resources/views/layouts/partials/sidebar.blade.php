@@ -122,7 +122,7 @@
 
         $bottomItems = [
             ['route' => 'settings.index', 'icon' => 'settings', 'label' => 'Settings', 'also' => ['settings.*']],
-            ['route' => 'support.index', 'icon' => 'life-buoy', 'label' => 'Help & support', 'also' => []],
+            ['route' => 'help-center.index', 'icon' => 'life-buoy', 'label' => 'Help center', 'also' => ['help-center.*', 'support.*']],
         ];
         if ($currentUser->isAdmin()) {
             $bottomItems[] = ['route' => 'dashboard', 'icon' => 'sliders', 'label' => 'Manage modules', 'params' => ['manage' => 1]];
