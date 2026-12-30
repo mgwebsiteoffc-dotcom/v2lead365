@@ -229,6 +229,14 @@ class ServiceController extends ModuleController
     /** When a lead is chosen, copy its name/phone if the fields were left empty. */
     protected function fillCustomerFromLead(array &$data): void
     {
+        // No lead chosen but the typed phone belongs to a lead → link it so the job shows on the lead page.
+        if (empty($data['lead_id']) && ! empty($data['customer_phone'])) {
+            $digits = substr(preg_replace('/\D+/', '', (string) $data['customer_phone']), -10);
+            $data['lead_id'] = strlen($digits) >= 8
+                ? Lead::where('organization_id', $this->orgId())->where('phone', 'like', '%' . $digits)->orderByDesc('id')->value('id')
+                : null;
+        }
+
         if (empty($data['lead_id'])) {
             return;
         }

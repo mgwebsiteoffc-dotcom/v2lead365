@@ -220,65 +220,52 @@
         </div>
     </div>
 
-    <!-- Add-ons (paid extras on top of the plan) — catalogue lives in Super Admin → Add-ons -->
+    <!-- Add-ons: what's active on this workspace; buying happens in one place — the marketplace -->
     @php
         $addons = \App\Support\AddonCatalog::all();
-        $canBuyAddon = auth()->user()->role === 'admin';
+        $activeAddons = [];
+        foreach ($addons as $key => $addon) {
+            $inPlan = $org->planIncludesAddon($key);
+            $state = $org->addonState($key);
+            if ($inPlan || $state['enabled'] === true) {
+                $activeAddons[$key] = $addon + ['in_plan' => $inPlan, 'expires_at' => $org->addonExpiresAt($key), 'url' => $addonLaunchUrls[$key] ?? null];
+            }
+        }
     @endphp
     @if ($addons !== [])
         <div class="card mb-6">
             <div class="p-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
                 <h3 class="flex items-center gap-2 font-semibold text-gray-800">
                     <x-icon name="megaphone" class="h-4 w-4 text-amber-500" /> Add-ons
-                    <span class="text-xs font-normal text-gray-500">Paid extras you can add to any plan — no upgrade needed</span>
+                    <span class="text-xs font-normal text-gray-500">Extras on top of your plan</span>
                 </h3>
-                <a href="{{ route('marketplace.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700">
-                    Browse the marketplace <x-icon name="arrow-right" class="h-4 w-4" />
+                <a href="{{ route('marketplace.index') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+                    Browse add-ons <x-icon name="arrow-right" class="h-4 w-4" />
                 </a>
             </div>
             <div class="divide-y divide-gray-50">
-                @foreach ($addons as $key => $addon)
-                    @php
-                        $state = $org->addonState($key);
-                        $enabled = $state['enabled'] === true;
-                        $inPlan = $org->planIncludesAddon($key);
-                        $requestedAt = $org->addonRequestedAt($key);
-                        $expiresAt = $org->addonExpiresAt($key);
-                        $price = '₹' . number_format((float) ($addon['price'] ?? 0));
-                    @endphp
-                    <div class="p-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex text-gray-400"><x-icon :name="$addon['icon'] ?? 'package'" class="h-4 w-4" /></span>
-                                <p class="font-medium text-gray-800">{{ $addon['label'] ?? ucfirst($key) }}</p>
-                                <span class="text-sm font-semibold text-gray-900">{{ $price }}<span class="font-normal text-gray-500">/{{ $addon['period'] ?? 'month' }}</span></span>
-                                @if ($inPlan)
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">Included in your plan</span>
-                                @elseif ($enabled)
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200"><x-icon name="check" class="h-3 w-3" /> Active{{ $expiresAt ? ' · renews ' . $expiresAt->format('d M Y') : '' }}</span>
-                                @elseif (!empty($state['expired']))
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-200">Expired {{ $expiresAt?->format('d M Y') }}</span>
-                                @elseif ($requestedAt)
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-200">Requested — pending</span>
-                                @else
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-500"><x-icon name="lock" class="h-3 w-3" /> Not active</span>
-                                @endif
+                @forelse ($activeAddons as $key => $addon)
+                    <div class="flex items-center justify-between gap-3 p-4">
+                        <div class="flex min-w-0 items-center gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><x-icon :name="$addon['icon'] ?? 'package'" class="h-5 w-5" /></span>
+                            <div class="min-w-0">
+                                <p class="truncate text-sm font-medium text-gray-800">{{ $addon['label'] ?? ucfirst($key) }}</p>
+                                <p class="text-xs text-gray-500">
+                                    @if($addon['in_plan'])
+                                        Included in your {{ ucfirst($org->plan ?: 'current') }} plan
+                                    @else
+                                        ₹{{ number_format((float) ($addon['price'] ?? 0)) }}/{{ $addon['period'] ?? 'month' }}{{ $addon['expires_at'] ? ' · renews ' . $addon['expires_at']->format('d M Y') : '' }}
+                                    @endif
+                                </p>
                             </div>
-                            <p class="mt-1 text-sm text-gray-500">{{ $addon['summary'] ?? '' }}</p>
                         </div>
-                        <div class="flex-shrink-0">
-                            @if ($inPlan || $enabled)
-                                <a href="{{ route('marketplace.index') }}" class="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-                                    Manage <x-icon name="arrow-right" class="h-4 w-4" />
-                                </a>
-                            @elseif ($canBuyAddon)
-                                <a href="{{ route('marketplace.index') }}#{{ $key }}" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
-                                    <x-icon name="bolt" class="h-4 w-4" /> Buy for {{ $price }}
-                                </a>
-                            @endif
-                        </div>
+                        @if(!empty($addon['url']))
+                            <a href="{{ $addon['url'] }}" class="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700">Open <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                        @endif
                     </div>
-                @endforeach
+                @empty
+                    <p class="p-4 text-sm text-gray-500">No add-ons on this workspace yet. Add exactly what you need — WhatsApp Ads, AI Chat and more — without changing your plan.</p>
+                @endforelse
             </div>
         </div>
     @endif

@@ -20,8 +20,8 @@
         @endif
 
         {{-- Active add-ons and purchase history --}}
-        <div class="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <div class="card lg:col-span-2">
+        <div class="mb-8 grid grid-cols-1 gap-6 {{ $purchases->isEmpty() ? '' : 'lg:grid-cols-3' }}">
+            <div class="card {{ $purchases->isEmpty() ? '' : 'lg:col-span-2' }}">
                 <div class="border-b border-gray-100 p-4">
                     <h3 class="flex items-center gap-2 font-semibold text-gray-800"><x-icon name="check-circle" class="h-4 w-4 text-emerald-500" /> Your add-ons</h3>
                 </div>
@@ -48,6 +48,7 @@
                     @endforelse
                 </div>
             </div>
+            @if ($purchases->isNotEmpty())
             <div class="card">
                 <div class="border-b border-gray-100 p-4">
                     <h3 class="flex items-center gap-2 font-semibold text-gray-800"><x-icon name="receipt" class="h-4 w-4 text-gray-400" /> Purchase history</h3>
@@ -61,11 +62,10 @@
                             </div>
                             <span class="text-sm font-semibold text-gray-900">₹{{ number_format((float) $purchase->amount) }}</span>
                         </div>
-                    @empty
-                        <p class="p-4 text-sm text-gray-500">No purchases yet.</p>
                     @endforelse
                 </div>
             </div>
+            @endif
         </div>
 
         {{-- Catalogue cards --}}
@@ -111,35 +111,41 @@
                     <div class="mt-auto space-y-2">
                         @if($cta === 'included')
                             <span class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200"><x-icon name="check" class="h-4 w-4" /> Included in your plan</span>
-                        @elseif($cta === 'active')
-                            <span class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600"><x-icon name="check-circle" class="h-4 w-4" /> Active{{ $item['expires_at'] ? ' until ' . $item['expires_at']->format('d M Y') : '' }}</span>
-                        @endif
-
-                        @if($canBuy && $cta !== 'included')
+                        @elseif($canBuy && $razorpayReady)
+                            {{-- One clear action: pay online and it unlocks instantly. --}}
                             <button type="button"
                                     @click="buy('{{ $key }}', '{{ $item['label'] }}')"
                                     :disabled="busy"
                                     class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
-                                <span x-show="!busy">{{ $cta === 'renew' ? 'Renew' : ($cta === 'active' ? 'Extend' : 'Buy now') }} · {{ $priceLabel }}</span>
+                                <span x-show="!busy">{{ $cta === 'renew' ? 'Renew' : ($cta === 'active' ? 'Extend' : 'Buy') }} · {{ $priceLabel }}</span>
                                 <span x-show="busy" x-cloak>Processing…</span>
                             </button>
-                            @if(! $razorpayReady)
-                                <p class="text-center text-xs text-amber-600">Online payment isn't configured on this workspace yet — use "Request" below.</p>
+                            <p class="text-center text-xs text-gray-400">
+                                @if($cta === 'active')
+                                    Active until {{ $item['expires_at']->format('d M Y') }} — renew any time.
+                                @elseif($cta === 'renew')
+                                    Expired {{ $item['expires_at']->format('d M Y') }} — renew to switch it back on.
+                                @else
+                                    Pay once, unlocks instantly. No plan change.
+                                @endif
+                            </p>
+                        @elseif($canBuy)
+                            {{-- Online payment not configured on this workspace: ask the team instead. --}}
+                            @if($cta === 'active')
+                                <span class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600"><x-icon name="check-circle" class="h-4 w-4" /> Active{{ $item['expires_at'] ? ' until ' . $item['expires_at']->format('d M Y') : '' }}</span>
+                            @else
+                                <form method="post" action="{{ route('marketplace.request') }}">
+                                    @csrf
+                                    <input type="hidden" name="addon" value="{{ $key }}">
+                                    <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                                        <x-icon name="headset" class="h-4 w-4" /> {{ !empty($item['requested_at']) ? 'Requested — ask again' : 'Request this add-on' }}
+                                    </button>
+                                </form>
+                                <p class="text-center text-xs text-gray-400">Our team enables it for you — usually the same day.</p>
                             @endif
-                        @endif
-
-                        @if($canBuy && $cta !== 'included' && (! $razorpayReady || $cta === 'buy'))
-                            <form method="post" action="{{ route('marketplace.request') }}">
-                                @csrf
-                                <input type="hidden" name="addon" value="{{ $key }}">
-                                <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50">
-                                    <x-icon name="headset" class="h-4 w-4" /> {{ !empty($item['requested_at']) ? 'Request again' : 'Request instead' }}
-                                </button>
-                            </form>
-                        @endif
-
-                        @if(! $canBuy && $cta !== 'included')
-                            <p class="text-center text-xs text-gray-500">Only a workspace admin can buy add-ons.</p>
+                        @else
+                            <span class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-600"><x-icon name="lock" class="h-4 w-4" /> Ask your workspace admin</span>
+                            <p class="text-center text-xs text-gray-400">Only an admin can buy add-ons.</p>
                         @endif
                     </div>
                 </div>

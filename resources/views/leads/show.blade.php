@@ -174,7 +174,7 @@
             @endif
         </div>
 
-        <div class="card p-5">
+        <div id="follow-up" class="card p-5 scroll-mt-24">
             <h3 class="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-800"><x-icon name="calendar" class="h-4 w-4 text-gray-400" /> Follow-up</h3>
             @if($lead->pendingFollowUp())
                 @php $fu = $lead->pendingFollowUp(); @endphp
@@ -241,62 +241,67 @@
         </div>
     @endif
 
-    {{-- Connected records: everything elsewhere in the app that points at this lead --}}
+    {{-- Linked records: one light row of chips for what exists, one "Add" menu for what can be linked --}}
     @php
-        $connected = [];
+        $linked = [];
+        $linkable = [];
         $me = auth()->user();
-        $tiles = [
-            'tasks' => ['label' => 'Tasks', 'icon' => 'check-square', 'route' => 'tasks.index', 'new' => 'tasks.create', 'count' => $lead->tasks_count],
-            'meetings' => ['label' => 'Meetings', 'icon' => 'clock', 'route' => 'meetings.index', 'new' => 'meetings.create', 'count' => $lead->meetings_count],
-            'follow-ups' => ['label' => 'Follow-ups', 'icon' => 'bell', 'route' => 'follow-ups.index', 'new' => null, 'count' => $lead->follow_ups_count],
-            'calls' => ['label' => 'Calls', 'icon' => 'phone', 'route' => 'calls.index', 'new' => null, 'count' => $lead->call_logs_count],
-            'notes' => ['label' => 'Notes', 'icon' => 'edit', 'route' => 'notes.index', 'new' => null, 'count' => $lead->notes_count],
-            'documents' => ['label' => 'Invoices & quotations', 'icon' => 'file-spreadsheet', 'route' => 'sales-documents.index', 'new' => null, 'count' => $lead->sales_documents_count],
-            'service' => ['label' => 'Service jobs', 'icon' => 'wrench', 'route' => 'service.index', 'new' => 'service.create', 'count' => $lead->service_jobs_count],
-            'bookings' => ['label' => 'Bookings', 'icon' => 'calendar', 'route' => 'bookings.index', 'new' => null, 'count' => $lead->bookings_count],
+        $types = [
+            'tasks' => ['label' => 'Tasks', 'one' => 'Task', 'icon' => 'check-square', 'route' => 'tasks.index', 'new' => 'tasks.create', 'count' => $lead->tasks_count],
+            'meetings' => ['label' => 'Meetings', 'one' => 'Meeting', 'icon' => 'clock', 'route' => 'meetings.index', 'new' => 'meetings.create', 'count' => $lead->meetings_count],
+            'follow-ups' => ['label' => 'Follow-ups', 'one' => 'Follow-up', 'icon' => 'bell', 'route' => 'follow-ups.index', 'new' => null, 'count' => $lead->follow_ups_count],
+            'calls' => ['label' => 'Calls', 'one' => 'Call', 'icon' => 'phone', 'route' => 'calls.index', 'new' => null, 'count' => $lead->call_logs_count],
+            'notes' => ['label' => 'Notes', 'one' => 'Note', 'icon' => 'edit', 'route' => 'notes.index', 'new' => null, 'count' => $lead->notes_count],
+            'documents' => ['label' => 'Invoices & quotes', 'one' => 'Invoice', 'icon' => 'file-spreadsheet', 'route' => 'sales-documents.index', 'new' => null, 'count' => $lead->sales_documents_count],
+            'service' => ['label' => 'Service jobs', 'one' => 'Service job', 'icon' => 'wrench', 'route' => 'service.index', 'new' => 'service.create', 'count' => $lead->service_jobs_count],
+            'bookings' => ['label' => 'Bookings', 'one' => 'Booking', 'icon' => 'calendar', 'route' => 'bookings.index', 'new' => null, 'count' => $lead->bookings_count],
         ];
-        // WhatsApp conversation with this lead (linked on the lead or matched by phone number).
-        if (!empty($conversation) && \Illuminate\Support\Facades\Route::has('inbox.index')) {
-            $tiles['inbox'] = ['label' => 'WhatsApp chat', 'icon' => 'whatsapp', 'route' => 'inbox.index', 'new' => null, 'count' => null, 'params' => ['conversation_id' => $conversation->id], 'countLabel' => 'Open'];
+        foreach ($types as $module => $type) {
+            if (!$me->canAccessModule($module) || !\Illuminate\Support\Facades\Route::has($type['route'])) {
+                continue;
+            }
+            $params = $module === 'documents' ? ['lead' => $lead->id, 'type' => 'all'] : ['lead' => $lead->id];
+            $type['url'] = route($type['route'], $params);
+            $type['newUrl'] = $type['new'] && \Illuminate\Support\Facades\Route::has($type['new']) ? route($type['new'], ['lead' => $lead->id]) : null;
+            if ($type['count'] > 0) {
+                $linked[] = $type;
+            }
+            if ($type['newUrl']) {
+                $linkable[] = $type;
+            }
         }
-        foreach ($tiles as $module => $tile) {
-            if ($module !== 'inbox' && !$me->canAccessModule($module)) {
-                continue;
-            }
-            if (!\Illuminate\Support\Facades\Route::has($tile['route'])) {
-                continue;
-            }
-            $params = $tile['params'] ?? ($module === 'documents' ? ['lead' => $lead->id, 'type' => 'all'] : ['lead' => $lead->id]);
-            $connected[] = $tile + [
-                'url' => route($tile['route'], $params),
-                'newUrl' => $tile['new'] && \Illuminate\Support\Facades\Route::has($tile['new']) ? route($tile['new'], ['lead' => $lead->id]) : null,
-            ];
+        // WhatsApp conversation with this lead (stored on the lead or matched by phone number).
+        if (!empty($conversation) && \Illuminate\Support\Facades\Route::has('inbox.index')) {
+            $linked[] = ['label' => 'WhatsApp chat', 'one' => 'WhatsApp chat', 'icon' => 'whatsapp', 'count' => 1, 'url' => route('inbox.index', ['conversation_id' => $conversation->id]), 'newUrl' => null];
         }
     @endphp
-    @if($connected !== [])
-        <div class="card mb-6 p-5">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-800"><x-icon name="link" class="h-4 w-4 text-gray-400" /> Connected records</h3>
-                <span class="text-xs text-gray-400">Tasks, meetings, calls and documents linked to {{ $lead->name }}</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                @foreach ($connected as $tile)
-                    <div class="group rounded-xl border border-gray-100 bg-gray-50/60 p-3 transition-colors hover:border-blue-200 hover:bg-blue-50/40">
-                        <a href="{{ $tile['url'] }}" class="flex items-start gap-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-gray-400 shadow-sm ring-1 ring-gray-100 group-hover:text-blue-600"><x-icon :name="$tile['icon']" class="h-4 w-4" /></span>
-                            <span class="min-w-0">
-                                <span class="block text-lg font-bold leading-6 text-gray-900">{{ $tile['count'] ?? $tile['countLabel'] ?? '' }}</span>
-                                <span class="block truncate text-xs font-medium text-gray-600">{{ $tile['label'] }}</span>
-                            </span>
+    <div class="card mb-6 flex flex-wrap items-center gap-2 px-5 py-3">
+        <span class="mr-1 text-xs font-bold uppercase tracking-wider text-gray-400">Linked records</span>
+        @forelse ($linked as $type)
+            <a href="{{ $type['url'] }}" class="inline-flex items-center gap-1.5 rounded-full bg-gray-50 px-3 py-1 text-xs font-medium text-gray-700 ring-1 ring-inset ring-gray-200 transition-colors hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-200">
+                <x-icon :name="$type['icon']" class="h-3.5 w-3.5" />{{ $type['count'] }} {{ $type['count'] == 1 ? $type['one'] : $type['label'] }}
+            </a>
+        @empty
+            <span class="text-xs text-gray-400">Nothing linked yet</span>
+        @endforelse
+        @if($linkable !== [])
+            <div class="relative ml-auto" x-data="{ open: false }" @click.away="open = false">
+                <button type="button" @click="open = !open" class="btn-secondary btn-sm inline-flex items-center gap-1.5">
+                    <x-icon name="plus" class="h-3.5 w-3.5" /> Add record <x-icon name="chevron-down" class="h-3.5 w-3.5 text-gray-400" />
+                </button>
+                <div x-show="open" x-cloak class="absolute right-0 z-20 mt-1 w-52 rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
+                    @foreach ($linkable as $type)
+                        <a href="{{ $type['newUrl'] }}" class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50" @click="open = false">
+                            <x-icon :name="$type['icon']" class="h-4 w-4 text-gray-400" /> New {{ strtolower($type['one']) }}
                         </a>
-                        @if($tile['newUrl'])
-                            <a href="{{ $tile['newUrl'] }}" class="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-gray-400 transition-colors group-hover:text-blue-600" title="New {{ Str::singular($tile['label']) }} for {{ $lead->name }}">+ Add</a>
-                        @endif
-                    </div>
-                @endforeach
+                    @endforeach
+                    @if ($me->canAccessModule('follow-ups') && \Illuminate\Support\Facades\Route::has('follow-ups.index'))
+                        <a href="#follow-up" class="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50" @click="open = false"><x-icon name="bell" class="h-4 w-4 text-gray-400" /> New follow-up</a>
+                    @endif
+                </div>
             </div>
-        </div>
-    @endif
+        @endif
+    </div>
 
     {{-- 3. Activity: what happened and what to do next --}}
     <h2 class="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">Activity</h2>

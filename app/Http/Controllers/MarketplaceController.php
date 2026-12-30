@@ -68,7 +68,7 @@ class MarketplaceController extends Controller
         $routes = [
             'whatsapp_ads' => 'whatsapp-ads.index',
             'whatsapp_flows' => 'whatsapp-flows.index',
-            'ai_chat' => 'ai-chat.index',
+            'ai_chat' => 'chat.index',
             'ai_qualification' => 'ai-qualification.index',
             'call_intelligence' => 'calls.index',
             'speed_to_lead' => 'dashboard',

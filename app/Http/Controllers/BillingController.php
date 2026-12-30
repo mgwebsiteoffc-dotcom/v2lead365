@@ -24,6 +24,22 @@ class BillingController extends Controller
         protected \App\Services\AddonService $addonService
     ) {}
 
+    /** Where an active add-on opens from the billing page (null = no dedicated page yet). */
+    protected function addonLaunchUrl(string $key): ?string
+    {
+        $routes = [
+            'whatsapp_ads' => 'whatsapp-ads.index',
+            'whatsapp_flows' => 'whatsapp-flows.index',
+            'ai_chat' => 'chat.index',
+            'ai_qualification' => 'ai-qualification.index',
+            'call_intelligence' => 'calls.index',
+            'speed_to_lead' => 'speed-to-lead.index',
+        ];
+        $route = $routes[$key] ?? null;
+
+        return $route && \Illuminate\Support\Facades\Route::has($route) ? route($route) : null;
+    }
+
     /**
      * Billing & Plans page
      */
@@ -52,8 +68,13 @@ class BillingController extends Controller
             ->take(10)
             ->get();
 
+        $addonLaunchUrls = [];
+        foreach (array_keys(\App\Support\AddonCatalog::all()) as $key) {
+            $addonLaunchUrls[$key] = $this->addonLaunchUrl($key);
+        }
+
         return view('billing.index', compact(
-            'org', 'plans', 'currentSubscription', 'payments', 'invoices'
+            'org', 'plans', 'currentSubscription', 'payments', 'invoices', 'addonLaunchUrls'
         ));
     }
 

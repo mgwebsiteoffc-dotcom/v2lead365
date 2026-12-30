@@ -62,12 +62,7 @@
             @if ($leads->isNotEmpty())
                 <div>
                     <label class="mb-1 block text-sm font-medium text-gray-700">Related lead <span class="text-xs font-normal text-gray-400">optional</span></label>
-                    <select name="lead_id" class="input-field">
-                        <option value="">None</option>
-                        @foreach ($leads as $lead)
-                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $task->lead_id ?? request('lead')) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}</option>
-                        @endforeach
-                    </select>
+                    @include('partials.lead-picker', ['leads' => $leads, 'selected' => old('lead_id', $task->lead_id ?? request('lead')), 'noneLabel' => 'No lead'])
                 </div>
             @endif
         </div>

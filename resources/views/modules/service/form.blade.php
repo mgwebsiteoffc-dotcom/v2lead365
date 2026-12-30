@@ -9,15 +9,12 @@
     ])
 
     <form method="POST" action="{{ $action }}" class="card max-w-3xl space-y-4 p-6"
-          x-data="{
-              leads: @json($leads->mapWithKeys(fn ($l) => [$l->id => ['name' => $l->name, 'phone' => $l->phone]])),
-              fill() {
-                  const lead = this.leads[this.$refs.lead.value];
-                  if (!lead) return;
-                  if (!this.$refs.name.value) this.$refs.name.value = lead.name;
-                  if (!this.$refs.phone.value) this.$refs.phone.value = lead.phone || '';
-              }
-          }">
+          x-data="{ prefill(lead) {
+              if (!lead) return;
+              if (!this.$refs.name.value) this.$refs.name.value = lead.name;
+              if (!this.$refs.phone.value) this.$refs.phone.value = lead.phone || '';
+          } }"
+          @lead-picked="prefill($event.detail)">
         @csrf
         @if ($job->exists)@method('PUT')@endif
 
@@ -31,12 +28,7 @@
             @if ($leads->isNotEmpty())
                 <div>
                     <label class="mb-1 block text-sm font-medium text-gray-700">Customer from leads <span class="text-xs font-normal text-gray-400">fills the details below</span></label>
-                    <select name="lead_id" x-ref="lead" @change="fill()" class="input-field">
-                        <option value="">Choose a lead or type the details</option>
-                        @foreach ($leads as $lead)
-                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $job->lead_id ?? request('lead')) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}@if ($lead->phone) · {{ $lead->phone }}@endif</option>
-                        @endforeach
-                    </select>
+                    @include('partials.lead-picker', ['leads' => $leads, 'selected' => old('lead_id', $job->lead_id ?? request('lead')), 'noneLabel' => 'Choose a lead or type the details'])
                 </div>
             @endif
             <div>

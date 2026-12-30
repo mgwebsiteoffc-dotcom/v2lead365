@@ -29,6 +29,7 @@ class MeetingController extends ModuleController
         $data = $this->validated($request);
         unset($data['reminder']);
         $data['contact_phone'] = preg_replace('/\D+/', '', (string) ($data['contact_phone'] ?? '')) ?: null;
+        $data['lead_id'] = $this->leadIdForPhone($data['lead_id'] ?? null, $data['contact_phone']);
         Meeting::create($data + ['organization_id' => $this->orgId(), 'created_by' => $request->user()?->id]);
 
         return redirect()->route('meetings.index')->with('success', 'Meeting scheduled. A reminder appears in your Calendar and Follow-ups.');
@@ -46,6 +47,8 @@ class MeetingController extends ModuleController
         $this->guard($meeting);
         $data = $this->validated($request);
         unset($data['reminder']);
+        $data['contact_phone'] = preg_replace('/\D+/', '', (string) ($data['contact_phone'] ?? '')) ?: null;
+        $data['lead_id'] = $this->leadIdForPhone($data['lead_id'] ?? null, $data['contact_phone']);
         $meeting->update($data);
 
         return redirect()->route('meetings.index')->with('success', 'Meeting updated.');
@@ -70,6 +73,27 @@ class MeetingController extends ModuleController
     protected function form(Meeting $meeting): View
     {
         return view('modules.meetings.form', ['meeting' => $meeting, 'statuses' => Meeting::STATUSES, 'leads' => Lead::where('organization_id', $this->orgId())->latest('id')->limit(200)->get(['id', 'name'])]);
+    }
+
+    /**
+     * No lead picked? If the contact's phone number belongs to a lead in this
+     * workspace, link that lead so the meeting shows on the lead's page.
+     */
+    protected function leadIdForPhone(mixed $leadId, ?string $phone): ?int
+    {
+        if ($leadId) {
+            return (int) $leadId;
+        }
+
+        $digits = substr(preg_replace('/\D+/', '', (string) $phone) ?? '', -10);
+        if (strlen($digits) < 8) {
+            return null;
+        }
+
+        return Lead::where('organization_id', $this->orgId())
+            ->where('phone', 'like', '%' . $digits)
+            ->orderByDesc('id')
+            ->value('id');
     }
 
     protected function validated(Request $request): array

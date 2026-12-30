@@ -38,13 +38,8 @@
             </div>
             @if(($leads ?? collect())->isNotEmpty())
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-gray-700">Related lead <span class="text-xs font-normal text-gray-400">optional</span></label>
-                    <select name="lead_id" class="input-field">
-                        <option value="">None</option>
-                        @foreach ($leads as $lead)
-                            <option value="{{ $lead->id }}" {{ (string) old('lead_id', $meeting->lead_id ?? request('lead')) === (string) $lead->id ? 'selected' : '' }}>{{ $lead->name }}</option>
-                        @endforeach
-                    </select>
+                    <label class="mb-1 block text-sm font-medium text-gray-700">Related lead <span class="text-xs font-normal text-gray-400">optional — matched by phone too</span></label>
+                    @include('partials.lead-picker', ['leads' => $leads, 'selected' => old('lead_id', $meeting->lead_id ?? request('lead')), 'noneLabel' => 'No lead'])
                 </div>
             @endif
             @if ($meeting->exists)
