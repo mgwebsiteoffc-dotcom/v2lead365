@@ -6,7 +6,7 @@
  * responses - they are per-user, carry CSRF tokens, and must not survive a
  * logout on a shared phone. Bump CACHE_VERSION whenever this file changes.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const STATIC_CACHE = `lead365-static-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
 const PRECACHE = [
@@ -60,7 +60,11 @@ self.addEventListener('fetch', (event) => {
                 }
 
                 return fetch(request).then((response) => {
-                    if (response.ok) {
+                    // Only keep real JS/CSS. If a build file is missing, the server answers with the
+                    // app's HTML page and status 200; caching that would keep Alpine (menus, modals,
+                    // sidebar) broken on every later visit, even after a fresh deploy.
+                    const type = response.headers.get('content-type') || '';
+                    if (response.ok && /javascript|text\/css/.test(type)) {
                         const copy = response.clone();
                         caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
                     }
