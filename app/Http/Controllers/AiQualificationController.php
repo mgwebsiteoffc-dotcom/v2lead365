@@ -39,6 +39,13 @@ class AiQualificationController extends Controller
 
         $organization = $owner->organization_id ? \App\Models\Organization::find($owner->organization_id) : null;
 
+        // ?tab= from the link, or the tab a save came from (flashed by the store/destroy actions).
+        $tabs = ['qualification', 'knowledge', 'questions', 'tone', 'simulator'];
+        $tab = (string) $request->query('tab', session('tab', 'qualification'));
+        if (! in_array($tab, $tabs, true)) {
+            $tab = 'qualification';
+        }
+
         return view('ai-qualification.index', [
             'aiReady' => app(AiProviderService::class)->isConfigured(),
             'industryKey' => app(IndustryService::class)->industryKey($organization),
@@ -46,7 +53,7 @@ class AiQualificationController extends Controller
             'sources' => $sources,
             'knowledge' => $this->qualification->knowledgeSummary($owner),
             'recentLeads' => $recentLeads,
-            'tab' => $request->query('tab', 'qualification'),
+            'tab' => $tab,
             'starters' => collect(array_keys(config('leadflow.industries')))
                 ->filter(fn ($key) => AiQualificationSettingsStarter::for($key) !== null)
                 ->mapWithKeys(fn ($key) => [$key => ['label' => config('leadflow.industries.' . $key), 'questions' => AiQualificationSettingsStarter::for($key)]])

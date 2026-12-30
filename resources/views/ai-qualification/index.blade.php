@@ -31,8 +31,10 @@
         </div>
     </div>
 
+    {{-- One Alpine scope for the tab bar and every panel below (the form and the simulator included). --}}
+    <div x-data="{ tab: @js($tab) }">
     {{-- Tabs --}}
-    <div x-data="{ tab: '{{ $tab }}' }" class="card p-1.5 mb-6 flex flex-wrap gap-1">
+    <div class="card p-1.5 mb-6 flex flex-wrap gap-1">
         @foreach ($tabs as $key => $t)
             <button type="button" @click="tab = '{{ $key }}'"
                     class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors"
@@ -357,5 +359,6 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </x-app-layout>
