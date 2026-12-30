@@ -62,6 +62,8 @@
                             </div>
                             <span class="text-sm font-semibold text-gray-900">₹{{ number_format((float) $purchase->amount) }}</span>
                         </div>
+                    @empty
+                        <p class="p-4 text-sm text-gray-500">No purchases yet — add-ons you buy will show up here.</p>
                     @endforelse
                 </div>
             </div>

@@ -7,7 +7,7 @@
 @section('schema')
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
+    "@@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Whatify Partner Program - Earn 20% Recurring Commission",
     "description": "Join Whatify partner program and earn 20% recurring commission on every referral",
@@ -16,7 +16,7 @@
 </script>
 <script type="application/ld+json">
 {
-    "@context": "https://schema.org",
+    "@@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
         {"@type":"Question","name":"How much can I earn as a Whatify partner?","acceptedAnswer":{"@type":"Answer","text":"There is no limit. You earn 20% recurring commission on every payment your referrals make. 10 customers on Growth plan means ₹5,998/month passive income."}},

@@ -1,6 +1,23 @@
 <x-app-layout>
     <x-slot:title>Automations</x-slot:title>
 
+    @php
+        // Action type => [icon, label]. Rendered as a real <x-icon> component, never as an HTML string.
+        $actionMeta = [
+            'send_whatsapp' => ['message-circle', 'WhatsApp'],
+            'send_whatify_template' => ['phone', 'Whatify Template'],
+            'send_email' => ['mail', 'Email'],
+            'add_note' => ['edit', 'Note'],
+            'change_stage' => ['sync', 'Change Stage'],
+            'change_priority' => ['target', 'Priority'],
+            'assign_lead' => ['user', 'Assign'],
+            'add_tag' => ['tag', 'Tag'],
+            'create_follow_up' => ['calendar', 'Follow-up'],
+            'send_notification' => ['bell', 'Notify'],
+            'webhook' => ['plug', 'Webhook'],
+        ];
+    @endphp
+
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
             <h2 class="page-title"><x-icon name="workflow" class="h-4 w-4 inline" /> Automations</h2>
@@ -36,20 +53,12 @@
                                     <span>→</span>
                                     @foreach($automation->actions as $action)
                                         <span class="bg-gray-50 text-gray-600 px-2 py-0.5 rounded-lg">
-                                            {{ match($action['type']) {
-                                                'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" /> WhatsApp',
-                                                'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" /> Whatify Template',
-                                                'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" /> Email',
-                                                'add_note' => '<x-icon name="edit" class="h-4 w-4 inline" /> Note',
-                                                'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" /> Change Stage',
-                                                'change_priority' => '<x-icon name="target" class="h-4 w-4 inline" /> Priority',
-                                                'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" /> Assign',
-                                                'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" /> Tag',
-                                                'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" /> Follow-up',
-                                                'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" /> Notify',
-                                                'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" /> Webhook',
-                                                default => ucfirst($action['type']),
-                                            } }}
+                                            @php($meta = $actionMeta[$action['type']] ?? null)
+                                            @if($meta)
+                                                <x-icon :name="$meta[0]" class="h-4 w-4 inline" /> {{ $meta[1] }}
+                                            @else
+                                                {{ ucfirst($action['type']) }}
+                                            @endif
                                         </span>
                                     @endforeach
                                 </div>

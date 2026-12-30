@@ -1,6 +1,21 @@
 <x-app-layout>
     <x-slot:title>Automation Logs</x-slot:title>
 
+    @php
+        // Action type => icon name, rendered via <x-icon> (never as an HTML string).
+        $actionIcons = [
+            'send_whatsapp' => 'message-circle',
+            'send_whatify_template' => 'phone',
+            'send_email' => 'mail',
+            'assign_lead' => 'user',
+            'create_follow_up' => 'calendar',
+            'change_stage' => 'sync',
+            'add_tag' => 'tag',
+            'send_notification' => 'bell',
+            'webhook' => 'plug',
+        ];
+    @endphp
+
     <a href="{{ route('automations.index') }}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4">
         ← Back to Automations
     </a>
@@ -36,18 +51,8 @@
                                     <div class="flex flex-wrap gap-1 mt-2">
                                         @foreach($log->actions_executed as $action)
                                             <span class="text-xs px-2 py-0.5 rounded {{ $action['status'] === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600' }}">
-                                                {{ match($action['type']) {
-                                                    'send_whatsapp' => '<x-icon name="message-circle" class="h-4 w-4 inline" />',
-                                                    'send_whatify_template' => '<x-icon name="phone" class="h-4 w-4 inline" />',
-                                                    'send_email' => '<x-icon name="mail" class="h-4 w-4 inline" />',
-                                                    'assign_lead' => '<x-icon name="user" class="h-4 w-4 inline" />',
-                                                    'create_follow_up' => '<x-icon name="calendar" class="h-4 w-4 inline" />',
-                                                    'change_stage' => '<x-icon name="sync" class="h-4 w-4 inline" />',
-                                                    'add_tag' => '<x-icon name="tag" class="h-4 w-4 inline" />',
-                                                    'send_notification' => '<x-icon name="bell" class="h-4 w-4 inline" />',
-                                                    'webhook' => '<x-icon name="plug" class="h-4 w-4 inline" />',
-                                                    default => '<x-icon name="bolt" class="h-4 w-4 inline" />',
-                                                } }}
+                                                @php($icon = $actionIcons[$action['type']] ?? 'bolt')
+                                                <x-icon :name="$icon" class="h-4 w-4 inline" />
                                                 {{ ucfirst(str_replace('_', ' ', $action['type'])) }}
                                                 {{ $action['status'] === 'success' ? '' : '(failed)' }}
                                             </span>
