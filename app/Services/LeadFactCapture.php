@@ -67,15 +67,19 @@ class LeadFactCapture
     /** @return array{label: string, inr: float}|null */
     public static function budget(string $text): ?array
     {
+        // "₹50 lakh", "rs 75k", "1.2 cr", "80 lakhs" and the button labels "50L", "Under 50L", "1.2 Cr+".
         $pattern = '/(?:₹|\brs\.?\s*|\binr\s*)(\d[\d,]*(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr|l|k|thousand)?(?![\p{L}\p{N}])'
-            . '|(?<![\p{L}\p{N}])(\d+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr)(?![\p{L}\p{N}])/iu';
+            . '|(?<![\p{L}\p{N}])(\d+(?:\.\d+)?)(?:\s*(lakhs?|lacs?|crores?|cr)|(l))(?![\p{L}\p{N}])/iu';
 
         if (! preg_match($pattern, $text, $m)) {
             return null;
         }
 
-        $amount = (float) str_replace(',', '', $m[1] !== '' ? $m[1] : $m[3]);
-        $unit = mb_strtolower($m[2] !== '' ? $m[2] : $m[4]);
+        // Unmatched trailing groups are missing from $m, so read them with ?? to avoid undefined-key warnings.
+        $amount = (float) str_replace(',', '', ($m[1] ?? '') !== '' ? $m[1] : ($m[3] ?? ''));
+        $unit = mb_strtolower(
+            ($m[2] ?? '') !== '' ? $m[2] : (($m[4] ?? '') !== '' ? $m[4] : ($m[5] ?? ''))
+        );
 
         $multiplier = match (true) {
             str_starts_with($unit, 'cr') => 10000000,
