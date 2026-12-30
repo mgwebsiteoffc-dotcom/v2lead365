@@ -62,8 +62,8 @@
                     @php
                         $providers = [
                             'gemini' => ['Google Gemini', 'gemini_key_set', 'gemini_api_key', 'AI Studio → Get API key', [
-                                ['gemini_generation_model', 'gemini_generation_model', 'Chat / generation model', 'gemini-2.0-flash'],
-                                ['gemini_embedding_model', 'gemini_embedding_model', 'Embedding model (knowledge base)', 'text-embedding-004'],
+                                ['gemini_generation_model', 'gemini_generation_model', 'Chat / generation model', 'gemini-3.8-flash'],
+                                ['gemini_embedding_model', 'gemini_embedding_model', 'Embedding model (knowledge base)', 'gemini-embedding-001'],
                             ]],
                             'openrouter' => ['OpenRouter', 'openrouter_key_set', 'openrouter_api_key', 'openrouter.ai → Keys', [
                                 ['openrouter_model', 'openrouter_model', 'Default model', 'openai/gpt-4o-mini'],

@@ -34,7 +34,7 @@ class AiCreativeService
     {
         $this->apiUrl = rtrim((string) config('whatify.gemini.api_url', 'https://generativelanguage.googleapis.com/v1beta'), '/');
         $this->apiKey = config('whatify.gemini.api_key') ?: null;
-        $this->textModel = (string) (config('whatify.gemini.generation_model') ?: 'gemini-2.0-flash');
+        $this->textModel = (string) (config('whatify.gemini.generation_model') ?: GeminiService::LATEST_GENERATION_MODEL);
         $this->imageModel = (string) (config('whatify.gemini.image_model') ?: 'gemini-2.5-flash-image');
     }
 
@@ -370,6 +370,13 @@ class AiCreativeService
             }
 
             $error = is_array($body) ? ($body['error']['message'] ?? 'Unknown error') : 'Unknown error';
+
+            // Retired model name in .env (e.g. gemini-2.0-flash) → one retry with the current model.
+            if ($retryUrl = GeminiService::retiredModelRetryUrl($url, $response->status(), is_string($error) ? $error : null)) {
+                Log::channel('ai')->warning('Gemini model retired — retrying with the current model', ['url' => $url, 'retry_url' => $retryUrl]);
+
+                return $this->request($retryUrl, $payload, $key, $timeout, $retries);
+            }
 
             Log::channel('ai')->warning('Gemini creative error', ['error' => $error]);
 

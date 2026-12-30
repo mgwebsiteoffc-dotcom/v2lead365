@@ -43,8 +43,10 @@ return [
     'gemini' => [
         'api_url' => env('GEMINI_API_URL', 'https://generativelanguage.googleapis.com/v1beta'),
         'api_key' => env('GEMINI_API_KEY'),
-        'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'text-embedding-004'),
-        'generation_model' => env('GEMINI_GENERATION_MODEL', 'gemini-2.0-flash'),
+        // gemini-2.0-flash was retired by Google (Dec 2026): the API now answers
+        // "models/gemini-2.0-flash is no longer available" — use gemini-3.8-flash.
+        'embedding_model' => env('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001'),
+        'generation_model' => env('GEMINI_GENERATION_MODEL', 'gemini-3.8-flash'),
         'image_model' => env('GEMINI_IMAGE_MODEL', 'imagen-3.0-generate-002'),
         'image_cost' => env('GEMINI_IMAGE_COST', 0.04),
         'cost_per_1k_input_tokens' => env('GEMINI_COST_PER_1K_INPUT_TOKENS', 0),

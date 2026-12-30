@@ -4,6 +4,7 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Services\AiProviderService;
+use App\Services\GeminiService;
 use App\Services\WhatsappBusinessService;
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\RedirectResponse;
@@ -44,8 +45,9 @@ class PlatformSettingsController extends Controller
         $aiProvider = app(\App\Services\AiProviderService::class);
         $ai = [
             'gemini_key_set' => filled(config('whatify.gemini.api_key')),
-            'gemini_generation_model' => (string) config('whatify.gemini.generation_model', 'gemini-2.0-flash'),
-            'gemini_embedding_model' => (string) config('whatify.gemini.embedding_model', 'text-embedding-004'),
+            // A retired name still in .env is shown as the current default so the next save fixes it.
+            'gemini_generation_model' => $this->currentGenerationModel(),
+            'gemini_embedding_model' => $this->currentEmbeddingModel(),
             'openrouter_key_set' => filled(config('whatify.openrouter.api_key')),
             'openrouter_model' => (string) config('whatify.openrouter.default_model', 'openai/gpt-4o-mini'),
             'openai_key_set' => filled(config('whatify.openai.api_key')),
@@ -216,8 +218,8 @@ class PlatformSettingsController extends Controller
             }
         }
 
-        $env['GEMINI_GENERATION_MODEL'] = filled($data['gemini_generation_model'] ?? '') ? (string) $data['gemini_generation_model'] : 'gemini-2.0-flash';
-        $env['GEMINI_EMBEDDING_MODEL'] = filled($data['gemini_embedding_model'] ?? '') ? (string) $data['gemini_embedding_model'] : 'text-embedding-004';
+        $env['GEMINI_GENERATION_MODEL'] = filled($data['gemini_generation_model'] ?? '') ? (string) $data['gemini_generation_model'] : GeminiService::LATEST_GENERATION_MODEL;
+        $env['GEMINI_EMBEDDING_MODEL'] = filled($data['gemini_embedding_model'] ?? '') ? (string) $data['gemini_embedding_model'] : GeminiService::LATEST_EMBEDDING_MODEL;
         $env['OPENROUTER_DEFAULT_MODEL'] = filled($data['openrouter_model'] ?? '') ? (string) $data['openrouter_model'] : 'openai/gpt-4o-mini';
         $env['OPENAI_CHAT_MODEL'] = filled($data['openai_model'] ?? '') ? (string) $data['openai_model'] : 'gpt-4o-mini';
         $env['OPENAI_TRANSCRIPTION_MODEL'] = filled($data['openai_transcription_model'] ?? '') ? (string) $data['openai_transcription_model'] : 'whisper-1';
@@ -253,6 +255,25 @@ class PlatformSettingsController extends Controller
         return back()->with($status, $message);
     }
 
+    /** Generation model shown/saved: a retired name from .env is replaced by the current default. */
+    private function currentGenerationModel(): string
+    {
+        $model = (string) config('whatify.gemini.generation_model', '');
+
+        return in_array($model, ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-8b', 'gemini-2.0-flash-lite', 'gemini-2.5-flash-lite', ''], true)
+            ? GeminiService::LATEST_GENERATION_MODEL
+            : $model;
+    }
+
+    private function currentEmbeddingModel(): string
+    {
+        $model = (string) config('whatify.gemini.embedding_model', '');
+
+        return in_array($model, ['text-embedding-004', 'text-embedding-003', 'embedding-001', ''], true)
+            ? GeminiService::LATEST_EMBEDDING_MODEL
+            : $model;
+    }
+
     /** @return array{0: string, 1: string} */
     private function probeGemini(): array
     {
@@ -262,12 +283,20 @@ class PlatformSettingsController extends Controller
             return ['error', 'Save the Gemini API key first, then test it.'];
         }
 
-        $model = (string) (config('whatify.gemini.generation_model') ?: 'gemini-2.0-flash');
+        $model = $this->currentGenerationModel();
         $baseUrl = rtrim((string) config('whatify.gemini.api_url', 'https://generativelanguage.googleapis.com/v1beta'), '/');
         $response = Http::timeout(20)->withHeaders(['x-goog-api-key' => $key])
             ->post($baseUrl . '/models/' . $model . ':generateContent', [
                 'contents' => [['parts' => [['text' => 'Reply with the single word OK.']]]],
             ]);
+
+        // Still rejected as retired (name in .env not saved yet) → test the current model instead.
+        if ($response->status() === 404 && ($retry = GeminiService::retiredModelRetryUrl($baseUrl . '/models/' . $model . ':generateContent', 404, (string) ($response->json('error.message') ?? '')))) {
+            $model = GeminiService::LATEST_GENERATION_MODEL;
+            $response = Http::timeout(20)->withHeaders(['x-goog-api-key' => $key])->post($retry, [
+                'contents' => [['parts' => [['text' => 'Reply with the single word OK.']]]],
+            ]);
+        }
 
         if (! $response->successful()) {
             return ['error', 'Gemini rejected the key: ' . $this->aiError($response)];

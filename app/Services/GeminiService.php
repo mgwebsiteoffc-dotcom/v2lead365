@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class GeminiService
 {
@@ -16,8 +17,37 @@ class GeminiService
     {
         $this->apiUrl = (string) (config('whatify.gemini.api_url') ?: 'https://generativelanguage.googleapis.com/v1beta');
         $this->apiKey = filled($key = config('whatify.gemini.api_key')) ? (string) $key : null;
-        $this->embeddingModel = (string) (config('whatify.gemini.embedding_model') ?: 'text-embedding-004');
-        $this->generationModel = (string) (config('whatify.gemini.generation_model') ?: 'gemini-2.0-flash');
+        $this->embeddingModel = (string) (config('whatify.gemini.embedding_model') ?: self::LATEST_EMBEDDING_MODEL);
+        $this->generationModel = (string) (config('whatify.gemini.generation_model') ?: self::LATEST_GENERATION_MODEL);
+    }
+
+    /** Current Gemini models. Retired names (gemini-2.0-flash, text-embedding-004…) fall back to these. */
+    public const LATEST_GENERATION_MODEL = 'gemini-3.8-flash';
+    public const LATEST_EMBEDDING_MODEL = 'gemini-embedding-001';
+
+    /** Google retires model names; the API answers 404 with "no longer available" / "not found". */
+    public static function isRetiredModelResponse(int $status, ?string $message): bool
+    {
+        return $status === 404 && $message !== null && preg_match('/no longer available|not found|is not supported|deprecated/i', $message) === 1;
+    }
+
+    /**
+     * If `models/<retired>:method` was rejected because the name was retired, return the same
+     * URL with the current model. Null when the URL already uses the latest model or the
+     * failure has another cause. One retry only, so a bad key never loops.
+     */
+    public static function retiredModelRetryUrl(string $url, int $status, ?string $message): ?string
+    {
+        if (!self::isRetiredModelResponse($status, $message) || !preg_match('#/models/([^/:]+)(:(generateContent|embedContent|countTokens))$#', $url, $m)) {
+            return null;
+        }
+
+        $latest = $m[2] === ':embedContent' ? self::LATEST_EMBEDDING_MODEL : self::LATEST_GENERATION_MODEL;
+        if ($m[1] === $latest) {
+            return null;
+        }
+
+        return Str::replaceLast('/models/' . $m[1] . $m[2], '/models/' . $latest . $m[2], $url);
     }
 
     /** A Gemini key is configured (platform or override). */
@@ -288,12 +318,25 @@ class GeminiService
                 return ['success' => true, 'data' => $result];
             }
 
+            $message = $result['error']['message'] ?? 'Unknown error';
+
+            // Retired model name in .env (e.g. gemini-2.0-flash) → one retry with the current model.
+            if ($retryUrl = self::retiredModelRetryUrl($url, $response->status(), $message)) {
+                Log::channel('ai')->warning('Gemini model retired — retrying with the current model', [
+                    'url' => $url,
+                    'retry_url' => $retryUrl,
+                    'error' => $message,
+                ]);
+
+                return $this->sendRequest($retryUrl, $payload, $apiKeyOverride, $timeout);
+            }
+
             Log::channel('ai')->warning('Gemini API error', [
                 'url' => $url,
-                'error' => $result['error']['message'] ?? 'Unknown error',
+                'error' => $message,
             ]);
 
-            return ['success' => false, 'error_message' => $result['error']['message'] ?? 'Unknown error', 'data' => $result];
+            return ['success' => false, 'error_message' => $message, 'data' => $result];
         } catch (\Exception $e) {
             Log::channel('ai')->error('Gemini request failed', [
                 'url' => $url,
