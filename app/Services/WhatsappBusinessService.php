@@ -333,7 +333,12 @@ class WhatsappBusinessService extends MetaService
      */
     public function exchangeCodeForToken(string $code): ?string
     {
+        $this->lastError = null;
+
         try {
+            // Meta's onboarding guide: GET oauth/access_token with client_id, client_secret and the code.
+            // No redirect_uri for the JS SDK flow. The code is single-use and expires after 5 minutes.
+            // A code is not a token, so there is no second attempt: a failure returns null and lastError says why.
             $response = $this->graph('get', 'oauth/access_token', [
                 'client_id' => config('whatify.whatsapp.app_id') ?: config('leadflow.meta.app_id'),
                 'client_secret' => config('whatify.whatsapp.app_secret') ?: config('leadflow.meta.app_secret'),
@@ -342,19 +347,9 @@ class WhatsappBusinessService extends MetaService
 
             $token = $response->successful() ? $response->json('access_token') : null;
 
-            if (!$token) {
-                $response = $this->graph('get', 'oauth/access_token', [
-                    'grant_type' => 'fb_exchange_token',
-                    'client_id' => config('whatify.whatsapp.app_id') ?: config('leadflow.meta.app_id'),
-                    'client_secret' => config('whatify.whatsapp.app_secret') ?: config('leadflow.meta.app_secret'),
-                    'fb_exchange_token' => $code,
-                ], ['op' => 'waba_exchange_code_longlived']);
-
-                $token = $response->successful() ? $response->json('access_token') : null;
-            }
-
             return $token ? (string) $token : null;
         } catch (Throwable $e) {
+            $this->lastError = $e->getMessage();
             $this->log('error', 'Embedded signup code exchange failed', ['exception' => $e->getMessage()]);
 
             return null;

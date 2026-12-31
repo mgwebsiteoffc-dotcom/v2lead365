@@ -14,7 +14,7 @@ class WhatsappApiService
     public function __construct()
     {
         $this->apiUrl = config('whatify.whatsapp.api_url');
-        $this->apiVersion = config('whatify.whatsapp.api_version', 'v18.0');
+        $this->apiVersion = config('whatify.whatsapp.api_version', 'v27.0');
     }
 
     // ──────────────────────────────────

@@ -146,7 +146,9 @@ class WhatsappBusinessController extends Controller
         $token = str_starts_with($code, 'EAA') ? $code : $this->whatsapp->exchangeCodeForToken($code);
 
         if (!$token) {
-            return redirect()->route('whatsapp-business.index')->with('error', 'Could not exchange the Facebook code for a token. Please try the signup again.');
+            $reason = $this->whatsapp->lastError ? ' Meta said: ' . $this->whatsapp->lastError . '.' : '';
+
+            return redirect()->route('whatsapp-business.index')->with('error', 'Could not exchange the Facebook code for a token.' . $reason . ' Login codes expire after 5 minutes and work once, so please start the signup again.');
         }
 
         $user = $request->user();

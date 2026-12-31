@@ -5,8 +5,8 @@ return [
         'app_id' => env('META_APP_ID'),
         'app_secret' => env('META_APP_SECRET'),
         'verify_token' => env('META_VERIFY_TOKEN'),
-        // Graph API v21.0 is removed by Meta on 21 Jan 2027 (v24.0 on 10 Nov 2026).
-        // v27.0 is the current release (Nov 2026). Override with META_API_VERSION if needed.
+        // v27.0 is the current Graph API release (4 Nov 2026). v21.0 is removed on 21 Jan 2027, and calls to a
+        // removed version run on the next oldest usable one. Override with META_API_VERSION if needed.
         'api_version' => env('META_API_VERSION') ?: 'v27.0',
         'base_url' => 'https://graph.facebook.com',
         // Conversions API for CRM defaults. Country is the ISO-3166 alpha-2 code used

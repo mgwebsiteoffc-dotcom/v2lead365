@@ -160,7 +160,7 @@ public function resubscribe(WhatsappAccount $account)
     $owner = auth()->user()->getBusinessOwner() ?? auth()->user();
     abort_if($account->user_id !== $owner->id, 403);
 
-    $version = config('whatify.whatsapp.api_version', 'v18.0');
+    $version = config('whatify.whatsapp.api_version', 'v27.0');
 
     // Sending requires the number to be registered for Cloud API (separate from
     // webhook subscription — Embedded Signup's OTP step does NOT do this).
@@ -382,7 +382,7 @@ public function embeddedSignup()
 
     $appId = config('whatify.whatsapp.app_id');
     $configId = config('whatify.whatsapp.config_id');
-    $sdkVersion = config('whatify.whatsapp.api_version', 'v18.0');
+    $sdkVersion = config('whatify.whatsapp.api_version', 'v27.0');
     $setupVideoUrl = config('whatify.whatsapp.setup_video_url');
 
     if (!$appId || !$configId) {
@@ -395,7 +395,7 @@ public function embeddedSignup()
 public function embeddedSignupCallback(Request $request)
 {
     $user = auth()->user();
-    $version = config('whatify.whatsapp.api_version', 'v18.0');
+    $version = config('whatify.whatsapp.api_version', 'v27.0');
 
     $code = $request->input('code');
     $wabaId = $request->input('waba_id');
@@ -415,46 +415,38 @@ public function embeddedSignupCallback(Request $request)
 
     try {
         $accessToken = null;
+        $graphError = null;
 
         // Check if code is already an access token (starts with EAA)
         if (str_starts_with($code, 'EAA')) {
             $accessToken = $code;
             \Log::info('Code is already an access token');
         } else {
-            // Exchange code for access token
+            // Meta's onboarding guide: GET oauth/access_token with client_id, client_secret and the code (no redirect_uri).
             $tokenResponse = Http::get("https://graph.facebook.com/{$version}/oauth/access_token", [
                 'client_id' => config('whatify.whatsapp.app_id'),
                 'client_secret' => config('whatify.whatsapp.app_secret'),
                 'code' => $code,
             ]);
 
-            \Log::info('Token exchange response', ['status' => $tokenResponse->status(), 'body' => $tokenResponse->json()]);
+            // Log the outcome only. A successful body carries the user token, so it is never logged.
+            \Log::info('Token exchange response', ['status' => $tokenResponse->status(), 'ok' => $tokenResponse->successful()]);
 
             if ($tokenResponse->successful()) {
                 $accessToken = $tokenResponse->json('access_token');
-            }
-
-            if (!$accessToken) {
-                // Try as short-lived token exchange
-                $tokenResponse2 = Http::get("https://graph.facebook.com/{$version}/oauth/access_token", [
-                    'grant_type' => 'fb_exchange_token',
-                    'client_id' => config('whatify.whatsapp.app_id'),
-                    'client_secret' => config('whatify.whatsapp.app_secret'),
-                    'fb_exchange_token' => $code,
-                ]);
-
-                if ($tokenResponse2->successful()) {
-                    $accessToken = $tokenResponse2->json('access_token');
-                }
+            } else {
+                $graphError = (string) ($tokenResponse->json('error.message') ?? '');
             }
         }
 
         if (!$accessToken) {
+            $reason = ($graphError ?? '') !== '' ? ' Meta said: ' . $graphError . '.' : '';
+
             return redirect()->route('whatsapp.accounts.embeddedSignup')
-                ->with('error', 'Failed to get access token from Facebook. Please try again.');
+                ->with('error', 'Failed to get access token from Facebook.' . $reason . ' Login codes expire after 5 minutes and work once, so please start the signup again.');
         }
 
-        \Log::info('Got access token', ['token_prefix' => substr($accessToken, 0, 20)]);
+        \Log::info('Got access token');
 
         // If WABA ID was captured from frontend session info, use it directly
         if ($wabaId && $phoneNumberId) {
@@ -602,7 +594,7 @@ public function embeddedSignupCallback(Request $request)
 
 protected function createAccountFromIds($user, string $accessToken, string $wabaId, string $phoneNumberId)
 {
-    $version = config('whatify.whatsapp.api_version', 'v18.0');
+    $version = config('whatify.whatsapp.api_version', 'v27.0');
 
     // Get phone number details
     $phoneInfoResponse = Http::withToken($accessToken)

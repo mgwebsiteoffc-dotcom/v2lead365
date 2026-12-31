@@ -64,7 +64,7 @@ class BulkCampaignSender
         }
 
         try {
-            $version = (string) config('leadflow.whatsapp.api_version', 'v27.0');
+            $version = (string) config('whatify.whatsapp.api_version', 'v27.0');
             $response = Http::withToken((string) $account->access_token)
                 ->timeout(30)
                 ->post("https://graph.facebook.com/{$version}/{$account->phone_number_id}/messages", [

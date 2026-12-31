@@ -85,18 +85,29 @@
     let waSessionInfo = { waba_id: null, phone_number_id: null, business_id: null };
     let waCancelReason = null;
 
+    // Meta's own words for a failed signup, with its error code and session id for support.
+    function waMetaErrorText(d) {
+        let text = d.error_message || 'Facebook reported a problem while setting up the WhatsApp account.';
+        if (d.error_code) { text += ' (error ' + d.error_code + ')'; }
+        if (d.session_id) { text += ' Session: ' + d.session_id + '.'; }
+        return text;
+    }
+
     window.addEventListener('message', function (event) {
         if (!event.origin.endsWith('facebook.com')) return;
         let data = event.data;
         if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) { return; } }
         if (!data || data.type !== 'WA_EMBEDDED_SIGNUP') return;
 
-        if (data.event === 'FINISH' && data.data) {
+        // FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING is the finish event for a number that moves from the WhatsApp Business app.
+        if ((data.event === 'FINISH' || data.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') && data.data) {
             waSessionInfo.waba_id = data.data.waba_id || waSessionInfo.waba_id;
             waSessionInfo.phone_number_id = data.data.phone_number_id || waSessionInfo.phone_number_id;
             waSessionInfo.business_id = data.data.business_id || waSessionInfo.business_id;
         } else if (data.event === 'CANCEL' && data.data) {
             waCancelReason = data.data.error_message || (data.data.current_step ? 'Stopped at step: ' + data.data.current_step : null);
+        } else if (data.event === 'ERROR' && data.data) {
+            waCancelReason = waMetaErrorText(data.data);
         }
     });
 
@@ -153,7 +164,11 @@
         FB.login(function (response) {
             if (!response.authResponse) {
                 btn.disabled = false;
-                waShow('error', waCancelReason || 'Facebook login was cancelled. Please try again.');
+                // Meta returns the login code only when the customer clicks Finish on the last screen.
+                const noCode = waSessionInfo.waba_id
+                    ? 'Facebook finished the WhatsApp setup but returned no login code, because the window was closed before Finish. Press Continue with Facebook again and click Finish on the last screen.'
+                    : 'Facebook login was cancelled. Please try again.';
+                waShow('error', waCancelReason || noCode);
                 return;
             }
 

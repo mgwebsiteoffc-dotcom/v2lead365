@@ -171,6 +171,14 @@
     };
     let sessionCancelReason = null;
 
+    // Meta's own words for a failed signup, with its error code and session id for support.
+    function waMetaErrorText(d) {
+        let text = d.error_message || 'Facebook reported a problem while setting up the WhatsApp account.';
+        if (d.error_code) { text += ' (error ' + d.error_code + ')'; }
+        if (d.session_id) { text += ' Session: ' + d.session_id + '.'; }
+        return text;
+    }
+
     // Listen for embedded signup session info BEFORE FB SDK loads
     window.addEventListener('message', function(event) {
         if (!event.origin.endsWith('facebook.com')) return;
@@ -187,7 +195,7 @@
 
             if (data.type !== 'WA_EMBEDDED_SIGNUP') return;
 
-            if (data.event === 'FINISH' && data.data) {
+            if ((data.event === 'FINISH' || data.event === 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING') && data.data) {
                 sessionInfo.waba_id = data.data.waba_id || sessionInfo.waba_id;
                 sessionInfo.phone_number_id = data.data.phone_number_id || sessionInfo.phone_number_id;
                 sessionInfo.business_id = data.data.business_id || sessionInfo.business_id;
@@ -201,6 +209,8 @@
                 sessionCancelReason = data.data.error_message
                     || (data.data.current_step ? 'Stopped at step: ' + data.data.current_step : null);
                 console.log('Signup cancelled:', data.data);
+            } else if (data.event === 'ERROR' && data.data) {
+                sessionCancelReason = waMetaErrorText(data.data);
             }
         } catch (e) {
             console.log('Message parse error:', e);
@@ -306,7 +316,10 @@
                 console.log('FB login cancelled or failed', response);
                 btn.innerHTML = '<i class="fab fa-facebook text-2xl mr-2"></i> Continue with Facebook';
                 btn.disabled = false;
-                showStatus('error', '', sessionCancelReason || 'Facebook login was cancelled. Please try again.');
+                const noCode = sessionInfo.waba_id
+                    ? 'Facebook finished the WhatsApp setup but returned no login code, because the window was closed before Finish. Press Continue with Facebook again and click Finish on the last screen.'
+                    : 'Facebook login was cancelled. Please try again.';
+                showStatus('error', '', sessionCancelReason || noCode);
             }
         }, {
             config_id: '{{ $configId }}',
