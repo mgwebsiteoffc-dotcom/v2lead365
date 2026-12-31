@@ -674,7 +674,7 @@
       "slug": "intent-signals",
       "group": "sales",
       "title": "Intent Signals",
-      "summary": "Every click, download and reply adds points to a lead's score. You decide the points.",
+      "summary": "Completed WhatsApp flows, booked visits and budgets given in chat add points to a lead's score. You decide the points.",
       "sections": [
         {
           "heading": "Start from your industry preset",
@@ -2021,12 +2021,12 @@
       "slug": "use-case-hot-lead-handover",
       "group": "use-cases",
       "title": "Any business: a hot lead reaches a person fast",
-      "summary": "A lead keeps clicking and replying. Its score rises to the hot-lead threshold, and the escalation makes sure a free person replies in time.",
+      "summary": "A lead keeps replying and booking. Its score rises to the hot-lead threshold, and the escalation makes sure a free person replies in time.",
       "sections": [
         {
           "heading": "Set it up once",
           "steps": [
-            "Open Intent Signals and check the signals and points for your industry. Every click, download and reply adds points.",
+            "Open Intent Signals and check the signals and points for your industry. Completed flows, booked visits and budgets in chat add points. Other signals in the rule book are not recorded yet.",
             "Open Speed-to-Lead & Routing and set the minutes for the rep, the manager and the owner.",
             "Add smart assignment rules, for example by area or language, so a lead goes to the right person.",
             "Ask each rep to set My status to busy or available, so hot leads go to someone free."

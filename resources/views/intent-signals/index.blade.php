@@ -13,7 +13,7 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
             <h2 class="page-title"><x-icon name="trending-up" class="h-4 w-4 inline text-blue-600" /> Intent signals</h2>
-            <p class="text-gray-500 text-sm">Every click, download and reply moves the lead's score — and reps see why. Change the names and points anytime; add the signals your business cares about.</p>
+            <p class="text-gray-500 text-sm">Completed flows, booked visits and budgets in chat move the lead's score, and reps see why. Change the names and points anytime. Other signals in the rule book show points but are not recorded yet.</p>
         </div>
         <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-50 border border-gray-200 px-3 py-1 text-xs text-gray-600 whitespace-nowrap">
             <x-icon name="layers" class="h-4 w-4 text-gray-400" /> Industry preset: <b class="text-gray-800">{{ $industryLabel }}</b>

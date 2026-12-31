@@ -67,6 +67,25 @@ class MetaService
     }
 
     /**
+     * Mask token fields in a Graph response body before it is logged. A successful
+     * oauth/access_token reply carries the user token, so it must never reach the log.
+     */
+    protected function redactBody(array $body): array
+    {
+        $secretKeys = ['access_token', 'fb_exchange_token', 'code', 'client_secret', 'appsecret_proof', 'input_token'];
+
+        foreach ($body as $key => $value) {
+            if (is_array($value)) {
+                $body[$key] = $this->redactBody($value);
+            } elseif (in_array($key, $secretKeys, true) && is_string($value) && $value !== '') {
+                $body[$key] = '[redacted len ' . strlen($value) . ']';
+            }
+        }
+
+        return $body;
+    }
+
+    /**
      * Strip an inline access_token from a URL (used for pagination "next" links).
      */
     protected function scrubUrl(string $url): string
@@ -138,7 +157,7 @@ class MetaService
             'status' => $response->status(),
             'ok' => $ok,
             'duration_ms' => (int) round((microtime(true) - $startedAt) * 1000),
-            'body' => is_array($body) ? $body : Str::limit((string) $response->body(), 2000),
+            'body' => is_array($body) ? $this->redactBody($body) : Str::limit((string) $response->body(), 2000),
         ]));
 
         return $response;

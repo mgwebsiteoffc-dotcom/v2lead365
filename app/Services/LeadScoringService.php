@@ -171,7 +171,7 @@ class LeadScoringService
 
             if ($signalPoints !== 0) {
                 $score += $signalPoints;
-                $reasons[] = 'Intent signals ' . ($signalPoints > 0 ? '+' : '') . $signalPoints . ' (clicks, downloads, replies)';
+                $reasons[] = 'Intent signals ' . ($signalPoints > 0 ? '+' : '') . $signalPoints . ' (recorded signals)';
             }
         }
 

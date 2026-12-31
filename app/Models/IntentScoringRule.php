@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/** Owner-editable points for an intent event (clicks, downloads, replies, bookings). */
+/** Owner-editable points for an intent event. */
 class IntentScoringRule extends Model
 {
     protected $table = 'intent_scoring_rules';

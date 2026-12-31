@@ -81,7 +81,7 @@ class Lead extends Model
         return $this->belongsTo(Organization::class);
     }
 
-    /** Intent signals logged for this lead (clicks, downloads, replies…). */
+    /** Intent signals recorded for this lead. */
     public function signals()
     {
         return $this->hasMany(\App\Models\LeadSignal::class);

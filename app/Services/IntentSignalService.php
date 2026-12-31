@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\Schema;
 /**
  * Intent signals (prototype "Intent Signals — why scores move").
  *
- * Every click, download, revisit or reply is written to lead_signals with the
- * points the owner's rules give it. LeadScoringService folds the signal total
+ * A signal the app records (a completed WhatsApp flow, a booked visit, a budget
+ * given in chat) is written to lead_signals with the points the owner's rules give it. LeadScoringService folds the signal total
  * into lead_score, so reps always see *why* a lead is Hot on its timeline.
  */
 class IntentSignalService
